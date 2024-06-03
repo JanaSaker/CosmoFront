@@ -1,0 +1,34 @@
+
+import { Route, Routes } from 'react-router-dom';
+import './App.css';
+import HomePage from './Pages/HomePage';
+import ProductsPerSubcategoryPage from './Pages/ProductsPerSubcategoryPage';
+import ProductsPerCategoryPage from './Pages/ProductsPerCategoryPage';
+import ProductsPerCollectionPage from './Pages/ProductsPerCollectionPage';
+import ProductsOnSalePage from './Pages/ProductsOnSalePage';
+import SingleProductPage from './Pages/SingleProductPage';
+import CartPage from './Pages/CartPage';
+import { CartProvider } from './Components/Cart/CartContext';
+
+function App() {
+  return (
+    <div className="App">
+      <CartProvider>
+      <Routes>
+      <Route exact path='/' Component={HomePage}/>
+      <Route path='/collection/:collectionId' Component={ProductsPerCollectionPage}/>
+      <Route path='/subcategory/products/:subcategoryId' Component={ProductsPerSubcategoryPage}/>
+      <Route path='/category/products/:categoryId' Component={ProductsPerCategoryPage}/>
+      <Route path='/sale/products/:saleId' Component={ProductsOnSalePage}/>
+      <Route path='/single/product/:productId' Component={SingleProductPage}/>
+      <Route path='/cart' Component={CartPage}/>
+      
+
+      </Routes>
+      </CartProvider>
+   
+    </div>
+  );
+}
+
+export default App;
