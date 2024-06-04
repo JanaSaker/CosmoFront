@@ -14,6 +14,7 @@ function CartComponent() {
   const [selectedCountry, setSelectedCountry] = useState('109'); 
   const [prodWeight,setProdWeight] = useState([])
   const [countryPrice,setCountryPrice]= useState('4')
+  
 
   const cartItems = localStorage.getItem("cartLength")
 
