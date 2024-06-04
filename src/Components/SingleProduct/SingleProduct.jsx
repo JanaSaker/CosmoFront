@@ -21,8 +21,7 @@ function SingleProduct() {
 
 
   const { data: productData, isLoading, isError } = useQuery(['product', productId], async () => {
-    const res = await axios.get(`http://127.0.0.1:8000/api/getAllproductInfo/${productId}`);
-    console.log("res.data.product.sizes",  res.data.product.sizes)
+    const res = await axios.get(`https://www.cosmo.global/laravel/api/getAllproductInfo/${productId}`);
     setSizes( res.data.product.sizes)
     return res.data.product;
   });
@@ -105,7 +104,7 @@ function SingleProduct() {
 
   return (
    
-   <div  >
+   <div className='xl:pt-[5%] md:pt-[20%]'>
       {isLoading ?
       <div className='flex justify-center items-center h-[100vh] w-[100%]'>
         <img className='w-[50px]' src={Loader} alt='parrot-loader'></img>
@@ -131,14 +130,14 @@ function SingleProduct() {
         {productData.images?.map((prodImages) => (
           <SwiperSlide key={prodImages.id} className='single-slide'>
             <div className='h-[100%] lg:w-[100%] lg:h-[100%]' onClick={() => setImageChange(prodImages.ImageURL)}>
-              <img className='cursor-pointer'  src={`http://127.0.0.1:8000/api/storage/${prodImages.ImageURL}`} alt={`${prodImages.id}`} />
+              <img className='cursor-pointer'  src={`https://www.cosmo.global/laravel/api/storage/${prodImages.ImageURL}`} alt={`${prodImages.id}`} />
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
       {productData && (
         <div className='flex h-[100%] w-[88%] lg:hidden lg:w-[0]'>
-          <img className='w-[100%] object-cover' src={`http://127.0.0.1:8000/api/storage/${imageUrl || productData.images[0].ImageURL}`} alt={`${productData.id}`} />
+          <img className='w-[100%] object-cover' src={`https://www.cosmo.global/laravel/api/storage/${imageUrl || productData.images[0].ImageURL}`} alt={`${productData.id}`} />
         </div>
       )}
      
@@ -146,12 +145,12 @@ function SingleProduct() {
     <div className='h-[100%] w-[20%] xl:w-[30%] lg:w-[100%] lg:p-[5%] flex justify-between flex-col'>
       <div className='h-[100%] w-[100%] flex justify-between flex-col'>
         <div className='w-[100%]'>
-          <h1 className='leading-[1] pb-[2%]'>{productData.productName}</h1>
-          <p className='text-[25px] leading-[1] w-[100%]'>{productData.productTitle}</p>
-          <p className='py-[2%] pb-[8%] xl:pb-[0%] xl:pt-[5%] lg:py-[1%] text-[18px]'>{productData.productPrice} USD</p>
+          <h1 className='leading-[1] pb-[2%] sm:text-[19px]'>{productData.productName}</h1>
+          <p className='text-[25px] leading-[1] w-[100%] sm:text-[19px]'>{productData.productTitle}</p>
+          <p className='py-[2%] pb-[8%] xl:pb-[0%] xl:pt-[5%] lg:py-[1%] text-[18px] sm:text-[17px]'>{productData.productPrice} USD</p>
         </div>
         <div className='dropdown-container '>
-  <select className='custom-select cursor-pointer w-[100%] text-[0.8vw] xl:text-[15px] h-[40px] bg-[#EEEEEE] border-[0.5px] px-[5%] border-black'
+  <select className='custom-select cursor-pointer w-[100%] text-[0.8vw] xl:text-[15px] h-[40px] md:h-[35px] bg-[#EEEEEE] border-[0.5px] px-[5%] border-black'
     value={selectedSize}
     onChange={(e) => setSelectedSize(e.target.value)}>
     <option value="">SELECT SIZE</option>

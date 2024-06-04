@@ -19,7 +19,7 @@ function ProductsPerCollection() {
     const getProductsPerCollection = async () => {
         let response;
         try {
-            response = await axios.get(`http://127.0.0.1:8000/api/collection/${collectionId}/products/${page}?productVisible=1`);
+            response = await axios.get(`https://www.cosmo.global/laravel/api/collection/${collectionId}/products/${page}?productVisible=1`);
           
             if (page === 1) {
                 setCollectionProducts(response.data.data);
@@ -40,7 +40,7 @@ function ProductsPerCollection() {
     const getCollectionName = async () => {
     
         const subcategoryRes = await axios.get(
-          `http://127.0.0.1:8000/api/collection/name/${collectionId}`
+          `https://www.cosmo.global/laravel/api/collection/name/${collectionId}`
         );
       
       return subcategoryRes.data
@@ -130,7 +130,7 @@ function ProductsPerCollection() {
            )}
 
 
-                <img className='w-full h-full object-cover relative z-0 ' src={`http://127.0.0.1:8000/api/storage/${singleColl.media1}`} alt={`${singleColl.id}`}></img>
+                <img className='w-full h-full object-cover relative z-0 ' src={`https://www.cosmo.global/laravel/api/storage/${singleColl.media1}`} alt={`${singleColl.id}`}></img>
                 <div className=''>
                     
                 </div>
@@ -141,8 +141,7 @@ function ProductsPerCollection() {
 </div></>:<> <div className='h-[80vh] flex justify-center items-center text-[black]'>
                  <img className='w-[50px] md:w-[30px] sm:w-[20px]' src={loader} alt='parrot-loader' />
              </div></>}
-   {moreItems && !noMoreItems && <div className='flex justify-center items-start'><img className='w-[50px] md:w-[30px] sm:w-[20px]' src={loader} alt='parrot-loader'></img></div>}
- {noMoreItems && <div className=''></div>}
+   
 </div>
     );
 }

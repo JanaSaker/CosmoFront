@@ -24,7 +24,7 @@ function Navbar() {
 
     const getDepartmentName = async () => {
         try {
-            const res = await axios.get('http://127.0.0.1:8000/api/all-departments')
+            const res = await axios.get('https://www.cosmo.global/laravel/api/all-departments')
             return res.data.departments
         } catch (error) {
             throw new Error(error.response.data.message);
@@ -35,7 +35,7 @@ function Navbar() {
 
     const getVisibleCollections = async () => {
         try {
-            const res = await axios.get("http://127.0.0.1:8000/api/collections?visibleForAll=1")
+            const res = await axios.get("https://www.cosmo.global/laravel/api/collections?visibleForAll=1")
             return res.data.message
         } catch (error) {
             throw new Error(error.response.data.message);
@@ -44,7 +44,7 @@ function Navbar() {
 
     const getVisibleSales = async () => {
         try {
-            const res = await axios.get('http://127.0.0.1:8000/api/sales?saleVisible=1')
+            const res = await axios.get('https://www.cosmo.global/laravel/api/sales?saleVisible=1')
         
             return res.data.message
         } catch (error) {
@@ -185,7 +185,7 @@ function Navbar() {
                     <Link to="/cart">
                         {cartLength==0?
                         <p></p>:
-                        <p className=' w-[15px] text-[center] flex items-center absolute top-[30%] right-[7.3%] justify-center h-[15px] rounded-[100px] text-[10px] bg-[#d98865]'>
+                        <p className=' w-[15px] text-[center] flex items-center absolute top-[30%] right-[7.1%] lg:right-[4.5%] xl:right-[6%] 2xl:right-[6.5%] justify-center h-[15px] rounded-[100px] text-[10px] bg-[#d98865]'>
                          {cartLength}
                         </p>
                         }
