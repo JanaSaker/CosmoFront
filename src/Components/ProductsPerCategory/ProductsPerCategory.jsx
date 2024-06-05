@@ -16,7 +16,7 @@ function ProductsPerCategory() {
     const getCategoryName = async () => {
     
         const res = await axios.get(
-            `https://www.cosmo.global/laravel/api/CategoryCorrespondingDepand/${categoryId}`
+            `http://localhost:8000/api/CategoryCorrespondingDepand/${categoryId}`
           );
       
         const categoryData = res.data;
@@ -33,7 +33,7 @@ function ProductsPerCategory() {
     const getProductsPerCategory = async () => {
         let response;
         try {
-            response = await axios.get(`https://www.cosmo.global/laravel/api/categories/${categoryId}/products/${page}?productVisible=1`);
+            response = await axios.get(`http://localhost:8000/api/categories/${categoryId}/products/${page}?productVisible=1`);
             if (page === 1) {
                 setCategoryProducts(response.data.data);
             } else {
@@ -83,10 +83,10 @@ function ProductsPerCategory() {
   return (
     <div>
 
-        <div className='h-[5vh] w-[100%] uppercase pb-[1.5%] pt-[7%] flex items-center' >
+        <div className=' w-[100%] uppercase flex items-center' >
          
          {categoryData?.departments?.map((department)=>(
-           <div className='flex w-[600px] justify-end items-center flex-row-reverse md:w-[100%]' key={department.id}>
+           <div className='flex w-[600px] h-[50px] justify-end items-center flex-row-reverse md:w-[100%]' key={department.id}>
                 {categoryData && <p className='px-[2%] py-[0.5%] sm:text-[12px] hover:cursor-pointer'>{categoryData.categoryName} </p>}
             <p className='border-x-[1.5px] sm:text-[12px] border-r-[black] px-[2%] py-[0.5%] hover:cursor-pointer'> <strong>{department.departmentName}</strong> </p>
           
@@ -115,7 +115,7 @@ function ProductsPerCategory() {
                    </div>
                </div>
            )}
-                <img className='w-full h-[100%] object-cover relative z-0' src={`https://www.cosmo.global/laravel/api/storage/${singleColl.media1}`} alt={`${singleColl.id}`} />
+                <img className='w-full h-[100%] object-cover relative z-0' src={`http://localhost:8000/api/storage/${singleColl.media1}`} alt={`${singleColl.id}`} />
             </div>
 
         ))}

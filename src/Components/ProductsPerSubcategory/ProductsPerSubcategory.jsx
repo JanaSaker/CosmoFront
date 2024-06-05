@@ -16,7 +16,7 @@ function ProductsPerSubcategory() {
     const getProductBySubcategory = async () => {
     
         const subcategoryRes = await axios.get(
-          `https://www.cosmo.global/laravel/api/SubcategoryCorrespondingDepandCat/${subcategoryId}`
+          `http://localhost:8000/api/SubcategoryCorrespondingDepandCat/${subcategoryId}`
         );
         const subcategoryData = subcategoryRes.data.subcategory;
       
@@ -31,7 +31,7 @@ function ProductsPerSubcategory() {
     const getProductsPerSubcategory = async () => {
         let response;
         try {
-            response = await axios.get(`https://www.cosmo.global/laravel/api/product/${subcategoryId}/${page}?productVisible=1`);
+            response = await axios.get(`http://localhost:8000/api/product/${subcategoryId}/${page}?productVisible=1`);
             if (page === 1) {
                 setSubcategoryProducts(response.data.data);
             } else {
@@ -80,10 +80,10 @@ function ProductsPerSubcategory() {
 
     return (
         <div>
-         <div className='h-[5vh] w-[100%] uppercase pb-[1.5%] pt-[7%] flex items-center' >
+         <div className='  w-[100%] uppercase flex items-center' >
          
           {subcategoryData?.category?.map((cat)=>(
-            <div className='flex w-[600px] justify-end items-center flex-row-reverse md:w-[100%]' key={cat.id}>
+            <div className='flex w-[600px] h-[50px] justify-end items-center flex-row-reverse md:w-[100%] ' key={cat.id}>
                  {subcategoryData && <p className='px-[2%] py-[0.5%] sm:text-[12px] hover:cursor-pointer'>{subcategoryData.subcategoryName} </p>}
              <Link to={`/category/products/${cat.id}`} className='border-x-[1.5px] sm:text-[12px] border-x-[black] px-[2%] py-[0.5%] hover:cursor-pointer'> {cat.categoryName} </Link>
              {cat?.departments.map((dep)=>(
@@ -115,7 +115,7 @@ function ProductsPerSubcategory() {
                    </div>
                </div>
            )}
-           <img className='w-full h-[100%] object-cover relative z-0' src={`https://www.cosmo.global/laravel/api/storage/${singleProdSub.media1}`} alt={`${singleProdSub.id}`} />
+           <img className='w-full h-[100%] object-cover relative z-0' src={`http://localhost:8000/api/storage/${singleProdSub.media1}`} alt={`${singleProdSub.id}`} />
        </div>
    ))}
 </div>

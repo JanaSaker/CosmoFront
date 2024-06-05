@@ -19,7 +19,7 @@ function ProductsPerCollection() {
     const getProductsPerCollection = async () => {
         let response;
         try {
-            response = await axios.get(`https://www.cosmo.global/laravel/api/collection/${collectionId}/products/${page}?productVisible=1`);
+            response = await axios.get(`http://localhost:8000/api/collection/${collectionId}/products/${page}?productVisible=1`);
           
             if (page === 1) {
                 setCollectionProducts(response.data.data);
@@ -40,7 +40,7 @@ function ProductsPerCollection() {
     const getCollectionName = async () => {
     
         const subcategoryRes = await axios.get(
-          `https://www.cosmo.global/laravel/api/collection/name/${collectionId}`
+          `http://localhost:8000/api/collection/name/${collectionId}`
         );
       
       return subcategoryRes.data
@@ -87,8 +87,8 @@ function ProductsPerCollection() {
     return (
 
 <div className=''>
-<div className='h-[5vh] w-[100%] uppercase pb-[1.5%] pt-[7%] flex items-center' >
-            <div className='flex w-[600px] justify-end items-center flex-row-reverse md:w-[100%]' >
+<div className=' w-[100%] uppercase flex items-center' >
+            <div className='flex w-[600px] h-[50px] justify-end items-center flex-row-reverse md:w-[100%]' >
                  {collectionTitle && <p className='px-[2%] py-[0.5%] sm:text-[12px] hover:cursor-pointer'>{collectionTitle.collectionName} </p>}
              <p className='border-x-[1.5px] sm:text-[12px] border-r-[black] px-[2%] py-[0.5%] hover:cursor-pointer'> <strong>COLLECTION</strong> </p>
             </div>
@@ -130,7 +130,7 @@ function ProductsPerCollection() {
            )}
 
 
-                <img className='w-full h-full object-cover relative z-0 ' src={`https://www.cosmo.global/laravel/api/storage/${singleColl.media1}`} alt={`${singleColl.id}`}></img>
+                <img className='w-full h-full object-cover relative z-0 ' src={`http://localhost:8000/api/storage/${singleColl.media1}`} alt={`${singleColl.id}`}></img>
                 <div className=''>
                     
                 </div>

@@ -24,7 +24,7 @@ function Navbar() {
 
     const getDepartmentName = async () => {
         try {
-            const res = await axios.get('https://www.cosmo.global/laravel/api/all-departments')
+            const res = await axios.get('http://localhost:8000/api/all-departments')
             return res.data.departments
         } catch (error) {
             throw new Error(error.response.data.message);
@@ -35,7 +35,7 @@ function Navbar() {
 
     const getVisibleCollections = async () => {
         try {
-            const res = await axios.get("https://www.cosmo.global/laravel/api/collections?visibleForAll=1")
+            const res = await axios.get("http://localhost:8000/api/collections?visibleForAll=1")
             return res.data.message
         } catch (error) {
             throw new Error(error.response.data.message);
@@ -44,7 +44,7 @@ function Navbar() {
 
     const getVisibleSales = async () => {
         try {
-            const res = await axios.get('https://www.cosmo.global/laravel/api/sales?saleVisible=1')
+            const res = await axios.get('http://localhost:8000/api/sales?saleVisible=1')
         
             return res.data.message
         } catch (error) {
@@ -117,7 +117,7 @@ function Navbar() {
 
 
     return (
-        <div className='border-[1px] fixed w-[100%] z-[10]'>
+        <div className='border-[1px] sticky top-0 z-50 w-[100%] '>
             <div className='h-[100px]  border-[1px] flex flex-wrap text-white justify-center items-center bg-[#131e32] md:hidden '>
                 <Link to="/" className='w-[20%] h-[100%] border-[1px] flex justify-center items-center '>
                     <img src={logo} alt='cosmo-logo' className='w-[180px]'  ></img>
@@ -215,7 +215,7 @@ function Navbar() {
 
                       
                         <div key={sale.id} className='flex w-[100%]   justify-center items-center flex-col px-[5%] py-[2%]'>
-                           {sale.products_count && sale.products_count>0? <Link className={`w-[70%] xl:w-[100%] hover:font-[600] lg:text-[1.5vw] text-center p-[2%] font-[FahKwang] ${index !== sales.length - 1 ? 'border-b-[1px] border-b-[black]' : ''}`}>{sale.sale}</Link>:
+                           {sale.products_count && sale.products_count>0? <Link to={`/sale/products/${sale.id}`} className={`w-[70%] xl:w-[100%] hover:font-[600] lg:text-[1.5vw] text-center p-[2%] font-[FahKwang] ${index !== sales.length - 1 ? 'border-b-[1px] border-b-[black]' : ''}`}>{sale.sale}</Link>:
                            <p>{sale.sale}</p>}
                             
                         </div>

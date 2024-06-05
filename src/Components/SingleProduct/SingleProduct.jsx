@@ -21,7 +21,7 @@ function SingleProduct() {
 
 
   const { data: productData, isLoading, isError } = useQuery(['product', productId], async () => {
-    const res = await axios.get(`https://www.cosmo.global/laravel/api/getAllproductInfo/${productId}`);
+    const res = await axios.get(`http://localhost:8000/api/getAllproductInfo/${productId}`);
     setSizes( res.data.product.sizes)
     return res.data.product;
   });
@@ -104,14 +104,14 @@ function SingleProduct() {
 
   return (
    
-   <div className='xl:pt-[5%] md:pt-[20%]'>
+   <div className=''>
       {isLoading ?
       <div className='flex justify-center items-center h-[100vh] w-[100%]'>
         <img className='w-[50px]' src={Loader} alt='parrot-loader'></img>
       </div> :
-      <div className=' pt-[5%] font-[FrutigerLTCom-Roman] '>
+      <div className=' font-[FrutigerLTCom-Roman] '>
 
-            <div className='flex p-[3%] xl:pl-[0] xl:gap-[2%] pl-[10%] lg:p-[0] gap-[4%] h-[110vh] justify-center items-start lg:items-center flex-row lg:flex-col lg:h-[auto] w-[100%]'>
+        <div className='flex p-[3%] xl:pl-[0] xl:gap-[2%] pl-[10%] lg:p-[0] gap-[4%] h-[110vh] justify-center items-start lg:items-center flex-row lg:flex-col lg:h-[auto] w-[100%]'>
       <div className={`flex gap-[0.2%] justify-center items-start flex-row lg:flex-col w-[60%] lg:w-[100%] lg:mb-4 h-[100%] ${swiperDirection === 'horizontal' ? 'w-full' : ''}`}>
       <Swiper
         direction={swiperDirection}
@@ -130,14 +130,14 @@ function SingleProduct() {
         {productData.images?.map((prodImages) => (
           <SwiperSlide key={prodImages.id} className='single-slide'>
             <div className='h-[100%] lg:w-[100%] lg:h-[100%]' onClick={() => setImageChange(prodImages.ImageURL)}>
-              <img className='cursor-pointer'  src={`https://www.cosmo.global/laravel/api/storage/${prodImages.ImageURL}`} alt={`${prodImages.id}`} />
+              <img className='cursor-pointer'  src={`http://localhost:8000/api/storage/${prodImages.ImageURL}`} alt={`${prodImages.id}`} />
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
       {productData && (
         <div className='flex h-[100%] w-[88%] lg:hidden lg:w-[0]'>
-          <img className='w-[100%] object-cover' src={`https://www.cosmo.global/laravel/api/storage/${imageUrl || productData.images[0].ImageURL}`} alt={`${productData.id}`} />
+          <img className='w-[100%] object-cover' src={`http://localhost:8000/api/storage/${imageUrl || productData.images[0].ImageURL}`} alt={`${productData.id}`} />
         </div>
       )}
      
@@ -162,7 +162,6 @@ function SingleProduct() {
     ))}
   </select>
 </div>
-
         <div className='flex flex-col items-start h-[65%] mt-[2%] bg-[#e6e5e5]'>
           <div className=' h-[12%]  px-[3%] lg:pl-[0%]  w-[100%] leading-[1.2] flex justify-center items-start flex-col'>
           <div className='border-b-[0.5px] md:py-[5%] border-white h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center' >

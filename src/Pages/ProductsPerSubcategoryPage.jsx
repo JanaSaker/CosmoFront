@@ -11,17 +11,17 @@ function ProductsPerSubcategoryPage() {
 
   
   return (
-    <div>
-        <div>
+    <>
+       
             <Navbar/>
-        </div>
-        <div>
+       
+        
             <ProductsPerSubcategory/>
-        </div>
-        <div>
+       
+        
             <Footer/>
-        </div>
-    </div>
+        
+    </>
   )
 }
 
