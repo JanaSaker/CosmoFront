@@ -19,6 +19,16 @@ function SingleProduct() {
   const [selectedSize, setSelectedSize]= useState('')
   const [isMaxQuantityReached, setIsMaxQuantityReached] = useState(false);
 
+const PREFIX_LENGTH = 250;
+const SUFFIX_LENGTH = 8;
+
+const extractUserId = (obfuscatedUserId) => {
+  return obfuscatedUserId.slice(PREFIX_LENGTH, obfuscatedUserId.length - SUFFIX_LENGTH);
+};
+
+const obfuscatedUser = localStorage.getItem("clientInfo");
+const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
+
 
   const { data: productData, isLoading, isError } = useQuery(['product', productId], async () => {
     const res = await axios.get(`http://localhost:8000/api/getAllproductInfo/${productId}`);
@@ -31,7 +41,7 @@ function SingleProduct() {
   };
 
 
-  const handleStoreInLS = () => {
+  const handleStoreInLS =async () => {
     const quantity = 1;
     const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
 
@@ -56,6 +66,25 @@ function SingleProduct() {
         existingCart.push(newCartItem);
         setIsMaxQuantityReached(quantity === maxQuantity);
       }
+    }
+
+    if(user){
+      const userId = {
+        user_auth_id: user,
+        status: "Added To Cart",
+        products: [
+          {
+              product_id: productId,
+              quantity: quantity,
+              size_id: selectedSize,
+              productPrice: 50
+          }
+      ],
+      }
+    
+      console.log("userInfoo", userId)
+      const res = await axios.post("http://127.0.0.1:8000/api/add-user-cart", userId);
+      localStorage.setItem("cartId", res.data.cart.id)
     }
 
     localStorage.setItem("cart", JSON.stringify(existingCart));
@@ -102,6 +131,7 @@ function SingleProduct() {
 
   if (isError) return <div>Error fetching data</div>;
 
+ 
   return (
    
    <div className=''>
@@ -217,11 +247,24 @@ function SingleProduct() {
 
         </div>
         }
+        
+        <div className='md:mt-[2%] h-[50px] leading-[1.2] flex justify-center items-center flex-col'>
+  {selectedSize === "" ? (
+    <button className='w-[100%] h-[50px] bg-[#676f98] text-white text-[1vw] xl:text-[15px] cursor-not-allowed'>ADD TO CART</button>
+  ) : (
+    <button 
+      onClick={handleStoreInLS}  
+      disabled={isMaxQuantityReached}  // Adding disabled attribute
+      className={`w-[100%] h-[50px] text-white text-[1vw] xl:text-[15px] ${isMaxQuantityReached ? 'bg-[#475164] cursor-not-allowed hover:bg-[#475164] text-[#c1c1c1] hover:text-[#c1c1c1]' : 'bg-[#676f98]'} hover:text-[#ea9e7e] hover:bg-[#2f4672]`}
+    >
+      ADD TO CART
+    </button>
+  )}
+</div>
 
-        <div className=' md:mt-[2%] h-[50px] leading-[1.2] flex justify-center items-center flex-col'>
-         {selectedSize==""?<button className='w-[100%] h-[50px] bg-[#676f98] text-white text-[1vw] xl:text-[15px] cursor-not-allowed'>ADD TO CART</button>:
-         <button onClick={handleStoreInLS}  className={`w-[100%] h-[50px] text-white text-[1vw] xl:text-[15px] ${isMaxQuantityReached ? 'bg-[#475164] cursor-not-allowed hover:bg-[#475164] text-[#c1c1c1] hover:text-[#c1c1c1]' : 'bg-[#676f98]'} hover:text-[#ea9e7e] hover:bg-[#2f4672]`}>ADD TO CART</button>} 
-        </div>
+
+        
+       
       </div>
     </div>
   </div>

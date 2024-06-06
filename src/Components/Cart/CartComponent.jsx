@@ -16,8 +16,17 @@ function CartComponent() {
   const [prodWeight,setProdWeight] = useState([])
   const [countryPrice,setCountryPrice]= useState('4')
 
-
   const cartItems = localStorage.getItem("cartLength")
+
+  const PREFIX_LENGTH = 250;
+  const SUFFIX_LENGTH = 8;
+
+const extractUserId = (obfuscatedUserId) => {
+  return obfuscatedUserId.slice(PREFIX_LENGTH, obfuscatedUserId.length - SUFFIX_LENGTH);
+};
+
+const obfuscatedUser = localStorage.getItem("clientInfo");
+const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
 
 
   const getProductsInCart = async () => {
@@ -90,7 +99,7 @@ function CartComponent() {
   }, [cart, products, selectedCountry, countries]);
   
 
-  const handleIncrease = (productId, selectedSize) => {
+  const handleIncrease = async (productId, selectedSize) => {
     const updatedCart = cart.map(item => {
       if (String(item.productId) === String(productId) && String(item.selectedSize) === String(selectedSize)) {
         const maxQuantityForSize = maxQuantity.find(q => q.id === selectedSize);
@@ -107,9 +116,10 @@ function CartComponent() {
     });
     updateCartState(updatedCart);
     updateProdWeight(updatedCart);
+    await updateCartInDatabase(updatedCart);
   };
   
-  const handleDecrease = (productId, selectedSize) => {
+  const handleDecrease = async (productId, selectedSize) => {
     const updatedCart = cart.map(item => {
       if (String(item.productId) === String(productId) && String(item.selectedSize) === String(selectedSize)) {
   
@@ -123,15 +133,17 @@ function CartComponent() {
     });
     updateCartState(updatedCart);
     updateProdWeight(updatedCart);
+    await updateCartInDatabase(updatedCart);
   };
   
-  const handleRemove = (productId, selectedSize) => {
+  const handleRemove = async (productId, selectedSize) => {
     const updatedCart = cart.filter(item => {
       return !(String(item.productId) === String(productId) && String(item.selectedSize) === String(selectedSize));
     });
     updateCartState(updatedCart);
     updateProdWeight(updatedCart);
-    getProductsInCart();
+    await updateCartInDatabase(updatedCart);
+    await getProductsInCart();
   };
   
 
@@ -152,6 +164,38 @@ function CartComponent() {
   useEffect(() => {
     setTotal(subtotal + parseFloat(countryPrice));
   }, [subtotal, countryPrice]);
+
+
+
+  const updateCartInDatabase = async (updatedCart) => {
+    if (user) {
+      const cartId = localStorage.getItem("cartId");
+      if (cartId) {
+        const cartInfo = {
+          subtotal: subtotal,
+          shippingFee: countryPrice,
+          tax: 0,
+          total: total,
+          status: "Added To Cart",
+          shipping_country_id: selectedCountry,
+          products: updatedCart.map(item => {
+            const product = products.find(p => String(p.size.id) === String(item.selectedSize));
+            return {
+              product_id: item.productId,
+              quantity: item.quantity,
+              size_id: item.selectedSize,
+              productPrice: product ? product.product.productPrice : 0,
+              totalWeight: product ? product.productWeight * item.quantity : 0
+            };
+          })
+        };
+        const res = await axios.post(`http://127.0.0.1:8000/api/edit-cart/${cartId}`, { ...cartInfo, _method: 'PATCH' });
+        console.log("Cart updated in DB", res.data);
+        return res.data;
+      }
+    }
+  };
+  
 
 
   const updateCartState = (updatedCart) => {
@@ -211,6 +255,7 @@ useEffect(() => {
       };
       localStorage.setItem("country", JSON.stringify(countryData));
     }
+
   };
 
 
@@ -235,11 +280,11 @@ useEffect(() => {
       })
     };
 
-    if (cartId) {
+    if (user && cartId && cartInfo.status==="Added To Cart"  || cartId) {
       const res = await axios.post(`http://127.0.0.1:8000/api/edit-cart/${cartId}`,  { ...cartInfo, _method: 'PATCH' });
       console.log("Cart updateddddd", res.data);
       return res.data
-    } else {
+    } else if (!cartId) {
      
       const res = await axios.post('http://127.0.0.1:8000/api/cart-to-db', cartInfo);
       localStorage.setItem("cartId", res.data.cart.id);

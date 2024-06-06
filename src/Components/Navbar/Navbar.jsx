@@ -181,7 +181,9 @@ function Navbar() {
                     SALES
                 </Link>
                 <div className='w-[20%] border-[white] text-center lg:text-[12px] flex justify-center gap-[10%] items-center h-[100%] border-[1px] border-b-[1px] bg-[#656e9a] '>
+                    <Link to="/login">
                     <img className='w-[25px] h-[25px]' src={account} alt='account'></img>
+                    </Link> 
                     <Link to="/cart">
                         {cartLength==0?
                         <p></p>:
