@@ -9,18 +9,18 @@ function ProductsOnSalePage() {
   }, []);
   
   return (
-    <div>
-        <div>
+    <>
+        
             <Navbar/>
-        </div>
-        <div>
+       
+        
             <ProductsOnSale/>
 
-        </div>
-        <div>
+       
+        
             <Footer/>
-        </div>
-    </div>
+       
+    </>
   )
 }
 

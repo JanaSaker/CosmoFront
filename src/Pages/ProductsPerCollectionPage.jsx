@@ -10,18 +10,18 @@ function ProductsPerCollectionPage() {
   }, []);
 
   return (
-    <div>
-        <div>
-            <Navbar/>
-        </div>
-        <div>
-            <SingleCollection/>
-        </div>
-        <div>
-            <Footer/>
-        </div>
+    <>
         
-    </div>
+            <Navbar/>
+        
+        
+            <SingleCollection/>
+        
+        
+            <Footer/>
+        
+        
+    </>
   )
 }
 

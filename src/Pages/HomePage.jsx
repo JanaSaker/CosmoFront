@@ -11,27 +11,27 @@ function HomePage() {
     window.scrollTo(0, 0);
   }, []);
   return (
-    <div >
-        <div>
+    < >
+        
             <Navbar/>
-        </div>
-        <div>
+       
+        
           <Banner/>
-        </div>
-        <div>
+       
+        
          <CollectionCarousel/>
-        </div>
-        <div>
+       
+        
           <CollectionImages/>
-        </div>
-        <div>
+       
+        
           <Characteristics/>
-        </div>
-        <div>
+       
+        
             <Footer/>
 
-        </div>
-    </div>
+       
+    </>
   )
 }
 

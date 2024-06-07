@@ -36,6 +36,13 @@ function Login() {
     return `${prefix}${userId}${suffix}`;
   };
 
+
+  const obfuscateCartId = (cartId) => {
+    const prefix = generateRandomString(250);
+    const suffix = generateRandomString(8);
+    return `${prefix}${cartId}${suffix}`;
+  };
+
   const handleLogin = () => {
     if (!email || !password) {
       setError("Please fill in both email and password fields.");
@@ -50,14 +57,14 @@ function Login() {
         .then((response) => {
           if (response.status === 200 && response.data && response.data.user) {
             const obfuscatedUserId = obfuscateUserId(response.data.user.id);
-          localStorage.setItem("clientInfo", obfuscatedUserId);
+            localStorage.setItem("clientInfo", obfuscatedUserId);
             localStorage.setItem("firstName", response.data.user.FirstName);
             localStorage.removeItem("cartId");
             localStorage.removeItem("cart");
             localStorage.removeItem("cartLength");
             axios
               .get(
-                `http://localhost:8000/api/cart/${response.data.user.id}/active-cart`
+                `http://localhost:8000/api/cart/${response.data.user.id}/latest-cart`
               )
               .then((cartResponse) => {
                 if (
@@ -76,10 +83,11 @@ function Login() {
                   localStorage.setItem("cartLength", totalQuantities.toString());
                   window.dispatchEvent(new Event('storage'));
                   localStorage.setItem("cart", JSON.stringify(formattedCart));
-                  localStorage.setItem(
-                    "cartId",
-                    cartResponse.data.cart.id.toString()
-                  );
+
+                  const obfuscatedCartId = obfuscateCartId( cartResponse.data.cart.id.toString());
+                  localStorage.setItem("cartInfo", obfuscatedCartId);
+
+            
                   navigate("/");
                 } else {
                   console.error(

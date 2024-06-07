@@ -12,20 +12,20 @@ function SingleProductPage() {
 
       
   return (
-    <div>
-        <div>
+    <>
+        
             <Navbar/>
-        </div>
-        <div>
+        
+        
             <SingleProduct/>
-        </div>
-        <div>
+        
+        
             <CollectionCarousel/>
-        </div>
-        <div>
+        
+        
             <Footer/>
-        </div>
-    </div>
+        
+    </>
   )
 }
 

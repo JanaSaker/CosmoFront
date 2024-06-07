@@ -10,17 +10,17 @@ function ProductsPerCategoryPage() {
   }, []);
   
   return (
-    <div>
-    <div>
+    <>
+    
         <Navbar/>
-    </div>
-    <div>
+    
+    
        <ProductsPerCategory/>
-    </div>
-    <div>
+    
+    
         <Footer/>
-    </div>
-</div>
+    
+</>
   )
 }
 

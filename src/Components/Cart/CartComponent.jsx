@@ -29,6 +29,32 @@ const obfuscatedUser = localStorage.getItem("clientInfo");
 const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
 
 
+const generateRandomString = (length) => {
+  const characters = 'ABC3253526790-DEFGHIJ@$%&^*8345789NOP()!&@QRSTXYZabcdijklmnopqrstuvwxyz0123456789 @$#%!';
+  let result = '';
+  const charactersLength = characters.length;
+  for (let i = 0; i < length; i++) {
+    result += characters.charAt(Math.floor(Math.random() * charactersLength));
+  }
+  return result;
+};
+
+const obfuscateCartId = (cartId) => {
+  const prefix = generateRandomString(250);
+  const suffix = generateRandomString(8);
+  return `${prefix}${cartId}${suffix}`;
+};
+
+
+
+const extractCartId = (obfuscatedCartId) => {
+  return obfuscatedCartId.slice(PREFIX_LENGTH, obfuscatedCartId.length - SUFFIX_LENGTH);
+};
+
+const obfuscatedCart = localStorage.getItem("cartInfo");
+const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
+
+
   const getProductsInCart = async () => {
     const cart = JSON.parse(localStorage.getItem("cart")) || [];
     if (cart.length > 0) {
@@ -169,7 +195,7 @@ const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
 
   const updateCartInDatabase = async (updatedCart) => {
     if (user) {
-      const cartId = localStorage.getItem("cartId");
+      const cartId = carthidden;
       if (cartId) {
         const cartInfo = {
           subtotal: subtotal,
@@ -190,7 +216,6 @@ const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
           })
         };
         const res = await axios.post(`http://127.0.0.1:8000/api/edit-cart/${cartId}`, { ...cartInfo, _method: 'PATCH' });
-        console.log("Cart updated in DB", res.data);
         return res.data;
       }
     }
@@ -260,7 +285,7 @@ useEffect(() => {
 
 
   const addCartToDbForGuest = async () => {
-    const cartId = localStorage.getItem("cartId");
+    const cartId = carthidden;
     const cartInfo = {
       subtotal: subtotal,
       shippingFee: countryPrice,
@@ -282,12 +307,15 @@ useEffect(() => {
 
     if (user && cartId && cartInfo.status==="Added To Cart"  || cartId) {
       const res = await axios.post(`http://127.0.0.1:8000/api/edit-cart/${cartId}`,  { ...cartInfo, _method: 'PATCH' });
-      console.log("Cart updateddddd", res.data);
       return res.data
     } else if (!cartId) {
      
       const res = await axios.post('http://127.0.0.1:8000/api/cart-to-db', cartInfo);
-      localStorage.setItem("cartId", res.data.cart.id);
+
+
+      const obfuscatedCartId = obfuscateCartId( res.data.cart.id);
+      localStorage.setItem("cartInfo", obfuscatedCartId);
+
       return res.data
     }
   };

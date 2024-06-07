@@ -81,8 +81,6 @@ const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
           }
       ],
       }
-    
-      console.log("userInfoo", userId)
       const res = await axios.post("http://127.0.0.1:8000/api/add-user-cart", userId);
       localStorage.setItem("cartId", res.data.cart.id)
     }

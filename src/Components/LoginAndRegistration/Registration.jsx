@@ -86,7 +86,6 @@ function Registration() {
             position: toast.POSITION.TOP_RIGHT,
             onClose: () => navigate("/login"),
           });
-          console.log(response.data);
           setFormData({
             email: "",
             password: "",
