@@ -19,7 +19,7 @@ function ProductsPerCollection() {
     const getProductsPerCollection = async () => {
         let response;
         try {
-            response = await axios.get(`http://localhost:8000/api/collection/${collectionId}/products/${page}?productVisible=1`);
+            response = await axios.get(`https://www.cosmo.global/laravel/api/collection/${collectionId}/products/${page}?productVisible=1`);
           
             if (page === 1) {
                 setCollectionProducts(response.data.data);
@@ -40,7 +40,7 @@ function ProductsPerCollection() {
     const getCollectionName = async () => {
     
         const subcategoryRes = await axios.get(
-          `http://localhost:8000/api/collection/name/${collectionId}`
+          `https://www.cosmo.global/laravel/api/collection/name/${collectionId}`
         );
       
       return subcategoryRes.data
@@ -109,7 +109,7 @@ function ProductsPerCollection() {
     </div>
 
  { collectionProducts && collectionProducts?.map((singleColl) => (
-            <div key={singleColl.id} className='relative w-[33%] mt-[0.1%]  h-[900px] xl:h-[600px] lg:h-[500px] md:h-[300px] sm:h-[200px] font-[FahKwang]'>
+            <div key={singleColl.id} className='relative w-[33%] mt-[0.15%]  h-[900px] xl:h-[600px] lg:h-[500px] md:h-[300px] sm:h-[200px] font-[FahKwang]'>
 
 {singleColl.totalQuantity && singleColl.totalQuantity > 0 ? (
                <Link to={`/single/product/${singleColl.id}`}>
@@ -130,7 +130,7 @@ function ProductsPerCollection() {
            )}
 
 
-                <img className='w-full h-full object-cover relative z-0 ' src={`http://localhost:8000/api/storage/${singleColl.media1}`} alt={`${singleColl.id}`}></img>
+                <img className='w-full h-full object-cover relative z-0 ' src={`https://www.cosmo.global/laravel/api/storage/${singleColl.media1}`} alt={`${singleColl.id}`}></img>
                 <div className=''>
                     
                 </div>

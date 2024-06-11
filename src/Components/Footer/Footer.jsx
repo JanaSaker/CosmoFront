@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 function Footer() {
   return (
-    <div className='bg-[#131e32] mt-[1%] lg:w-[100%] font-[FahKwang] text-white flex justify-evenly flex-row lg:flex-col '>
+    <div className='bg-[#131e32] border-[white] border-[1px] lg:w-[100%] font-[FahKwang] text-white flex justify-evenly flex-row lg:flex-col '>
         <div className=' w-[65%] lg:w-[100%] xl:w-[100%]  flex justify-center xl:justify-evenly   gap-[2%] items-start lg:flex-col'>
             <div className=' w-[20%] lg:px-[4%] lg:w-[100%] xl:w-[30%] flex justify-evenly items-start lg:flex-col'>
                 <div className='border-r-[2px] lg:border-b-[1px] p-[5%] sm:h-[50px] lg:px-[0%] lg:w-[100%]  border-[white]  h-[20vh] xl:h-[25vh] lg:h-[5px] lg:border-r-[#131e32]'>

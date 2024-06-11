@@ -9,7 +9,8 @@ import ProductsOnSalePage from './Pages/ProductsOnSalePage';
 import SingleProductPage from './Pages/SingleProductPage';
 import CartPage from './Pages/CartPage';
 import { CartProvider } from './Components/Cart/CartContext';
-import Login from './Components/LoginAndRegistration/Login';
+import LoginPage from './Pages/LoginPage';
+import ResetPasswordPage from './Pages/ResetPasswordPage';
 
 function App() {
   return (
@@ -23,7 +24,8 @@ function App() {
       <Route path='/sale/products/:saleId' Component={ProductsOnSalePage}/>
       <Route path='/single/product/:productId' Component={SingleProductPage}/>
       <Route path='/cart' Component={CartPage}/>
-      <Route path='/login' Component={Login}/>
+      <Route path='/login' Component={LoginPage}/>
+      <Route path='/resetpassword/:userId' Component={ResetPasswordPage}/>
       
 
       </Routes>

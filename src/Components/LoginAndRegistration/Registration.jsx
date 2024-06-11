@@ -78,7 +78,7 @@ function Registration() {
       };
   
       axios
-        .post("http://localhost:8000/api/register", registrationData)
+        .post("https://www.cosmo.global/laravel/api/register", registrationData)
         .then((response) => {
           setLoading(false);
           setRegistrationStatus("success");

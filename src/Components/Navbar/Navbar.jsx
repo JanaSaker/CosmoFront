@@ -24,7 +24,7 @@ function Navbar() {
 
     const getDepartmentName = async () => {
         try {
-            const res = await axios.get('http://localhost:8000/api/all-departments')
+            const res = await axios.get('https://www.cosmo.global/laravel/api/all-departments')
             return res.data.departments
         } catch (error) {
             throw new Error(error.response.data.message);
@@ -35,7 +35,7 @@ function Navbar() {
 
     const getVisibleCollections = async () => {
         try {
-            const res = await axios.get("http://localhost:8000/api/collections?visibleForAll=1")
+            const res = await axios.get("https://www.cosmo.global/laravel/api/collections?visibleForAll=1")
             return res.data.message
         } catch (error) {
             throw new Error(error.response.data.message);
@@ -44,7 +44,7 @@ function Navbar() {
 
     const getVisibleSales = async () => {
         try {
-            const res = await axios.get('http://localhost:8000/api/sales?saleVisible=1')
+            const res = await axios.get('https://www.cosmo.global/laravel/api/sales?saleVisible=1')
         
             return res.data.message
         } catch (error) {
@@ -118,7 +118,7 @@ function Navbar() {
 
     return (
         <div className='border-[1px] sticky top-0 z-50 w-[100%] '>
-            <div className='h-[100px]  border-[1px] flex flex-wrap text-white justify-center items-center bg-[#131e32] md:hidden '>
+            <div className='h-[100px]  flex flex-wrap text-white justify-center items-center bg-[#131e32] md:hidden '>
                 <Link to="/" className='w-[20%] h-[100%] border-[1px] flex justify-center items-center '>
                     <img src={logo} alt='cosmo-logo' className='w-[180px]'  ></img>
                 </Link>

@@ -59,7 +59,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
     const cart = JSON.parse(localStorage.getItem("cart")) || [];
     if (cart.length > 0) {
       const sizeIds = cart.map((item) => item.selectedSize);
-      const res = await axios.get("http://localhost:8000/api/product-size-cart", {
+      const res = await axios.get("https://www.cosmo.global/laravel/api/product-size-cart", {
         params: {
           sizeIds: sizeIds
         }
@@ -105,7 +105,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
       
       const selectedCountryObj = countries.find(country => String(country.id) === String(selectedCountry));
       if (selectedCountryObj) {
-        const response = await axios.get(`http://localhost:8000/api/shipping-details/${selectedCountryObj.id}?totalWeight=${totalWeight}`);
+        const response = await axios.get(`https://www.cosmo.global/laravel/api/shipping-details/${selectedCountryObj.id}?totalWeight=${totalWeight}`);
         const price = response.data.shippingFee;
         setCountryPrice(price);
       }
@@ -215,7 +215,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
             };
           })
         };
-        const res = await axios.post(`http://127.0.0.1:8000/api/edit-cart/${cartId}`, { ...cartInfo, _method: 'PATCH' });
+        const res = await axios.post(`https://www.cosmo.global/laravel/api/edit-cart/${cartId}`, { ...cartInfo, _method: 'PATCH' });
         return res.data;
       }
     }
@@ -235,7 +235,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
 
 
   const getCountries = async () => {
-    const res = await axios.get("http://localhost:8000/api/shipping-countries");
+    const res = await axios.get("https://www.cosmo.global/laravel/api/shipping-countries");
     setCountries(res.data.message);
   };
 
@@ -246,7 +246,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
 const getUpdatedShippingPrice=async()=>{
   const selectedCountryObj = countries.find(country => String(country.id) === String(selectedCountry));
   if (selectedCountryObj && cart.length > 0 ) {
-    const response = await axios.get(`http://localhost:8000/api/shipping-details/${selectedCountryObj.id}?totalWeight=${prodWeight}`);
+    const response = await axios.get(`https://www.cosmo.global/laravel/api/shipping-details/${selectedCountryObj.id}?totalWeight=${prodWeight}`);
     const price = response.data.shippingFee;
     setCountryPrice(price);
   }
@@ -306,11 +306,11 @@ useEffect(() => {
     };
 
     if (user && cartId && cartInfo.status==="Added To Cart"  || cartId) {
-      const res = await axios.post(`http://127.0.0.1:8000/api/edit-cart/${cartId}`,  { ...cartInfo, _method: 'PATCH' });
+      const res = await axios.post(`https://www.cosmo.global/laravel/api/edit-cart/${cartId}`,  { ...cartInfo, _method: 'PATCH' });
       return res.data
     } else if (!cartId) {
      
-      const res = await axios.post('http://127.0.0.1:8000/api/cart-to-db', cartInfo);
+      const res = await axios.post('https://www.cosmo.global/laravel/api/cart-to-db', cartInfo);
 
 
       const obfuscatedCartId = obfuscateCartId( res.data.cart.id);
@@ -350,7 +350,7 @@ useEffect(() => {
                 <div className='flex sm:h-[90px] justify-evenly items-center w-[100%]'>
                 
                   <div className='h-[150px] sm:w-[50px] sm:h-[60px] w-[130px] xl:w-[120px] xl:h-[150px]'>
-                    <img src={`http://localhost:8000/api/storage/${prod.product.media1}`} className='object-cover w-[100%] h-[100%]' alt={prod.product.productName}></img>
+                    <img src={`https://www.cosmo.global/laravel/api/storage/${prod.product.media1}`} className='object-cover w-[100%] h-[100%]' alt={prod.product.productName}></img>
                   </div>
                   <div className='flex flex-col justify-start items-start leading-[1] w-[20%]'>
                     <p className='text-[18px] xl:text-[15px] sm:text-[10px]'>{prod.product.productName}</p>

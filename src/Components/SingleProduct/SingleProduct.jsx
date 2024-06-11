@@ -31,7 +31,7 @@ const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
 
 
   const { data: productData, isLoading, isError } = useQuery(['product', productId], async () => {
-    const res = await axios.get(`http://localhost:8000/api/getAllproductInfo/${productId}`);
+    const res = await axios.get(`https://www.cosmo.global/laravel/api/getAllproductInfo/${productId}`);
     setSizes( res.data.product.sizes)
     return res.data.product;
   });
@@ -81,7 +81,7 @@ const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
           }
       ],
       }
-      const res = await axios.post("http://127.0.0.1:8000/api/add-user-cart", userId);
+      const res = await axios.post("https://www.cosmo.global/laravel/api/add-user-cart", userId);
       localStorage.setItem("cartId", res.data.cart.id)
     }
 
@@ -158,14 +158,14 @@ const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
         {productData.images?.map((prodImages) => (
           <SwiperSlide key={prodImages.id} className='single-slide'>
             <div className='h-[100%] lg:w-[100%] lg:h-[100%]' onClick={() => setImageChange(prodImages.ImageURL)}>
-              <img className='cursor-pointer'  src={`http://localhost:8000/api/storage/${prodImages.ImageURL}`} alt={`${prodImages.id}`} />
+              <img className='cursor-pointer'  src={`https://www.cosmo.global/laravel/api/storage/${prodImages.ImageURL}`} alt={`${prodImages.id}`} />
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
       {productData && (
         <div className='flex h-[100%] w-[88%] lg:hidden lg:w-[0]'>
-          <img className='w-[100%] object-cover' src={`http://localhost:8000/api/storage/${imageUrl || productData.images[0].ImageURL}`} alt={`${productData.id}`} />
+          <img className='w-[100%] object-cover' src={`https://www.cosmo.global/laravel/api/storage/${imageUrl || productData.images[0].ImageURL}`} alt={`${productData.id}`} />
         </div>
       )}
      
