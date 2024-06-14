@@ -131,8 +131,8 @@ function Navbar() {
                             onMouseLeave={handleHoverLeave}  className=' absolute top-[100px] w-[15%] h-[75vh] z-[2]' >
                                 <div className='border-black bg-white border-[1px]'  >
                                 {department.categories.map((category, index) => (
-                            <div key={category.id} className=' flex justify-center items-center flex-col pt-[2%]' onClick={() => handleCategoryHover(category.id, department.id)}>
-                                <Link className={`h-[fit-content] w-[70%] border-b-[1px] font-[FahKwang] hover:font-[900] bg-white border-b-${index !== department.categories.length - 1 ? '[black]' : 'none'} px-4 py-2 text-black ${hoveredCategory === category.id ? 'font-bold border-b-[white]' : ''}`}>
+                            <div key={category.id} className=' flex justify-center items-center flex-col ' onClick={() => handleCategoryHover(category.id, department.id)}>
+                                <Link className={` w-[70%] border-b-[1px] flex justify-center items-center  font-[FahKwang] hover:font-[900] bg-white h-[40px] border-b-${index !== department.categories.length - 1 ? '[black]' : 'none'} px-4 py-2 text-black ${hoveredCategory === category.id ? 'font-bold border-b-[white]' : ''}`}>
                                      {category.categoryName}
                                  </Link>
 
@@ -202,8 +202,8 @@ function Navbar() {
                     {collection && collection.map((collections, index) => (
 
                         
-               <div key={collections.id} className='flex w-[100%]   justify-center items-center flex-col px-[5%] py-[2%]  '>
-                 {collections.products_count && collections.products_count>0? <Link to={`/collection/${collections.id}`} className={` w-[70%] hover:font-[600] xl:w-[100%] lg:text-[1.5vw] text-center p-[2%] font-[FahKwang] ${index !== collection.length - 1 ? 'border-b-[1px] border-b-[black]' : ''}`}>{collections.collectionName}</Link>:
+               <div key={collections.id} className='flex justify-center items-center flex-col  h-[40px] '>
+                 {collections.products_count && collections.products_count>0? <Link to={`/collection/${collections.id}`} className={` w-[70%] hover:font-[600] xl:w-[100%] lg:text-[1.5vw] text-center p-[2%] h-[100%] flex justify-center items-center font-[FahKwang] ${index !== collection.length - 1 ? 'border-b-[1px] border-b-[black]' : ''}`}>{collections.collectionName}</Link>:
                  <p> {collections.collectionName}</p>}
                   
                 </div>
@@ -216,8 +216,8 @@ function Navbar() {
                     {sales && sales.map((sale, index) => (
 
                       
-                        <div key={sale.id} className='flex w-[100%]   justify-center items-center flex-col px-[5%] py-[2%]'>
-                           {sale.products_count && sale.products_count>0? <Link to={`/sale/products/${sale.id}`} className={`w-[70%] xl:w-[100%] hover:font-[600] lg:text-[1.5vw] text-center p-[2%] font-[FahKwang] ${index !== sales.length - 1 ? 'border-b-[1px] border-b-[black]' : ''}`}>{sale.sale}</Link>:
+                        <div key={sale.id} className='flex justify-center items-center flex-col  h-[40px] '>
+                           {sale.products_count && sale.products_count>0? <Link to={`/sale/products/${sale.id}`} className={`w-[70%] xl:w-[100%] h-[100%] flex justify-center items-center hover:font-[600] lg:text-[1.5vw] text-center p-[2%] font-[FahKwang] ${index !== sales.length - 1 ? 'border-b-[1px] border-b-[black]' : ''}`}>{sale.sale}</Link>:
                            <p>{sale.sale}</p>}
                             
                         </div>

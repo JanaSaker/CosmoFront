@@ -53,7 +53,7 @@ function Login() {
   const handleForgotPassword=async(e)=>{
     e.preventDefault();
     setLoader(true)
-   const res= await axios.post("http://127.0.0.1:8000/api/reset-password-email",
+   const res= await axios.post("https://www.cosmo.global/laravel/api/reset-password-email",
     {
      email:forgotPasswordEmail
    } 
@@ -70,7 +70,7 @@ function Login() {
       setError("");
       setLoading(true);
       axios
-        .post("http://127.0.0.1:8000/api/login", {
+        .post("https://www.cosmo.global/laravel/api/login", {
           email: email,
           Password: password,
         })
@@ -84,7 +84,7 @@ function Login() {
             localStorage.removeItem("cartLength");
             axios
               .get(
-                `http://127.0.0.1:8000/api/cart/${response.data.user.id}/latest-cart`
+                `https://www.cosmo.global/laravel/api/cart/${response.data.user.id}/latest-cart`
               )
               .then((cartResponse) => {
                 if (
@@ -159,7 +159,7 @@ function Login() {
           </div>
           <form className="w-[62%] xl:w-[80%] flex flex-col justify-evenly h-[50%]" onSubmit={handleForgotPassword} >
             <div className="flex justify-start flex-col">
-              <label className="h-[30px] flex items-center">Email Address <span className="text-[#E79E7F] h-[100%]">*</span></label>
+              <label className="h-[30px] flex items-center">Email Address </label>
               <input
                 type="email"
                 className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
@@ -188,13 +188,13 @@ function Login() {
         <div className="w-[50%] lg:w-[100%] h-[100%] p-[5%] xl:px-[0%] flex justify-center items-center flex-col">
           <div className="w-[80%]  xl:w-[100%] h-[100%] flex justify-start items-center flex-col">
             <div className="w-[80%] lg:w-[95%]">
-              <h1 className="font-[FahKwang] text-[40px] md:text-[8vw]">HAVE AN ACCOUNT?</h1>
+              <h1 className="font-[FahKwang] text-[40px] md:text-[8vw] lg:w-[100%]">HAVE AN ACCOUNT?</h1>
               <p className="text-[15px]">Please login with your credentials below.</p>
             </div>
             <form className="w-[80%] lg:w-[95%] h-[380px] lg:h-[300px] flex justify-evenly flex-col" onSubmit={handleLogin}>
               <div className="h-[150px] flex flex-col justify-between">
                 <div className="flex justify-start flex-col">
-                  <label className=" h-[30px] flex items-center">Email Address <span className=" text-[#E79E7F] h-[100%]">*</span></label>
+                  <label className=" h-[30px] flex items-center">Email Address </label>
                   <input
                     type="email"
                     className="h-[40px] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px]"
@@ -203,7 +203,7 @@ function Login() {
                   />
                 </div>
                 <div className="flex justify-start flex-col pt-[1%] relative">
-                  <label className=" h-[30px] flex items-center">Password <span className=" h-[100%] text-[#E79E7F]">*</span></label>
+                  <label className=" h-[30px] flex items-center">Password </label>
                   <input
                     type={showPassword ? "text" : "password"}
                     className="h-[40px] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px] pr-[30px]"

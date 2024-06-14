@@ -330,7 +330,7 @@ useEffect(() => {
 
 
   return (
-    <div className='h-[100vh] lg:h-[auto] text-[#1e335a] pt-[2%] w-[100%] lg:items-center flex justify-evenly lg:justify-start gap-[2%] lg:flex-col font-[FrutigerLTCom-Roman]'>
+    <div className='h-[100vh] pb-[1%] lg:h-[auto] text-[#1e335a] pt-[2%] w-[100%] lg:items-center flex justify-evenly lg:justify-start gap-[2%] lg:flex-col font-[FrutigerLTCom-Roman]'>
       <div className='w-[50%] xl:w-[60%] lg:w-[90%] h-[80vh] lg:h-[50vh] border-[1px] md:pb-[5%]  border-[#2f4672] overflow-auto scrollbar-hidden'>
         <div className='w-[100%] flex items-center justify-center bg-[#131e32] h-[40px]'>
           <p className='text-[20px] text-white font-[FahKwang] '>SHOPPING CART</p>

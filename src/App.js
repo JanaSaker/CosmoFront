@@ -11,6 +11,8 @@ import CartPage from './Pages/CartPage';
 import { CartProvider } from './Components/Cart/CartContext';
 import LoginPage from './Pages/LoginPage';
 import ResetPasswordPage from './Pages/ResetPasswordPage';
+import RegistrationPage from './Pages/RegistrationPage';
+import AddressPage from './Pages/AddressPage';
 
 function App() {
   return (
@@ -25,6 +27,8 @@ function App() {
       <Route path='/single/product/:productId' Component={SingleProductPage}/>
       <Route path='/cart' Component={CartPage}/>
       <Route path='/login' Component={LoginPage}/>
+      <Route path='/signup-account' Component={RegistrationPage}/>
+      <Route path='/signup-address' Component={AddressPage}/>
       <Route path='/resetpassword/:userId' Component={ResetPasswordPage}/>
       
 

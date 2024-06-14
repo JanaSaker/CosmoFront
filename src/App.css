@@ -105,6 +105,38 @@ body {
   width: 100% !important;
 }
 
+.PhoneInputCountryIcon{
+  border-radius: 100px;
+  width: 20px !important;
+  height: 20px !important;
+}
+.PhoneInputCountryIconImg{
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 500px !important;
+}
+
+.PhoneInputInput{
+  background-color: #F1F5FF !important;
+  
+}
+
+.countryCode{
+
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+height: 40px !important;
+
+}
+
+
+.PhoneInputCountrySelectArrow{
+  color: white !important;
+  display: none !important;
+}
+
 
 .custom-select {
   -webkit-appearance: none;
@@ -117,6 +149,14 @@ body {
   font-size: 15px;
   position: relative;
   padding-right: 2rem;
+}
+
+.custom-select-register{
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+ 
+
 }
 
 .custom-select::-ms-expand {
