@@ -13,6 +13,7 @@ import LoginPage from './Pages/LoginPage';
 import ResetPasswordPage from './Pages/ResetPasswordPage';
 import RegistrationPage from './Pages/RegistrationPage';
 import AddressPage from './Pages/AddressPage';
+import ContactUsPages from './Pages/ContactUsPages';
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
       <Route path='/signup-account' Component={RegistrationPage}/>
       <Route path='/signup-address' Component={AddressPage}/>
       <Route path='/resetpassword/:userId' Component={ResetPasswordPage}/>
+      <Route path='/contact-us' Component={ContactUsPages}/>
       
 
       </Routes>
