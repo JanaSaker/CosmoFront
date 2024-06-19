@@ -15,6 +15,8 @@ function CartComponent() {
   const [selectedCountry, setSelectedCountry] = useState('109'); 
   const [prodWeight,setProdWeight] = useState([])
   const [countryPrice,setCountryPrice]= useState('4')
+  const [soldOut, setSoldOut]= useState(false)
+  
 
   const cartItems = localStorage.getItem("cartLength")
 
@@ -59,17 +61,20 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
     const cart = JSON.parse(localStorage.getItem("cart")) || [];
     if (cart.length > 0) {
       const sizeIds = cart.map((item) => item.selectedSize);
-      const res = await axios.get("https://www.cosmo.global/laravel/api/product-size-cart", {
+      const res = await axios.get("http://127.0.0.1:8000/api/product-size-cart", {
         params: {
           sizeIds: sizeIds
         }
       });
       const getQuantityMax = res.data;
       const maxQuan = getQuantityMax.map((item) => item.size);
-      
+      const soldout = getQuantityMax.map((item) => item.size.quantity);
+     
       setProducts(getQuantityMax);
       setCart(cart);
       setMaxQuantity(maxQuan);
+      const hasSoldOutItem = soldout.includes('0');
+      setSoldOut(hasSoldOutItem)
       
       const totalWeight = cart.reduce((total, item) => {
         const product = getQuantityMax.find(p => String(p.size.id) === String(item.selectedSize));
@@ -105,7 +110,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
       
       const selectedCountryObj = countries.find(country => String(country.id) === String(selectedCountry));
       if (selectedCountryObj) {
-        const response = await axios.get(`https://www.cosmo.global/laravel/api/shipping-details/${selectedCountryObj.id}?totalWeight=${totalWeight}`);
+        const response = await axios.get(`http://127.0.0.1:8000/api/shipping-details/${selectedCountryObj.id}?totalWeight=${totalWeight}`);
         const price = response.data.shippingFee;
         setCountryPrice(price);
       }
@@ -180,11 +185,16 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
         (item) => String(item.productId) === String(prod.product.id) && String(item.selectedSize) === String(prod.size.id)
       );
       if (item) {
-        total += prod.product.productPrice * item.quantity;
+        if (prod.product.productSale !== 0 && prod.product.productSale !== null) {
+          total += (prod.product.productPrice * (1 - prod.product.productSale / 100)) * item.quantity;
+        } else {
+          total += prod.product.productPrice * item.quantity;
+        }
       }
     });
     setSubtotal(total);
   }, [cart, products]);
+  
 
 
   useEffect(() => {
@@ -215,7 +225,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
             };
           })
         };
-        const res = await axios.post(`https://www.cosmo.global/laravel/api/edit-cart/${cartId}`, { ...cartInfo, _method: 'PATCH' });
+        const res = await axios.post(`http://127.0.0.1:8000/api/edit-cart/${cartId}`, { ...cartInfo, _method: 'PATCH' });
         return res.data;
       }
     }
@@ -235,7 +245,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
 
 
   const getCountries = async () => {
-    const res = await axios.get("https://www.cosmo.global/laravel/api/shipping-countries");
+    const res = await axios.get("http://127.0.0.1:8000/api/shipping-countries");
     setCountries(res.data.message);
   };
 
@@ -246,7 +256,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
 const getUpdatedShippingPrice=async()=>{
   const selectedCountryObj = countries.find(country => String(country.id) === String(selectedCountry));
   if (selectedCountryObj && cart.length > 0 ) {
-    const response = await axios.get(`https://www.cosmo.global/laravel/api/shipping-details/${selectedCountryObj.id}?totalWeight=${prodWeight}`);
+    const response = await axios.get(`http://127.0.0.1:8000/api/shipping-details/${selectedCountryObj.id}?totalWeight=${prodWeight}`);
     const price = response.data.shippingFee;
     setCountryPrice(price);
   }
@@ -299,35 +309,32 @@ useEffect(() => {
           product_id: item.productId,
           quantity: item.quantity,
           size_id: item.selectedSize,
-          productPrice: product ? product.product.productPrice : 0,
+          productPrice: product ? 
+          (product.product.productSale && product.product.productSale !== 0 ?
+            ((product.product.productPrice * (1 - product.product.productSale / 100))).toFixed(2)
+            : product.product.productPrice)
+          : 0,
+        
           totalWeight: product ? product.productWeight * item.quantity : 0
         };
       })
     };
+    console.log("cartInfo", cartInfo)
 
     if (user && cartId && cartInfo.status==="Added To Cart"  || cartId) {
-      const res = await axios.post(`https://www.cosmo.global/laravel/api/edit-cart/${cartId}`,  { ...cartInfo, _method: 'PATCH' });
+      const res = await axios.post(`http://127.0.0.1:8000/api/edit-cart/${cartId}`,  { ...cartInfo, _method: 'PATCH' });
       return res.data
     } else if (!cartId) {
      
-      const res = await axios.post('https://www.cosmo.global/laravel/api/cart-to-db', cartInfo);
+      const res = await axios.post('http://127.0.0.1:8000/api/cart-to-db', cartInfo);
 
-
+console.log("res.data.cart.id", res.data)
       const obfuscatedCartId = obfuscateCartId( res.data.cart.id);
       localStorage.setItem("cartInfo", obfuscatedCartId);
 
       return res.data
     }
   };
-
-
-
-
-
-
-
-
-
 
   return (
     <div className='h-[100vh] pb-[1%] lg:h-[auto] text-[#1e335a] pt-[2%] w-[100%] lg:items-center flex justify-evenly lg:justify-start gap-[2%] lg:flex-col font-[FrutigerLTCom-Roman]'>
@@ -348,25 +355,55 @@ useEffect(() => {
             {products && products.map((prod) => (
               <div className='border-b-[1px] w-[90%] lg:w-[100%] border-[#2f4672] py-[2%] flex justify-evenly items-center' key={prod.size.id}>
                 <div className='flex sm:h-[90px] justify-evenly items-center w-[100%]'>
-                
-                  <div className='h-[150px] sm:w-[50px] sm:h-[60px] w-[130px] xl:w-[120px] xl:h-[150px]'>
-                    <img src={`https://www.cosmo.global/laravel/api/storage/${prod.product.media1}`} className='object-cover w-[100%] h-[100%]' alt={prod.product.productName}></img>
+            
+                <div className='h-[150px] flex justify-center items-center sm:w-[50px] sm:h-[60px] w-[130px] xl:w-[120px]'>
+              
+                    {prod.size.quantity==0 &&    <div className=' h-[150px] sm:w-[50px] sm:h-[60px] w-[130px] xl:w-[120px] flex justify-center items-center text-white absolute'>
+                         <p className='w-[100%] sm:text-[1.5vw] text-center h-[100%] overlay bg-opacity-50 bg-[#131e43b8] flex justify-center items-center font-[FahKwang] text-[18px] uppercase'>
+                           SOLD OUT
+                         </p>
+                       </div>}
+                       <img
+                         src={`http://127.0.0.1:8000/api/storage/${prod.product.media1}`}
+                         className='object-cover w-[100%] h-[100%]'
+                         alt={prod.product.productName}
+                       />
                   </div>
+
                   <div className='flex flex-col justify-start items-start leading-[1] w-[20%]'>
                     <p className='text-[18px] xl:text-[15px] sm:text-[10px]'>{prod.product.productName}</p>
                     <p className='text-[15px] xl:text-[12px] sm:text-[8px]'>{prod.product.productColor}, {prod.size.size}</p>
+                    {prod.product.productSale && <p className='text-[15px] xl:text-[12px] sm:text-[8px] text-[#E79E7F] pt-[2%]'>{prod.product.productSale}% OFF</p>}
                   </div>
-                  <div className=''>
-                    <p className='text-[15px] xl:text-[12px] sm:text-[8px]'>{prod.product.productPrice} USD</p>
-                  </div>
-                  <div className='h-[25px] border-[1px] border-[#2f4672] rounded-full flex items-center sm:w-[20%] sm:h-[20px] w-[8%] md:w-[15%] justify-evenly'>
-                    <button onClick={() => handleDecrease(prod.product.id, prod.size.id)} className='w-[35%] hover:border-l-[1px] hover:bg-[#E79E7F] hover:border-[#E79E7F] hover:text-white hover:rounded-l-full border-r-[1px] h-[100%] text-[#E79E7F] border-[#2f4672] flex items-center justify-center'>-</button>
-                    <p className='w-[30%] flex items-center justify-center h-[100%] xl:text-[12px]'>{findQuantity(prod.product.id, prod.size.id)}</p>
-                    <button onClick={() => handleIncrease(prod.product.id, prod.size.id)} className='w-[35%] hover:border-r-[1px] hover:bg-[#E79E7F] hover:border-[#E79E7F] hover:text-white hover:rounded-r-full border-l-[1px] h-[100%] text-[#E79E7F] border-[#2f4672] flex items-center justify-center'>+</button>
-                  </div>
-                  <div className='w-[15%] flex items-center justify-center'>
-                    <p className='text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]'>{prod.product.productPrice * findQuantity(prod.product.id, prod.size.id)} USD</p>
-                  </div>
+
+                  {prod.size.quantity==0 ? <div className='w-[39%] sm:w-[50%]'></div>:  <> 
+
+{prod.product.productSale? ( 
+         
+           
+              <p className='text-[15px] xl:text-[12px] sm:text-[8px]'>
+              {((prod.product.productPrice * (1 - prod.product.productSale / 100))).toFixed(2)} USD
+          </p>
+          
+          ):  <div className=''>
+          <p className='text-[15px] xl:text-[12px] sm:text-[8px]'>{prod.product.productPrice} USD</p>
+        </div>}
+
+<div className='h-[25px] border-[1px] border-[#2f4672] rounded-full flex items-center sm:w-[20%] sm:h-[20px] w-[8%] md:w-[15%] justify-evenly'>
+  <button onClick={() => handleDecrease(prod.product.id, prod.size.id)} className='w-[35%] hover:border-l-[1px] hover:bg-[#E79E7F] hover:border-[#E79E7F] hover:text-white hover:rounded-l-full border-r-[1px] h-[100%] text-[#E79E7F] border-[#2f4672] flex items-center justify-center'>-</button>
+  <p className='w-[30%] flex items-center justify-center h-[100%] xl:text-[12px]'>{findQuantity(prod.product.id, prod.size.id)}</p>
+  <button onClick={() => handleIncrease(prod.product.id, prod.size.id)} className='w-[35%] hover:border-r-[1px] hover:bg-[#E79E7F] hover:border-[#E79E7F] hover:text-white hover:rounded-r-full border-l-[1px] h-[100%] text-[#E79E7F] border-[#2f4672] flex items-center justify-center'>+</button>
+</div>
+
+{prod.product.productSale?  <div className='w-[15%] flex items-center justify-center'>
+  <p className='text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]'> {((prod.product.productPrice * (1 - prod.product.productSale / 100))).toFixed(2) * findQuantity(prod.product.id, prod.size.id)} USD</p>
+</div>:  <div className='w-[15%] flex items-center justify-center'>
+  <p className='text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]'>{prod.product.productPrice * findQuantity(prod.product.id, prod.size.id)} USD</p>
+</div>}
+
+</>}
+                
+                 
                   <div className='w-[20px] sm:w-[15px] h-[20px]'>
                     <BsTrash3Fill onClick={() => handleRemove(prod.product.id, prod.size.id)} className='text-[#E79E7F] cursor-pointer w-[100%] h-[100%] hover:text-[#f5baa1]' />
                   </div>
@@ -422,14 +459,30 @@ useEffect(() => {
             <a className='text-[#E79E7F] cursor-pointer'>Click here to check our exchange policy</a>
           </p>
         </div>
-        {cart.length>0 ?
-         <div className='flex justify-center items-center h-[70px]'>
-         <button onClick={addCartToDbForGuest} className='text-white w-[100%] hover:bg-[#2f4672] h-[100%] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-center text-[20px]'>CHECKOUT</button>
-       </div>:
-        <div className='flex justify-center items-center h-[70px]'>
-        <button className='text-white w-[100%] h-[100%] bg-[#676f98] font-[FahKwang] cursor-not-allowed text-center text-[20px]'>CHECKOUT</button>
+        {cart.length > 0 ? (
+  <div className='flex justify-center items-center h-[auto]'>
+    {soldOut ? (
+       <div className='flex justify-between flex-col w-[100%] items-center h-[100px]'>
+        <p className='text-center text-[12px] w-[80%] text-[#ea9e7e]'>Please remove sold-out items to proceed.</p>
+       
+        <button className='text-white w-[100%] h-[70px] bg-[#676f98] font-[FahKwang] cursor-not-allowed text-center text-[20px]'>
+          CHECKOUT
+        </button>
       </div>
-        }
+    ) : (
+      <button onClick={addCartToDbForGuest} className='text-white h-[70px] w-[100%] hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-center text-[20px]'>
+        CHECKOUT
+      </button>
+    )}
+  </div>
+) : (
+  <div className='flex justify-center items-center h-[70px]'>
+    <button className='text-white w-[100%] h-[100%] bg-[#676f98] font-[FahKwang] cursor-not-allowed text-center text-[20px]'>
+      CHECKOUT
+    </button>
+  </div>
+)}
+
        
       </div>
     </div>

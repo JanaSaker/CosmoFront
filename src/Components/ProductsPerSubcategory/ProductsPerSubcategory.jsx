@@ -2,6 +2,7 @@ import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
+import saleFlag from "../../images/Products/sales-flag.png"
 import { useQuery } from 'react-query';
 
 function ProductsPerSubcategory() {
@@ -16,10 +17,10 @@ function ProductsPerSubcategory() {
     const getProductBySubcategory = async () => {
     
         const subcategoryRes = await axios.get(
-          `https://www.cosmo.global/laravel/api/SubcategoryCorrespondingDepandCat/${subcategoryId}`
+          `http://127.0.0.1:8000/api/SubcategoryCorrespondingDepandCat/${subcategoryId}`
         );
         const subcategoryData = subcategoryRes.data.subcategory;
-      
+     
         return subcategoryData;
       };
     
@@ -31,7 +32,8 @@ function ProductsPerSubcategory() {
     const getProductsPerSubcategory = async () => {
         let response;
         try {
-            response = await axios.get(`https://www.cosmo.global/laravel/api/product/${subcategoryId}/${page}?productVisible=1`);
+            response = await axios.get(`http://127.0.0.1:8000/api/product/${subcategoryId}/${page}?productVisible=1`);
+        
             if (page === 1) {
                 setSubcategoryProducts(response.data.data);
             } else {
@@ -104,7 +106,18 @@ function ProductsPerSubcategory() {
                    <div className='cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#292e3c3b] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]'>
                        <div className='cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#0f1a3a] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]'>
                            <p className='leading-[1] font-[100] w-[60%] text-[1.2vw] uppercase'>{singleProdSub.productName}</p>
-                           <p className='w-[50%] text-[1vw] text-right font-[FrutigerLTCom-Roman]'>{singleProdSub.productPrice} USD</p>
+                           {singleProdSub.productSale? (
+                             <div className="flex justify-center items-center w-[10vw]">
+                               <p className='w-[50%] text-[0.9vw]  font-[FrutigerLTCom-Roman] line-through text-[#cccccc]'>{singleProdSub.productPrice} USD</p>
+                             
+                                <p className='w-[50%] text-[1vw]  font-[FrutigerLTCom-Roman]'>
+                                {((singleProdSub.productPrice * (1 - singleProdSub.productSale / 100))).toFixed(2)} USD
+                            </p>
+                            
+                             
+                              
+                           </div>
+                            ):  <p className='w-[50%] text-[1vw] text-right font-[FrutigerLTCom-Roman]'>{singleProdSub.productPrice} USD</p>}
                        </div>
                    </div>
                </Link>
@@ -115,7 +128,20 @@ function ProductsPerSubcategory() {
                    </div>
                </div>
            )}
-           <img className='w-full h-[100%] object-cover relative z-0' src={`https://www.cosmo.global/laravel/api/storage/${singleProdSub.media1}`} alt={`${singleProdSub.id}`} />
+           { singleProdSub.productSale &&   <div className='flex justify-center items-start absolute top-0 right-0 z-[1]'>
+                   <div className='flex justify-center items-center py-[20%] w-[100%] text-center'>
+                     
+                      <img className=' w-[11vw]' src={saleFlag}></img>
+                       <p className='leading-[1] font-[100] font-[FahKwang] text-[1vw] uppercase absolute  top-[42%] right-[25%]'>{singleProdSub.productSale}% off</p>
+
+                    
+                     
+                   </div>
+               </div>
+
+           }
+          
+           <img className='w-full h-[100%] object-cover relative z-0' src={`http://127.0.0.1:8000/api/storage/${singleProdSub.media1}`} alt={`${singleProdSub.id}`} />
        </div>
    ))}
 </div>

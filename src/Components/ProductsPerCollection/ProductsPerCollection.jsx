@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
 import Clogo from '../../images/Collection/C-peach.png';
+import saleFlag from "../../images/Products/sales-flag.png"
 import { useQuery } from 'react-query';
 
 function ProductsPerCollection() {
@@ -19,7 +20,7 @@ function ProductsPerCollection() {
     const getProductsPerCollection = async () => {
         let response;
         try {
-            response = await axios.get(`https://www.cosmo.global/laravel/api/collection/${collectionId}/products/${page}?productVisible=1`);
+            response = await axios.get(`http://127.0.0.1:8000/api/collection/${collectionId}/products/${page}?productVisible=1`);
           
             if (page === 1) {
                 setCollectionProducts(response.data.data);
@@ -40,7 +41,7 @@ function ProductsPerCollection() {
     const getCollectionName = async () => {
     
         const subcategoryRes = await axios.get(
-          `https://www.cosmo.global/laravel/api/collection/name/${collectionId}`
+          `http://127.0.0.1:8000/api/collection/name/${collectionId}`
         );
       
       return subcategoryRes.data
@@ -117,7 +118,18 @@ function ProductsPerCollection() {
                    
                    <div className='cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#0f1a3a] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]'>
                    <p className='leading-[1] font-[100] w-[50%] text-[1.2vw] uppercase'>{singleColl.productName}</p>
-                   <p className='w-[50%] text-[1vw] text-right font-[FrutigerLTCom-Roman]'>{singleColl.productPrice} USD</p>
+                   {singleColl.productSale? (
+                             <div className="flex justify-center items-center w-[10vw]">
+                               <p className='w-[50%] text-[0.9vw]  font-[FrutigerLTCom-Roman] line-through text-[#cccccc]'>{singleColl.productPrice} USD</p>
+                             
+                                <p className='w-[50%] text-[1vw]  font-[FrutigerLTCom-Roman]'>
+                                {((singleColl.productPrice * (1 - singleColl.productSale / 100))).toFixed(2)} USD
+                            </p>
+                            
+                             
+                              
+                           </div>
+                            ):  <p className='w-[50%] text-[1vw] text-right font-[FrutigerLTCom-Roman]'>{singleColl.productPrice} USD</p>}
                </div>
                </div>
                </Link>
@@ -128,12 +140,22 @@ function ProductsPerCollection() {
                    </div>
                </div>
            )}
+                      { singleColl.productSale &&   <div className='flex justify-center items-start absolute top-0 right-0 z-[1]'>
+                   <div className='flex justify-center items-center py-[20%] w-[100%] text-center'>
+                     
+                      <img className=' w-[11vw]' src={saleFlag}></img>
+                       <p className='leading-[1] font-[100] font-[FahKwang] text-[1vw] uppercase absolute  top-[42%] right-[25%]'>{singleColl.productSale}% off</p>
 
-
-                <img className='w-full h-full object-cover relative z-0 ' src={`https://www.cosmo.global/laravel/api/storage/${singleColl.media1}`} alt={`${singleColl.id}`}></img>
-                <div className=''>
                     
-                </div>
+                     
+                   </div>
+               </div>
+
+           }
+
+
+                <img className='w-full h-full object-cover relative z-0 ' src={`http://127.0.0.1:8000/api/storage/${singleColl.media1}`} alt={`${singleColl.id}`}></img>
+               
             </div>
         ))}
         

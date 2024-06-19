@@ -8,16 +8,21 @@ import 'swiper/swiper-bundle.css';
 import {useParams } from 'react-router-dom';
 import axios from 'axios';
 import { useQuery } from 'react-query';
+import { IoIosCheckmark } from "react-icons/io";
 import { Mousewheel, Pagination, Navigation } from 'swiper/modules';
 import Loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif"
+import saleFlag from "../../images/Products/sales-flag.png"
 function SingleProduct() {
   const { productId } = useParams();
   const [imageUrl, setImageUrl] = useState('');
   const [sizes, setSizes] = useState([]);
+  const [showPopUp, setShowPopUp]= useState(false)
   const [swiperDirection, setSwiperDirection] = useState('vertical');
   const [swiperModules, setSwiperModules] = useState([Mousewheel, Pagination]);
   const [selectedSize, setSelectedSize]= useState('')
+  const [popUpInfo, setPopUpInfo]= useState({})
   const [isMaxQuantityReached, setIsMaxQuantityReached] = useState(false);
+  const [showSale, setShowSale]= useState(false)
 
 const PREFIX_LENGTH = 250;
 const SUFFIX_LENGTH = 8;
@@ -31,7 +36,11 @@ const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
 
 
   const { data: productData, isLoading, isError } = useQuery(['product', productId], async () => {
-    const res = await axios.get(`https://www.cosmo.global/laravel/api/getAllproductInfo/${productId}`);
+    const res = await axios.get(`http://127.0.0.1:8000/api/getAllproductInfo/${productId}`);
+
+    if (res.data.product.productSale !== 0 && res.data.product.productSale !== null) {
+      setShowSale(true);
+    }
     setSizes( res.data.product.sizes)
     return res.data.product;
   });
@@ -49,7 +58,14 @@ const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
     const maxQuantity = sizeInfo ? parseInt(sizeInfo.quantity, 10) : 0;
 
     const existingItemIndex = existingCart.findIndex(item => item.productId === productId && item.selectedSize === selectedSize);
+    const productDetails = await axios.get(`http://127.0.0.1:8000/api/getAllproductInfo/${productId}`);
+   console.log("productDetails.data", productDetails.data.product.productPrice)
+   setPopUpInfo(productDetails.data.product)
+   setShowPopUp(true)
 
+   setTimeout(() => {
+    setShowPopUp(false);
+  }, 2000);
     if (existingItemIndex !== -1) {
       if (existingCart[existingItemIndex].quantity < maxQuantity) {
         existingCart[existingItemIndex].quantity += quantity;
@@ -77,11 +93,16 @@ const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
               product_id: productId,
               quantity: quantity,
               size_id: selectedSize,
-              productPrice: 50
+              productPrice: productDetails ? 
+          (productDetails.data.product.productSale && productDetails.data.product.productSale !== 0 ?
+            ((productDetails.data.product.productPrice * (1 - productDetails.data.product.productSale / 100))).toFixed(2)
+            :productDetails.data.product.productPrice)
+          : 0,
+          
           }
       ],
       }
-      const res = await axios.post("https://www.cosmo.global/laravel/api/add-user-cart", userId);
+      const res = await axios.post("http://127.0.0.1:8000/api/add-user-cart", userId);
       localStorage.setItem("cartId", res.data.cart.id)
     }
 
@@ -133,6 +154,28 @@ const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
   return (
    
    <div className=''>
+   {popUpInfo && showPopUp && (
+  <div className='popup flex justify-between w-[280px] px-[1%] fixed right-[2%] bg-[#FFFFFF] top-[13%] z-[2] h-[100px]'>
+    <div className='h-[100%] w-[50%] justify-evenly items-center flex'>
+      <div className='flex justify-center items-center h-[100%]'>
+        <IoIosCheckmark className='text-[30px] rounded-full bg-[#676F98] text-white' />
+      </div>
+      <div className='h-[80%] w-[60px] flex justify-center items-center'>
+        <img
+          src={`http://127.0.0.1:8000/api/storage/${popUpInfo.media1}`}
+          alt={`${popUpInfo.id}`}
+          className='w-[100%] h-[100%]'
+        />
+      </div>
+    </div>
+    <div className='h-[100%] w-[60%] flex justify-center flex-col'>
+      <p className='text-left text-[12px]'>{popUpInfo.productName} added to cart</p>
+      <p></p>
+    </div>
+  </div>
+)}
+
+    
       {isLoading ?
       <div className='flex justify-center items-center h-[100vh] w-[100%]'>
         <img className='w-[50px]' src={Loader} alt='parrot-loader'></img>
@@ -157,15 +200,39 @@ const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
       >
         {productData.images?.map((prodImages) => (
           <SwiperSlide key={prodImages.id} className='single-slide'>
+            {showSale &&  <div className=' justify-end items-start hidden lg:flex absolute w-[100%] z-[1]'>
+                   <div className='flex justify-center items-center py-[10%] w-[20%] text-center'>
+                     
+                      <img className=' w-[11vw]' src={saleFlag}></img>
+                       <p className='leading-[1] font-[100] font-[FahKwang] text-[2vw] uppercase absolute text-white  top-[47%] right-[4%]'>{productData.productSale}% off</p>
+
+                   </div>
+               </div> }
+            
             <div className='h-[100%] lg:w-[100%] lg:h-[100%]' onClick={() => setImageChange(prodImages.ImageURL)}>
-              <img className='cursor-pointer'  src={`https://www.cosmo.global/laravel/api/storage/${prodImages.ImageURL}`} alt={`${prodImages.id}`} />
+              
+              <img className='cursor-pointer'  src={`http://127.0.0.1:8000/api/storage/${prodImages.ImageURL}`} alt={`${prodImages.id}`} />
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
+
+       
       {productData && (
-        <div className='flex h-[100%] w-[88%] lg:hidden lg:w-[0]'>
-          <img className='w-[100%] object-cover' src={`https://www.cosmo.global/laravel/api/storage/${imageUrl || productData.images[0].ImageURL}`} alt={`${productData.id}`} />
+        <div className='flex h-[100%] w-[88%] lg:hidden lg:w-[0] justify-end text-white'>
+
+          {showSale &&  <div className='flex justify-center items-start absolute z-[1]'>
+                   <div className='flex justify-center items-center py-[20%] w-[100%] text-center'>
+                     
+                      <img className=' w-[11vw]' src={saleFlag}></img>
+                       <p className='leading-[1] font-[100] font-[FahKwang] text-[1vw] uppercase absolute  top-[42%] right-[25%]'>{productData.productSale}% off</p>
+
+                    
+                     
+                   </div>
+               </div> }
+          
+          <img className='w-[100%] object-cover' src={`http://127.0.0.1:8000/api/storage/${imageUrl || productData.images[0].ImageURL}`} alt={`${productData.id}`} />
         </div>
       )}
      
@@ -175,7 +242,19 @@ const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
         <div className='w-[100%]'>
           <h1 className='leading-[1] pb-[2%] sm:text-[19px]'>{productData.productName}</h1>
           <p className='text-[25px] leading-[1] w-[100%] sm:text-[19px]'>{productData.productTitle}</p>
-          <p className='py-[2%] pb-[8%] xl:pb-[0%] xl:pt-[5%] lg:py-[1%] text-[18px] sm:text-[17px]'>{productData.productPrice} USD</p>
+          {showSale? <div className="flex justify-between w-[170px]  my-[2%]">
+                               <p className=' text-[18px] sm:text-[17px] font-[100] flex justify-start items-center  font-[FrutigerLTCom-Roman] line-through text-[#9f9f9f]'>{productData.productPrice} USD</p>
+                               {productData.productSale && (
+                                <p className=' text-[18px] sm:text-[17px]  flex justify-center items-center font-[FrutigerLTCom-Roman]'>
+                                {((productData.productPrice * (1 - productData.productSale / 100))).toFixed(2)} USD
+                            </p>
+                            
+                             
+                               )}
+                           </div> : <p className='py-[2%] pb-[8%] xl:pb-[0%] xl:pt-[5%] lg:py-[1%] text-[18px] sm:text-[17px]'>{productData.productPrice} USD</p>}
+
+         
+       
         </div>
         <div className='dropdown-container '>
   <select className='custom-select cursor-pointer w-[100%] text-[0.8vw] xl:text-[15px] h-[40px] md:h-[35px] bg-[#EEEEEE] border-[0.5px] px-[5%] border-black'
@@ -252,7 +331,7 @@ const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
   ) : (
     <button 
       onClick={handleStoreInLS}  
-      disabled={isMaxQuantityReached}  // Adding disabled attribute
+      disabled={isMaxQuantityReached} 
       className={`w-[100%] h-[50px] text-white text-[1vw] xl:text-[15px] ${isMaxQuantityReached ? 'bg-[#475164] cursor-not-allowed hover:bg-[#475164] text-[#c1c1c1] hover:text-[#c1c1c1]' : 'bg-[#676f98]'} hover:text-[#ea9e7e] hover:bg-[#2f4672]`}
     >
       ADD TO CART

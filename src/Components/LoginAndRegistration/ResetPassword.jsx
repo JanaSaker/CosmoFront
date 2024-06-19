@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useParams } from "react-router-dom";
-import loginImage from "../../images/Authentication/loginNew.png";
+import loginImage from "../../images/Authentication/login-bag.png";
 import axios from 'axios';
 import cart from "../../images/Navbar/white-cart.png"
 
@@ -30,7 +30,7 @@ const handleForgotPasswordUpdate = async (e) => {
   e.preventDefault();
   setLoadingUpdate(true);
   try {
-    const res = await axios.post(`https://www.cosmo.global/laravel/api/reset-password-update/${user}`, {
+    const res = await axios.post(`http://127.0.0.1:8000/api/reset-password-update/${user}`, {
       password: newPassword
     });
     setLoadingUpdate(false);

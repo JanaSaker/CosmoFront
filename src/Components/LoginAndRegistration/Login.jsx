@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
-import loginImage from "../../images/Authentication/loginNew.png";
+import loginImage from "../../images/Authentication/login-bag.png";
 import axios from "axios";
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
 import { AiOutlineClose } from "react-icons/ai";
@@ -53,7 +53,7 @@ function Login() {
   const handleForgotPassword=async(e)=>{
     e.preventDefault();
     setLoader(true)
-   const res= await axios.post("https://www.cosmo.global/laravel/api/reset-password-email",
+   const res= await axios.post("http://127.0.0.1:8000/api/reset-password-email",
     {
      email:forgotPasswordEmail
    } 
@@ -70,7 +70,7 @@ function Login() {
       setError("");
       setLoading(true);
       axios
-        .post("https://www.cosmo.global/laravel/api/login", {
+        .post("http://127.0.0.1:8000/api/login-user-check", {
           email: email,
           Password: password,
         })
@@ -84,7 +84,7 @@ function Login() {
             localStorage.removeItem("cartLength");
             axios
               .get(
-                `https://www.cosmo.global/laravel/api/cart/${response.data.user.id}/latest-cart`
+                `http://127.0.0.1:8000/api/cart/${response.data.user.id}/latest-cart`
               )
               .then((cartResponse) => {
                 if (
@@ -237,7 +237,7 @@ function Login() {
                   {loading ? 'Loading...' : 'Login'}
                 </button>
                 {error && <p className="text-[#E79E7F] text-[12px]">{error}</p>}
-                <p className="text-[12px] text-[#1e335a]">Don't have an account? <Link to="/signup" className="font-[700] underline underline-offset-1 hover:text-[#E79E7F]">Sign Up</Link></p>
+                <p className="text-[12px] text-[#1e335a]">Don't have an account? <Link to="/signup-account" className="font-[700] underline underline-offset-1 hover:text-[#E79E7F]">Sign Up</Link></p>
               </div>
             </form>
           </div>

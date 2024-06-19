@@ -24,7 +24,7 @@ function Navbar() {
 
     const getDepartmentName = async () => {
         try {
-            const res = await axios.get('https://www.cosmo.global/laravel/api/all-departments')
+            const res = await axios.get('http://127.0.0.1:8000/api/all-departments')
             return res.data.departments
         } catch (error) {
             throw new Error(error.response.data.message);
@@ -35,7 +35,7 @@ function Navbar() {
 
     const getVisibleCollections = async () => {
         try {
-            const res = await axios.get("https://www.cosmo.global/laravel/api/collections?visibleForAll=1")
+            const res = await axios.get("http://127.0.0.1:8000/api/collections?visibleForAll=1")
             return res.data.message
         } catch (error) {
             throw new Error(error.response.data.message);
@@ -44,7 +44,7 @@ function Navbar() {
 
     const getVisibleSales = async () => {
         try {
-            const res = await axios.get('https://www.cosmo.global/laravel/api/sales?saleVisible=1')
+            const res = await axios.get('http://127.0.0.1:8000/api/sales?saleVisible=1')
         
             return res.data.message
         } catch (error) {

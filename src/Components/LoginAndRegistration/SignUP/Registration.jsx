@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
-import loginImage from "../../../images/Authentication/loginNew.png";
+import loginImage from "../../../images/Authentication/login-bag.png";
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
-import PhoneInput from 'react-phone-number-input';
+import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
 import axios from "axios";
 
@@ -21,7 +21,7 @@ function Registration() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        const savedClientInfo = localStorage.getItem("clientInfo");
+        const savedClientInfo = localStorage.getItem("clientReg");
         if (savedClientInfo) {
             const { firstName, lastName, email, phoneNumber, gender, password } = JSON.parse(savedClientInfo);
             setFirstName(firstName);
@@ -33,7 +33,18 @@ function Registration() {
         }
     }, []);
 
-    const handleNextPage = () => {
+    const handleNextPage = (e) => {
+        e.preventDefault()
+        if (!firstName || !lastName || !email || !phoneNumber || !gender || !signUpPassword) {
+            setSignUpError("All fields are required.");
+            return;
+        }
+
+        if (!isValidPhoneNumber(phoneNumber)) {
+            setSignUpError("Please enter a valid phone number.");
+            return;
+        }
+
         setSignUpLoading(true);
         const account = {
             firstName,
@@ -43,7 +54,7 @@ function Registration() {
             gender,
             password: signUpPassword,
         };
-        localStorage.setItem("clientInfo", JSON.stringify(account));
+        localStorage.setItem("clientReg", JSON.stringify(account));
         setSignUpLoading(false);
         navigate("/signup-address");
     };
@@ -61,7 +72,7 @@ function Registration() {
                             <div className="h-[fit-content] flex flex-col justify-evenly">
                                 <div className="flex justify-start flex-col">
                                     <label className="h-[30px] flex items-center">First Name<span className="text-[#E79E7F]">*</span></label>
-                                    <input
+                                    <input required
                                         type="text"
                                         className="h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px]"
                                         value={firstName}
@@ -70,7 +81,7 @@ function Registration() {
                                 </div>
                                 <div className="flex justify-start flex-col">
                                     <label className="h-[30px] flex items-center">Last Name<span className="text-[#E79E7F]">*</span></label>
-                                    <input
+                                    <input required
                                         className="h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px]"
                                         type="text"
                                         value={lastName}
@@ -83,6 +94,7 @@ function Registration() {
                                         type="email"
                                         className="h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px]"
                                         value={email}
+                                        required
                                         onChange={(e) => setEmail(e.target.value)}
                                     />
                                 </div>
@@ -92,7 +104,7 @@ function Registration() {
                                         <div className="">
                                             <PhoneInput
                                                 className="bg-transparent border-[0.5px] border-[black] px-[2%] rounded-[2px] w-[100%] countryCode"
-                                                international
+                                                international required
                                                 countryCallingCodeEditable={false}
                                                 defaultCountry="LB"
                                                 value={phoneNumber}
@@ -106,7 +118,7 @@ function Registration() {
                                     <div className="dropdown-container">
                                         <select
                                             className="h-[4.5vh] p-[2%] 2xl:py-[0%] lg:px-[1%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] custom-select cursor-pointer w-[100%] text-[0.8vw] xl:text-[15px] px-[2%]"
-                                            value={gender}
+                                            value={gender} required
                                             onChange={(e) => setGender(e.target.value)}
                                         >
                                             <option value="">Select Gender</option>
@@ -121,6 +133,7 @@ function Registration() {
                                         type={showPassword ? "text" : "password"}
                                         className="h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] pr-[30px]"
                                         autoComplete="pass"
+                                        required
                                         value={signUpPassword}
                                         onChange={(e) => setSignUpPassword(e.target.value)}
                                     />
