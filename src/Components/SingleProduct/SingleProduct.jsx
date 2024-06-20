@@ -35,6 +35,37 @@ const obfuscatedUser = localStorage.getItem("clientInfo");
 const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
 
 
+
+const generateRandomString = (length) => {
+  const characters = 'ABC3253526790-DEFGHIJ@$%&^*8345789NOP()!&@QRSTXYZabcdijklmnopqrstuvwxyz0123456789 @$#%!';
+  let result = '';
+  const charactersLength = characters.length;
+  for (let i = 0; i < length; i++) {
+    result += characters.charAt(Math.floor(Math.random() * charactersLength));
+  }
+  return result;
+};
+
+
+
+const obfuscateCartId = (cartId) => {
+  const prefix = generateRandomString(250);
+  const suffix = generateRandomString(8);
+  return `${prefix}${cartId}${suffix}`;
+};
+
+
+
+const extractCartId = (obfuscatedCartId) => {
+  return obfuscatedCartId.slice(PREFIX_LENGTH, obfuscatedCartId.length - SUFFIX_LENGTH);
+};
+
+const obfuscatedCart = localStorage.getItem("cartInfo");
+const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
+
+
+
+
   const { data: productData, isLoading, isError } = useQuery(['product', productId], async () => {
     const res = await axios.get(`http://127.0.0.1:8000/api/getAllproductInfo/${productId}`);
 
@@ -59,7 +90,6 @@ const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
 
     const existingItemIndex = existingCart.findIndex(item => item.productId === productId && item.selectedSize === selectedSize);
     const productDetails = await axios.get(`http://127.0.0.1:8000/api/getAllproductInfo/${productId}`);
-   console.log("productDetails.data", productDetails.data.product.productPrice)
    setPopUpInfo(productDetails.data.product)
    setShowPopUp(true)
 
@@ -103,7 +133,8 @@ const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
       ],
       }
       const res = await axios.post("http://127.0.0.1:8000/api/add-user-cart", userId);
-      localStorage.setItem("cartId", res.data.cart.id)
+      const obfuscatedCartId = obfuscateCartId( res.data.cart.id);
+      localStorage.setItem("cartInfo", obfuscatedCartId);
     }
 
     localStorage.setItem("cart", JSON.stringify(existingCart));

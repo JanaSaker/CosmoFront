@@ -79,7 +79,7 @@ function Login() {
             const obfuscatedUserId = obfuscateUserId(response.data.user.id);
             localStorage.setItem("clientInfo", obfuscatedUserId);
             localStorage.setItem("firstName", response.data.user.FirstName);
-            localStorage.removeItem("cartId");
+            localStorage.removeItem("cartInfo");
             localStorage.removeItem("cart");
             localStorage.removeItem("cartLength");
             axios

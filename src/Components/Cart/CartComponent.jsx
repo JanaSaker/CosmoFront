@@ -220,7 +220,11 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
               product_id: item.productId,
               quantity: item.quantity,
               size_id: item.selectedSize,
-              productPrice: product ? product.product.productPrice : 0,
+              productPrice: product ? 
+              (product.product.productSale && product.product.productSale !== 0 ?
+                ((product.product.productPrice * (1 - product.product.productSale / 100))).toFixed(2)
+                : product.product.productPrice)
+              : 0,
               totalWeight: product ? product.productWeight * item.quantity : 0
             };
           })
@@ -319,7 +323,6 @@ useEffect(() => {
         };
       })
     };
-    console.log("cartInfo", cartInfo)
 
     if (user && cartId && cartInfo.status==="Added To Cart"  || cartId) {
       const res = await axios.post(`http://127.0.0.1:8000/api/edit-cart/${cartId}`,  { ...cartInfo, _method: 'PATCH' });
@@ -328,7 +331,6 @@ useEffect(() => {
      
       const res = await axios.post('http://127.0.0.1:8000/api/cart-to-db', cartInfo);
 
-console.log("res.data.cart.id", res.data)
       const obfuscatedCartId = obfuscateCartId( res.data.cart.id);
       localStorage.setItem("cartInfo", obfuscatedCartId);
 
