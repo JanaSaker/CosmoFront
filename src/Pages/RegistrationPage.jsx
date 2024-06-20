@@ -4,6 +4,9 @@ import Registration from '../Components/LoginAndRegistration/SignUP/Registration
 import Footer from '../Components/Footer/Footer'
 
 function RegistrationPage() {
+  React.useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   return (
     <>
     <Navbar/>

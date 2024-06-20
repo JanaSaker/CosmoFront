@@ -13,7 +13,7 @@ function Address() {
     const [signUpLoading, setSignUpLoading] = useState(false);
     const [countriesReg, setCountriesReg] = useState([]);
     const [registerResponse, setRegisterResponse]= useState(false)
-    const [selectedCountry, setSelectedCountry] = useState(109);
+    const [selectedCountry, setSelectedCountry] = useState("Lebanon");
     const [region, setRegion] = useState("");
     const [address, setAddress] = useState("");
     const [city, setCity] = useState("");
