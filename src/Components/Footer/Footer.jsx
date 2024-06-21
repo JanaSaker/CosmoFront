@@ -10,7 +10,7 @@ function Footer() {
                     <p className='lg:w-[100%] text-[#E79E7F]'>About Us & More</p>
                 </div>
                 <div className=' pl-[2%] pt-[5%] lg:p-[2%] lg:w-[100%] sm:py-[5%] lg:px-[0%]  flex justify-center items-start flex-col'>
-                    <Link className='lg:w-[100%] hover:font-[900]'>About Us</Link>
+                    <Link to="/about-us" className='lg:w-[100%] hover:font-[900]'>About Us</Link>
                     <Link to="/contact-us" className='lg:w-[100%] hover:font-[900]'>Contact Us</Link>
 
                 </div>

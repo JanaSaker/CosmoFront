@@ -19,7 +19,8 @@ function ContactUs() {
             <p className='font-[FahKwang] font-[800]'>Call To Us</p>
             </div>
             <p>You can contact us on</p>
-            <p>Phone: <span className=' underline underline-offset-2'>+961 71 660 774</span> </p>
+            <p>Phone: <a href="tel:+96171660774" className='underline underline-offset-2 cursor-pointer hover:text-[#E79E7F]'>+961 71 660 774</a></p>
+
           </div>
         </div>
         <div className='  w-[55%] h-[10%] lg:w-[100%] '>
@@ -33,7 +34,8 @@ function ContactUs() {
             <p className='font-[FahKwang] font-[800]'>Write To Us</p>
             </div>
             <p>Send us a message on</p>
-            <p>Email: <span className=' underline underline-offset-2'>customercare@cosmoleb.com</span> </p>
+            <p>Email: <a href="mailto:customercare@cosmoleb.com" className='underline underline-offset-2 cursor-pointer hover:text-[#E79E7F]'>customercare@cosmoleb.com</a></p>
+
           </div>
         </div>
       </div>
