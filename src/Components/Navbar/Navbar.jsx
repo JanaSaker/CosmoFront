@@ -8,6 +8,7 @@ import { AiOutlineClose } from "react-icons/ai";
 import cart from "../../images/Navbar/cart-new.png"
 import account from "../../images/Navbar/account-new.png"
 import {CartContext} from "../Cart/CartContext"
+import Currency from '../Currency/Currency'
 
 function Navbar() {
     
@@ -344,6 +345,8 @@ function Navbar() {
               </div>
 
         )}
+
+        <Currency/>
       
         </div>
     )

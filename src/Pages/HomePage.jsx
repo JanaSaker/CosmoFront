@@ -5,6 +5,7 @@ import Banner from '../Components/Home/Banner'
 import CollectionCarousel from '../Components/Home/CollectionCarousel'
 import CollectionImages from '../Components/Home/CollectionImages'
 import Characteristics from '../Components/Home/Characteristics'
+import Currency from '../Components/Currency/Currency'
 
 function HomePage() {
   React.useEffect(() => {

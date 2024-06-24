@@ -23,6 +23,39 @@ function SingleProduct() {
   const [popUpInfo, setPopUpInfo]= useState({})
   const [isMaxQuantityReached, setIsMaxQuantityReached] = useState(false);
   const [showSale, setShowSale]= useState(false)
+  const [currencyValue, setCurrencyValue] = useState(1);
+  const selectedCurrency = localStorage.getItem("selectedCurrency");
+
+
+  useEffect(() => {
+    const selectedCurrency = localStorage.getItem("selectedCurrency");
+    if (selectedCurrency) {
+      axios
+        .post("http://127.0.0.1:8000/api/currency-name", {
+          currency_name: selectedCurrency,
+        })
+        .then((response) => {
+          setCurrencyValue(response.data.currency_value);
+          console.log(
+            "response.data.currency_value",
+            response.data.currency_value
+          );
+        })
+
+        .catch((error) => {
+          console.error("Error fetching currency value:", error);
+        });
+    }
+  }, []);
+
+
+
+
+
+
+
+
+
 
 const PREFIX_LENGTH = 250;
 const SUFFIX_LENGTH = 8;
@@ -273,16 +306,24 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
         <div className='w-[100%]'>
           <h1 className='leading-[1] pb-[2%] sm:text-[19px]'>{productData.productName}</h1>
           <p className='text-[25px] leading-[1] w-[100%] sm:text-[19px]'>{productData.productTitle}</p>
-          {showSale? <div className="flex justify-between w-[170px]  my-[2%]">
-                               <p className=' text-[18px] sm:text-[17px] font-[100] flex justify-start items-center  font-[FrutigerLTCom-Roman] line-through text-[#9f9f9f]'>{productData.productPrice} USD</p>
+          {showSale? <div className="flex justify-start gap-[2%] w-[100%]  my-[2%]">
+                               <p className=' text-[15px] sm:text-[17px] font-[100] flex justify-start items-center  font-[FrutigerLTCom-Roman] line-through text-[#9f9f9f]'>{(productData.productPrice *  currencyValue
+                               ).toFixed(2)} {selectedCurrency}</p>
                                {productData.productSale && (
                                 <p className=' text-[18px] sm:text-[17px]  flex justify-center items-center font-[FrutigerLTCom-Roman]'>
-                                {((productData.productPrice * (1 - productData.productSale / 100))).toFixed(2)} USD
+                               {(
+                    (productData.productPrice -
+                      productData.productPrice *
+                        (productData.productSale / 100)) *
+                    currencyValue
+                  ).toFixed(2)}
+                  {selectedCurrency}
                             </p>
                             
                              
                                )}
-                           </div> : <p className='py-[2%] pb-[8%] xl:pb-[0%] xl:pt-[5%] lg:py-[1%] text-[18px] sm:text-[17px]'>{productData.productPrice} USD</p>}
+                           </div> : <p className='py-[2%] pb-[8%] xl:pb-[0%] xl:pt-[5%] lg:py-[1%] text-[18px] sm:text-[17px]'>{(productData.productPrice *  currencyValue
+                               ).toFixed(2)} {selectedCurrency}</p>} {console.log("currencyValue", currencyValue)}
 
          
        

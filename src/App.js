@@ -15,6 +15,7 @@ import RegistrationPage from './Pages/RegistrationPage';
 import AddressPage from './Pages/AddressPage';
 import ContactUsPages from './Pages/ContactUsPages';
 import AboutUsPage from './Pages/AboutUsPage';
+import CheckoutPage from './Pages/CheckoutPage';
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
       <Route path='/resetpassword/:userId' Component={ResetPasswordPage}/>
       <Route path='/contact-us' Component={ContactUsPages}/>
       <Route path='/about-us' Component={AboutUsPage}/>
+      <Route path='/checkout' Component={CheckoutPage}/>
       
 
       </Routes>

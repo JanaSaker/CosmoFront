@@ -5,7 +5,7 @@ import image3 from "../../images/AboutUs/aboutus_3.jpg"
 import diamond from "../../images/AboutUs/Vector.svg"
 import peachC from "../../images/AboutUs/C peach on blue.png"
 import parrot from "../../images/Home/parrot.png"
-import Characteristics from '../Home/Characteristics'
+
 function AboutUs() {
   return (
     <div className=' bg-[white]'>

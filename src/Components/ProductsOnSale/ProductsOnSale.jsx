@@ -14,6 +14,31 @@ function ProductsOnSale() {
   const [moreItems, setMoreItems] = useState(false);
   const [noMoreItems, setNoMoreItems] = useState(false);
   const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
+  const [currencyValue, setCurrencyValue] = useState(1);
+  const selectedCurrency = localStorage.getItem("selectedCurrency");
+
+
+  useEffect(() => {
+    const selectedCurrency = localStorage.getItem("selectedCurrency");
+    if (selectedCurrency) {
+      axios
+        .post("http://127.0.0.1:8000/api/currency-name", {
+          currency_name: selectedCurrency,
+        })
+        .then((response) => {
+          setCurrencyValue(response.data.currency_value);
+          console.log(
+            "response.data.currency_value",
+            response.data.currency_value
+          );
+        })
+
+        .catch((error) => {
+          console.error("Error fetching currency value:", error);
+        });
+    }
+  }, []);
+
 
   const getSaleName = async () => {
   
@@ -99,11 +124,18 @@ function ProductsOnSale() {
                    <div className='cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#292e3c3b] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]'>
                        <div className='cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#0f1a3a] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]'>
                            <p className='leading-[1] font-[100] w-[60%] text-[1.2vw] uppercase'>{singleProdSale.productName}</p>
-                           <div className="flex justify-center items-center w-[10vw]">
-                               <p className='w-[50%] text-[0.9vw]  font-[FrutigerLTCom-Roman] line-through text-[#cccccc]'>{singleProdSale.productPrice} USD</p>
+                           <div className="flex gap-[2%] justify-center items-center w-[12vw]">
+                               <p className=' text-[0.9vw]  font-[FrutigerLTCom-Roman] line-through text-[#cccccc]'>{(singleProdSale.productPrice *  currencyValue
+                               ).toFixed(2)} {selectedCurrency}</p>
                                {singleProdSale.productSale && (
-                                <p className='w-[50%] text-[1vw]  font-[FrutigerLTCom-Roman]'>
-                                {((singleProdSale.productPrice * (1 - singleProdSale.productSale / 100))).toFixed(2)} USD
+                                <p className=' text-[1vw] font-[FrutigerLTCom-Roman]'>
+                                  {(
+                    (singleProdSale.productPrice -
+                      singleProdSale.productPrice *
+                        (singleProdSale.productSale / 100)) *
+                    currencyValue
+                  ).toFixed(2)}{" "}
+                  {selectedCurrency}
                             </p>
                             
                              
