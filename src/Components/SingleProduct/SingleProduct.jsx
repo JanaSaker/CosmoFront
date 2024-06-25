@@ -27,6 +27,10 @@ function SingleProduct() {
   const selectedCurrency = localStorage.getItem("selectedCurrency");
 
 
+  const handleSizeClick = (sizeId) => {
+    setSelectedSize(sizeId);
+  };
+
   useEffect(() => {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
     if (selectedCurrency) {
@@ -246,8 +250,8 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
       </div> :
       <div className=' font-[FrutigerLTCom-Roman] '>
 
-        <div className='flex p-[3%] xl:pl-[0] xl:gap-[2%] pl-[10%] lg:p-[0] gap-[4%] h-[110vh] justify-center items-start lg:items-center flex-row lg:flex-col lg:h-[auto] w-[100%]'>
-      <div className={`flex gap-[0.2%] justify-center items-start flex-row lg:flex-col w-[60%] lg:w-[100%] lg:mb-4 h-[100%] ${swiperDirection === 'horizontal' ? 'w-full' : ''}`}>
+        <div className='flex p-[3%] 2xl:pl-[0] xl:gap-[2%] pl-[10%] lg:p-[0] gap-[2%] h-[110vh] justify-center items-start lg:items-center flex-row lg:flex-col lg:h-[auto] w-[100%]'>
+      <div className={`flex gap-[0.2%] justify-center items-start flex-row lg:flex-col w-[55%] lg:w-[100%] lg:mb-4 h-[100%] ${swiperDirection === 'horizontal' ? 'w-full' : ''}`}>
       <Swiper
         direction={swiperDirection}
         spaceBetween={2}
@@ -301,11 +305,11 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
       )}
      
     </div>
-    <div className='h-[100%] w-[20%] xl:w-[30%] lg:w-[100%] lg:p-[5%] flex justify-between flex-col'>
+    <div className='h-[100%] w-[26%] xl:w-[35%] lg:w-[100%] lg:p-[5%] flex justify-between flex-col'>
       <div className='h-[100%] w-[100%] flex justify-between flex-col'>
         <div className='w-[100%]'>
-          <h1 className='leading-[1] pb-[2%] sm:text-[19px]'>{productData.productName}</h1>
-          <p className='text-[25px] leading-[1] w-[100%] sm:text-[19px]'>{productData.productTitle}</p>
+          <h1 className='leading-[1]  text-[20px] pb-[2%] sm:text-[19px]'>{productData.productName}</h1>
+          <p className=' text-[18px] leading-[1] w-[100%] sm:text-[19px]'>{productData.productTitle}</p>
           {showSale? <div className="flex justify-start gap-[2%] w-[100%]  my-[2%]">
                                <p className=' text-[15px] sm:text-[17px] font-[100] flex justify-start items-center  font-[FrutigerLTCom-Roman] line-through text-[#9f9f9f]'>{(productData.productPrice *  currencyValue
                                ).toFixed(2)} {selectedCurrency}</p>
@@ -322,70 +326,80 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
                             
                              
                                )}
-                           </div> : <p className='py-[2%] pb-[8%] xl:pb-[0%] xl:pt-[5%] lg:py-[1%] text-[18px] sm:text-[17px]'>{(productData.productPrice *  currencyValue
+                           </div> : <p className='py-[2%] xl:pt-[5%] lg:py-[1%] text-[18px] sm:text-[17px]'>{(productData.productPrice *  currencyValue
                                ).toFixed(2)} {selectedCurrency}</p>} {console.log("currencyValue", currencyValue)}
 
          
        
         </div>
-        <div className='dropdown-container '>
-  <select className='custom-select cursor-pointer w-[100%] text-[0.8vw] xl:text-[15px] h-[40px] md:h-[35px] bg-[#EEEEEE] border-[0.5px] px-[5%] border-black'
-    value={selectedSize}
-    onChange={(e) => setSelectedSize(e.target.value)}>
-    <option value="">SELECT SIZE</option>
-    {productData.sizes?.map((prodSize) => (
-      <option  key={prodSize.id} value={prodSize.id}>
-        
-        {prodSize.size}
-      </option>
-    ))}
-  </select>
+      
+        <div className=''>
+  <h2 className='text-[15px] xl:text-[15px] text-[#1e335a]'>COLOR</h2>
+  <div className=' flex items-center gap-[1%]'>
+    <input type="radio" id="colorRadio" checked></input>
+    <label for="colorRadio">{productData.productColor ?? '---'}</label>
+  </div>
 </div>
-        <div className='flex flex-col items-start h-[65%] mt-[2%] bg-[#e6e5e5]'>
-          <div className=' h-[12%]  px-[3%] lg:pl-[0%]  w-[100%] leading-[1.2] flex justify-center items-start flex-col'>
+<div className=''>
+<h2 className='text-[15px] xl:text-[15px] text-[#1e335a]'>SIZE</h2>
+<div className='w-[100%] h-[auto] py-[1%] flex gap-[2%] flex-wrap'>
+      {productData.sizes?.map((prodSize) => (
+        <button
+          key={prodSize.id}
+          onClick={() => handleSizeClick(prodSize.id)}
+          className={`mt-[2%] border-[1px] flex text-[#7d7d7d] justify-center items-center border-[#2f4672] w-[50px] h-[50px] ${
+            selectedSize === prodSize.id ? 'text-[white] bg-[#ea9e7e]' : 'hover:text-white hover:bg-[#ea9e7e]'
+          }`}
+        >
+          <p className='text-[1vw] xl:text-[13px] w-[100%] h-[100%] flex justify-center items-center'>
+            {prodSize.size}
+          </p>
+        </button>
+      ))}
+    </div>
+
+</div>
+
+        <div className='flex flex-col items-start h-[60%]  mt-[2%] bg-[#e6e5e5]'>
+          <div className=' h-[13.5%]  px-[3%] lg:pl-[0%]  w-[100%] leading-[1.2] flex justify-center items-start flex-col'>
           <div className='border-b-[0.5px] md:py-[5%] border-white h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center' >
-            <h2 className='text-[0.9vw] xl:text-[15px] text-[#1e335a]'>DESIGN</h2>
+            <h2 className='text-[15px] xl:text-[15px] text-[#1e335a]'>DESIGN</h2>
             <p className='text-[0.8vw] xl:text-[13px] text-[#7d7d7d]'>{productData.productDesign}</p>
           </div>
           </div>
-          <div className=' h-[12%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
+          <div className=' h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
           <div className='border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center' >
-            <h2 className='text-[0.9vw] xl:text-[15px] text-[#1e335a]'>COUNTRY</h2>
+            <h2 className='text-[15px] xl:text-[15px] text-[#1e335a]'>COUNTRY</h2>
             <p className='text-[0.8vw] xl:text-[12px] text-[#7d7d7d]'>{productData.productCountry}</p>
           </div>
           </div>
-          <div className=' h-[12%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
+         
+          <div className=' h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
           <div className='border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center' >
-            <h2 className='text-[0.9vw] xl:text-[15px] text-[#1e335a]'>COLOR</h2>
-            <p className='text-[0.8vw] xl:text-[12px] text-[#7d7d7d]'>{productData.productColor ?? '---'}</p>
-          </div>
-          </div>
-          <div className=' h-[12%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
-          <div className='border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center' >
-            <h2 className='text-[0.9vw] xl:text-[15px] text-[#1e335a]'>FABRIC</h2>
+            <h2 className='text-[15px] xl:text-[15px] text-[#1e335a]'>FABRIC</h2>
             <p className='text-[0.8vw] xl:text-[12px] text-[#7d7d7d]'>{productData.productFabric}</p>
           </div>
           </div>
 
-            <div className=' h-[12%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
+            <div className=' h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
           <div className='border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center' >
-            <h2 className='text-[0.9vw] xl:text-[15px] text-[#1e335a]'>WASHING INSTRUCTIONS</h2>
+            <h2 className='text-[15px] xl:text-[15px] text-[#1e335a]'>WASHING INSTRUCTIONS</h2>
             <p className='text-[0.8vw] xl:text-[12px] text-[#7d7d7d]'>{productData.productWashing}</p>
           </div>
           </div>
-          <div className=' h-[12%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
+          <div className=' h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
           <div className='border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center' >
-            <h2 className='text-[0.9vw] xl:text-[15px] text-[#1e335a]'>WEARING</h2>
+            <h2 className='text-[15px] xl:text-[15px] text-[#1e335a]'>WEARING</h2>
             <p className='text-[0.8vw] xl:text-[12px] text-[#7d7d7d]'>{productData.productWearing}</p>
           </div>
           </div>
-          <div className=' h-[12%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
+          <div className=' h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
           <div className='border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center' >
             <p className='text-[0.8vw] xl:text-[12px] xl:w-[100%] w-[12vw] text-[#7d7d7d]'>To fit you well, kindly refer to our <strong className='text-[#1e335a]'>SIZE CHART</strong></p>
           </div>
           </div>
-          <div className=' h-[15%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
-          <div className=' h-[100%] w-[100%] p-[2%] md:py-[5%] flex items-start flex-col justify-center' >
+          <div className=' h-[15%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-center flex-col'>
+          <div className=' h-[100%] w-[100%]  p-[2%] md:py-[5%] flex items-start flex-col justify-center' >
             <p className='text-[0.8vw] xl:text-[12px] xl:w-[100%] w-[12vw] text-[#7d7d7d]'>For more info about the shipping process, kindly refer to the <strong className='text-[#1e335a]'>SHIPPING POLICY.</strong></p>
           </div>
           </div>

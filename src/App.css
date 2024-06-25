@@ -66,6 +66,23 @@ body {
   padding: 0;
 }
 
+
+
+
+input[type="radio"]:checked {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 0.9em;
+  height: 0.9em;
+  background-color: #ea9e7e;
+  border-radius: 50%;
+  border: 3.5px solid #dedede;
+  outline: none;
+}
+
+
+
 .swiper {
   width: 100%;
  
