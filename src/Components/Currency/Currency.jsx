@@ -22,7 +22,6 @@ function Currency() {
         "https://cosmo.global/laravel/api/exchange-rates/USD"
       );
       setCurrencies(response.data);
-      console.log("response.dataaaa", response.data);
     } catch (error) {
       console.error("Error fetching currencies:", error);
     }
@@ -35,10 +34,10 @@ function Currency() {
   };
 
   return (
-    <div className="currency">
+    <div className="">
       <div>
         <select
-          className="currency-btn"
+          className=" border-none bg-transparent "
           value={toCurrency}
           onChange={handleCurrencyChange}
         >

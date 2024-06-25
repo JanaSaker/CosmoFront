@@ -191,20 +191,41 @@ function Navbar() {
                 >
                     SALES
                 </Link>
-                <div className='w-[20%] border-[white] text-center lg:text-[12px] flex justify-center gap-[10%] items-center h-[100%] border-[1px] border-b-[1px] bg-[#656e9a] '>
-                    <Link to="/login">
+               
+                <div className='w-[20%] text-center lg:text-[12px] flex  items-center h-[100%] border-[1px] border-b-[1px] bg-[#656e9a] lg:flex-col lg:justify-end lg:gap-[15%] lg:items-center '>
+                <div className=' w-[50%] lg:w-[100%] flex justify-center lg:justify-center xl:justify-start gap-[15%] xl:gap-[5%] px-[5%]  '>
+                <div className='flex justify-center items-center '>
+                    <Link to="/login" className=''>
                     <img className='w-[25px] h-[25px]' src={account} alt='account'></img>
-                    </Link> 
-                    <Link to="/cart">
+                    </Link>
+                    </div> 
+                    <div className='relative  '>
+                    <Link to="/cart" className='flex justify-end items-start '>
+                   
                         {cartLength==0?
                         <p></p>:
-                        <p className=' w-[15px] text-[center] flex items-center absolute top-[30%] right-[7.1%] lg:right-[4.5%] xl:right-[6%] 2xl:right-[6.5%] justify-center h-[15px] rounded-[100px] text-[10px] bg-[#d98865]'>
+                        <p className=' w-[15px] text-[center] flex items-center absolute top-[-35%] left-[80%] justify-center h-[15px] rounded-[100px] text-[10px] bg-[#d98865]'>
                          {cartLength}
                         </p>
                         }
-                        <img className='w-[25px] h-[25px]' src={cart} alt='cart'></img>
+                         <img className='w-[25px]  h-[25px]' src={cart} alt='cart'></img>
+                        
+                        
                        
                     </Link>
+
+                    </div>
+
+                </div>
+                <div className=' text-black xl:justify-end w-[50%] lg:w-[100%] flex justify-center gap-[15%] xl:gap-[5%] px-[5%]'>
+                
+                <Currency className=""/>
+                
+                
+                    <p>English</p>
+                
+                </div>
+                    
                 </div>
             </div>
             {showCollection && (
@@ -356,7 +377,7 @@ function Navbar() {
 
         )}
 
-        <Currency/>
+      
       
         </div>
     )

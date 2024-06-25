@@ -26,10 +26,7 @@ function ProductsPerSubcategory() {
           })
           .then((response) => {
             setCurrencyValue(response.data.currency_value);
-            console.log(
-              "response.data.currency_value",
-              response.data.currency_value
-            );
+           
           })
   
           .catch((error) => {

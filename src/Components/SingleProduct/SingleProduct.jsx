@@ -40,10 +40,7 @@ function SingleProduct() {
         })
         .then((response) => {
           setCurrencyValue(response.data.currency_value);
-          console.log(
-            "response.data.currency_value",
-            response.data.currency_value
-          );
+        
         })
 
         .catch((error) => {
@@ -327,7 +324,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
                              
                                )}
                            </div> : <p className='py-[2%] xl:pt-[5%] lg:py-[1%] text-[18px] sm:text-[17px]'>{(productData.productPrice *  currencyValue
-                               ).toFixed(2)} {selectedCurrency}</p>} {console.log("currencyValue", currencyValue)}
+                               ).toFixed(2)} {selectedCurrency}</p>}
 
          
        
