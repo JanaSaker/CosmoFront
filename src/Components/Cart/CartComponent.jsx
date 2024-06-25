@@ -16,9 +16,31 @@ function CartComponent() {
   const [prodWeight,setProdWeight] = useState([])
   const [countryPrice,setCountryPrice]= useState('4')
   const [soldOut, setSoldOut]= useState(false)
-  
-
   const cartItems = localStorage.getItem("cartLength")
+  const [currencyValue, setCurrencyValue] = useState(1);
+  const selectedCurrency = localStorage.getItem("selectedCurrency");
+
+
+  useEffect(() => {
+    const selectedCurrency = localStorage.getItem("selectedCurrency");
+    if (selectedCurrency) {
+      axios
+        .post("http://127.0.0.1:8000/api/currency-name", {
+          currency_name: selectedCurrency,
+        })
+        .then((response) => {
+          setCurrencyValue(response.data.currency_value);
+          console.log(
+            "response.data.currency_value",
+            response.data.currency_value
+          );
+        })
+
+        .catch((error) => {
+          console.error("Error fetching currency value:", error);
+        });
+    }
+  }, []);
 
   const PREFIX_LENGTH = 250;
   const SUFFIX_LENGTH = 8;
@@ -384,11 +406,18 @@ useEffect(() => {
          
            
               <p className='text-[15px] xl:text-[12px] sm:text-[8px]'>
-              {((prod.product.productPrice * (1 - prod.product.productSale / 100))).toFixed(2)} USD
+             {(
+                    (prod.product.productPrice -
+                      prod.product.productPrice *
+                        (prod.product.productSale / 100)) *
+                    currencyValue
+                  ).toFixed(2)}
+                  {selectedCurrency}
           </p>
           
           ):  <div className=''>
-          <p className='text-[15px] xl:text-[12px] sm:text-[8px]'>{prod.product.productPrice} USD</p>
+          <p className='text-[15px] xl:text-[12px] sm:text-[8px]'>{(prod.product.productPrice *  currencyValue
+                               ).toFixed(2)} {selectedCurrency}</p>
         </div>}
 
 <div className='h-[25px] border-[1px] border-[#2f4672] rounded-full flex items-center sm:w-[20%] sm:h-[20px] w-[8%] md:w-[15%] justify-evenly'>
@@ -398,9 +427,9 @@ useEffect(() => {
 </div>
 
 {prod.product.productSale?  <div className='w-[15%] flex items-center justify-center'>
-  <p className='text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]'> {((prod.product.productPrice * (1 - prod.product.productSale / 100))).toFixed(2) * findQuantity(prod.product.id, prod.size.id)} USD</p>
+  <p className='text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]'> {((prod.product.productPrice  * currencyValue * (1 - prod.product.productSale / 100))).toFixed(2) * findQuantity(prod.product.id, prod.size.id)}{selectedCurrency}</p>
 </div>:  <div className='w-[15%] flex items-center justify-center'>
-  <p className='text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]'>{prod.product.productPrice * findQuantity(prod.product.id, prod.size.id)} USD</p>
+  <p className='text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]'>{prod.product.productPrice * currencyValue * findQuantity(prod.product.id, prod.size.id)} {selectedCurrency}</p>
 </div>}
 
 </>}
@@ -422,7 +451,8 @@ useEffect(() => {
         <div className='px-[2%] h-[500px] pt-[5%] flex items-center flex-col '>
           <div className='w-[100%] px-[1%] flex justify-between items-center h-[90px]'>
             <p className='text-[18px] md:text-[15px]'>Subtotal:</p>
-            <p className='text-[15px]'>{subtotal} USD</p>
+            <p className='text-[15px]'>{(subtotal *  currencyValue
+                               ).toFixed(2)} {selectedCurrency}</p>
           </div>
           <div className='w-[100%] px-[1%] flex justify-between items-center h-[90px]'>
             <p className='text-[18px] md:text-[15px]'>Shipping To:</p>
@@ -443,15 +473,17 @@ useEffect(() => {
           </div>
           <div className='w-[100%] px-[1%] flex justify-between items-center h-[90px]'>
             <p className='text-[18px] md:text-[15px]'>Shipping Fee:</p>
-            <p className='text-[15px]'>{countryPrice} USD</p>
+            <p className='text-[15px]'>{(countryPrice *  currencyValue
+                               ).toFixed(2)} {selectedCurrency}</p>
           </div>
           <div className='w-[100%] px-[1%] flex justify-between items-center h-[90px]'>
             <p className='text-[18px] md:text-[15px]'>Tax:</p>
-            <p className='text-[15px]'>0 USD</p>
+            <p className='text-[15px]'>0 {selectedCurrency}</p>
           </div>
           <div className='w-[100%] px-[1%] flex justify-between items-center h-[90px]'>
             <p className='text-[18px] md:text-[15px]'>Total:</p>
-            <p className='text-[15px]'>{total} USD</p>
+            <p className='text-[15px]'>{(total *  currencyValue
+                               ).toFixed(2)} {selectedCurrency}</p>
           </div>
         </div>
         <div className='flex h-[200px] items-center justify-center '>
