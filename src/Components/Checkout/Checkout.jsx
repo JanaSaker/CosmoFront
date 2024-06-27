@@ -12,7 +12,7 @@ function Checkout() {
         <div className=' flex flex-col justify-evenly sm:justify-start sm:gap-[2%]  h-[100%] w-[100%]'>
             <div className=' pl-[3%]'>
             <div className="w-[30px] h-[30px] ">
-                <Link to="">
+                <Link to="/cart">
                      <div className="border-[0.5px] border-[black] rounded-full w-[100%] h-[100%] hover:border-[#E79E7F] cursor-pointer">
                          <IoIosArrowRoundBack className="w-[100%] h-[100%] hover:text-[#E79E7F]" />
                      </div>
@@ -157,16 +157,16 @@ function Checkout() {
            </form>
 
            </div>
-       <div className=' lg:w-[100%] w-[35%]'>
-           <div className=' bg-[white] px-[5%] py-[2%] rounded-[2px] h-[auto] w-[100%]'>
-           <div className='  pb-[1%] w-[100%] '>
-               <p className='font-[FahKwang] pb-[4.5%] text-[20px]'>CART ITEMS</p>
+       <div className=' lg:w-[100%] lg:h-[auto] w-[35%]'>
+           <div className=' bg-[white] px-[5%] py-[3%] rounded-[2px] h-[100%]  w-[100%]'>
+           <div className='  w-[100%] '>
+               <p className='font-[FahKwang] pb-[3%] text-[20px]'>CART ITEMS</p>
            </div>
            <div className='overflow-auto  scrollbar-hidden'>
-            <div className='border-b-[1px] h-[150px] border-[#bbbbbb] flex justify-between items-center'>
+            <div className='border-b-[1px]  h-[130px] border-[#bbbbbb] flex justify-between items-center'>
                 <div className='  flex '>
-                    <div  className=' w-[110px] h-[130px]'>
-                    <img src={test}  className='h-[100%] w-[100%] object-cover' alt=''></img>
+                    <div  className=' w-[80px] h-[100px]'>
+                    <img src={test}  className='h-[100%] w-[100%] object-contain' alt=''></img>
                     </div>
                    
                     <div className=' flex justify-center flex-col '>
@@ -188,10 +188,10 @@ function Checkout() {
 
             </div>
             
-            <div className='border-b-[1px] h-[150px] border-[#bbbbbb] flex justify-between items-center'>
+            <div className='border-b-[1px]  h-[130px] border-[#bbbbbb] flex justify-between items-center'>
                 <div className='  flex '>
-                    <div  className=' w-[110px] h-[130px]'>
-                    <img src={test}  className='h-[100%] w-[100%] object-cover' alt=''></img>
+                    <div  className=' w-[80px] h-[100px]'>
+                    <img src={test}  className='h-[100%] w-[100%] object-contain' alt=''></img>
                     </div>
                    
                     <div className=' flex justify-center flex-col '>
@@ -212,10 +212,10 @@ function Checkout() {
 
 
             </div>
-            <div className='border-b-[1px] h-[150px] border-[#bbbbbb] flex justify-between items-center'>
+            <div className='border-b-[1px] h-[130px] border-[#bbbbbb] flex justify-between items-center'>
                 <div className='  flex '>
-                    <div  className=' w-[110px] h-[130px]'>
-                    <img src={test}  className='h-[100%] w-[100%] object-cover' alt=''></img>
+                    <div  className=' w-[80px] h-[100px]'>
+                    <img src={test}  className='h-[100%] w-[100%] object-contain' alt=''></img>
                     </div>
                    
                     <div className=' flex justify-center flex-col '>
@@ -240,21 +240,21 @@ function Checkout() {
 
            </div>
 
-           <div className='w-[100%] h-[150px]'>
+           <div className='w-[100%] h-[150px] lg:h-[auto] '>
               <div className=' flex justify-between items-center h-[50px]'>
                 <p className='text-[15px]'>SUBTOTAL</p>
                 <p className='font-[600]'>180 USD</p>
 
               </div>
               <div className=' flex justify-between items-center h-[50px]'>
-                <p>SHIPPING FEE</p>
+                <p  className='text-[15px]'>SHIPPING FEE</p>
                 <p className='font-[600]'>8 USD</p>
 
               </div>
-              <div className=' flex justify-between items-center h-[50px]'>
+              <div className=' border-t-[1px] border-[#bbbbbb] flex justify-between items-center h-[50px]'>
                 <div className=' flex justify-between items-center w-[150px]'>
-                <p>TOTAL</p>
-                <div className=' w-[90px]'>
+                <p  className='text-[15px]'>TOTAL</p>
+                <div className=' w-[90px] '>
                 <img src='https://www.netcommercepay.com/logo/NCseal_M.gif'></img>
 
                 </div>
@@ -262,6 +262,10 @@ function Checkout() {
                 
                 <p className='font-[600]'>188 USD</p>
 
+              </div>
+              <div className=' w-[100%] h-[80px] flex justify-between items-end'>
+              <button className='w-[48%] h-[50px] bg-[#676f98] text-white text-[1vw] xl:text-[15px] cursor-not-allowed'>ONLINE PAYMENT</button>
+              <button className='w-[48%] h-[50px] bg-[#676f98] text-white text-[1vw] xl:text-[15px] cursor-not-allowed'>CASH ON DELIVERY</button>
               </div>
            </div>
 
