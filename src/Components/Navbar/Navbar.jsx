@@ -24,9 +24,12 @@ function Navbar() {
     const [closeIcon, setCloseIcon]= useState(false)
     const {cartLength}= useContext(CartContext)
 
+    const Logged= localStorage.getItem("firstName")
+    
+    
     const getDepartmentName = async () => {
         try {
-            const res = await axios.get('http://127.0.0.1:8000/api/all-departments?visibleForAll=1')
+            const res = await axios.get('https://www.cosmo.global/laravel/api/all-departments?visibleForAll=1')
             return res.data.departments
         } catch (error) {
             throw new Error(error.response.data.message);
@@ -37,7 +40,7 @@ function Navbar() {
 
     const getVisibleCollections = async () => {
         try {
-            const res = await axios.get("http://127.0.0.1:8000/api/collections?visibleForAll=1")
+            const res = await axios.get("https://www.cosmo.global/laravel/api/collections?visibleForAll=1")
             return res.data.message
         } catch (error) {
             throw new Error(error.response.data.message);
@@ -46,7 +49,7 @@ function Navbar() {
 
     const getVisibleSales = async () => {
         try {
-            const res = await axios.get('http://127.0.0.1:8000/api/sales?saleVisible=1')
+            const res = await axios.get('https://www.cosmo.global/laravel/api/sales?saleVisible=1')
         
             return res.data.message
         } catch (error) {
@@ -229,12 +232,15 @@ function Navbar() {
                </div>
                
                
-                <div className='w-[20%] text-center lg:text-[12px] flex  items-center h-[100%] border-[1px] border-b-[1px] bg-[#656e9a] lg:flex-col lg:justify-end lg:gap-[15%] lg:items-center '>
-                <div className=' w-[50%] lg:w-[100%] flex justify-center lg:justify-center xl:justify-start gap-[15%] xl:gap-[5%] px-[5%]  '>
+                <div className='w-[20%] text-center lg:text-[12px] flex   items-center h-[100%] border-[1px] border-b-[1px] bg-[#656e9a] xl:flex-col xl:justify-end xl:gap-[15%] xl:items-center '>
+                <div className=' w-[50%] xl:w-[100%] flex justify-center items-center lg:justify-center xl:justify-start gap-[15%] xl:gap-[5%] px-[5%]  '>
                 <div className='flex justify-center items-center '>
-                    <Link to="/login" className=''>
-                    <img className='w-[25px] h-[25px]' src={account} alt='account'></img>
-                    </Link>
+                {Logged?<p className='text-black'>Hello, {Logged}</p> : <Link to="/login" className=''> <img className='w-[25px] h-[25px]' src={account} alt='account'></img> </Link>} 
+
+                    
+                      
+                   
+                   
                     </div> 
                     <div className='relative  '>
                     <Link to="/cart" className='flex justify-end items-start '>
@@ -254,7 +260,7 @@ function Navbar() {
                     </div>
 
                 </div>
-                <div className=' text-black xl:justify-end w-[50%] lg:w-[100%] flex justify-center gap-[15%] xl:gap-[5%] px-[5%]'>
+                <div className=' text-black xl:justify-end w-[50%] xl:w-[100%] flex justify-center gap-[15%] xl:gap-[5%] px-[5%]'>
                 
                 <Currency className=""/>
                 
@@ -271,11 +277,20 @@ function Navbar() {
 
             {/* Responsive section */}
 
-        <div className='h-[100px] border-[1px] md:flex flex-wrap p-[2%] text-white justify-between items-center bg-[#131e32] hidden'>
-            <Link to="/" className='w-[30%] h-[100%] flex justify-center items-center '>
+        <div className='h-[100px]  border-[1px] md:flex flex-wrap p-[2%] text-white justify-between items-center bg-[#131e32] hidden'>
+            <div  className='w-[30%] h-[100%] flex justify-evenly items-center '>
+           
+                
+                <Currency className="currencytext bg-[red]"/>
+                <p>English</p>
+               
+           </div>
+
+           <Link to="/" className='w-[30%]  h-[100%] flex justify-center items-center '>
              <img src={logo} alt='cosmo-logo' className='w-[200px] '></img>
            </Link>
-             <div className='w-[30%] flex  justify-end items-center'>
+
+             <div className='w-[30%] flex    justify-end items-center'>
                 {closeIcon?<AiOutlineClose className=' w-[25px] h-[25px]' onClick={handleCloseMenu}  />:<FaBarsStaggered onClick={handleOpenMenu} className=' w-[20px] h-[20px]' />}
                 
                 
@@ -285,7 +300,7 @@ function Navbar() {
 
         </div>
         {openMenu&&(
-              <div className=' absolute h-[auto] w-[98.5%] ml-[1px] z-[4]  bg-[#131e32] mt-[-2px] text-[white] p-[5%] hidden md:block'>
+              <div className=' absolute h-[auto] w-[100%]  z-[4]  bg-[#131e32] mt-[-2px] text-[white] p-[5%] hidden md:block'>
                  {departments && departments.map((department) => (
                     <div key={department.id}  onMouseEnter={() => handleDepartmentHover(department.id)} 
                     onMouseLeave={handleHoverLeave} className=' z-[4]  text-[15px] pt-[2%]'>
@@ -383,8 +398,34 @@ function Navbar() {
                     ))}
                 </div>
             )}
+          
+            <div className=' w-[100%] h-[70px] bg-[#656e9a] text-white flex px-[5%] justify-end gap-[2%]  '>
+                <div className='flex justify-center items-center '>
+                {Logged?<p className='text-black'>Hello, {Logged}</p> : <Link to="/login" className=''> <img className='w-[25px] h-[25px]' src={account} alt='account'></img> </Link>} 
 
-              </div>
+                    </div> 
+                    <div className='relative flex justify-center items-center  '>
+                    <Link to="/cart" className=' w-[100%]  text-white  '>
+                   
+                        {cartLength==0?
+                        <p></p>:
+                        <p className='  absolute top-[20%] left-[90%] w-[15px] text-[center] flex items-center justify-center h-[15px] rounded-[100px] text-[10px] bg-[#d98865]'>
+                         {cartLength}
+                        </p>
+                        }
+                         <img className='w-[25px]  h-[25px]' src={cart} alt='cart'></img>
+                        
+                        
+                       
+                    </Link>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+             
 
         )}
         <AnnouncementBar/>

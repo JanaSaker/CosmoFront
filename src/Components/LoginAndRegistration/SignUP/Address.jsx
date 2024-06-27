@@ -21,7 +21,7 @@ function Address() {
     const [apartment, setApartment] = useState("");
 
     const getCountriesReg = async () => {
-        const res = await axios.get("http://127.0.0.1:8000/api/shipping-countries");
+        const res = await axios.get("https://www.cosmo.global/laravel/api/shipping-countries");
         setCountriesReg(res.data.message);
        
     };
@@ -51,7 +51,7 @@ function Address() {
         };
     
         try {
-            const res = await axios.post('http://127.0.0.1:8000/api/user-signup', account);
+            const res = await axios.post('https://www.cosmo.global/laravel/api/user-signup', account);
             setSignUpResult(res.data.message);
             
             if (res.data.message === 'User Registered Successfully') {

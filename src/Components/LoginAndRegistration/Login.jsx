@@ -53,7 +53,7 @@ function Login() {
   const handleForgotPassword=async(e)=>{
     e.preventDefault();
     setLoader(true)
-   const res= await axios.post("http://127.0.0.1:8000/api/reset-password-email",
+   const res= await axios.post("https://www.cosmo.global/laravel/api/reset-password-email",
     {
      email:forgotPasswordEmail
    } 
@@ -70,7 +70,7 @@ function Login() {
       setError("");
       setLoading(true);
       axios
-        .post("http://127.0.0.1:8000/api/login-user-check", {
+        .post("https://www.cosmo.global/laravel/api/login-user-check", {
           email: email,
           Password: password,
         })
@@ -84,7 +84,7 @@ function Login() {
             localStorage.removeItem("cartLength");
             axios
               .get(
-                `http://127.0.0.1:8000/api/cart/${response.data.user.id}/latest-cart`
+                `https://www.cosmo.global/laravel/api/cart/${response.data.user.id}/latest-cart`
               )
               .then((cartResponse) => {
                 if (

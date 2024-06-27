@@ -42,7 +42,7 @@ function Currency() {
           onChange={handleCurrencyChange}
         >
           {currencies.map((currency) => (
-            <option key={currency.currency} value={currency.currency}>
+            <option key={currency.currency} className="bg-[#656E9A]" value={currency.currency}>
               {currency.currency}
             </option>
           ))}
