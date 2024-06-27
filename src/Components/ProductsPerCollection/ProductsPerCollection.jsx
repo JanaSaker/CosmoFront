@@ -23,7 +23,7 @@ function ProductsPerCollection() {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
     if (selectedCurrency) {
       axios
-        .post("https://www.cosmo.global/laravel/api/currency-name", {
+        .post("http://127.0.0.1:8000/api/currency-name", {
           currency_name: selectedCurrency,
         })
         .then((response) => {
@@ -40,7 +40,7 @@ function ProductsPerCollection() {
     const getProductsPerCollection = async () => {
         let response;
         try {
-            response = await axios.get(`https://www.cosmo.global/laravel/api/collection/${collectionId}/products/${page}?productVisible=1`);
+            response = await axios.get(`http://127.0.0.1:8000/api/collection/${collectionId}/products/${page}?productVisible=1`);
           
             if (page === 1) {
                 setCollectionProducts(response.data.data);
@@ -61,7 +61,7 @@ function ProductsPerCollection() {
     const getCollectionName = async () => {
     
         const subcategoryRes = await axios.get(
-          `https://www.cosmo.global/laravel/api/collection/name/${collectionId}`
+          `http://127.0.0.1:8000/api/collection/name/${collectionId}`
         );
       
       return subcategoryRes.data
@@ -180,7 +180,7 @@ function ProductsPerCollection() {
            }
 
 
-                <img className='w-full h-full object-cover relative z-0 ' src={`https://www.cosmo.global/laravel/api/storage/${singleColl.media1}`} alt={`${singleColl.id}`}></img>
+                <img className='w-full h-full object-cover relative z-0 ' src={`http://127.0.0.1:8000/api/storage/${singleColl.media1}`} alt={`${singleColl.id}`}></img>
                
             </div>
         ))}

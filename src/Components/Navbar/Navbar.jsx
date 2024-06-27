@@ -29,7 +29,7 @@ function Navbar() {
     
     const getDepartmentName = async () => {
         try {
-            const res = await axios.get('https://www.cosmo.global/laravel/api/all-departments?visibleForAll=1')
+            const res = await axios.get('http://127.0.0.1:8000/api/all-departments?visibleForAll=1')
             return res.data.departments
         } catch (error) {
             throw new Error(error.response.data.message);
@@ -40,7 +40,7 @@ function Navbar() {
 
     const getVisibleCollections = async () => {
         try {
-            const res = await axios.get("https://www.cosmo.global/laravel/api/collections?visibleForAll=1")
+            const res = await axios.get("http://127.0.0.1:8000/api/collections?visibleForAll=1")
             return res.data.message
         } catch (error) {
             throw new Error(error.response.data.message);
@@ -49,7 +49,7 @@ function Navbar() {
 
     const getVisibleSales = async () => {
         try {
-            const res = await axios.get('https://www.cosmo.global/laravel/api/sales?saleVisible=1')
+            const res = await axios.get('http://127.0.0.1:8000/api/sales?saleVisible=1')
         
             return res.data.message
         } catch (error) {
@@ -123,7 +123,7 @@ function Navbar() {
 
     return (
         <div className='border-[1px] sticky top-0 z-50 w-[100%] '>
-            <div className='h-[100px]  flex flex-wrap text-white justify-center items-center "bg-[#131e32]" md:hidden '>
+            <div className='h-[100px]  flex flex-wrap text-white justify-center items-center bg-[#082252] md:hidden '>
                 <Link to="/" className='w-[20%] h-[100%] border-[1px] flex justify-center items-center '>
                     <img src={logo} alt='cosmo-logo' className='w-[150px]'  ></img>
                 </Link>
@@ -277,11 +277,11 @@ function Navbar() {
 
             {/* Responsive section */}
 
-        <div className='h-[100px]  border-[1px] md:flex flex-wrap p-[2%] text-white justify-between items-center bg-[#131e32] hidden'>
+        <div className='h-[100px]  border-[1px] md:flex flex-wrap p-[2%] text-white justify-between items-center bg-[#082252] hidden'>
             <div  className='w-[30%] h-[100%] flex justify-evenly items-center '>
            
                 
-                <Currency className="currencytext"/>
+                <Currency className="currencytext bg-[red]"/>
                 <p>English</p>
                
            </div>
@@ -300,7 +300,7 @@ function Navbar() {
 
         </div>
         {openMenu&&(
-              <div className=' absolute h-[auto] w-[100%]  z-[4]  bg-[#131e32] mt-[-2px] text-[white] p-[5%] hidden md:block'>
+              <div className=' absolute h-[auto] w-[100%]  z-[4]  bg-[#082252] mt-[-2px] text-[white] p-[5%] hidden md:block'>
                  {departments && departments.map((department) => (
                     <div key={department.id}  onMouseEnter={() => handleDepartmentHover(department.id)} 
                     onMouseLeave={handleHoverLeave} className=' z-[4]  text-[15px] pt-[2%]'>

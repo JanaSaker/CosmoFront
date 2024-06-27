@@ -21,7 +21,7 @@ function ProductsPerSubcategory() {
       const selectedCurrency = localStorage.getItem("selectedCurrency");
       if (selectedCurrency) {
         axios
-          .post("https://www.cosmo.global/laravel/api/currency-name", {
+          .post("http://127.0.0.1:8000/api/currency-name", {
             currency_name: selectedCurrency,
           })
           .then((response) => {
@@ -37,7 +37,7 @@ function ProductsPerSubcategory() {
     const getProductBySubcategory = async () => {
     
         const subcategoryRes = await axios.get(
-          `https://www.cosmo.global/laravel/api/SubcategoryCorrespondingDepandCat/${subcategoryId}`
+          `http://127.0.0.1:8000/api/SubcategoryCorrespondingDepandCat/${subcategoryId}`
         );
         const subcategoryData = subcategoryRes.data.subcategory;
      
@@ -52,7 +52,7 @@ function ProductsPerSubcategory() {
     const getProductsPerSubcategory = async () => {
         let response;
         try {
-            response = await axios.get(`https://www.cosmo.global/laravel/api/product/${subcategoryId}/${page}?productVisible=1`);
+            response = await axios.get(`http://127.0.0.1:8000/api/product/${subcategoryId}/${page}?productVisible=1`);
         
             if (page === 1) {
                 setSubcategoryProducts(response.data.data);
@@ -169,7 +169,7 @@ function ProductsPerSubcategory() {
 
            }
           
-           <img className='w-full h-[100%] object-cover relative z-0' src={`https://www.cosmo.global/laravel/api/storage/${singleProdSub.media1}`} alt={`${singleProdSub.id}`} />
+           <img className='w-full h-[100%] object-cover relative z-0' src={`http://127.0.0.1:8000/api/storage/${singleProdSub.media1}`} alt={`${singleProdSub.id}`} />
        </div>
    ))}
 </div>
