@@ -6,6 +6,7 @@ import CollectionCarousel from '../Components/Home/CollectionCarousel'
 import CollectionImages from '../Components/Home/CollectionImages'
 import Characteristics from '../Components/Home/Characteristics'
 import Currency from '../Components/Currency/Currency'
+import AnnouncementBar from '../Components/AnnouncementBar/AnnouncementBar'
 
 function HomePage() {
   React.useEffect(() => {

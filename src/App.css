@@ -66,6 +66,24 @@ body {
   padding: 0;
 }
 
+/* FOR ADVERTISING BANNER */
+
+
+.slide {
+  animation: slides 1500s linear infinite;
+}
+
+@keyframes slides {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* FOR ADVERTISING BANNER */
+
 
 
 
