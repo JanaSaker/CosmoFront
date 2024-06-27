@@ -123,7 +123,7 @@ function Navbar() {
 
     return (
         <div className='border-[1px] sticky top-0 z-50 w-[100%] '>
-            <div className='h-[100px]  flex flex-wrap text-white justify-center items-center bg-[#131e32] md:hidden '>
+            <div className='h-[100px]  flex flex-wrap text-white justify-center items-center "bg-[#131e32]" md:hidden '>
                 <Link to="/" className='w-[20%] h-[100%] border-[1px] flex justify-center items-center '>
                     <img src={logo} alt='cosmo-logo' className='w-[150px]'  ></img>
                 </Link>
@@ -281,7 +281,7 @@ function Navbar() {
             <div  className='w-[30%] h-[100%] flex justify-evenly items-center '>
            
                 
-                <Currency className="currencytext bg-[red]"/>
+                <Currency className="currencytext"/>
                 <p>English</p>
                
            </div>
