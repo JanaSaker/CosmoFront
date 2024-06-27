@@ -220,7 +220,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
    
    <div className=''>
    {popUpInfo && showPopUp && (
-  <div className='popup flex justify-between w-[280px] px-[1%] fixed right-[2%] bg-[#FFFFFF] top-[13%] z-[2] h-[100px]'>
+  <div className='popup flex justify-between w-[280px] px-[1%] fixed right-[2%] bg-[#FFFFFF] top-[15%] z-[20] h-[100px]'>
     <div className='h-[100%] w-[50%] justify-evenly items-center flex'>
       <div className='flex justify-center items-center h-[100%]'>
         <IoIosCheckmark className='text-[30px] rounded-full bg-[#676F98] text-white' />
