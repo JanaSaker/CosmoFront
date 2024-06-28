@@ -4,9 +4,35 @@ import { Link } from 'react-router-dom';
 import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
 import { useState } from 'react'
 import test from "../../images/Home/test.jpg"
+import { useEffect } from 'react';
+import axios from 'axios';
 
 function Checkout() {
     const [phoneNumber, setPhoneNumber] = useState("");
+    const [cartItems, setCartItems]= useState([])
+    const PREFIX_LENGTH = 250;
+    const SUFFIX_LENGTH = 8;
+
+    const extractCartId = (obfuscatedCartId) => {
+      return obfuscatedCartId.slice(PREFIX_LENGTH, obfuscatedCartId.length - SUFFIX_LENGTH);
+    };
+    
+    const obfuscatedCart = localStorage.getItem("cartInfo");
+    const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
+
+
+    const getProductsInCart=async()=>{
+      const cartId = carthidden;
+      const res= await axios.get(`http://localhost:8000/api/cartItems-checkout/${cartId}`)
+console.log("res.data", res.data)
+setCartItems(res.data)
+
+    }
+
+    useEffect(()=>{
+      getProductsInCart()
+    },[])
+
   return (
     <div className='px-[6%] py-[2%] w-[100%]  lg:h-[auto]'>
         <div className=' flex flex-col justify-evenly sm:justify-start sm:gap-[2%]  h-[100%] w-[100%]'>
@@ -162,93 +188,50 @@ function Checkout() {
            <div className='  w-[100%] '>
                <p className='font-[FahKwang] pb-[3%] text-[20px]'>CART ITEMS</p>
            </div>
-           <div className='overflow-auto  scrollbar-hidden'>
-            <div className='border-b-[1px]  h-[130px] border-[#bbbbbb] flex justify-between items-center'>
-                <div className='  flex '>
-                    <div  className=' w-[80px] h-[100px]'>
-                    <img src={test}  className='h-[100%] w-[100%] object-contain' alt=''></img>
-                    </div>
-                   
-                    <div className=' flex justify-center flex-col '>
-                    <p>NAME</p>
-                    <p>SIZE</p>
+           <div className='overflow-auto h-[380px]  scrollbar-hidden'>
 
-                </div>
-                </div>
-               
-                <div className=''>
-                    <p className='font-[600]'> x1</p>
-
-                </div>
-                <div>
-                    <p className='font-[600]'>80 USD</p>
-                </div>
-
-
-
-            </div>
+           {cartItems.product?.map((prodInfo)=>(
             
-            <div className='border-b-[1px]  h-[130px] border-[#bbbbbb] flex justify-between items-center'>
-                <div className='  flex '>
-                    <div  className=' w-[80px] h-[100px]'>
-                    <img src={test}  className='h-[100%] w-[100%] object-contain' alt=''></img>
+                 <div key={prodInfo.pivot.size_id} className='border-b-[1px]  h-[130px] border-[#bbbbbb] flex justify-between items-center'>
+        
+                 <div className='  flex '>
+                     <div  className=' w-[80px] h-[100px]'>
+                       <img src={`http://127.0.0.1:8000/api/storage/${prodInfo.media1}`}  className='h-[100%] w-[100%] object-contain' alt=''></img>
+                       
+                     </div>
+                    
+                     <div className=' flex justify-center flex-col '>
+                       <p>{prodInfo.productName}</p>
+                       <p>{prodInfo.pivot.size.size}</p>
+ 
                     </div>
-                   
-                    <div className=' flex justify-center flex-col '>
-                    <p>NAME</p>
-                    <p>SIZE</p>
+                 </div>
+                
+                 <div className=''>
+                     <p className='font-[600]'> x{prodInfo.pivot.quantity}</p>
+                 </div>
+                 {console.log("prodInfo.pivot.quantity", prodInfo.pivot.quantity)}
+                 <div>
+    <p className='font-[600]'>{prodInfo.pivot.productPrice * prodInfo.pivot.quantity} USD</p>
+</div>
 
-                </div>
-                </div>
-               
-                <div className=''>
-                    <p className='font-[600]'> x1</p>
-
-                </div>
-                <div>
-                    <p className='font-[600]'>80 USD</p>
-                </div>
-
-
-
-            </div>
-            <div className='border-b-[1px] h-[130px] border-[#bbbbbb] flex justify-between items-center'>
-                <div className='  flex '>
-                    <div  className=' w-[80px] h-[100px]'>
-                    <img src={test}  className='h-[100%] w-[100%] object-contain' alt=''></img>
-                    </div>
-                   
-                    <div className=' flex justify-center flex-col '>
-                    <p>NAME</p>
-                    <p>SIZE</p>
-
-                </div>
-                </div>
-               
-                <div className=''>
-                    <p className='font-[600]'> x1</p>
-
-                </div>
-                <div>
-                    <p className='font-[600]'>80 USD</p>
-                </div>
-
-
-
-            </div>
-
-
+ 
+ 
+ 
+             </div>
+                ))}
+           
            </div>
 
            <div className='w-[100%] h-[150px] lg:h-[auto] '>
               <div className=' flex justify-between items-center h-[50px]'>
                 <p className='text-[15px]'>SUBTOTAL</p>
-                <p className='font-[600]'>180 USD</p>
+                <p className='font-[600]'>{cartItems.subtotal} USD</p>
 
               </div>
               <div className=' flex justify-between items-center h-[50px]'>
                 <p  className='text-[15px]'>SHIPPING FEE</p>
-                <p className='font-[600]'>8 USD</p>
+                <p className='font-[600]'>{cartItems.shippingFee} USD</p>
 
               </div>
               <div className=' border-t-[1px] border-[#bbbbbb] flex justify-between items-center h-[50px]'>
@@ -260,7 +243,7 @@ function Checkout() {
                 </div>
                 </div>
                 
-                <p className='font-[600]'>188 USD</p>
+                <p className='font-[600]'>{cartItems.total} USD</p>
 
               </div>
               <div className=' w-[100%] h-[80px] flex justify-between items-end'>

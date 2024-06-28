@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { BsTrash3Fill } from "react-icons/bs";
 import parrotCart from "../../images/Home/parrot.png";
 import axios from 'axios';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 function CartComponent() {
   const [cart, setCart] = useState([]);
@@ -19,6 +19,9 @@ function CartComponent() {
   const cartItems = localStorage.getItem("cartLength")
   const [currencyValue, setCurrencyValue] = useState(1);
   const selectedCurrency = localStorage.getItem("selectedCurrency");
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
 
 
   useEffect(() => {
@@ -343,17 +346,24 @@ useEffect(() => {
       })
     };
 
-    if (user && cartId && cartInfo.status==="Added To Cart"  || cartId) {
-      const res = await axios.post(`http://127.0.0.1:8000/api/edit-cart/${cartId}`,  { ...cartInfo, _method: 'PATCH' });
-      return res.data
-    } else if (!cartId) {
-     
-      const res = await axios.post('http://127.0.0.1:8000/api/cart-to-db', cartInfo);
-
-      const obfuscatedCartId = obfuscateCartId( res.data.cart.id);
-      localStorage.setItem("cartInfo", obfuscatedCartId);
-
-      return res.data
+    try {
+      setLoading(true); 
+      if (user && cartId && cartInfo.status === "Added To Cart" || cartId) {
+        const res = await axios.post(`http://127.0.0.1:8000/api/edit-cart/${cartId}`, { ...cartInfo, _method: 'PATCH' });
+       
+        navigate("/checkout"); 
+        return res.data;
+      } else if (!cartId) {
+        const res = await axios.post('http://127.0.0.1:8000/api/cart-to-db', cartInfo);
+        const obfuscatedCartId = obfuscateCartId(res.data.cart.id);
+        localStorage.setItem("cartInfo", obfuscatedCartId);
+        navigate("/checkout");
+        return res.data;
+      }
+    } catch (error) {
+      console.error("Error adding cart to database:", error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -487,7 +497,7 @@ useEffect(() => {
           <p className='text-center text-[16px] w-[90%]'>
             100% Satisfaction Guaranteed. <br />
             If for any reason you were not completely satisfied with your purchase, you can request for an exchange within 15 days. <br />
-            <a className='text-[#E79E7F] cursor-pointer'>Click here to check our exchange policy</a>
+            <a href='/exchange-policy' className='text-[#E79E7F] cursor-pointer'>Click here to check our exchange policy</a>
           </p>
         </div>
         {cart.length > 0 ? (
@@ -501,9 +511,14 @@ useEffect(() => {
         </button>
       </div>
     ) : (
-      <button onClick={addCartToDbForGuest} className='text-white h-[70px] w-[100%] hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-center text-[20px]'>
-        CHECKOUT
+     
+      <button onClick={addCartToDbForGuest}  className='text-white h-[70px] w-[100%] hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-center text-[20px]' disabled={loading}
+                >
+                  {loading ? 'Loading...' : ' CHECKOUT'}
+       
       </button>
+     
+      
     )}
   </div>
 ) : (

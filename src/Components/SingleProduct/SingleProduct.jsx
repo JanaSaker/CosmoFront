@@ -392,7 +392,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
           </div>
           <div className=' h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
           <div className='border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center' >
-            <p className='text-[0.8vw] xl:text-[12px] xl:w-[100%] w-[12vw] text-[#7d7d7d]'>To fit you well, kindly refer to our <strong className='text-[#1e335a]'>SIZE CHART</strong></p>
+            <p className='text-[0.8vw] xl:text-[12px] xl:w-[100%] w-[12vw] text-[#7d7d7d]'>To fit you well, kindly refer to our <a href='/size-chart'><strong className='text-[#1e335a] hover:text-[#ea9e7e]'>SIZE CHART</strong></a></p>
           </div>
           </div>
           <div className=' h-[15%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-center flex-col'>

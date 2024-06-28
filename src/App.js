@@ -16,6 +16,8 @@ import AddressPage from './Pages/AddressPage';
 import ContactUsPages from './Pages/ContactUsPages';
 import AboutUsPage from './Pages/AboutUsPage';
 import CheckoutPage from './Pages/CheckoutPage';
+import ExchangePolicyPage from './Pages/ExchangePolicyPage';
+import SizeChartPage from './Pages/SizeChartPage';
 
 function App() {
   return (
@@ -36,6 +38,8 @@ function App() {
       <Route path='/contact-us' Component={ContactUsPages}/>
       <Route path='/about-us' Component={AboutUsPage}/>
       <Route path='/checkout' Component={CheckoutPage}/>
+      <Route path='/exchange-policy' Component={ExchangePolicyPage}/>
+      <Route path='/size-chart' Component={SizeChartPage}/>
       
 
       </Routes>
