@@ -20,6 +20,7 @@ import ExchangePolicyPage from './Pages/ExchangePolicyPage';
 import SizeChartPage from './Pages/SizeChartPage';
 import RegisterSuccessful from './Components/Popups/RegisterSuccessful';
 import OrderSuccessful from './Components/Popups/OrderSuccessful';
+import ShippingPolicyPage from './Pages/ShippingPolicyPage';
 
 function App() {
   return (
@@ -43,6 +44,7 @@ function App() {
       <Route path='/exchange-policy' Component={ExchangePolicyPage}/>
       <Route path='/size-chart' Component={SizeChartPage}/>
       <Route path='/pop' Component={OrderSuccessful}/>
+      <Route path='/shipping-policy' Component={ShippingPolicyPage}/>
       
 
       </Routes>

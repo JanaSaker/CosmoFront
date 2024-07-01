@@ -63,7 +63,7 @@ function Footer() {
               <p className='text-[#E79E7F]'>Customer Care</p>
             </div>
             <div className='flex pl-[2%] lg:p-[2%] lg:px-[0%] sm:py-[5%] pt-[4%] justify-start items-start flex-col'>
-              <Link className='hover:font-[900]'>Shipping Policy</Link>
+              <Link to="/shipping-policy" className='hover:font-[900]'>Shipping Policy</Link>
               <Link to="/size-chart" className='hover:font-[900]'>Size Chart</Link>
               <Link className='hover:font-[900]'>Payment Policy</Link>
               <Link to="/exchange-policy" className='hover:font-[900]'>Exchange and Return Policy</Link>
