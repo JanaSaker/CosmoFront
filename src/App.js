@@ -18,6 +18,8 @@ import AboutUsPage from './Pages/AboutUsPage';
 import CheckoutPage from './Pages/CheckoutPage';
 import ExchangePolicyPage from './Pages/ExchangePolicyPage';
 import SizeChartPage from './Pages/SizeChartPage';
+import RegisterSuccessful from './Components/Popups/RegisterSuccessful';
+import OrderSuccessful from './Components/Popups/OrderSuccessful';
 
 function App() {
   return (
@@ -40,6 +42,7 @@ function App() {
       <Route path='/checkout' Component={CheckoutPage}/>
       <Route path='/exchange-policy' Component={ExchangePolicyPage}/>
       <Route path='/size-chart' Component={SizeChartPage}/>
+      <Route path='/pop' Component={OrderSuccessful}/>
       
 
       </Routes>

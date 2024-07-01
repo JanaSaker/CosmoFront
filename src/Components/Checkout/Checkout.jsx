@@ -1,266 +1,317 @@
-import React from 'react'
+import React, { useRef, useState, useEffect } from 'react';
 import { IoIosArrowRoundBack } from "react-icons/io";
-import { Link } from 'react-router-dom';
-import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
-import { useState } from 'react'
-import test from "../../images/Home/test.jpg"
-import { useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import PhoneInput from 'react-phone-number-input';
 import axios from 'axios';
+import OrderSuccessful from '../Popups/OrderSuccessful';
 
 function Checkout() {
     const [phoneNumber, setPhoneNumber] = useState("");
-    const [cartItems, setCartItems]= useState([])
+    const [cartItems, setCartItems] = useState([]);
+    const [total, setTotal] = useState('');
+    const [shippingFee, setShippingFee] = useState('');
+    const [currencyValue, setCurrencyValue] = useState(1);
+    const selectedCurrency = localStorage.getItem("selectedCurrency");
+    const getCountry = JSON.parse(localStorage.getItem("country"));
+    const [orderloading, setOrderLoading]= useState(false)
+    const [orderSuccess, setOrderSuccess]= useState(false)
     const PREFIX_LENGTH = 250;
     const SUFFIX_LENGTH = 8;
+    const firstNameRef = useRef(null);
+    const lastNameRef = useRef(null);
+    const emailRef = useRef(null);
+    const addressRef = useRef(null);
+    const apartmentRef = useRef(null);
+    const cityRef = useRef(null);
+    const regionRef = useRef(null);
+    const zipCodeRef = useRef(null);
+    const notesRef = useRef(null);
+ 
 
     const extractCartId = (obfuscatedCartId) => {
-      return obfuscatedCartId.slice(PREFIX_LENGTH, obfuscatedCartId.length - SUFFIX_LENGTH);
+        return obfuscatedCartId.slice(PREFIX_LENGTH, obfuscatedCartId.length - SUFFIX_LENGTH);
     };
-    
+
     const obfuscatedCart = localStorage.getItem("cartInfo");
     const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
 
+    const getProductsInCart = async () => {
+        const cartId = carthidden;
+        const res = await axios.get(`http://localhost:8000/api/cartItems-checkout/${cartId}`);
+        setCartItems(res.data);
+        setTotal(res.data.total);
+        setShippingFee(res.data.shippingFee);
+    };
 
-    const getProductsInCart=async()=>{
-      const cartId = carthidden;
-      const res= await axios.get(`http://localhost:8000/api/cartItems-checkout/${cartId}`)
-console.log("res.data", res.data)
-setCartItems(res.data)
+    useEffect(() => {
+        getProductsInCart();
+    }, []);
 
-    }
+    useEffect(() => {
+        const fetchCurrencyValue = async () => {
+            try {
+                const response = await axios.post("http://127.0.0.1:8000/api/currency-name", {
+                    currency_name: selectedCurrency,
+                });
+                setCurrencyValue(response.data.currency_value);
+            } catch (error) {
+                console.error("Error fetching currency value:", error);
+            }
+        };
 
-    useEffect(()=>{
-      getProductsInCart()
-    },[])
+        fetchCurrencyValue();
+    }, [selectedCurrency]);
 
-  return (
-    <div className='px-[6%] py-[2%] w-[100%]  lg:h-[auto]'>
-        <div className=' flex flex-col justify-evenly sm:justify-start sm:gap-[2%]  h-[100%] w-[100%]'>
-            <div className=' pl-[3%]'>
-            <div className="w-[30px] h-[30px] ">
-                <Link to="/cart">
-                     <div className="border-[0.5px] border-[black] rounded-full w-[100%] h-[100%] hover:border-[#E79E7F] cursor-pointer">
-                         <IoIosArrowRoundBack className="w-[100%] h-[100%] hover:text-[#E79E7F]" />
-                     </div>
-                 </Link>
+    const handleSubmitCOD = async (event) => {
+        event.preventDefault();
+
+        const data = {
+            firstName: firstNameRef.current.value,
+            lastName: lastNameRef.current.value,
+            email: emailRef.current.value,
+            phoneNumber,
+            address: addressRef.current.value,
+            apartment: apartmentRef.current.value,
+            city: cityRef.current.value,
+            region: regionRef.current.value,
+            zipCode: zipCodeRef.current.value,
+            note: notesRef.current.value,
+            shippingFee,
+            status: "Order Completed",
+            totalAmount: total,
+            currency: selectedCurrency,
+            currencyRate: currencyValue,
+            cart_id: carthidden,
+            shipping_country_id: getCountry.id,
+        };
+        const buttonValue = event.nativeEvent.submitter.value;
+        console.log("buttonValue", buttonValue)
+       
+
+        if (buttonValue === 'online') {
+            console.log("Handle online payment logic here");
+        } else if (buttonValue === 'COD') {
+            try {
+                setOrderLoading(true)
                 
-            </div>
-            <h1 className='text-[40px] md:w-[100%] font-[FahKwang] xl:text-[35px] md:text-[25px] sm:text-[20px]'>CHECKOUT</h1>
-            </div> 
-           <div className=' flex justify-evenly lg:flex-col'>
-               <div className=' w-[55%] h-[100%] lg:w-[100%]'>
-           
-                
-           <form  className=' bg-[white] px-[5%] py-[2%] rounded-[2px] h-[auto] w-[100%]'>
-           <div className=' pb-[1%] w-[100%] '>
-               <p className='font-[FahKwang] text-[20px]'>SHIPPING ADDRESS</p>
+                const res = await axios.post("http://localhost:8000/api/order", data);
+               const orderId= res.data.order.id
+                await axios.post("http://localhost:8000/api/payment",
+                {
+                    paymentMethod:"COD",
+                    status:"Processing",
+                    total,
+                    order_id: orderId
+  
+                })
 
-           </div>
-               <div className='  flex justify-between w-[100%]'>
-               <div className="flex  justify-start flex-col w-[49%]">
-                  <label className="h-[30px] flex items-center">First Name </label>
-                  <input
-                    type="text"
-                    className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
-                  
-           
-                    required
-                  />
-                   
-       </div>
-       <div className="flex justify-start flex-col w-[49%]">
-                  <label className="h-[30px] flex items-center">Last Name </label>
-                  <input
-                    type="text"
-                    className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
-                  
-                    
-                    required
-                  />
-       </div>
+                await axios.post(`http://localhost:8000/api/decreaseProduct/${orderId}`)
+                setOrderSuccess(true)
+               
+                setOrderLoading(false)
+            } catch (error) {
+                console.error("Error submitting COD order:", error);
+            }
+            setOrderLoading(false)
+        }
+    };
 
-               </div>
-               <div className=' flex justify-between w-[100%]'>
-               <div className="flex  justify-start flex-col w-[49%]">
-                  <label className="h-[30px] flex items-center">Email </label>
-                  <input
-                    type="text"
-                    className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
-                  
-           
-                    required
-                  />
-                   
-       </div>
-       <div className=" w-[49%]">
-                               <label className="h-[30px] flex items-center">Phone Number <span className="text-[#E79E7F]">*</span></label>
-                               <div className="">
-                                   <div className="">
-                                       <PhoneInput
-                                           className="bg-transparent border-[0.5px] border-[black] px-[2%] rounded-[2px] w-[100%] countryCode"
-                                           international required
-                                           countryCallingCodeEditable={false}
-                                           defaultCountry="LB"
-                                           value={phoneNumber}
-                                           onChange={setPhoneNumber}
-                                       />
-                                   </div>
-                               </div>
-                           </div>
+    return (
+        <>
+        {orderSuccess===true?
 
-               </div>
-              
-   
-               <div className="flex  justify-start flex-col w-[100%]">
-                  <label className="h-[30px] flex items-center">Address </label>
-                  <input
-                    type="text"
-                    className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
-                  
-                    required
-                  />
-               </div>
-               <div className="flex  justify-start flex-col w-[100%]">
-                  <label className="h-[30px] flex items-center">Apartment </label>
-                  <input
-                    type="text"
-                    className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
-                  
-                    required
-                  />
-               </div>
-               <div className="flex  justify-start flex-col w-[100%]">
-                  <label className="h-[30px] flex items-center">City </label>
-                  <input
-                    type="text"
-                    className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
-                  
-                    required
-                  />
-               </div>
-               <div className="flex  justify-start flex-col w-[100%]">
-                  <label className="h-[30px] flex items-center">Region </label>
-                  <input
-                    type="text"
-                    className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
-                  
-                    required
-                  />
-               </div>
-               <div className=' flex justify-between w-[100%]'>
-               <div className="flex  justify-start flex-col w-[65%]">
-                  <label className="h-[30px] flex items-center">Country </label>
-                  <input
-                    type="text"
-                    className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
-                  
-           
-                    required
-                  />
-                   
-       </div>
-       <div className="flex justify-start flex-col w-[33%]">
-                  <label className="h-[30px] flex items-center">Zip Code </label>
-                  <input
-                    type="text"
-                    className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
-                  
-                    
-                    required
-                  />
-       </div>
-               </div>
-               <div className="flex justify-start flex-col w-[100%%]">
-                  <label className="h-[30px] flex items-center">Notes </label>
-                  <input
-                    type="text"
-                    className="h-[100px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
-                  
-                    
-                    required
-                  />
-       </div>
-           </form>
+<OrderSuccessful/>
 
-           </div>
-       <div className=' lg:w-[100%] lg:h-[auto] w-[35%]'>
-           <div className=' bg-[white] px-[5%] py-[3%] rounded-[2px] h-[100%]  w-[100%]'>
-           <div className='  w-[100%] '>
-               <p className='font-[FahKwang] pb-[3%] text-[20px]'>CART ITEMS</p>
-           </div>
-           <div className='overflow-auto h-[380px]  scrollbar-hidden'>
-
-           {cartItems.product?.map((prodInfo)=>(
-            
-                 <div key={prodInfo.pivot.size_id} className='border-b-[1px]  h-[130px] border-[#bbbbbb] flex justify-between items-center'>
-        
-                 <div className='  flex '>
-                     <div  className=' w-[80px] h-[100px]'>
-                       <img src={`http://127.0.0.1:8000/api/storage/${prodInfo.media1}`}  className='h-[100%] w-[100%] object-contain' alt=''></img>
-                       
-                     </div>
-                    
-                     <div className=' flex justify-center flex-col '>
-                       <p>{prodInfo.productName}</p>
-                       <p>{prodInfo.pivot.size.size}</p>
- 
+: 
+        <div className='px-[6%] py-[2%] w-[100%] lg:h-[auto]'>
+            <div className='flex flex-col justify-evenly sm:justify-start sm:gap-[2%] h-[100%] w-[100%]'>
+                <div className='pl-[3%]'>
+                    <div className="w-[30px] h-[30px]">
+                        <Link to="/cart">
+                            <div className="border-[0.5px] border-[black] rounded-full w-[100%] h-[100%] hover:border-[#E79E7F] cursor-pointer">
+                                <IoIosArrowRoundBack className="w-[100%] h-[100%] hover:text-[#E79E7F]" />
+                            </div>
+                        </Link>
                     </div>
-                 </div>
-                
-                 <div className=''>
-                     <p className='font-[600]'> x{prodInfo.pivot.quantity}</p>
-                 </div>
-                 {console.log("prodInfo.pivot.quantity", prodInfo.pivot.quantity)}
-                 <div>
-    <p className='font-[600]'>{prodInfo.pivot.productPrice * prodInfo.pivot.quantity} USD</p>
-</div>
-
- 
- 
- 
-             </div>
-                ))}
-           
-           </div>
-
-           <div className='w-[100%] h-[150px] lg:h-[auto] '>
-              <div className=' flex justify-between items-center h-[50px]'>
-                <p className='text-[15px]'>SUBTOTAL</p>
-                <p className='font-[600]'>{cartItems.subtotal} USD</p>
-
-              </div>
-              <div className=' flex justify-between items-center h-[50px]'>
-                <p  className='text-[15px]'>SHIPPING FEE</p>
-                <p className='font-[600]'>{cartItems.shippingFee} USD</p>
-
-              </div>
-              <div className=' border-t-[1px] border-[#bbbbbb] flex justify-between items-center h-[50px]'>
-                <div className=' flex justify-between items-center w-[150px]'>
-                <p  className='text-[15px]'>TOTAL</p>
-                <div className=' w-[90px] '>
-                <img src='https://www.netcommercepay.com/logo/NCseal_M.gif'></img>
-
+                    <h1 className='text-[40px] md:w-[100%] font-[FahKwang] xl:text-[35px] md:text-[25px] sm:text-[20px]'>CHECKOUT</h1>
                 </div>
+                <div className='flex justify-evenly lg:flex-col'>
+                    <div className='w-[100%] h-[100%] '>
+                        <form className=' flex justify-evenly lg:flex-col' onSubmit={handleSubmitCOD}>
+                            <div className='bg-[white] px-[5%] py-[2%] rounded-[2px] h-[auto] w-[55%] lg:w-[100%]'>
+                                <div className='pb-[1%] w-[100%]'>
+                                    <p className='font-[FahKwang] text-[20px]'>SHIPPING ADDRESS</p>
+                                </div>
+                                <div className='flex justify-between w-[100%]'>
+                                    <div className="flex justify-start flex-col w-[49%]">
+                                        <label className="h-[30px] flex items-center">First Name </label>
+                                        <input
+                                            ref={firstNameRef}
+                                            type="text"
+                                            className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                                            required
+                                        />
+                                    </div>
+                                    <div className="flex justify-start flex-col w-[49%]">
+                                        <label className="h-[30px] flex items-center">Last Name </label>
+                                        <input
+                                            ref={lastNameRef}
+                                            type="text"
+                                            className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                                            required
+                                        />
+                                    </div>
+                                </div>
+                                <div className='flex justify-between w-[100%]'>
+                                    <div className="flex justify-start flex-col w-[49%]">
+                                        <label className="h-[30px] flex items-center">Email </label>
+                                        <input
+                                            ref={emailRef}
+                                            type="email"
+                                            className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                                            required
+                                        />
+                                    </div>
+                                    <div className="w-[49%]">
+                                        <label className="h-[30px] flex items-center">Phone Number <span className="text-[#E79E7F]">*</span></label>
+                                        <div className="">
+                                            <div className="">
+                                                <PhoneInput
+                                                    className="bg-transparent border-[0.5px] border-[black] px-[2%] rounded-[2px] w-[100%] countryCode"
+                                                    international required
+                                                    countryCallingCodeEditable={false}
+                                                    defaultCountry="LB"
+                                                    value={phoneNumber}
+                                                    onChange={setPhoneNumber}
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="flex justify-start flex-col w-[100%]">
+                                    <label className="h-[30px] flex items-center">Address </label>
+                                    <input
+                                        ref={addressRef}
+                                        type="text"
+                                        className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                                        required
+                                    />
+                                </div>
+                                <div className="flex justify-start flex-col w-[100%]">
+                                    <label className="h-[30px] flex items-center">Apartment </label>
+                                    <input
+                                        ref={apartmentRef}
+                                        type="text"
+                                        className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                                        required
+                                    />
+                                </div>
+                                <div className="flex justify-start flex-col w-[100%]">
+                                    <label className="h-[30px] flex items-center">City </label>
+                                    <input
+                                        ref={cityRef}
+                                        type="text"
+                                        className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                                        required
+                                    />
+                                </div>
+                                <div className="flex justify-start flex-col w-[100%]">
+                                    <label className="h-[30px] flex items-center">Region </label>
+                                    <input
+                                        ref={regionRef}
+                                        type="text"
+                                        className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                                        required
+                                    />
+                                </div>
+                                <div className='flex justify-between w-[100%]'>
+                                    <div className="flex justify-start flex-col w-[65%]">
+                                        <label className="h-[30px] flex items-center">Country </label>
+                                        <div className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] bg-[#e6e6e6]">
+                                            {getCountry.name}
+                                        </div>
+                                    </div>
+                                    <div className="flex justify-start flex-col w-[33%]">
+                                        <label className="h-[30px] flex items-center">Zip Code </label>
+                                        <input
+                                            ref={zipCodeRef}
+                                            type="text"
+                                            className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                                            required
+                                        />
+                                    </div>
+                                </div>
+                                <div className="flex justify-start flex-col w-[100%]">
+                                    <label className="h-[30px] flex items-center">Notes </label>
+                                    <input
+                                        ref={notesRef}
+                                        type="text"
+                                        className="h-[60px] py-0 sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                                      
+                                    />
+                                </div>
+                            </div>
+
+                            <div className='lg:w-[100%] lg:h-[auto] w-[35%]'>
+                                <div className='bg-[white] px-[5%] py-[3%] rounded-[2px] h-[100%] w-[100%]'>
+                                    <div className='w-[100%]'>
+                                        <p className='font-[FahKwang] pb-[3%] text-[20px]'>CART ITEMS</p>
+                                    </div>
+                                    <div className='overflow-auto h-[350px] scrollbar-hidden'>
+                                        {cartItems.product?.map((prodInfo) => (
+                                            <div key={prodInfo.pivot.size_id} className='border-b-[1px] h-[130px] border-[#bbbbbb] flex justify-between items-center'>
+                                                <div className='flex'>
+                                                    <div className='w-[80px] h-[100px]'>
+                                                        <img src={`http://127.0.0.1:8000/api/storage/${prodInfo.media1}`} className='h-[100%] w-[100%] object-contain' alt='' />
+                                                    </div>
+                                                    <div className='flex justify-center flex-col'>
+                                                        <p>{prodInfo.productName}</p>
+                                                        <p>{prodInfo.pivot.size.size}</p>
+                                                        {prodInfo.productSale && <p className=' text-[#E79E7F]'>{prodInfo.productSale}% OFF</p>}
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <p className='font-[600]'>x{prodInfo.pivot.quantity}</p>
+                                                </div>
+                                                <div>
+                                                    <p className='font-[600]'>{prodInfo.pivot.productPrice * currencyValue * prodInfo.pivot.quantity} {selectedCurrency}</p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <div className='w-[100%] h-[150px] lg:h-[auto]'>
+                                        <div className='flex justify-between items-center h-[50px]'>
+                                            <p className='text-[15px]'>SUBTOTAL</p>
+                                            <p className='font-[600]'>{cartItems.subtotal * currencyValue}  {selectedCurrency}</p>
+                                        </div>
+                                        <div className='flex justify-between items-center h-[50px]'>
+                                            <p className='text-[15px]'>SHIPPING FEE</p>
+                                            <p className='font-[600]'>{shippingFee * currencyValue} {selectedCurrency}</p>
+                                        </div>
+                                        <div className='border-t-[1px] border-[#bbbbbb] flex justify-between items-center h-[50px]'>
+                                            <div className='flex justify-between items-center w-[150px]'>
+                                                <p className='text-[15px]'>TOTAL</p>
+                                                <div className='w-[90px]'>
+                                                    <img src='https://www.netcommercepay.com/logo/NCseal_M.gif' alt="NC Seal" />
+                                                </div>
+                                            </div>
+                                            <p className='font-[600]'>{total * currencyValue}  {selectedCurrency}</p>
+                                        </div>
+                                        <div className='w-[100%] h-[80px] flex justify-between items-end'>
+                                            <button className='w-[48%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]' type="submit" value="online">ONLINE PAYMENT</button>
+                                            <button className='w-[48%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]' type="submit" value="COD" disabled={orderloading}>
+                {orderloading? "Loading...": "CASH ON DELIVERY"}</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
                 </div>
-                
-                <p className='font-[600]'>{cartItems.total} USD</p>
-
-              </div>
-              <div className=' w-[100%] h-[80px] flex justify-between items-end'>
-              <button className='w-[48%] h-[50px] bg-[#676f98] text-white text-[1vw] xl:text-[15px] cursor-not-allowed'>ONLINE PAYMENT</button>
-              <button className='w-[48%] h-[50px] bg-[#676f98] text-white text-[1vw] xl:text-[15px] cursor-not-allowed'>CASH ON DELIVERY</button>
-              </div>
-           </div>
-
-           </div>
-          
-
-       </div>
-            </div> 
-        </div>
-
-    </div>
-  )
+            </div>
+        </div> }
+        </>
+    );
 }
 
-export default Checkout
+export default Checkout;

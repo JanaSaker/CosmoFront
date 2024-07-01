@@ -434,9 +434,10 @@ useEffect(() => {
 </div>
 
 {prod.product.productSale?  <div className='w-[15%] flex items-center justify-center'>
-  <p className='text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]'> {((prod.product.productPrice  * currencyValue * (1 - prod.product.productSale / 100))).toFixed(2) * findQuantity(prod.product.id, prod.size.id)}{selectedCurrency}</p>
+  <p className='text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]'> {(((prod.product.productPrice  * currencyValue * (1 - prod.product.productSale / 100))) * findQuantity(prod.product.id, prod.size.id)).toFixed(2)}{selectedCurrency}</p>
 </div>:  <div className='w-[15%] flex items-center justify-center'>
-  <p className='text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]'>{prod.product.productPrice * currencyValue * findQuantity(prod.product.id, prod.size.id)} {selectedCurrency}</p>
+  <p className='text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]'>{(prod.product.productPrice * currencyValue * findQuantity(prod.product.id, prod.size.id)).toFixed(2)} {selectedCurrency}
+</p>
 </div>}
 
 </>}
