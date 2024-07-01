@@ -39,7 +39,7 @@ function App() {
       <Route path='/resetpassword/:userId' Component={ResetPasswordPage}/>
       <Route path='/contact-us' Component={ContactUsPages}/>
       <Route path='/about-us' Component={AboutUsPage}/>
-      <Route path='/checkout' Component={CheckoutPage}/>
+      {/* <Route path='/checkout' Component={CheckoutPage}/> */}
       <Route path='/exchange-policy' Component={ExchangePolicyPage}/>
       <Route path='/size-chart' Component={SizeChartPage}/>
       <Route path='/pop' Component={OrderSuccessful}/>

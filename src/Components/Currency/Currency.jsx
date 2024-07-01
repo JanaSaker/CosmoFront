@@ -19,7 +19,7 @@ function Currency() {
   const fetchCurrencies = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:8000/api/exchange-rates/USD"
+        "https://www.cosmo.global/laravel/api/exchange-rates/USD"
       );
       setCurrencies(response.data);
     } catch (error) {

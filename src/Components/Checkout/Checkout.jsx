@@ -37,7 +37,7 @@ function Checkout() {
 
     const getProductsInCart = async () => {
         const cartId = carthidden;
-        const res = await axios.get(`http://localhost:8000/api/cartItems-checkout/${cartId}`);
+        const res = await axios.get(`https://www.cosmo.global/laravel/api/cartItems-checkout/${cartId}`);
         setCartItems(res.data);
         setTotal(res.data.total);
         setShippingFee(res.data.shippingFee);
@@ -50,7 +50,7 @@ function Checkout() {
     useEffect(() => {
         const fetchCurrencyValue = async () => {
             try {
-                const response = await axios.post("http://127.0.0.1:8000/api/currency-name", {
+                const response = await axios.post("https://www.cosmo.global/laravel/api/currency-name", {
                     currency_name: selectedCurrency,
                 });
                 setCurrencyValue(response.data.currency_value);
@@ -94,9 +94,9 @@ function Checkout() {
             try {
                 setOrderLoading(true)
                 
-                const res = await axios.post("http://localhost:8000/api/order", data);
+                const res = await axios.post("https://www.cosmo.global/laravel/api/order", data);
                const orderId= res.data.order.id
-                await axios.post("http://localhost:8000/api/payment",
+                await axios.post("https://www.cosmo.global/laravel/api/payment",
                 {
                     paymentMethod:"COD",
                     status:"Processing",
@@ -105,7 +105,7 @@ function Checkout() {
   
                 })
 
-                await axios.post(`http://localhost:8000/api/decreaseProduct/${orderId}`)
+                await axios.post(`https://www.cosmo.global/laravel/api/decreaseProduct/${orderId}`)
                 setOrderSuccess(true)
                
                 setOrderLoading(false)
@@ -262,7 +262,7 @@ function Checkout() {
                                             <div key={prodInfo.pivot.size_id} className='border-b-[1px] h-[130px] border-[#bbbbbb] flex justify-between items-center'>
                                                 <div className='flex'>
                                                     <div className='w-[80px] h-[100px]'>
-                                                        <img src={`http://127.0.0.1:8000/api/storage/${prodInfo.media1}`} className='h-[100%] w-[100%] object-contain' alt='' />
+                                                        <img src={`https://www.cosmo.global/laravel/api/storage/${prodInfo.media1}`} className='h-[100%] w-[100%] object-contain' alt='' />
                                                     </div>
                                                     <div className='flex justify-center flex-col'>
                                                         <p>{prodInfo.productName}</p>

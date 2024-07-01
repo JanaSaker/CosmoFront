@@ -12,7 +12,7 @@ function Footer() {
   const emailSubscription = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://localhost:8000/api/email-subscription', { email: emailSub });
+      const res = await axios.post('https://www.cosmo.global/laravel/api/email-subscription', { email: emailSub });
       setPopUpInfoEmail({ message: res.data.message, success: true });
       setEmailSub('');
     } catch (error) {

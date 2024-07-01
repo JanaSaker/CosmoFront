@@ -35,7 +35,7 @@ function SingleProduct() {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
     if (selectedCurrency) {
       axios
-        .post("http://127.0.0.1:8000/api/currency-name", {
+        .post("https://www.cosmo.global/laravel/api/currency-name", {
           currency_name: selectedCurrency,
         })
         .then((response) => {
@@ -101,7 +101,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
 
 
   const { data: productData, isLoading, isError } = useQuery(['product', productId], async () => {
-    const res = await axios.get(`http://127.0.0.1:8000/api/getAllproductInfo/${productId}`);
+    const res = await axios.get(`https://www.cosmo.global/laravel/api/getAllproductInfo/${productId}`);
 
     if (res.data.product.productSale !== 0 && res.data.product.productSale !== null) {
       setShowSale(true);
@@ -123,7 +123,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
     const maxQuantity = sizeInfo ? parseInt(sizeInfo.quantity, 10) : 0;
 
     const existingItemIndex = existingCart.findIndex(item => item.productId === productId && item.selectedSize === selectedSize);
-    const productDetails = await axios.get(`http://127.0.0.1:8000/api/getAllproductInfo/${productId}`);
+    const productDetails = await axios.get(`https://www.cosmo.global/laravel/api/getAllproductInfo/${productId}`);
    setPopUpInfo(productDetails.data.product)
    setShowPopUp(true)
 
@@ -166,7 +166,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
           }
       ],
       }
-      const res = await axios.post("http://127.0.0.1:8000/api/add-user-cart", userId);
+      const res = await axios.post("https://www.cosmo.global/laravel/api/add-user-cart", userId);
       const obfuscatedCartId = obfuscateCartId( res.data.cart.id);
       localStorage.setItem("cartInfo", obfuscatedCartId);
     }
@@ -227,7 +227,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
       </div>
       <div className='h-[80%] w-[60px] flex justify-center items-center'>
         <img
-          src={`http://127.0.0.1:8000/api/storage/${popUpInfo.media1}`}
+          src={`https://www.cosmo.global/laravel/api/storage/${popUpInfo.media1}`}
           alt={`${popUpInfo.id}`}
           className='w-[100%] h-[100%]'
         />
@@ -276,7 +276,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
             
             <div className='h-[100%] lg:w-[100%] lg:h-[100%]' onClick={() => setImageChange(prodImages.ImageURL)}>
               
-              <img className='cursor-pointer'  src={`http://127.0.0.1:8000/api/storage/${prodImages.ImageURL}`} alt={`${prodImages.id}`} />
+              <img className='cursor-pointer'  src={`https://www.cosmo.global/laravel/api/storage/${prodImages.ImageURL}`} alt={`${prodImages.id}`} />
             </div>
           </SwiperSlide>
         ))}
@@ -297,7 +297,7 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
                    </div>
                </div> }
           
-          <img className='w-[100%] object-cover' src={`http://127.0.0.1:8000/api/storage/${imageUrl || productData.images[0].ImageURL}`} alt={`${productData.id}`} />
+          <img className='w-[100%] object-cover' src={`https://www.cosmo.global/laravel/api/storage/${imageUrl || productData.images[0].ImageURL}`} alt={`${productData.id}`} />
         </div>
       )}
      
