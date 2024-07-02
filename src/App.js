@@ -18,10 +18,10 @@ import AboutUsPage from './Pages/AboutUsPage';
 import CheckoutPage from './Pages/CheckoutPage';
 import ExchangePolicyPage from './Pages/ExchangePolicyPage';
 import SizeChartPage from './Pages/SizeChartPage';
-import RegisterSuccessful from './Components/Popups/RegisterSuccessful';
-import OrderSuccessful from './Components/Popups/OrderSuccessful';
 import ShippingPolicyPage from './Pages/ShippingPolicyPage';
 import OrderSuccessfulPage from './Pages/OrderSuccessfulPage';
+import PaymentPolicyPage from './Pages/PaymentPolicyPage';
+import TermsAndConditionsPage from './Pages/TermsAndConditionsPage';
 
 function App() {
   return (
@@ -46,6 +46,8 @@ function App() {
       <Route path='/size-chart' Component={SizeChartPage}/>
       <Route path='/order-successful/:orderId' Component={OrderSuccessfulPage}/>
       <Route path='/shipping-policy' Component={ShippingPolicyPage}/>
+      <Route path='/payment-policy' Component={PaymentPolicyPage}/>
+      <Route path='/terms-policy' Component={TermsAndConditionsPage}/>
       
 
       </Routes>
