@@ -8,6 +8,7 @@ function Checkout() {
     const [phoneNumber, setPhoneNumber] = useState("");
     const [cartItems, setCartItems] = useState([]);
     const [total, setTotal] = useState('');
+    const [subtotal, setSubtotal]= useState("")
     const [shippingFee, setShippingFee] = useState('');
     const [currencyValue, setCurrencyValue] = useState(1);
     const selectedCurrency = localStorage.getItem("selectedCurrency");
@@ -52,6 +53,7 @@ function Checkout() {
         const res = await axios.get(`https://www.cosmo.global/laravel/api/cartItems-checkout/${cartId}`);
         setCartItems(res.data);
         setTotal(res.data.total);
+        setSubtotal(res.data.subtotal)
         setShippingFee(res.data.shippingFee);
     };
 
@@ -109,8 +111,6 @@ function Checkout() {
         };
         const buttonValue = event.nativeEvent.submitter.value;
      
-       
-
         if (buttonValue === 'online') {
             console.log("Handle online payment logic here");
         } else if (buttonValue === 'COD') {
@@ -127,11 +127,10 @@ function Checkout() {
                     order_id: orderId
   
                 })
-
                 await axios.post(`https://www.cosmo.global/laravel/api/decreaseProduct/${orderId}`)
-               navigate(`/order-successful/${orderId}`)
-              
-               
+          
+              await sendConfirmationEmail(orderId)
+              navigate(`/order-successful/${orderId}`)
                 setOrderLoading(false)
             } catch (error) {
                 console.error("Error submitting COD order:", error);
@@ -139,6 +138,40 @@ function Checkout() {
             setOrderLoading(false)
         }
     };
+
+
+    const sendConfirmationEmail=async(orderId)=>{
+        const emailInfo={
+            orderId,
+            email:emailRef.current.value,
+            subtotal,
+            shippingFee,
+            total,
+            note:notesRef.current.value,
+            address:addressRef.current.value,
+            firstName:firstNameRef.current.value,
+            lastName:lastNameRef.current.value,
+            phoneNumber,
+            region:regionRef.current.value,
+            city:cityRef.current.value,
+            countryName:getCountry.name,
+            zipCode:zipCodeRef.current.value,
+            apartment:apartmentRef.current.value,
+            product: cartItems.product?.map((item) => ({
+                productName: item.productName,
+                size: item.pivot.size.size,
+                quantity: item.pivot.quantity,
+                price: item.pivot.productPrice,
+                productSKU: item.productSKU,
+                media1: item.media1,
+              })),
+
+        }
+
+        console.log("email mssg", emailInfo)
+      const res= await axios.post("https://www.cosmo.global/laravel/api/orderConfirmation", emailInfo)
+      console.log("email mssg",res.data)
+    }
 
                           // Functionality for COD and onlinepayment for both guests and users
 
@@ -331,7 +364,7 @@ function Checkout() {
                                     <div className='w-[100%] h-[150px] lg:h-[auto]'>
                                         <div className='flex justify-between items-center h-[50px]'>
                                             <p className='text-[15px]'>SUBTOTAL</p>
-                                            <p className='font-[600]'>{cartItems.subtotal * currencyValue}  {selectedCurrency}</p>
+                                            <p className='font-[600]'>{subtotal * currencyValue}  {selectedCurrency}</p>
                                         </div>
                                         <div className='flex justify-between items-center h-[50px]'>
                                             <p className='text-[15px]'>SHIPPING FEE</p>
