@@ -54,7 +54,7 @@ const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
 
 
 const generateRandomString = (length) => {
-  const characters = 'ABC3253526790-DEFGHIJ@$%&^*8345789NOP()!&@QRSTXYZabcdijklmnopqrstuvwxyz0123456789 @$#%!';
+  const characters = 'ABC3253526790DEFGHIJ@$%&8345789NOPQRSTXYZabcdijklmnopqrstuvwxyz0123456789 ';
   let result = '';
   const charactersLength = characters.length;
   for (let i = 0; i < length; i++) {

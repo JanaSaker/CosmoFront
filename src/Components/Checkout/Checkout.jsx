@@ -1,9 +1,8 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { IoIosArrowRoundBack } from "react-icons/io";
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import PhoneInput from 'react-phone-number-input';
 import axios from 'axios';
-import OrderSuccessful from '../Popups/OrderSuccessful';
 
 function Checkout() {
     const [phoneNumber, setPhoneNumber] = useState("");
@@ -14,7 +13,7 @@ function Checkout() {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
     const getCountry = JSON.parse(localStorage.getItem("country"));
     const [orderloading, setOrderLoading]= useState(false)
-    const [orderSuccess, setOrderSuccess]= useState(false)
+    const [userAddress, setUserAddress]= useState({})
     const PREFIX_LENGTH = 250;
     const SUFFIX_LENGTH = 8;
     const firstNameRef = useRef(null);
@@ -26,7 +25,16 @@ function Checkout() {
     const regionRef = useRef(null);
     const zipCodeRef = useRef(null);
     const notesRef = useRef(null);
- 
+    const navigate = useNavigate();
+
+  
+                            //In order to extrcat userId and cartId
+  const extractUserId = (obfuscatedUserId) => {
+    return obfuscatedUserId.slice(PREFIX_LENGTH, obfuscatedUserId.length - SUFFIX_LENGTH);
+  };
+  
+  const obfuscatedUser = localStorage.getItem("clientInfo");
+  const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
 
     const extractCartId = (obfuscatedCartId) => {
         return obfuscatedCartId.slice(PREFIX_LENGTH, obfuscatedCartId.length - SUFFIX_LENGTH);
@@ -34,7 +42,11 @@ function Checkout() {
 
     const obfuscatedCart = localStorage.getItem("cartInfo");
     const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
+                            //In order to extrcat userId and cartId
 
+
+
+                           //fetching users and guest's cart items
     const getProductsInCart = async () => {
         const cartId = carthidden;
         const res = await axios.get(`https://www.cosmo.global/laravel/api/cartItems-checkout/${cartId}`);
@@ -46,6 +58,11 @@ function Checkout() {
     useEffect(() => {
         getProductsInCart();
     }, []);
+                           //fetching users and guest's cart items
+
+
+
+                          //For Currency update when chosing anew currency value
 
     useEffect(() => {
         const fetchCurrencyValue = async () => {
@@ -61,7 +78,12 @@ function Checkout() {
 
         fetchCurrencyValue();
     }, [selectedCurrency]);
+                          //For Currency update when chosing anew currency value
 
+
+
+
+                          // Functionality for COD and onlinepayment for both guests and users
     const handleSubmitCOD = async (event) => {
         event.preventDefault();
 
@@ -83,9 +105,10 @@ function Checkout() {
             currencyRate: currencyValue,
             cart_id: carthidden,
             shipping_country_id: getCountry.id,
+            user_auth_id:user
         };
         const buttonValue = event.nativeEvent.submitter.value;
-        console.log("buttonValue", buttonValue)
+     
        
 
         if (buttonValue === 'online') {
@@ -106,7 +129,8 @@ function Checkout() {
                 })
 
                 await axios.post(`https://www.cosmo.global/laravel/api/decreaseProduct/${orderId}`)
-                setOrderSuccess(true)
+               navigate(`/order-successful/${orderId}`)
+              
                
                 setOrderLoading(false)
             } catch (error) {
@@ -116,13 +140,37 @@ function Checkout() {
         }
     };
 
+                          // Functionality for COD and onlinepayment for both guests and users
+
+                         // To fetch User Address When Logged In
+    const fetchUserAddress = async () => {
+        const res = await axios.get(`https://www.cosmo.global/laravel/api/user-address/${user}`);
+      
+        setUserAddress(res.data.user);
+    };
+
+    const fillAddressFields = () => {
+        if (userAddress) {
+            firstNameRef.current.value = userAddress.FirstName || "";
+            lastNameRef.current.value = userAddress.LastName || "";
+            emailRef.current.value = userAddress.Email || "";
+            setPhoneNumber(userAddress.phone_number || "");
+            addressRef.current.value = userAddress.address || "";
+            apartmentRef.current.value = userAddress.apartment || "";
+            cityRef.current.value = userAddress.city || "";
+            regionRef.current.value = userAddress.region || "";
+            zipCodeRef.current.value = userAddress.zip_code || "";
+        }
+    };
+
+    useEffect(() => {
+        fillAddressFields();
+    }, [userAddress]);
+                         // To fetch User Address When Logged In
+
+
     return (
-        <>
-        {orderSuccess===true?
 
-<OrderSuccessful/>
-
-: 
         <div className='px-[6%] py-[2%] w-[100%] lg:h-[auto]'>
             <div className='flex flex-col justify-evenly sm:justify-start sm:gap-[2%] h-[100%] w-[100%]'>
                 <div className='pl-[3%]'>
@@ -134,6 +182,7 @@ function Checkout() {
                         </Link>
                     </div>
                     <h1 className='text-[40px] md:w-[100%] font-[FahKwang] xl:text-[35px] md:text-[25px] sm:text-[20px]'>CHECKOUT</h1>
+                   {obfuscatedUser? <button onClick={fetchUserAddress} className='border-none mb-[1%]'>Same As Address</button> :<></>} 
                 </div>
                 <div className='flex justify-evenly lg:flex-col'>
                     <div className='w-[100%] h-[100%] '>
@@ -227,7 +276,7 @@ function Checkout() {
                                 <div className='flex justify-between w-[100%]'>
                                     <div className="flex justify-start flex-col w-[65%]">
                                         <label className="h-[30px] flex items-center">Country </label>
-                                        <div className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] bg-[#e6e6e6]">
+                                        <div className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] bg-[#E8F0FE]">
                                             {getCountry.name}
                                         </div>
                                     </div>
@@ -309,8 +358,7 @@ function Checkout() {
                     </div>
                 </div>
             </div>
-        </div> }
-        </>
+        </div>
     );
 }
 

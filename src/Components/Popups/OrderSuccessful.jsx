@@ -1,17 +1,37 @@
 
+import { Link, useParams } from "react-router-dom";
 import cart from "../../images/Navbar/white-cart.png"
 import { useEffect } from 'react';
+import axios from "axios";
 
 function OrderSuccessful() {
 
+  const {orderId}= useParams()
+  useEffect(() => {
+    updateCartStatus()
+    const isLoggedIn = localStorage.getItem('firstName') && localStorage.getItem('clientInfo');
 
-  const handleClearLS=()=>{
     Object.keys(localStorage).forEach(key => {
-      if (key !== "selectedCurrency") {
-          localStorage.removeItem(key);
-      }
-  });
-  }
+        if (isLoggedIn) {
+            if (key !== "selectedCurrency" && key !== "firstName" && key !== "clientInfo") {
+                localStorage.removeItem(key);
+            }
+        } else {
+            if (key !== "selectedCurrency") {
+                localStorage.removeItem(key);
+            }
+        }
+    });
+    window.dispatchEvent(new Event('storage'));
+}, []);
+
+const updateCartStatus=async()=>{
+  const res= await axios.get(`https://www.cosmo.global/laravel/api/cart-status-update/${orderId}`)
+  return res.data
+}
+
+
+
   return (
     <div className='w-[100%] h-[90vh]'>
     <div className='w-[100%] h-[90%] absolute z-[2] flex justify-center items-center'>
@@ -34,10 +54,11 @@ function OrderSuccessful() {
             </div>
             <p className='text-center'> Your order is being processed</p>
              <div className='w-[100%] h-[40px] flex items-center justify-center'>
-             <button onClick={handleClearLS} className=" w-[90%] h-[40px] text-white
+             <Link to="/" className=" w-[90%] h-[40px] text-white
                     bg-[#676f98] hover:bg-[#2f4672]
-                    hover:text-[#E79E7F] flex justify-center items-center"><a href="/">Back to Home</a></button>
+                    hover:text-[#E79E7F] flex justify-center items-center">Back to Home</Link>
               </div>
+              
           </div>
           
       </div>
