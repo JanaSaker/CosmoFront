@@ -22,6 +22,8 @@ import ShippingPolicyPage from './Pages/ShippingPolicyPage';
 import OrderSuccessfulPage from './Pages/OrderSuccessfulPage';
 import PaymentPolicyPage from './Pages/PaymentPolicyPage';
 import TermsAndConditionsPage from './Pages/TermsAndConditionsPage';
+import PersonalInformationPage from './Pages/PersonalInformationPage';
+import OrdersHistoryPage from './Pages/OrdersHistoryPage';
 
 function App() {
   return (
@@ -48,6 +50,8 @@ function App() {
       <Route path='/shipping-policy' Component={ShippingPolicyPage}/>
       <Route path='/payment-policy' Component={PaymentPolicyPage}/>
       <Route path='/terms-policy' Component={TermsAndConditionsPage}/>
+      <Route path='/account' Component={PersonalInformationPage}/>
+      <Route path='/account-orders' Component={OrdersHistoryPage}/>
       
 
       </Routes>
