@@ -1,31 +1,30 @@
-import React, { useState, useEffect } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/free-mode';
-import 'swiper/css/pagination';
-import 'swiper/swiper-bundle.css';
-import {useParams } from 'react-router-dom';
-import axios from 'axios';
-import { useQuery } from 'react-query';
+import React, { useState, useEffect } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/free-mode";
+import "swiper/css/pagination";
+import "swiper/swiper-bundle.css";
+import { useParams } from "react-router-dom";
+import axios from "axios";
+import { useQuery } from "react-query";
 import { IoIosCheckmark } from "react-icons/io";
-import { Mousewheel, Pagination, Navigation } from 'swiper/modules';
-import Loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif"
-import saleFlag from "../../images/Products/sales-flag.png"
+import { Mousewheel, Pagination, Navigation } from "swiper/modules";
+import Loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
+import saleFlag from "../../images/Products/sales-flag.png";
 function SingleProduct() {
   const { productId } = useParams();
-  const [imageUrl, setImageUrl] = useState('');
+  const [imageUrl, setImageUrl] = useState("");
   const [sizes, setSizes] = useState([]);
-  const [showPopUp, setShowPopUp]= useState(false)
-  const [swiperDirection, setSwiperDirection] = useState('vertical');
+  const [showPopUp, setShowPopUp] = useState(false);
+  const [swiperDirection, setSwiperDirection] = useState("vertical");
   const [swiperModules, setSwiperModules] = useState([Mousewheel, Pagination]);
-  const [selectedSize, setSelectedSize]= useState('')
-  const [popUpInfo, setPopUpInfo]= useState({})
+  const [selectedSize, setSelectedSize] = useState("");
+  const [popUpInfo, setPopUpInfo] = useState({});
   const [isMaxQuantityReached, setIsMaxQuantityReached] = useState(false);
-  const [showSale, setShowSale]= useState(false)
+  const [showSale, setShowSale] = useState(false);
   const [currencyValue, setCurrencyValue] = useState(1);
   const selectedCurrency = localStorage.getItem("selectedCurrency");
-
 
   const handleSizeClick = (sizeId) => {
     setSelectedSize(sizeId);
@@ -40,7 +39,6 @@ function SingleProduct() {
         })
         .then((response) => {
           setCurrencyValue(response.data.currency_value);
-        
         })
 
         .catch((error) => {
@@ -49,64 +47,62 @@ function SingleProduct() {
     }
   }, []);
 
+  const PREFIX_LENGTH = 250;
+  const SUFFIX_LENGTH = 8;
 
+  const extractUserId = (obfuscatedUserId) => {
+    return obfuscatedUserId.slice(
+      PREFIX_LENGTH,
+      obfuscatedUserId.length - SUFFIX_LENGTH
+    );
+  };
 
+  const obfuscatedUser = localStorage.getItem("clientInfo");
+  const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
 
+  const generateRandomString = (length) => {
+    const characters =
+      "ABC3253526790-DEFGHIJ@$%&^*8345789NOP()!&@QRSTXYZabcdijklmnopqrstuvwxyz0123456789 @$#%!";
+    let result = "";
+    const charactersLength = characters.length;
+    for (let i = 0; i < length; i++) {
+      result += characters.charAt(Math.floor(Math.random() * charactersLength));
+    }
+    return result;
+  };
 
+  const obfuscateCartId = (cartId) => {
+    const prefix = generateRandomString(250);
+    const suffix = generateRandomString(8);
+    return `${prefix}${cartId}${suffix}`;
+  };
 
+  const extractCartId = (obfuscatedCartId) => {
+    return obfuscatedCartId.slice(
+      PREFIX_LENGTH,
+      obfuscatedCartId.length - SUFFIX_LENGTH
+    );
+  };
 
+  const obfuscatedCart = localStorage.getItem("cartInfo");
+  const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
 
+  const {
+    data: productData,
+    isLoading,
+    isError,
+  } = useQuery(["product", productId], async () => {
+    const res = await axios.get(
+      `https://www.cosmo.global/laravel/api/getAllproductInfo/${productId}`
+    );
 
-
-const PREFIX_LENGTH = 250;
-const SUFFIX_LENGTH = 8;
-
-const extractUserId = (obfuscatedUserId) => {
-  return obfuscatedUserId.slice(PREFIX_LENGTH, obfuscatedUserId.length - SUFFIX_LENGTH);
-};
-
-const obfuscatedUser = localStorage.getItem("clientInfo");
-const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
-
-
-
-const generateRandomString = (length) => {
-  const characters = 'ABC3253526790-DEFGHIJ@$%&^*8345789NOP()!&@QRSTXYZabcdijklmnopqrstuvwxyz0123456789 @$#%!';
-  let result = '';
-  const charactersLength = characters.length;
-  for (let i = 0; i < length; i++) {
-    result += characters.charAt(Math.floor(Math.random() * charactersLength));
-  }
-  return result;
-};
-
-
-
-const obfuscateCartId = (cartId) => {
-  const prefix = generateRandomString(250);
-  const suffix = generateRandomString(8);
-  return `${prefix}${cartId}${suffix}`;
-};
-
-
-
-const extractCartId = (obfuscatedCartId) => {
-  return obfuscatedCartId.slice(PREFIX_LENGTH, obfuscatedCartId.length - SUFFIX_LENGTH);
-};
-
-const obfuscatedCart = localStorage.getItem("cartInfo");
-const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
-
-
-
-
-  const { data: productData, isLoading, isError } = useQuery(['product', productId], async () => {
-    const res = await axios.get(`https://www.cosmo.global/laravel/api/getAllproductInfo/${productId}`);
-
-    if (res.data.product.productSale !== 0 && res.data.product.productSale !== null) {
+    if (
+      res.data.product.productSale !== 0 &&
+      res.data.product.productSale !== null
+    ) {
       setShowSale(true);
     }
-    setSizes( res.data.product.sizes)
+    setSizes(res.data.product.sizes);
     return res.data.product;
   });
 
@@ -114,22 +110,28 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
     setImageUrl(imageUrl);
   };
 
-
-  const handleStoreInLS =async () => {
+  const handleStoreInLS = async () => {
     const quantity = 1;
     const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
 
-    const sizeInfo = sizes.find(size => size.id === parseInt(selectedSize, 10));
+    const sizeInfo = sizes.find(
+      (size) => size.id === parseInt(selectedSize, 10)
+    );
     const maxQuantity = sizeInfo ? parseInt(sizeInfo.quantity, 10) : 0;
 
-    const existingItemIndex = existingCart.findIndex(item => item.productId === productId && item.selectedSize === selectedSize);
-    const productDetails = await axios.get(`https://www.cosmo.global/laravel/api/getAllproductInfo/${productId}`);
-   setPopUpInfo(productDetails.data.product)
-   setShowPopUp(true)
+    const existingItemIndex = existingCart.findIndex(
+      (item) =>
+        item.productId === productId && item.selectedSize === selectedSize
+    );
+    const productDetails = await axios.get(
+      `https://www.cosmo.global/laravel/api/getAllproductInfo/${productId}`
+    );
+    setPopUpInfo(productDetails.data.product);
+    setShowPopUp(true);
 
-   setTimeout(() => {
-    setShowPopUp(false);
-  }, 2000);
+    setTimeout(() => {
+      setShowPopUp(false);
+    }, 2000);
     if (existingItemIndex !== -1) {
       if (existingCart[existingItemIndex].quantity < maxQuantity) {
         existingCart[existingItemIndex].quantity += quantity;
@@ -148,64 +150,72 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
       }
     }
 
-    if(user){
+    if (user) {
       const userId = {
         user_auth_id: user,
         status: "Added To Cart",
         products: [
           {
-              product_id: productId,
-              quantity: quantity,
-              size_id: selectedSize,
-              productPrice: productDetails ? 
-          (productDetails.data.product.productSale && productDetails.data.product.productSale !== 0 ?
-            ((productDetails.data.product.productPrice * (1 - productDetails.data.product.productSale / 100))).toFixed(2)
-            :productDetails.data.product.productPrice)
-          : 0,
-          
-          }
-      ],
-      }
-      const res = await axios.post("https://www.cosmo.global/laravel/api/add-user-cart", userId);
-      const obfuscatedCartId = obfuscateCartId( res.data.cart.id);
+            product_id: productId,
+            quantity: quantity,
+            size_id: selectedSize,
+            productPrice: productDetails
+              ? productDetails.data.product.productSale &&
+                productDetails.data.product.productSale !== 0
+                ? (
+                    productDetails.data.product.productPrice *
+                    (1 - productDetails.data.product.productSale / 100)
+                  ).toFixed(2)
+                : productDetails.data.product.productPrice
+              : 0,
+          },
+        ],
+      };
+      const res = await axios.post(
+        "https://www.cosmo.global/laravel/api/add-user-cart",
+        userId
+      );
+      const obfuscatedCartId = obfuscateCartId(res.data.cart.id);
       localStorage.setItem("cartInfo", obfuscatedCartId);
     }
 
     localStorage.setItem("cart", JSON.stringify(existingCart));
 
-    const totalQuantities = existingCart.reduce((total, item) => total + item.quantity, 0);
+    const totalQuantities = existingCart.reduce(
+      (total, item) => total + item.quantity,
+      0
+    );
     localStorage.setItem("cartLength", totalQuantities);
-    window.dispatchEvent(new Event('storage'));
+    window.dispatchEvent(new Event("storage"));
   };
-
-
-
-
-  
 
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth <= 950) {
-        setSwiperDirection('horizontal');
+        setSwiperDirection("horizontal");
         setSwiperModules([Navigation, Pagination]);
       } else {
-        setSwiperDirection('vertical');
+        setSwiperDirection("vertical");
         setSwiperModules([Mousewheel, Pagination, Navigation]);
       }
     };
 
-
-    window.addEventListener('resize', handleResize);
-    handleResize(); 
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
+    handleResize();
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   useEffect(() => {
     const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
-    const sizeInfo = sizes.find(size => size.id === parseInt(selectedSize, 10));
+    const sizeInfo = sizes.find(
+      (size) => size.id === parseInt(selectedSize, 10)
+    );
     const maxQuantity = sizeInfo ? parseInt(sizeInfo.quantity, 10) : 0;
 
-    const existingItem = existingCart.find(item => item.productId === productId && item.selectedSize === selectedSize);
+    const existingItem = existingCart.find(
+      (item) =>
+        item.productId === productId && item.selectedSize === selectedSize
+    );
     if (existingItem && existingItem.quantity >= maxQuantity) {
       setIsMaxQuantityReached(true);
     } else {
@@ -215,225 +225,286 @@ const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
 
   if (isError) return <div>Error fetching data</div>;
 
- 
   return (
-   
-   <div className=''>
-   {popUpInfo && showPopUp && (
-  <div className='popup flex justify-between w-[280px] px-[1%] fixed right-[2%] bg-[#FFFFFF] top-[15%] z-[20] h-[100px]'>
-    <div className='h-[100%] w-[50%] justify-evenly items-center flex'>
-      <div className='flex justify-center items-center h-[100%]'>
-        <IoIosCheckmark className='text-[30px] rounded-full bg-[#676F98] text-white' />
-      </div>
-      <div className='h-[80%] w-[60px] flex justify-center items-center'>
-        <img
-          src={`https://www.cosmo.global/laravel/api/storage/${popUpInfo.media1}`}
-          alt={`${popUpInfo.id}`}
-          className='w-[100%] h-[100%]'
-        />
-      </div>
-    </div>
-    <div className='h-[100%] w-[60%] flex justify-center flex-col'>
-      <p className='text-left text-[12px]'>{popUpInfo.productName} added to cart</p>
-      <p></p>
-    </div>
-  </div>
-)}
-
-    
-      {isLoading ?
-      <div className='flex justify-center items-center h-[100vh] w-[100%]'>
-        <img className='w-[50px]' src={Loader} alt='parrot-loader'></img>
-      </div> :
-      <div className=' font-[FrutigerLTCom-Roman] '>
-
-        <div className='flex p-[3%] 2xl:pl-[0] xl:gap-[2%] pl-[10%] lg:p-[0] gap-[2%] h-[110vh] justify-center items-start lg:items-center flex-row lg:flex-col lg:h-[auto] w-[100%]'>
-      <div className={`flex gap-[0.2%] justify-center items-start flex-row lg:flex-col w-[55%] lg:w-[100%] lg:mb-4 h-[100%] ${swiperDirection === 'horizontal' ? 'w-full' : ''}`}>
-      <Swiper
-        direction={swiperDirection}
-        spaceBetween={2}
-        mousewheel={swiperModules.includes(Mousewheel)}
-        navigation={swiperModules.includes(Navigation)}
-        modules={swiperModules}
-        className="h-[100%] w-full swiperTrial"
-        breakpoints={{
-        
-          950: {
-            slidesPerView: 3,
-          },
-        }}
-      >
-        {productData.images?.map((prodImages) => (
-          <SwiperSlide key={prodImages.id} className='single-slide'>
-            {showSale &&  <div className=' justify-end items-start hidden lg:flex absolute w-[100%] z-[1]'>
-                   <div className='flex justify-center items-center py-[10%] w-[20%] text-center'>
-                     
-                      <img className=' w-[11vw]' src={saleFlag}></img>
-                       <p className='leading-[1] font-[100] font-[FahKwang] text-[2vw] uppercase absolute text-white  top-[47%] right-[4%]'>{productData.productSale}% off</p>
-
-                   </div>
-               </div> }
-            
-            <div className='h-[100%] lg:w-[100%] lg:h-[100%]' onClick={() => setImageChange(prodImages.ImageURL)}>
-              
-              <img className='cursor-pointer'  src={`https://www.cosmo.global/laravel/api/storage/${prodImages.ImageURL}`} alt={`${prodImages.id}`} />
+    <div className="">
+      {popUpInfo && showPopUp && (
+        <div className="popup flex justify-between w-[280px] px-[1%] fixed right-[2%] bg-[#FFFFFF] top-[15%] z-[20] h-[100px]">
+          <div className="h-[100%] w-[50%] justify-evenly items-center flex">
+            <div className="flex justify-center items-center h-[100%]">
+              <IoIosCheckmark className="text-[30px] rounded-full bg-[#676F98] text-white" />
             </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-
-       
-      {productData && (
-        <div className='flex h-[100%] w-[88%] lg:hidden lg:w-[0] justify-end text-white'>
-
-          {showSale &&  <div className='flex justify-center items-start absolute z-[1]'>
-                   <div className='flex justify-center items-center py-[20%] w-[100%] text-center'>
-                     
-                      <img className=' w-[11vw]' src={saleFlag}></img>
-                       <p className='leading-[1] font-[100] font-[FahKwang] text-[1vw] uppercase absolute  top-[42%] right-[25%]'>{productData.productSale}% off</p>
-
-                    
-                     
-                   </div>
-               </div> }
-          
-          <img className='w-[100%] object-cover' src={`https://www.cosmo.global/laravel/api/storage/${imageUrl || productData.images[0].ImageURL}`} alt={`${productData.id}`} />
+            <div className="h-[80%] w-[60px] flex justify-center items-center">
+              <img
+                src={`https://www.cosmo.global/laravel/api/storage/${popUpInfo.media1}`}
+                alt={`${popUpInfo.id}`}
+                className="w-[100%] h-[100%]"
+              />
+            </div>
+          </div>
+          <div className="h-[100%] w-[60%] flex justify-center flex-col">
+            <p className="text-left text-[12px]">
+              {popUpInfo.productName} added to cart
+            </p>
+            <p></p>
+          </div>
         </div>
       )}
-     
-    </div>
-    <div className='h-[100%] w-[26%] xl:w-[35%] lg:w-[100%] lg:p-[5%] flex justify-between flex-col'>
-      <div className='h-[100%] w-[100%] flex justify-between flex-col'>
-        <div className='w-[100%]'>
-          <h1 className='leading-[1]  text-[20px] pb-[2%] sm:text-[19px]'>{productData.productName}</h1>
-          <p className=' text-[18px] leading-[1] w-[100%] sm:text-[19px]'>{productData.productTitle}</p>
-          {showSale? <div className="flex justify-start gap-[2%] w-[100%]  my-[2%]">
-                               <p className=' text-[15px] sm:text-[17px] font-[100] flex justify-start items-center  font-[FrutigerLTCom-Roman] line-through text-[#9f9f9f]'>{(productData.productPrice *  currencyValue
-                               ).toFixed(2)} {selectedCurrency}</p>
-                               {productData.productSale && (
-                                <p className=' text-[18px] sm:text-[17px]  flex justify-center items-center font-[FrutigerLTCom-Roman]'>
-                               {(
-                    (productData.productPrice -
-                      productData.productPrice *
-                        (productData.productSale / 100)) *
-                    currencyValue
-                  ).toFixed(2)}
-                  {selectedCurrency}
-                            </p>
-                            
-                             
-                               )}
-                           </div> : <p className='py-[2%] xl:pt-[5%] lg:py-[1%] text-[18px] sm:text-[17px]'>{(productData.productPrice *  currencyValue
-                               ).toFixed(2)} {selectedCurrency}</p>}
 
-         
-       
+      {isLoading ? (
+        <div className="flex justify-center items-center h-[100vh] w-[100%]">
+          <img className="w-[50px]" src={Loader} alt="parrot-loader"></img>
         </div>
-      
-        <div className=''>
-  <h2 className='text-[15px] xl:text-[15px] text-[#1e335a]'>COLOR</h2>
-  <div className=' flex items-center gap-[1%]'>
-    <input type="radio" id="colorRadio" checked></input>
-    <label for="colorRadio">{productData.productColor ?? '---'}</label>
-  </div>
-</div>
-<div className=''>
-<h2 className='text-[15px] xl:text-[15px] text-[#1e335a]'>SIZE</h2>
-<div className='w-[100%] h-[auto] py-[1%] flex gap-[2%] flex-wrap'>
-      {productData.sizes?.map((prodSize) => (
-        <button
-          key={prodSize.id}
-          onClick={() => handleSizeClick(prodSize.id)}
-          className={`mt-[2%] border-[1px] flex text-[#7d7d7d] justify-center items-center border-[#2f4672] w-[50px] h-[50px] ${
-            selectedSize === prodSize.id ? 'text-[white] bg-[#ea9e7e]' : 'hover:text-white hover:bg-[#ea9e7e]'
-          }`}
-        >
-          <p className='text-[1vw] xl:text-[13px] w-[100%] h-[100%] flex justify-center items-center'>
-            {prodSize.size}
-          </p>
-        </button>
-      ))}
-    </div>
+      ) : (
+        <div className=" font-[FrutigerLTCom-Roman] ">
+          <div className="flex p-[3%] 2xl:pl-[0] xl:gap-[2%] pl-[10%] lg:p-[0] gap-[2%] h-[110vh] justify-center items-start lg:items-center flex-row lg:flex-col lg:h-[auto] w-[100%]">
+            <div
+              className={`flex gap-[0.2%] justify-center items-start flex-row lg:flex-col w-[55%] lg:w-[100%] lg:mb-4 h-[100%] ${
+                swiperDirection === "horizontal" ? "w-full" : ""
+              }`}
+            >
+              <Swiper
+                direction={swiperDirection}
+                spaceBetween={2}
+                mousewheel={swiperModules.includes(Mousewheel)}
+                navigation={swiperModules.includes(Navigation)}
+                modules={swiperModules}
+                className="h-[100%] w-full swiperTrial"
+                breakpoints={{
+                  950: {
+                    slidesPerView: 3,
+                  },
+                }}
+              >
+                {productData.images?.map((prodImages) => (
+                  <SwiperSlide key={prodImages.id} className="single-slide">
+                    {showSale && (
+                      <div className=" justify-end items-start hidden lg:flex absolute w-[100%] z-[1]">
+                        <div className="flex justify-center items-center py-[10%] w-[20%] text-center">
+                          <img className=" w-[11vw]" src={saleFlag}></img>
+                          <p className="leading-[1] font-[100] font-[FahKwang] text-[2vw] uppercase absolute text-white  top-[47%] right-[4%]">
+                            {productData.productSale}% off
+                          </p>
+                        </div>
+                      </div>
+                    )}
 
-</div>
+                    <div
+                      className="h-[100%] lg:w-[100%] lg:h-[100%]"
+                      onClick={() => setImageChange(prodImages.ImageURL)}
+                    >
+                      <img
+                        className="cursor-pointer"
+                        src={`https://www.cosmo.global/laravel/api/storage/${prodImages.ImageURL}`}
+                        alt={`${prodImages.id}`}
+                      />
+                    </div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
 
-        <div className='flex flex-col items-start h-[60%]  mt-[2%] bg-[#e6e5e5]'>
-          <div className=' h-[13.5%]  px-[3%] lg:pl-[0%]  w-[100%] leading-[1.2] flex justify-center items-start flex-col'>
-          <div className='border-b-[0.5px] md:py-[5%] border-white h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center' >
-            <h2 className='text-[15px] xl:text-[15px] text-[#1e335a]'>DESIGN</h2>
-            <p className='text-[0.8vw] xl:text-[13px] text-[#7d7d7d]'>{productData.productDesign}</p>
-          </div>
-          </div>
-          <div className=' h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
-          <div className='border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center' >
-            <h2 className='text-[15px] xl:text-[15px] text-[#1e335a]'>COUNTRY</h2>
-            <p className='text-[0.8vw] xl:text-[12px] text-[#7d7d7d]'>{productData.productCountry}</p>
-          </div>
-          </div>
-         
-          <div className=' h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
-          <div className='border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center' >
-            <h2 className='text-[15px] xl:text-[15px] text-[#1e335a]'>FABRIC</h2>
-            <p className='text-[0.8vw] xl:text-[12px] text-[#7d7d7d]'>{productData.productFabric}</p>
-          </div>
-          </div>
+              {productData && (
+                <div className="flex h-[100%] w-[88%] lg:hidden lg:w-[0] justify-end text-white">
+                  {showSale && (
+                    <div className="flex justify-center items-start absolute z-[1]">
+                      <div className="flex justify-center items-center py-[20%] w-[100%] text-center">
+                        <img className=" w-[11vw]" src={saleFlag}></img>
+                        <p className="leading-[1] font-[100] font-[FahKwang] text-[1vw] uppercase absolute  top-[42%] right-[25%]">
+                          {productData.productSale}% off
+                        </p>
+                      </div>
+                    </div>
+                  )}
 
-            <div className=' h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
-          <div className='border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center' >
-            <h2 className='text-[15px] xl:text-[15px] text-[#1e335a]'>WASHING INSTRUCTIONS</h2>
-            <p className='text-[0.8vw] xl:text-[12px] text-[#7d7d7d]'>{productData.productWashing}</p>
-          </div>
-          </div>
-          <div className=' h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
-          <div className='border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center' >
-            <h2 className='text-[15px] xl:text-[15px] text-[#1e335a]'>WEARING</h2>
-            <p className='text-[0.8vw] xl:text-[12px] text-[#7d7d7d]'>{productData.productWearing}</p>
-          </div>
-          </div>
-          <div className=' h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col'>
-          <div className='border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center' >
-            <p className='text-[0.8vw] xl:text-[12px] xl:w-[100%] w-[12vw] text-[#7d7d7d]'>To fit you well, kindly refer to our <a href='/size-chart'><strong className='text-[#1e335a] hover:text-[#ea9e7e]'>SIZE CHART</strong></a></p>
-          </div>
-          </div>
-          <div className=' h-[15%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-center flex-col'>
-          <div className=' h-[100%] w-[100%]  p-[2%] md:py-[5%] flex items-start flex-col justify-center' >
-            <p className='text-[0.8vw] xl:text-[12px] xl:w-[100%] w-[12vw] text-[#7d7d7d]'>For more info about the shipping process, kindly refer to the <strong className='text-[#1e335a]'>SHIPPING POLICY.</strong></p>
-          </div>
+                  <img
+                    className="w-[100%] object-cover"
+                    src={`https://www.cosmo.global/laravel/api/storage/${
+                      imageUrl || productData.images[0].ImageURL
+                    }`}
+                    alt={`${productData.id}`}
+                  />
+                </div>
+              )}
+            </div>
+            <div className="h-[100%] w-[26%] xl:w-[35%] lg:w-[100%] lg:p-[5%] flex justify-between flex-col">
+              <div className="h-[100%] w-[100%] flex justify-between flex-col">
+                <div className="w-[100%]">
+                  <h1 className="leading-[1]  text-[20px] pb-[2%] sm:text-[19px]">
+                    {productData.productName}
+                  </h1>
+                  <p className=" text-[18px] leading-[1] w-[100%] sm:text-[19px]">
+                    {productData.productTitle}
+                  </p>
+                  {showSale ? (
+                    <div className="flex justify-start gap-[2%] w-[100%]  my-[2%]">
+                      <p className=" text-[15px] sm:text-[17px] font-[100] flex justify-start items-center  font-[FrutigerLTCom-Roman] line-through text-[#9f9f9f]">
+                        {(productData.productPrice * currencyValue).toFixed(2)}{" "}
+                        {selectedCurrency}
+                      </p>
+                      {productData.productSale && (
+                        <p className=" text-[18px] sm:text-[17px]  flex justify-center items-center font-[FrutigerLTCom-Roman]">
+                          {(
+                            (productData.productPrice -
+                              productData.productPrice *
+                                (productData.productSale / 100)) *
+                            currencyValue
+                          ).toFixed(2)}
+                          {selectedCurrency}
+                        </p>
+                      )}
+                    </div>
+                  ) : (
+                    <p className="py-[2%] xl:pt-[5%] lg:py-[1%] text-[18px] sm:text-[17px]">
+                      {(productData.productPrice * currencyValue).toFixed(2)}{" "}
+                      {selectedCurrency}
+                    </p>
+                  )}
+                </div>
+
+                <div className="">
+                  <h2 className="text-[15px] xl:text-[15px] text-[#1e335a]">
+                    COLOR
+                  </h2>
+                  <div className=" flex items-center gap-[1%]">
+                    <input type="radio" id="colorRadio" checked></input>
+                    <label for="colorRadio">
+                      {productData.productColor ?? "---"}
+                    </label>
+                  </div>
+                </div>
+                <div className="">
+                  <h2 className="text-[15px] xl:text-[15px] text-[#1e335a]">
+                    SIZE
+                  </h2>
+                  <div className="w-[100%] h-[auto] py-[1%] flex gap-[2%] flex-wrap">
+                    {productData.sizes?.map((prodSize) => (
+                      <button
+                        key={prodSize.id}
+                        onClick={() => handleSizeClick(prodSize.id)}
+                        className={`mt-[2%] border-[1px] flex text-[#7d7d7d] justify-center items-center border-[#2f4672] w-[50px] h-[50px] ${
+                          selectedSize === prodSize.id
+                            ? "text-[white] bg-[#ea9e7e]"
+                            : "hover:text-white hover:bg-[#ea9e7e]"
+                        }`}
+                      >
+                        <p className="text-[1vw] xl:text-[13px] w-[100%] h-[100%] flex justify-center items-center">
+                          {prodSize.size}
+                        </p>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-start h-[60%]  mt-[2%] bg-[#e6e5e5]">
+                  <div className=" h-[13.5%]  px-[3%] lg:pl-[0%]  w-[100%] leading-[1.2] flex justify-center items-start flex-col">
+                    <div className="border-b-[0.5px] md:py-[5%] border-white h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
+                      <h2 className="text-[15px] xl:text-[15px] text-[#1e335a]">
+                        DESIGN
+                      </h2>
+                      <p className="text-[0.8vw] xl:text-[13px] text-[#7d7d7d]">
+                        {productData.productDesign}
+                      </p>
+                    </div>
+                  </div>
+                  <div className=" h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col">
+                    <div className="border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
+                      <h2 className="text-[15px] xl:text-[15px] text-[#1e335a]">
+                        COUNTRY
+                      </h2>
+                      <p className="text-[0.8vw] xl:text-[12px] text-[#7d7d7d]">
+                        {productData.productCountry}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className=" h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col">
+                    <div className="border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
+                      <h2 className="text-[15px] xl:text-[15px] text-[#1e335a]">
+                        FABRIC
+                      </h2>
+                      <p className="text-[0.8vw] xl:text-[12px] text-[#7d7d7d]">
+                        {productData.productFabric}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className=" h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col">
+                    <div className="border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
+                      <h2 className="text-[15px] xl:text-[15px] text-[#1e335a]">
+                        WASHING INSTRUCTIONS
+                      </h2>
+                      <p className="text-[0.8vw] xl:text-[12px] text-[#7d7d7d]">
+                        {productData.productWashing}
+                      </p>
+                    </div>
+                  </div>
+                  <div className=" h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col">
+                    <div className="border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
+                      <h2 className="text-[15px] xl:text-[15px] text-[#1e335a]">
+                        WEARING
+                      </h2>
+                      <p className="text-[0.8vw] xl:text-[12px] text-[#7d7d7d]">
+                        {productData.productWearing}
+                      </p>
+                    </div>
+                  </div>
+                  <div className=" h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col">
+                    <div className="border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
+                      <p className="text-[0.8vw] xl:text-[12px] xl:w-[100%] w-[12vw] text-[#7d7d7d]">
+                        To fit you well, kindly refer to our{" "}
+                        <a href="/size-chart">
+                          <strong className="text-[#1e335a] hover:text-[#ea9e7e]">
+                            SIZE CHART
+                          </strong>
+                        </a>
+                      </p>
+                    </div>
+                  </div>
+                  <div className=" h-[15%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-center flex-col">
+                    <div className=" h-[100%] w-[100%]  p-[2%] md:py-[5%] flex items-start flex-col justify-center">
+                      <p className="text-[0.8vw] xl:text-[12px] xl:w-[100%] w-[12vw] text-[#7d7d7d]">
+                        For more info about the shipping process, kindly refer
+                        to the{" "}
+                        <strong className="text-[#1e335a]">
+                          SHIPPING POLICY.
+                        </strong>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                {isMaxQuantityReached && (
+                  <div className=" w-[100%] flex items-center justify-center">
+                    <p className="text-center text-[12px] w-[80%] text-[#ea9e7e]">
+                      You have reached the maximum quantities available of this
+                      size
+                    </p>
+                  </div>
+                )}
+
+                <div className="md:mt-[2%] h-[50px] leading-[1.2] flex justify-center items-center flex-col">
+                  {selectedSize === "" ? (
+                    <button className="w-[100%] h-[50px] bg-[#676f98] text-white text-[1vw] xl:text-[15px] cursor-not-allowed">
+                      ADD TO CART
+                    </button>
+                  ) : (
+                    <button
+                      onClick={handleStoreInLS}
+                      disabled={isMaxQuantityReached}
+                      className={`w-[100%] h-[50px] text-white text-[1vw] xl:text-[15px] ${
+                        isMaxQuantityReached
+                          ? "bg-[#475164] cursor-not-allowed hover:bg-[#475164] text-[#c1c1c1] hover:text-[#c1c1c1]"
+                          : "bg-[#676f98]"
+                      } hover:text-[#ea9e7e] hover:bg-[#2f4672]`}
+                    >
+                      ADD TO CART
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        {isMaxQuantityReached && 
-        <div className=' w-[100%] flex items-center justify-center'>
-        <p className='text-center text-[12px] w-[80%] text-[#ea9e7e]'>You have reached the maximum quantities available of this size</p>
-
-        </div>
-        }
-        
-        <div className='md:mt-[2%] h-[50px] leading-[1.2] flex justify-center items-center flex-col'>
-  {selectedSize === "" ? (
-    <button className='w-[100%] h-[50px] bg-[#676f98] text-white text-[1vw] xl:text-[15px] cursor-not-allowed'>ADD TO CART</button>
-  ) : (
-    <button 
-      onClick={handleStoreInLS}  
-      disabled={isMaxQuantityReached} 
-      className={`w-[100%] h-[50px] text-white text-[1vw] xl:text-[15px] ${isMaxQuantityReached ? 'bg-[#475164] cursor-not-allowed hover:bg-[#475164] text-[#c1c1c1] hover:text-[#c1c1c1]' : 'bg-[#676f98]'} hover:text-[#ea9e7e] hover:bg-[#2f4672]`}
-    >
-      ADD TO CART
-    </button>
-  )}
-</div>
-
-
-        
-       
-      </div>
+      )}
     </div>
-  </div>
-  </div>
-}
-  </div>
-     
-     
-   
   );
 }
 

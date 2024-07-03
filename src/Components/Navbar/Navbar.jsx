@@ -1,439 +1,541 @@
-import axios from 'axios'
-import React, { useContext, useState } from 'react'
-import { useQuery } from 'react-query'
-import { Link} from 'react-router-dom'
-import logo from "../../images/Navbar/Cosmo Logo.gif"
+import axios from "axios";
+import React, { useContext, useState } from "react";
+import { useQuery } from "react-query";
+import { Link } from "react-router-dom";
+import logo from "../../images/Navbar/Cosmo Logo.gif";
 import { FaBarsStaggered } from "react-icons/fa6";
 import { AiOutlineClose } from "react-icons/ai";
-import cart from "../../images/Navbar/cart-new.png"
-import account from "../../images/Navbar/account-new.png"
-import {CartContext} from "../Cart/CartContext"
-import Currency from '../Currency/Currency'
-import AnnouncementBar from '../AnnouncementBar/AnnouncementBar'
+import cart from "../../images/Navbar/cart-new.png";
+import account from "../../images/Navbar/account-new.png";
+import { CartContext } from "../Cart/CartContext";
+import Currency from "../Currency/Currency";
+import AnnouncementBar from "../AnnouncementBar/AnnouncementBar";
 
 function Navbar() {
-    
-    const [showCollection, setShowCollection] = useState(false)
-    const [showSales, setShowSales] = useState(false)
-    const [showResCollection, setShowResCollection] = useState(false)
-    const [showResSales, setShowResSales] = useState(false)
-    const [hoveredDepartment, setHoveredDepartment] = useState(null)
-    const [hoveredDropdown, setHoveredDropdown] = useState(null)
-    const [hoveredCategory, setHoveredCategory] = useState(null);
-    const [openMenu, setOpenMenu]=useState(false)
-    const [closeIcon, setCloseIcon]= useState(false)
-    const {cartLength}= useContext(CartContext)
+  const [showCollection, setShowCollection] = useState(false);
+  const [showSales, setShowSales] = useState(false);
+  const [showResCollection, setShowResCollection] = useState(false);
+  const [showResSales, setShowResSales] = useState(false);
+  const [hoveredDepartment, setHoveredDepartment] = useState(null);
+  const [hoveredDropdown, setHoveredDropdown] = useState(null);
+  const [hoveredCategory, setHoveredCategory] = useState(null);
+  const [openMenu, setOpenMenu] = useState(false);
+  const [closeIcon, setCloseIcon] = useState(false);
+  const { cartLength } = useContext(CartContext);
 
-    const Logged= localStorage.getItem("firstName")
-    
-    
-    const getDepartmentName = async () => {
-        try {
-            const res = await axios.get('https://www.cosmo.global/laravel/api/all-departments?visibleForAll=1')
-            return res.data.departments
-        } catch (error) {
-            throw new Error(error.response.data.message);
-        }
+  const Logged = localStorage.getItem("firstName");
+
+  const getDepartmentName = async () => {
+    try {
+      const res = await axios.get(
+        "https://www.cosmo.global/laravel/api/all-departments?visibleForAll=1"
+      );
+      return res.data.departments;
+    } catch (error) {
+      throw new Error(error.response.data.message);
     }
+  };
 
-    
-
-    const getVisibleCollections = async () => {
-        try {
-            const res = await axios.get("https://www.cosmo.global/laravel/api/collections?visibleForAll=1")
-            return res.data.message
-        } catch (error) {
-            throw new Error(error.response.data.message);
-        }
+  const getVisibleCollections = async () => {
+    try {
+      const res = await axios.get(
+        "https://www.cosmo.global/laravel/api/collections?visibleForAll=1"
+      );
+      return res.data.message;
+    } catch (error) {
+      throw new Error(error.response.data.message);
     }
+  };
 
-    const getVisibleSales = async () => {
-        try {
-            const res = await axios.get('https://www.cosmo.global/laravel/api/sales?saleVisible=1')
-        
-            return res.data.message
-        } catch (error) {
-            throw new Error(error.response.data.message);
-        }
+  const getVisibleSales = async () => {
+    try {
+      const res = await axios.get(
+        "https://www.cosmo.global/laravel/api/sales?saleVisible=1"
+      );
+
+      return res.data.message;
+    } catch (error) {
+      throw new Error(error.response.data.message);
     }
+  };
 
-    const { data: departments } = useQuery("allDepartments", getDepartmentName);
-    const { data: collection } = useQuery("getCollection", getVisibleCollections);
-    const { data: sales } = useQuery("getSales", getVisibleSales);
+  const { data: departments } = useQuery("allDepartments", getDepartmentName);
+  const { data: collection } = useQuery("getCollection", getVisibleCollections);
+  const { data: sales } = useQuery("getSales", getVisibleSales);
 
-    const handleCollectionHover = () => {
-        setShowCollection(true);
-        setShowSales(false);
-    }
+  const handleCollectionHover = () => {
+    setShowCollection(true);
+    setShowSales(false);
+  };
 
-    const handleCollectionLeave = () => {
-        setShowCollection(false);
-    }
+  const handleCollectionLeave = () => {
+    setShowCollection(false);
+  };
 
-    const handleSaleHover = () => {
-        setShowSales(true);
-        setShowCollection(false);
-    }
+  const handleSaleHover = () => {
+    setShowSales(true);
+    setShowCollection(false);
+  };
 
-    const handleSaleLeave = () => {
-        setShowSales(false);
-    }
+  const handleSaleLeave = () => {
+    setShowSales(false);
+  };
 
-    const handleResSaleClick=()=>{
-        setShowResSales(true)
-        setShowResCollection(false)
-    }
+  const handleResSaleClick = () => {
+    setShowResSales(true);
+    setShowResCollection(false);
+  };
 
-    const handleResCollectionClick=()=>{
-        setShowResSales(false)
-        setShowResCollection(true)
-    }
+  const handleResCollectionClick = () => {
+    setShowResSales(false);
+    setShowResCollection(true);
+  };
 
-    const handleDepartmentHover = (departmentId) => {
-        setHoveredDepartment(departmentId);
-    }
+  const handleDepartmentHover = (departmentId) => {
+    setHoveredDepartment(departmentId);
+  };
 
-    const handleDropdownHover = (departmentId) => {
-        setHoveredDropdown(departmentId);
-    }
+  const handleDropdownHover = (departmentId) => {
+    setHoveredDropdown(departmentId);
+  };
 
-    const handleHoverLeave = () => {
-        setHoveredDepartment(null);
-        setHoveredDropdown(null);
-        setHoveredCategory(null); 
-    }
-    
+  const handleHoverLeave = () => {
+    setHoveredDepartment(null);
+    setHoveredDropdown(null);
+    setHoveredCategory(null);
+  };
 
-    const handleCategoryHover = (categoryId, departmentId) => {
-        setHoveredCategory(categoryId);
-        setHoveredDropdown(departmentId);
-    }
-    const handleOpenMenu=()=>{
-        setOpenMenu(true)
-        setCloseIcon(true)
-    }
-    const handleCloseMenu=()=>{
-        setOpenMenu(false)
-        setCloseIcon(false)
-        setShowResSales(false)
-        setShowResCollection(false)
+  const handleCategoryHover = (categoryId, departmentId) => {
+    setHoveredCategory(categoryId);
+    setHoveredDropdown(departmentId);
+  };
+  const handleOpenMenu = () => {
+    setOpenMenu(true);
+    setCloseIcon(true);
+  };
+  const handleCloseMenu = () => {
+    setOpenMenu(false);
+    setCloseIcon(false);
+    setShowResSales(false);
+    setShowResCollection(false);
+  };
 
-    }
+  return (
+    <div className="border-[1px] sticky top-0 z-50 w-[100%] ">
+      <div className="h-[100px]  flex flex-wrap text-white justify-center items-center bg-[#082252] md:hidden ">
+        <Link
+          to="/"
+          className="w-[20%] h-[100%] border-[1px] flex justify-center items-center "
+        >
+          <img src={logo} alt="cosmo-logo" className="w-[150px]"></img>
+        </Link>
+        <div className="w-[15%]  text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px]">
+          <Link
+            className="w-[100%]  hover:text-[#E79E7F] h-[100%] flex justify-center items-center"
+            onMouseEnter={handleCollectionHover}
+            onMouseLeave={handleCollectionLeave}
+          >
+            OUR COLLECTION
+          </Link>
+          {showCollection && (
+            <div
+              className=" border-[1px] border-[black] lg:text-[12px] absolute z-[2] w-[15%] bg-white top-[100px]"
+              onMouseEnter={handleCollectionHover}
+              onMouseLeave={handleCollectionLeave}
+            >
+              {collection &&
+                collection.map((collections, index) => (
+                  <div
+                    key={collections.id}
+                    className="flex justify-center items-center flex-col  h-[40px] text-black "
+                  >
+                    {collections.products_count &&
+                    collections.products_count > 0 ? (
+                      <Link
+                        to={`/collection/${collections.id}`}
+                        className={` w-[70%] hover:font-[600] xl:w-[100%] lg:text-[1.5vw] text-center p-[2%] h-[100%] flex justify-center items-center font-[FahKwang] ${
+                          index !== collection.length - 1
+                            ? "border-b-[1px] border-b-[black]"
+                            : ""
+                        }`}
+                      >
+                        {collections.collectionName}
+                      </Link>
+                    ) : (
+                      <p> {collections.collectionName}</p>
+                    )}
+                  </div>
+                ))}
+            </div>
+          )}
+        </div>
 
+        {departments &&
+          departments.map((department) => (
+            <div
+              key={department.id}
+              onMouseEnter={() => handleDepartmentHover(department.id)}
+              onMouseLeave={handleHoverLeave}
+              className="w-[15%] text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px] hover:text-[#E79E7F]"
+            >
+              <Link>{department.departmentName}</Link>
+              {(hoveredDepartment === department.id ||
+                hoveredDropdown === department.id) &&
+                department.categories && (
+                  <div
+                    onMouseEnter={() => handleDropdownHover(department.id)}
+                    onMouseLeave={handleHoverLeave}
+                    className=" absolute top-[100px] w-[15%] h-[75vh] z-[2]"
+                  >
+                    <div className="border-black bg-white border-[1px]">
+                      {department.categories.map((category, index) => (
+                        <div
+                          key={category.id}
+                          className=" flex justify-center items-center flex-col "
+                          onMouseEnter={() =>
+                            handleCategoryHover(category.id, department.id)
+                          }
+                        >
+                          {category.products_count &&
+                          category.products_count > 0 ? (
+                            <Link
+                              to={`/category/products/${category.id}`}
+                              className={` w-[70%] border-b-[1px] flex justify-center items-center  font-[FahKwang] hover:font-[900] bg-white h-[40px] border-b-${
+                                index !== department.categories.length - 1
+                                  ? "[black]"
+                                  : "none"
+                              } px-4 py-2 text-black ${
+                                hoveredCategory === category.id
+                                  ? "font-bold border-b-[white]"
+                                  : ""
+                              }`}
+                            >
+                              {category.categoryName}
+                            </Link>
+                          ) : (
+                            <div
+                              className={` w-[70%] border-b-[1px] flex justify-center items-center  font-[FahKwang] hover:font-[900] bg-white h-[40px] border-b-${
+                                index !== department.categories.length - 1
+                                  ? "[black]"
+                                  : "none"
+                              } px-4 py-2 text-black ${
+                                hoveredCategory === category.id
+                                  ? "font-bold border-b-[white]"
+                                  : ""
+                              }`}
+                            >
+                              {category.categoryName}
+                            </div>
+                          )}
 
-    return (
-        <div className='border-[1px] sticky top-0 z-50 w-[100%] '>
-            <div className='h-[100px]  flex flex-wrap text-white justify-center items-center bg-[#082252] md:hidden '>
-                <Link to="/" className='w-[20%] h-[100%] border-[1px] flex justify-center items-center '>
-                    <img src={logo} alt='cosmo-logo' className='w-[150px]'  ></img>
-                </Link>
-<div   className='w-[15%]  text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px]'>
-
-                <Link className='w-[100%]  hover:text-[#E79E7F] h-[100%] flex justify-center items-center'
-                   
-                    onMouseEnter={handleCollectionHover} 
-                    onMouseLeave={handleCollectionLeave}
-                >
-                   OUR COLLECTION
-                </Link>
-                {showCollection && (
-
-<div className=' border-[1px] border-[black] lg:text-[12px] absolute z-[2] w-[15%] bg-white top-[100px]' onMouseEnter={handleCollectionHover} onMouseLeave={handleCollectionLeave}>
-    {collection && collection.map((collections, index) => (
-
-        
-<div key={collections.id} className='flex justify-center items-center flex-col  h-[40px] text-black '>
- {collections.products_count && collections.products_count>0? <Link to={`/collection/${collections.id}`} className={` w-[70%] hover:font-[600] xl:w-[100%] lg:text-[1.5vw] text-center p-[2%] h-[100%] flex justify-center items-center font-[FahKwang] ${index !== collection.length - 1 ? 'border-b-[1px] border-b-[black]' : ''}`}>{collections.collectionName}</Link>:
- <p> {collections.collectionName}</p>}
-  
-</div>
-))}
-</div>
-)}
-</div>
-
-
-
-                {departments && departments.map((department) => (
-                    <div key={department.id}  onMouseEnter={() => handleDepartmentHover(department.id)} 
-                    onMouseLeave={handleHoverLeave} className='w-[15%] text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px] hover:text-[#E79E7F]'>
-                        <Link>{department.departmentName}</Link>
-                        {(hoveredDepartment === department.id || hoveredDropdown === department.id) && department.categories && (
-                            <div onMouseEnter={() => handleDropdownHover(department.id)} 
-                            onMouseLeave={handleHoverLeave}  className=' absolute top-[100px] w-[15%] h-[75vh] z-[2]' >
-                                <div className='border-black bg-white border-[1px]'  >
-                                {department.categories.map((category, index) => (
-                            <div key={category.id} className=' flex justify-center items-center flex-col ' onMouseEnter={() => handleCategoryHover(category.id, department.id)}>
-                                {category.products_count && category.products_count > 0 ?(
-                                     <Link to={`/category/products/${category.id}`} className={` w-[70%] border-b-[1px] flex justify-center items-center  font-[FahKwang] hover:font-[900] bg-white h-[40px] border-b-${index !== department.categories.length - 1 ? '[black]' : 'none'} px-4 py-2 text-black ${hoveredCategory === category.id ? 'font-bold border-b-[white]' : ''}`}>
-                                     {category.categoryName}
-                                 </Link>
-
-                                ):(
-                                    <div className={` w-[70%] border-b-[1px] flex justify-center items-center  font-[FahKwang] hover:font-[900] bg-white h-[40px] border-b-${index !== department.categories.length - 1 ? '[black]' : 'none'} px-4 py-2 text-black ${hoveredCategory === category.id ? 'font-bold border-b-[white]' : ''}`}>
-                                    {category.categoryName}
-                                </div>
-
+                          {hoveredCategory === category.id &&
+                            category.subcategories && (
+                              <div className="flex justify-center w-[70%] h-[fit-content] items-center flex-col px-[5%] border-b-[black] pb-[5%] border-b-[1px] ">
+                                {category.subcategories.map((subcategory) =>
+                                  subcategory.products_count &&
+                                  subcategory.products_count > 0 ? (
+                                    <Link
+                                      to={`/subcategory/products/${subcategory.id}`}
+                                      key={subcategory.id}
+                                      className="px-4 py-[0] text-[#a6a6a6] font-[100]  font-[FahKwang] hover:font-[900]"
+                                    >
+                                      {subcategory.subcategoryName}
+                                    </Link>
+                                  ) : (
+                                    <div
+                                      key={subcategory.id}
+                                      className="px-4 py-[0] text-[#a6a6a6] font-[100] font-[FahKwang]"
+                                    >
+                                      {subcategory.subcategoryName}
+                                    </div>
+                                  )
                                 )}
-                                
-                               
+                              </div>
+                            )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+            </div>
+          ))}
+        <div className="w-[15%]  text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px]">
+          <Link
+            className="w-[100%]  hover:text-[#E79E7F] h-[100%] flex justify-center items-center"
+            onMouseEnter={handleSaleHover}
+            onMouseLeave={handleSaleLeave}
+          >
+            SALES
+          </Link>
+          {showSales && (
+            <div
+              className="border-[1px] border-[black] bg-white z-[2] absolute top-[100px] w-[15%]"
+              onMouseEnter={handleSaleHover}
+              onMouseLeave={handleSaleLeave}
+            >
+              {sales &&
+                sales.map((sale, index) => (
+                  <div
+                    key={sale.id}
+                    className="flex justify-center items-center flex-col  h-[40px] text-black "
+                  >
+                    {sale.products_count && sale.products_count > 0 ? (
+                      <Link
+                        to={`/sale/products/${sale.id}`}
+                        className={`w-[70%] xl:w-[100%] h-[100%] flex justify-center items-center hover:font-[600] lg:text-[1.5vw] text-center p-[2%] font-[FahKwang] ${
+                          index !== sales.length - 1
+                            ? "border-b-[1px] border-b-[black]"
+                            : ""
+                        }`}
+                      >
+                        {sale.sale}
+                      </Link>
+                    ) : (
+                      <p>{sale.sale}</p>
+                    )}
+                  </div>
+                ))}
+            </div>
+          )}
+        </div>
 
-                                 {(hoveredCategory === category.id && category.subcategories) && (
-                                                <div className='flex justify-center w-[70%] h-[fit-content] items-center flex-col px-[5%] border-b-[black] pb-[5%] border-b-[1px] '>
-                                                    {category.subcategories.map((subcategory) => (
-                                                        subcategory.products_count && subcategory.products_count > 0 ? (
-                                                           
-                                                            <Link to={`/subcategory/products/${subcategory.id}`} key={subcategory.id} className='px-4 py-[0] text-[#a6a6a6] font-[100]  font-[FahKwang] hover:font-[900]'>
-                                                                {subcategory.subcategoryName}
-                                                              
-                                                            </Link>
-                                                        ) : (
-                                                            <div key={subcategory.id} className='px-4 py-[0] text-[#a6a6a6] font-[100] font-[FahKwang]'>
-                                                                {subcategory.subcategoryName}
-                                                               
-                                                            </div>
-                                                        )
-                                                    ))}
-                                                </div>
-                                            )}
-                            </div>
+        <div className="w-[20%] text-center lg:text-[12px] flex   items-center h-[100%] border-[1px] border-b-[1px] bg-[#656e9a] xl:flex-col xl:justify-end xl:gap-[15%] xl:items-center ">
+          <div className=" w-[50%] xl:w-[100%] flex justify-center items-center lg:justify-center xl:justify-start gap-[15%] xl:gap-[5%] px-[5%]  ">
+            <div className="flex justify-center items-center ">
+              {Logged ? (
+                <p className="text-black">Hello, {Logged}</p>
+              ) : (
+                <Link to="/login" className="">
+                  {" "}
+                  <img
+                    className="w-[25px] h-[25px]"
+                    src={account}
+                    alt="account"
+                  ></img>{" "}
+                </Link>
+              )}
+            </div>
+            <div className="relative  ">
+              <Link to="/cart" className="flex justify-end items-start ">
+                {cartLength == 0 ? (
+                  <p></p>
+                ) : (
+                  <p className=" w-[15px] text-[center] flex items-center absolute top-[-35%] left-[80%] justify-center h-[15px] rounded-[100px] text-[10px] bg-[#d98865]">
+                    {cartLength}
+                  </p>
+                )}
+                <img className="w-[25px]  h-[25px]" src={cart} alt="cart"></img>
+              </Link>
+            </div>
+          </div>
+          <div className=" text-black xl:justify-end w-[50%] xl:w-[100%] flex justify-center gap-[15%] xl:gap-[5%] px-[5%]">
+            <Currency className="" />
+
+            <p>English</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Responsive section */}
+
+      <div className="h-[100px]  border-[1px] md:flex flex-wrap p-[2%] text-white justify-between items-center bg-[#082252] hidden">
+        <div className="w-[30%] h-[100%] flex justify-evenly items-center ">
+          <Currency className="currencytext bg-[red]" />
+          <p>English</p>
+        </div>
+
+        <Link
+          to="/"
+          className="w-[30%]  h-[100%] flex justify-center items-center "
+        >
+          <img src={logo} alt="cosmo-logo" className="w-[200px] "></img>
+        </Link>
+
+        <div className="w-[30%] flex    justify-end items-center">
+          {closeIcon ? (
+            <AiOutlineClose
+              className=" w-[25px] h-[25px]"
+              onClick={handleCloseMenu}
+            />
+          ) : (
+            <FaBarsStaggered
+              onClick={handleOpenMenu}
+              className=" w-[20px] h-[20px]"
+            />
+          )}
+        </div>
+      </div>
+      {openMenu && (
+        <div className=" absolute h-[auto] w-[100%]  z-[4]  bg-[#082252] mt-[-2px] text-[white] p-[5%] hidden md:block">
+          {departments &&
+            departments.map((department) => (
+              <div
+                key={department.id}
+                onMouseEnter={() => handleDepartmentHover(department.id)}
+                onMouseLeave={handleHoverLeave}
+                className=" z-[4]  text-[15px] pt-[2%]"
+              >
+                <Link>{department.departmentName}</Link>
+                <hr className="w-[100%] pb-[2%]"></hr>
+                {(hoveredDepartment === department.id ||
+                  hoveredDropdown === department.id) &&
+                  department.categories && (
+                    <div
+                      onMouseEnter={() => handleDropdownHover(department.id)}
+                      onMouseLeave={handleHoverLeave}
+                    >
+                      <div className=" flex justify-start items-start flex-col">
+                        {department.categories.map((category, index) => (
+                          <div
+                            key={category.id}
+                            className="flex justify-start items-start flex-col w-[100%] px-[2%]"
+                            onClick={() =>
+                              handleCategoryHover(category.id, department.id)
+                            }
+                          >
+                            <Link
+                              className={`h-[fit-content] text-[white] w-[70%] border-b-[1px] border-b-[white] font-[FahKwang] text-[12px]  py-2 ${
+                                hoveredCategory === category.id
+                                  ? "font-bold border-b-[#131e32]"
+                                  : ""
+                              } ${
+                                index === department.categories.length - 1
+                                  ? "border-b-[0px]"
+                                  : ""
+                              }`}
+                            >
+                              {category.categoryName}
+                            </Link>
+                            {hoveredCategory === category.id &&
+                              category.subcategories && (
+                                <div className="flex justify-start w-[70%] h-[fit-content] text-[12px] items-start flex-col border-b-[white] pb-[5%] border-b-[1px] ">
+                                  {category.subcategories.map((subcategory) =>
+                                    subcategory.products_count &&
+                                    subcategory.products_count > 0 ? (
+                                      <Link
+                                        to={`/subcategory/products/${subcategory.id}`}
+                                        key={subcategory.id}
+                                        className="px-4 py-[0] text-[#cfcfcf] font-[100] hover:font-bold font-[FahKwang]"
+                                      >
+                                        {subcategory.subcategoryName}
+                                      </Link>
+                                    ) : (
+                                      <div
+                                        key={subcategory.id}
+                                        className="px-4 py-[0] text-[#a6a6a6] font-[100] font-[FahKwang]"
+                                      >
+                                        {subcategory.subcategoryName}
+                                      </div>
+                                    )
+                                  )}
+                                </div>
+                              )}
+                          </div>
                         ))}
-
-
-
-                            </div>
-
-                            </div>
-                            
-                        )}
+                      </div>
                     </div>
+                  )}
+              </div>
+            ))}
+
+          <Link
+            className="w-[100%] text-[15px] pt-[2%] text-start flex justify-start items-start z-[2] "
+            onMouseEnter={handleResCollectionClick}
+          >
+            COLLECTION
+          </Link>
+          <hr className="w-[100%]"></hr>
+          {showResCollection && (
+            <div className=" w-[100%]">
+              {collection &&
+                collection.map((collections, index) => (
+                  <div
+                    key={collections.id}
+                    className="flex justify-start items-start flex-col "
+                  >
+                    {collections.products_count &&
+                    collections.products_count > 0 ? (
+                      <Link
+                        onClick={handleCloseMenu}
+                        to={`/collection/${collections.id}`}
+                        className={`w-[70%] text-[12px] p-[2%] font-[FahKwang] ${
+                          index !== collection.length - 1
+                            ? "border-b-[1px] border-b-[white]"
+                            : ""
+                        }`}
+                      >
+                        {collections.collectionName}
+                      </Link>
+                    ) : (
+                      <p> {collections.collectionName}</p>
+                    )}
+                  </div>
                 ))}
-               <div  className='w-[15%]  text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px]'>
-               <Link 
-                    className='w-[100%]  hover:text-[#E79E7F] h-[100%] flex justify-center items-center' 
-                    onMouseEnter={handleSaleHover} 
-                    onMouseLeave={handleSaleLeave}
-                >
-                    SALES
-                </Link>
-               {showSales && (
-                <div className='border-[1px] border-[black] bg-white z-[2] absolute top-[100px] w-[15%]' onMouseEnter={handleSaleHover} onMouseLeave={handleSaleLeave}>
-                    {sales && sales.map((sale, index) => (
-
-                      
-                        <div key={sale.id} className='flex justify-center items-center flex-col  h-[40px] text-black '>
-                           {sale.products_count && sale.products_count>0? <Link to={`/sale/products/${sale.id}`} className={`w-[70%] xl:w-[100%] h-[100%] flex justify-center items-center hover:font-[600] lg:text-[1.5vw] text-center p-[2%] font-[FahKwang] ${index !== sales.length - 1 ? 'border-b-[1px] border-b-[black]' : ''}`}>{sale.sale}</Link>:
-                           <p>{sale.sale}</p>}
-                            
-                        </div>
-                    ))}
-                </div>
-            )}
-               </div>
-               
-               
-                <div className='w-[20%] text-center lg:text-[12px] flex   items-center h-[100%] border-[1px] border-b-[1px] bg-[#656e9a] xl:flex-col xl:justify-end xl:gap-[15%] xl:items-center '>
-                <div className=' w-[50%] xl:w-[100%] flex justify-center items-center lg:justify-center xl:justify-start gap-[15%] xl:gap-[5%] px-[5%]  '>
-                <div className='flex justify-center items-center '>
-                {Logged?<p className='text-black'>Hello, {Logged}</p> : <Link to="/login" className=''> <img className='w-[25px] h-[25px]' src={account} alt='account'></img> </Link>} 
-
-                    
-                      
-                   
-                   
-                    </div> 
-                    <div className='relative  '>
-                    <Link to="/cart" className='flex justify-end items-start '>
-                   
-                        {cartLength==0?
-                        <p></p>:
-                        <p className=' w-[15px] text-[center] flex items-center absolute top-[-35%] left-[80%] justify-center h-[15px] rounded-[100px] text-[10px] bg-[#d98865]'>
-                         {cartLength}
-                        </p>
-                        }
-                         <img className='w-[25px]  h-[25px]' src={cart} alt='cart'></img>
-                        
-                        
-                       
-                    </Link>
-
-                    </div>
-
-                </div>
-                <div className=' text-black xl:justify-end w-[50%] xl:w-[100%] flex justify-center gap-[15%] xl:gap-[5%] px-[5%]'>
-                
-                <Currency className=""/>
-                
-                
-                    <p>English</p>
-                
-                </div>
-                    
-                </div>
             </div>
+          )}
+          <Link
+            className="w-[100%] text-[15px] pt-[4%] text-start flex justify-start items-start "
+            onMouseEnter={handleResSaleClick}
+          >
+            SALES
+          </Link>
+          <hr className="w-[100%]"></hr>
 
-         
-
-
-            {/* Responsive section */}
-
-        <div className='h-[100px]  border-[1px] md:flex flex-wrap p-[2%] text-white justify-between items-center bg-[#082252] hidden'>
-            <div  className='w-[30%] h-[100%] flex justify-evenly items-center '>
-           
-                
-                <Currency className="currencytext bg-[red]"/>
-                <p>English</p>
-               
-           </div>
-
-           <Link to="/" className='w-[30%]  h-[100%] flex justify-center items-center '>
-             <img src={logo} alt='cosmo-logo' className='w-[200px] '></img>
-           </Link>
-
-             <div className='w-[30%] flex    justify-end items-center'>
-                {closeIcon?<AiOutlineClose className=' w-[25px] h-[25px]' onClick={handleCloseMenu}  />:<FaBarsStaggered onClick={handleOpenMenu} className=' w-[20px] h-[20px]' />}
-                
-                
-              
-             </div>
-            
-
-        </div>
-        {openMenu&&(
-              <div className=' absolute h-[auto] w-[100%]  z-[4]  bg-[#082252] mt-[-2px] text-[white] p-[5%] hidden md:block'>
-                 {departments && departments.map((department) => (
-                    <div key={department.id}  onMouseEnter={() => handleDepartmentHover(department.id)} 
-                    onMouseLeave={handleHoverLeave} className=' z-[4]  text-[15px] pt-[2%]'>
-                        <Link>{department.departmentName}</Link>
-                        <hr className='w-[100%] pb-[2%]'></hr>
-                        {(hoveredDepartment === department.id || hoveredDropdown === department.id) && department.categories && (
-                            <div  onMouseEnter={() => handleDropdownHover(department.id)} 
-                            onMouseLeave={handleHoverLeave}  >
-                                <div className=' flex justify-start items-start flex-col'  >
-                                {department.categories.map((category, index) => (
-                               <div key={category.id} className='flex justify-start items-start flex-col w-[100%] px-[2%]' onClick={() => handleCategoryHover(category.id, department.id)}>
-                                   <Link className={`h-[fit-content] text-[white] w-[70%] border-b-[1px] border-b-[white] font-[FahKwang] text-[12px]  py-2 ${hoveredCategory === category.id ? 'font-bold border-b-[#131e32]' : ''} ${index === department.categories.length - 1 ? 'border-b-[0px]' : ''}`}>
-                                     {category.categoryName}
-                                   </Link>
-                                   {(hoveredCategory === category.id && category.subcategories) && (
-                                       <div className='flex justify-start w-[70%] h-[fit-content] text-[12px] items-start flex-col border-b-[white] pb-[5%] border-b-[1px] '>
-                                           {category.subcategories.map((subcategory) => (
-                                                        subcategory.products_count && subcategory.products_count > 0 ? (
-                                                           
-                                                            <Link to={`/subcategory/products/${subcategory.id}`} key={subcategory.id} className='px-4 py-[0] text-[#cfcfcf] font-[100] hover:font-bold font-[FahKwang]'>
-                                                   {subcategory.subcategoryName}
-                                               </Link>
-                                                        ) : (
-                                                            <div key={subcategory.id} className='px-4 py-[0] text-[#a6a6a6] font-[100] font-[FahKwang]'>
-                                                                {subcategory.subcategoryName}
-                                                               
-                                                            </div>
-                                                        )
-                                                    ))}
-                                       </div>
-                                     )}
-
-                               
-                                 </div>
-                             ))}
-
-
-
-                            </div>
-
-                            </div>
-                            
-                        )}
-                    </div>
+          {showResSales && (
+            <div className=" w-[100%]">
+              {sales &&
+                sales.map((sale, index) => (
+                  <div
+                    key={sale.id}
+                    className="flex justify-start items-start flex-col"
+                  >
+                    {sale.products_count && sale.products_count > 0 ? (
+                      <Link
+                        className={`w-[70%] text-[12px] p-[2%] font-[FahKwang]`}
+                      >
+                        {sale.sale}
+                      </Link>
+                    ) : (
+                      <p>{sale.sale}</p>
+                    )}
+                  </div>
                 ))}
-
-
-
-        
-                    <Link 
-                    className='w-[100%] text-[15px] pt-[2%] text-start flex justify-start items-start z-[2] ' 
-                    onMouseEnter={handleResCollectionClick} 
-                  
-                >
-                    COLLECTION
-                </Link>
-                <hr className='w-[100%]'></hr>
-                {showResCollection && (
-                <div className=' w-[100%]'>
-                    {collection && collection.map((collections, index) => (
-               <div key={collections.id} className='flex justify-start items-start flex-col '>
-                 
-                  {collections.products_count && collections.products_count>0?  <Link onClick={handleCloseMenu} to={`/collection/${collections.id}`} className={`w-[70%] text-[12px] p-[2%] font-[FahKwang] ${index !== collection.length - 1 ? 'border-b-[1px] border-b-[white]' : ''}`}>{collections.collectionName}</Link>:
-                 <p> {collections.collectionName}</p>}
-               
-               
-               
-               
-               
-               
-                </div>
-               ))}
-               </div>
-               )}
-                <Link  
-                    className='w-[100%] text-[15px] pt-[4%] text-start flex justify-start items-start ' 
-                    onMouseEnter={handleResSaleClick} 
-                  
-                >
-                    SALES
-                </Link>
-                <hr className='w-[100%]'></hr>
-
-             
-
-            {showResSales && (
-                <div className=' w-[100%]'>
-                    {sales && sales.map((sale, index) => (
-                        <div key={sale.id} className='flex justify-start items-start flex-col'>
-
-                          {sale.products_count && sale.products_count>0?  <Link className={`w-[70%] text-[12px] p-[2%] font-[FahKwang]`}>{sale.sale}</Link>:
-                           <p>{sale.sale}</p>}
-                           
-                        </div>
-                    ))}
-                </div>
-            )}
-          
-            <div className=' w-[100%] h-[70px] bg-[#656e9a] text-white flex px-[5%] justify-end gap-[2%]  '>
-                <div className='flex justify-center items-center '>
-                {Logged?<p className='text-black'>Hello, {Logged}</p> : <Link to="/login" className=''> <img className='w-[25px] h-[25px]' src={account} alt='account'></img> </Link>} 
-
-                    </div> 
-                    <div className='relative flex justify-center items-center  '>
-                    <Link to="/cart" className=' w-[100%]  text-white  '>
-                   
-                        {cartLength==0?
-                        <p></p>:
-                        <p className='  absolute top-[20%] left-[90%] w-[15px] text-[center] flex items-center justify-center h-[15px] rounded-[100px] text-[10px] bg-[#d98865]'>
-                         {cartLength}
-                        </p>
-                        }
-                         <img className='w-[25px]  h-[25px]' src={cart} alt='cart'></img>
-                        
-                        
-                       
-                    </Link>
-
-                    </div>
-
-                </div>
-
             </div>
+          )}
 
-             
-
-        )}
-        <AnnouncementBar/>
-
-      
-      
+          <div className=" w-[100%] h-[70px] bg-[#656e9a] text-white flex px-[5%] justify-end gap-[2%]  ">
+            <div className="flex justify-center items-center ">
+              {Logged ? (
+                <p className="text-black">Hello, {Logged}</p>
+              ) : (
+                <Link to="/login" className="">
+                  {" "}
+                  <img
+                    className="w-[25px] h-[25px]"
+                    src={account}
+                    alt="account"
+                  ></img>{" "}
+                </Link>
+              )}
+            </div>
+            <div className="relative flex justify-center items-center  ">
+              <Link to="/cart" className=" w-[100%]  text-white  ">
+                {cartLength == 0 ? (
+                  <p></p>
+                ) : (
+                  <p className="  absolute top-[20%] left-[90%] w-[15px] text-[center] flex items-center justify-center h-[15px] rounded-[100px] text-[10px] bg-[#d98865]">
+                    {cartLength}
+                  </p>
+                )}
+                <img className="w-[25px]  h-[25px]" src={cart} alt="cart"></img>
+              </Link>
+            </div>
+          </div>
         </div>
-    )
+      )}
+      <AnnouncementBar />
+    </div>
+  );
 }
 
-export default Navbar
+export default Navbar;

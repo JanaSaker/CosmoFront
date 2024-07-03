@@ -17,7 +17,7 @@ function Login() {
   const [openForgotPassword, setOpenForgotPassword] = useState(false);
   const [forgotPasswordEmail, setForgotPasswordEmail] = useState("");
   const [emailStatus, setEmailStatus] = useState("");
-  const [loader, setLoader]= useState(false)
+  const [loader, setLoader] = useState(false);
 
   const handleOpenPassword = () => {
     setOpenForgotPassword(true);
@@ -28,8 +28,9 @@ function Login() {
   };
 
   const generateRandomString = (length) => {
-    const characters = 'ABC3253526790-DEFGHIJ@$%&^*8345789NOP()!&@QRSTXYZabcdijklmnopqrstuvwxyz0123456789 @$#%!';
-    let result = '';
+    const characters =
+      "ABC3253526790-DEFGHIJ@$%&^*8345789NOP()!&@QRSTXYZabcdijklmnopqrstuvwxyz0123456789 @$#%!";
+    let result = "";
     const charactersLength = characters.length;
     for (let i = 0; i < length; i++) {
       result += characters.charAt(Math.floor(Math.random() * charactersLength));
@@ -49,18 +50,18 @@ function Login() {
     return `${prefix}${cartId}${suffix}`;
   };
 
-
-  const handleForgotPassword=async(e)=>{
+  const handleForgotPassword = async (e) => {
     e.preventDefault();
-    setLoader(true)
-   const res= await axios.post("https://www.cosmo.global/laravel/api/reset-password-email",
-    {
-     email:forgotPasswordEmail
-   } 
-   )
-   setEmailStatus(res.data.message)
-   setLoader(false)
-  }
+    setLoader(true);
+    const res = await axios.post(
+      "https://www.cosmo.global/laravel/api/reset-password-email",
+      {
+        email: forgotPasswordEmail,
+      }
+    );
+    setEmailStatus(res.data.message);
+    setLoader(false);
+  };
 
   const handleLogin = (event) => {
     event.preventDefault();
@@ -99,12 +100,20 @@ function Login() {
                       quantity: product.pivot.quantity,
                     })
                   );
-                  const totalQuantities = formattedCart.reduce((total, item) => total + item.quantity, 0);
-                  localStorage.setItem("cartLength", totalQuantities.toString());
-                  window.dispatchEvent(new Event('storage'));
+                  const totalQuantities = formattedCart.reduce(
+                    (total, item) => total + item.quantity,
+                    0
+                  );
+                  localStorage.setItem(
+                    "cartLength",
+                    totalQuantities.toString()
+                  );
+                  window.dispatchEvent(new Event("storage"));
                   localStorage.setItem("cart", JSON.stringify(formattedCart));
 
-                  const obfuscatedCartId = obfuscateCartId(cartResponse.data.cart.id.toString());
+                  const obfuscatedCartId = obfuscateCartId(
+                    cartResponse.data.cart.id.toString()
+                  );
                   localStorage.setItem("cartInfo", obfuscatedCartId);
 
                   navigate("/");
@@ -136,7 +145,8 @@ function Login() {
           ) {
             errorMessage = "Invalid email or password.";
           } else if (error.response && error.response.status === 405) {
-            errorMessage = "For security reasons, you should reset the password.";
+            errorMessage =
+              "For security reasons, you should reset the password.";
           } else {
             errorMessage = "An unexpected error occurred. Please try again.";
           }
@@ -151,15 +161,28 @@ function Login() {
       {openForgotPassword && (
         <div className="flex flex-col items-center justify-center h-[350px] lg:h-[300px] sm:h-[250px] w-[40%] xl:w-[60%] md:w-[90%] md:left-[5%] xl:left-[20%] absolute top-[30%] left-[30%] z-[2] bg-white">
           <div className="absolute right-[2%] top-[5%]">
-            <AiOutlineClose className="text-[20px] hover:text-[#E79E7F] cursor-pointer" onClick={handleClosePassword} />
+            <AiOutlineClose
+              className="text-[20px] hover:text-[#E79E7F] cursor-pointer"
+              onClick={handleClosePassword}
+            />
           </div>
           <div className="w-[100%] lg:w-[90%] text-center">
-            <h1 className="font-[FahKwang] text-[30px] md:text-[15px]">FORGOT PASSWORD?</h1>
-            <p className="md:text-[12px]">Please enter your email below. You will receive a link to reset your password.</p>
+            <h1 className="font-[FahKwang] text-[30px] md:text-[15px]">
+              FORGOT PASSWORD?
+            </h1>
+            <p className="md:text-[12px]">
+              Please enter your email below. You will receive a link to reset
+              your password.
+            </p>
           </div>
-          <form className="w-[62%] xl:w-[80%] flex flex-col justify-evenly h-[50%]" onSubmit={handleForgotPassword} >
+          <form
+            className="w-[62%] xl:w-[80%] flex flex-col justify-evenly h-[50%]"
+            onSubmit={handleForgotPassword}
+          >
             <div className="flex justify-start flex-col">
-              <label className="h-[30px] flex items-center">Email Address </label>
+              <label className="h-[30px] flex items-center">
+                Email Address{" "}
+              </label>
               <input
                 type="email"
                 className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
@@ -168,7 +191,9 @@ function Login() {
                 required
               />
             </div>
-            {emailStatus && <p className="text-[#E79E7F] text-[12px]">{emailStatus}</p>}
+            {emailStatus && (
+              <p className="text-[#E79E7F] text-[12px]">{emailStatus}</p>
+            )}
             <div className="w-[100%] flex justify-center items-center">
               <button
                 type="submit"
@@ -176,25 +201,33 @@ function Login() {
                 bg-[#676f98] hover:bg-[#2f4672] hover:text-[#E79E7F]"
                 disabled={loader}
               >
-                  {loader? 'Loading...' : ' Reset Password'}
-               
+                {loader ? "Loading..." : " Reset Password"}
               </button>
             </div>
           </form>
         </div>
       )}
-     
+
       <div className="w-[100%] lg:h-[auto] h-[90vh] flex-wrap font-[FrutigerLTCom-Roman] flex items-center justify-center bg-[#F1F5FF]">
         <div className="w-[50%] lg:w-[100%] h-[100%] p-[5%] xl:px-[0%] flex justify-center items-center flex-col">
           <div className="w-[80%]  xl:w-[100%] h-[100%] flex justify-start items-center flex-col">
             <div className="w-[80%] lg:w-[95%]">
-              <h1 className="font-[FahKwang] text-[40px] md:text-[8vw] lg:w-[100%]">HAVE AN ACCOUNT?</h1>
-              <p className="text-[15px]">Please login with your credentials below.</p>
+              <h1 className="font-[FahKwang] text-[40px] md:text-[8vw] lg:w-[100%]">
+                HAVE AN ACCOUNT?
+              </h1>
+              <p className="text-[15px]">
+                Please login with your credentials below.
+              </p>
             </div>
-            <form className="w-[80%] lg:w-[95%] h-[380px] lg:h-[300px] flex justify-evenly flex-col" onSubmit={handleLogin}>
+            <form
+              className="w-[80%] lg:w-[95%] h-[380px] lg:h-[300px] flex justify-evenly flex-col"
+              onSubmit={handleLogin}
+            >
               <div className="h-[150px] flex flex-col justify-between">
                 <div className="flex justify-start flex-col">
-                  <label className=" h-[30px] flex items-center">Email Address </label>
+                  <label className=" h-[30px] flex items-center">
+                    Email Address{" "}
+                  </label>
                   <input
                     type="email"
                     className="h-[40px] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px]"
@@ -203,7 +236,9 @@ function Login() {
                   />
                 </div>
                 <div className="flex justify-start flex-col pt-[1%] relative">
-                  <label className=" h-[30px] flex items-center">Password </label>
+                  <label className=" h-[30px] flex items-center">
+                    Password{" "}
+                  </label>
                   <input
                     type={showPassword ? "text" : "password"}
                     className="h-[40px] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px] pr-[30px]"
@@ -223,7 +258,12 @@ function Login() {
                     />
                   )}
                   <div className="w-[100%] pt-[1%] flex justify-end">
-                    <p onClick={handleOpenPassword} className="text-right text-[12px] text-[#1e335a] hover:text-[#E79E7F] cursor-pointer">Forgot Password?</p>
+                    <p
+                      onClick={handleOpenPassword}
+                      className="text-right text-[12px] text-[#1e335a] hover:text-[#E79E7F] cursor-pointer"
+                    >
+                      Forgot Password?
+                    </p>
                   </div>
                 </div>
               </div>
@@ -234,16 +274,28 @@ function Login() {
                   hover:text-[#E79E7F]"
                   disabled={loading}
                 >
-                  {loading ? 'Loading...' : 'Login'}
+                  {loading ? "Loading..." : "Login"}
                 </button>
                 {error && <p className="text-[#E79E7F] text-[12px]">{error}</p>}
-                <p className="text-[12px] text-[#1e335a]">Don't have an account? <Link to="/signup-account" className="font-[700] underline underline-offset-1 hover:text-[#E79E7F]">Sign Up</Link></p>
+                <p className="text-[12px] text-[#1e335a]">
+                  Don't have an account?{" "}
+                  <Link
+                    to="/signup-account"
+                    className="font-[700] underline underline-offset-1 hover:text-[#E79E7F]"
+                  >
+                    Sign Up
+                  </Link>
+                </p>
               </div>
             </form>
           </div>
         </div>
         <div className="w-[50%] lg:w-[100%] h-[100%]">
-          <img src={loginImage} alt="login" className="w-[100%] h-[100%] object-cover" />
+          <img
+            src={loginImage}
+            alt="login"
+            className="w-[100%] h-[100%] object-cover"
+          />
         </div>
       </div>
     </>

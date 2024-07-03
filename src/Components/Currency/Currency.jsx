@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 
-
 function Currency() {
   const [currencies, setCurrencies] = useState([]);
   const [toCurrency, setToCurrency] = useState(
@@ -42,7 +41,11 @@ function Currency() {
           onChange={handleCurrencyChange}
         >
           {currencies.map((currency) => (
-            <option key={currency.currency} className="bg-[#656E9A]" value={currency.currency}>
+            <option
+              key={currency.currency}
+              className="bg-[#656E9A]"
+              value={currency.currency}
+            >
               {currency.currency}
             </option>
           ))}
@@ -50,7 +53,6 @@ function Currency() {
       </div>
     </div>
   );
-
 }
 
-export default Currency
+export default Currency;

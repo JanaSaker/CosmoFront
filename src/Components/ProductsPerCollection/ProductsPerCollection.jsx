@@ -1,23 +1,21 @@
-import axios from 'axios';
-import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import axios from "axios";
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
-import Clogo from '../../images/Collection/C-peach.png';
-import saleFlag from "../../images/Products/sales-flag.png"
-import { useQuery } from 'react-query';
+import Clogo from "../../images/Collection/C-peach.png";
+import saleFlag from "../../images/Products/sales-flag.png";
+import { useQuery } from "react-query";
 
 function ProductsPerCollection() {
-
-    const { collectionId } = useParams();
-    const [page, setPage] = useState(1);
-    const [collectionProducts, setCollectionProducts] = useState([]);
-    const [loading, setIsLoading] = useState(false);
-    const [moreItems, setMoreItems] = useState(false);
-    const [noMoreItems, setNoMoreItems] = useState(false);
-    const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
-    const [currencyValue, setCurrencyValue] = useState(1);
-    const selectedCurrency = localStorage.getItem("selectedCurrency");
-
+  const { collectionId } = useParams();
+  const [page, setPage] = useState(1);
+  const [collectionProducts, setCollectionProducts] = useState([]);
+  const [loading, setIsLoading] = useState(false);
+  const [moreItems, setMoreItems] = useState(false);
+  const [noMoreItems, setNoMoreItems] = useState(false);
+  const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
+  const [currencyValue, setCurrencyValue] = useState(1);
+  const selectedCurrency = localStorage.getItem("selectedCurrency");
 
   useEffect(() => {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
@@ -28,7 +26,6 @@ function ProductsPerCollection() {
         })
         .then((response) => {
           setCurrencyValue(response.data.currency_value);
-        
         })
 
         .catch((error) => {
@@ -36,162 +33,199 @@ function ProductsPerCollection() {
         });
     }
   }, []);
-    
-    const getProductsPerCollection = async () => {
-        let response;
-        try {
-            response = await axios.get(`https://www.cosmo.global/laravel/api/collection/${collectionId}/products/${page}?productVisible=1`);
-          
-            if (page === 1) {
-                setCollectionProducts(response.data.data);
-            } else {
-                setCollectionProducts(prevProducts => [...prevProducts, ...response.data.data]);
-            }
-        } catch (error) {
-            throw new Error(error.response.data.message);
-        } finally {
-            if (page > 1 && response.data.data.length === 0) {
-                setMoreItems(false);
-                setNoMoreItems(true);
-            }
-        }
-    };
 
-
-    const getCollectionName = async () => {
-    
-        const subcategoryRes = await axios.get(
-          `https://www.cosmo.global/laravel/api/collection/name/${collectionId}`
-        );
-      
-      return subcategoryRes.data
-      };
-
-
-    
-      const { data:collectionTitle} = useQuery(
-        ["products", collectionId],
-        getCollectionName
+  const getProductsPerCollection = async () => {
+    let response;
+    try {
+      response = await axios.get(
+        `https://www.cosmo.global/laravel/api/collection/${collectionId}/products/${page}?productVisible=1`
       );
 
-    useEffect(() => {
-        setTimeout(() => {
-            setIsLoading(true);
-            setInitialLoadingComplete(true);
-        }, 3000);
-    }, []);
+      if (page === 1) {
+        setCollectionProducts(response.data.data);
+      } else {
+        setCollectionProducts((prevProducts) => [
+          ...prevProducts,
+          ...response.data.data,
+        ]);
+      }
+    } catch (error) {
+      throw new Error(error.response.data.message);
+    } finally {
+      if (page > 1 && response.data.data.length === 0) {
+        setMoreItems(false);
+        setNoMoreItems(true);
+      }
+    }
+  };
 
-    useEffect(() => {
-        getProductsPerCollection();
-    }, [collectionId, page]);
-
-    useEffect(() => {
-        setCollectionProducts([]);
-        setPage(1);
-    }, [collectionId]);
-
-    const handleScroll = () => {
-        if (!initialLoadingComplete) {
-            return;
-        }
-        if (window.innerHeight + document.documentElement.scrollTop + 1 >= document.documentElement.scrollHeight) {
-            setMoreItems(true);
-            setPage(prevPage => prevPage + 1);
-        }
-    };
-
-    useEffect(() => {
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, [initialLoadingComplete]);
-
-    return (
-
-<div className=''>
-<div className=' w-[100%] uppercase flex items-center' >
-            <div className='flex w-[600px] h-[50px] justify-end items-center flex-row-reverse md:w-[100%]' >
-                 {collectionTitle && <p className='px-[2%] py-[0.5%] sm:text-[12px] hover:cursor-pointer'>{collectionTitle.collectionName} </p>}
-             <p className='border-x-[1.5px] sm:text-[12px] border-r-[black] px-[2%] py-[0.5%] hover:cursor-pointer'> <strong>COLLECTION</strong> </p>
-            </div>
-          
-        </div>
-        {loading?<>
-<div className='w-[100%] h-[auto]  flex-wrap flex justify-end items-start pl-[0.2%] gap-[0.15%] flex-row-reverse  font-[100] text-white font-[FrutigerLTCom-Roman]'>
-<div className='  relative w-[33%] mt-[0.4%] text-black flex items-start flex-col pt-[8%] p-[5%]'>
-        <h1 className=' text-[3vw] font-[FahKwang] leading-[1]'>FIND YOUR INNER DIVA</h1>
-        <h2 className=' text-[1.5vw]'>COLLECTION-FW 23-24</h2>
-        <p className=' pt-[5%] text-[1vw] leading-[1]'>
-            Elevate your wardrobe with our curated collection, blending chic styles and comfort seamlessly. Embrace confidence and sophistication with every purchase at Cosmo – where fashion meets individuality
-        </p>
-        <div className='flex justify-center items-center w-[90%]'>
-        <img src={Clogo} className='w-[70%]' alt='cosmo-C-Logo'></img>
-        </div>
-       
-    </div>
-
- { collectionProducts && collectionProducts?.map((singleColl) => (
-            <div key={singleColl.id} className='relative w-[33%] mt-[0.15%]  h-[900px] xl:h-[600px] lg:h-[500px] md:h-[300px] sm:h-[200px] font-[FahKwang]'>
-
-{singleColl.totalQuantity && singleColl.totalQuantity > 0 ? (
-               <Link to={`/single/product/${singleColl.id}`}>
-                   <div className='cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#292e3c3b] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]'>
-                   
-                   <div className='cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#0f1a3a] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]'>
-                   <p className='leading-[1] font-[100] w-[50%] text-[1.2vw] uppercase'>{singleColl.productName}</p>
-                   {singleColl.productSale? (
-                             <div className="flex justify-center items-center gap-[2%] w-[12vw]">
-                               <p className=' text-[0.9vw]  font-[FrutigerLTCom-Roman] line-through text-[#cccccc]'>{(singleColl.productPrice * currencyValue ).toFixed(2)} {selectedCurrency}</p>
-                             
-                                <p className=' text-[1vw]  font-[FrutigerLTCom-Roman]'>
-                                {(
-                    (singleColl.productPrice -
-                      singleColl.productPrice *
-                        (singleColl.productSale / 100)) *
-                    currencyValue
-                  ).toFixed(2)}{" "}
-                  {selectedCurrency}
-                            </p>
-                            
-                             
-                              
-                           </div>
-                            ):  <p className='w-[50%] text-[1vw] text-right font-[FrutigerLTCom-Roman]'>{(singleColl.productPrice * currencyValue ).toFixed(2)} {selectedCurrency}</p>}
-               </div>
-               </div>
-               </Link>
-           ) : (
-               <div className='flex justify-center items-center w-full h-full absolute top-0 left-0 z-[1]'>
-                   <div className='flex justify-center items-center h-[100%] p-[5%] w-[100%] text-center overlay bg-opacity-50 bg-[#131e43b8] transition-opacity duration-300 opacity-0 hover:opacity-[700]'>
-                       <p className='leading-[1] font-[100] font-[FahKwang] text-[2.5vw] uppercase'>SOLD OUT</p>
-                   </div>
-               </div>
-           )}
-                      { singleColl.productSale &&   <div className='flex justify-center items-start absolute top-0 right-0 z-[1]'>
-                   <div className='flex justify-center items-center py-[20%] w-[100%] text-center'>
-                     
-                      <img className=' w-[11vw]' src={saleFlag}></img>
-                       <p className='leading-[1] font-[100] font-[FahKwang] text-[1vw] uppercase absolute  top-[42%] right-[25%]'>{singleColl.productSale}% off</p>
-
-                    
-                     
-                   </div>
-               </div>
-
-           }
-
-
-                <img className='w-full h-full object-cover relative z-0 ' src={`https://www.cosmo.global/laravel/api/storage/${singleColl.media1}`} alt={`${singleColl.id}`}></img>
-               
-            </div>
-        ))}
-        
-   
-</div></>:<> <div className='h-[80vh] flex justify-center items-center text-[black]'>
-                 <img className='w-[50px] md:w-[30px] sm:w-[20px]' src={loader} alt='parrot-loader' />
-             </div></>}
-   
-</div>
+  const getCollectionName = async () => {
+    const subcategoryRes = await axios.get(
+      `https://www.cosmo.global/laravel/api/collection/name/${collectionId}`
     );
+
+    return subcategoryRes.data;
+  };
+
+  const { data: collectionTitle } = useQuery(
+    ["products", collectionId],
+    getCollectionName
+  );
+
+  useEffect(() => {
+    setTimeout(() => {
+      setIsLoading(true);
+      setInitialLoadingComplete(true);
+    }, 3000);
+  }, []);
+
+  useEffect(() => {
+    getProductsPerCollection();
+  }, [collectionId, page]);
+
+  useEffect(() => {
+    setCollectionProducts([]);
+    setPage(1);
+  }, [collectionId]);
+
+  const handleScroll = () => {
+    if (!initialLoadingComplete) {
+      return;
+    }
+    if (
+      window.innerHeight + document.documentElement.scrollTop + 1 >=
+      document.documentElement.scrollHeight
+    ) {
+      setMoreItems(true);
+      setPage((prevPage) => prevPage + 1);
+    }
+  };
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [initialLoadingComplete]);
+
+  return (
+    <div className="">
+      <div className=" w-[100%] uppercase flex items-center">
+        <div className="flex w-[600px] h-[50px] justify-end items-center flex-row-reverse md:w-[100%]">
+          {collectionTitle && (
+            <p className="px-[2%] py-[0.5%] sm:text-[12px] hover:cursor-pointer">
+              {collectionTitle.collectionName}{" "}
+            </p>
+          )}
+          <p className="border-x-[1.5px] sm:text-[12px] border-r-[black] px-[2%] py-[0.5%] hover:cursor-pointer">
+            {" "}
+            <strong>COLLECTION</strong>{" "}
+          </p>
+        </div>
+      </div>
+      {loading ? (
+        <>
+          <div className="w-[100%] h-[auto]  flex-wrap flex justify-end items-start pl-[0.2%] gap-[0.15%] flex-row-reverse  font-[100] text-white font-[FrutigerLTCom-Roman]">
+            <div className="  relative w-[33%] mt-[0.4%] text-black flex items-start flex-col pt-[8%] p-[5%]">
+              <h1 className=" text-[3vw] font-[FahKwang] leading-[1]">
+                FIND YOUR INNER DIVA
+              </h1>
+              <h2 className=" text-[1.5vw]">COLLECTION-FW 23-24</h2>
+              <p className=" pt-[5%] text-[1vw] leading-[1]">
+                Elevate your wardrobe with our curated collection, blending chic
+                styles and comfort seamlessly. Embrace confidence and
+                sophistication with every purchase at Cosmo – where fashion
+                meets individuality
+              </p>
+              <div className="flex justify-center items-center w-[90%]">
+                <img src={Clogo} className="w-[70%]" alt="cosmo-C-Logo"></img>
+              </div>
+            </div>
+
+            {collectionProducts &&
+              collectionProducts?.map((singleColl) => (
+                <div
+                  key={singleColl.id}
+                  className="relative w-[33%] mt-[0.15%]  h-[900px] xl:h-[600px] lg:h-[500px] md:h-[300px] sm:h-[200px] font-[FahKwang]"
+                >
+                  {singleColl.totalQuantity && singleColl.totalQuantity > 0 ? (
+                    <Link to={`/single/product/${singleColl.id}`}>
+                      <div className="cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#292e3c3b] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]">
+                        <div className="cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#0f1a3a] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]">
+                          <p className="leading-[1] font-[100] w-[50%] text-[1.2vw] uppercase">
+                            {singleColl.productName}
+                          </p>
+                          {singleColl.productSale ? (
+                            <div className="flex justify-center items-center gap-[2%] w-[12vw]">
+                              <p className=" text-[0.9vw]  font-[FrutigerLTCom-Roman] line-through text-[#cccccc]">
+                                {(
+                                  singleColl.productPrice * currencyValue
+                                ).toFixed(2)}{" "}
+                                {selectedCurrency}
+                              </p>
+
+                              <p className=" text-[1vw]  font-[FrutigerLTCom-Roman]">
+                                {(
+                                  (singleColl.productPrice -
+                                    singleColl.productPrice *
+                                      (singleColl.productSale / 100)) *
+                                  currencyValue
+                                ).toFixed(2)}{" "}
+                                {selectedCurrency}
+                              </p>
+                            </div>
+                          ) : (
+                            <p className="w-[50%] text-[1vw] text-right font-[FrutigerLTCom-Roman]">
+                              {(
+                                singleColl.productPrice * currencyValue
+                              ).toFixed(2)}{" "}
+                              {selectedCurrency}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </Link>
+                  ) : (
+                    <div className="flex justify-center items-center w-full h-full absolute top-0 left-0 z-[1]">
+                      <div className="flex justify-center items-center h-[100%] p-[5%] w-[100%] text-center overlay bg-opacity-50 bg-[#131e43b8] transition-opacity duration-300 opacity-0 hover:opacity-[700]">
+                        <p className="leading-[1] font-[100] font-[FahKwang] text-[2.5vw] uppercase">
+                          SOLD OUT
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                  {singleColl.productSale && (
+                    <div className="flex justify-center items-start absolute top-0 right-0 z-[1]">
+                      <div className="flex justify-center items-center py-[20%] w-[100%] text-center">
+                        <img className=" w-[11vw]" src={saleFlag}></img>
+                        <p className="leading-[1] font-[100] font-[FahKwang] text-[1vw] uppercase absolute  top-[42%] right-[25%]">
+                          {singleColl.productSale}% off
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  <img
+                    className="w-full h-full object-cover relative z-0 "
+                    src={`https://www.cosmo.global/laravel/api/storage/${singleColl.media1}`}
+                    alt={`${singleColl.id}`}
+                  ></img>
+                </div>
+              ))}
+          </div>
+        </>
+      ) : (
+        <>
+          {" "}
+          <div className="h-[80vh] flex justify-center items-center text-[black]">
+            <img
+              className="w-[50px] md:w-[30px] sm:w-[20px]"
+              src={loader}
+              alt="parrot-loader"
+            />
+          </div>
+        </>
+      )}
+    </div>
+  );
 }
 
 export default ProductsPerCollection;
