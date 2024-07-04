@@ -24,6 +24,8 @@ import PaymentPolicyPage from './Pages/PaymentPolicyPage';
 import TermsAndConditionsPage from './Pages/TermsAndConditionsPage';
 import PersonalInformationPage from './Pages/PersonalInformationPage';
 import OrdersHistoryPage from './Pages/OrdersHistoryPage';
+import OnlinePaymentRedirect from './Components/Popups/OnlinePaymentRedirect';
+import OnlinePaymentRedirectPage from './Pages/OnlinePaymentRedirectPage';
 
 function App() {
   return (
@@ -52,6 +54,7 @@ function App() {
       <Route path='/terms-policy' Component={TermsAndConditionsPage}/>
       <Route path='/account' Component={PersonalInformationPage}/>
       <Route path='/account-orders' Component={OrdersHistoryPage}/>
+      <Route path='/online-redirect/:orderId' Component={OnlinePaymentRedirectPage}/>
       
 
       </Routes>

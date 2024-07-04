@@ -8,7 +8,7 @@ const queryClient=new QueryClient()
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  <React.StrictMode>
+  // <React.StrictMode>
     <BrowserRouter>
     <QueryClientProvider client={queryClient}>
     <App />
@@ -17,6 +17,6 @@ root.render(
     
     
    
-  </React.StrictMode>
+  // </React.StrictMode>
 );
 
