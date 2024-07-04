@@ -171,12 +171,11 @@ function Checkout() {
       })),
     };
 
-    console.log("email mssg", emailInfo);
     const res = await axios.post(
       "https://www.cosmo.global/laravel/api/orderConfirmation",
       emailInfo
     );
-    console.log("email mssg", res.data);
+ 
   };
 
   // Functionality for COD and onlinepayment for both guests and users
@@ -234,7 +233,6 @@ function Checkout() {
     };
         const res = await axios.post("https://www.cosmo.global/laravel/api/order", data);
         const orderId = res.data.order.id;
-    console.log("orderId from setOrderId", orderId);
     const apiUrl = "https://www.cosmo.global/laravel/api/initiate-checkout";
     const requestData = {
       orderId,
@@ -273,29 +271,23 @@ function Checkout() {
       "Cache-Control": "no-cache",
     };
 
-    console.log("Request Payload:", requestData);
-    console.log("Headers:", headers);
-console.log("before")
     try {
       const response = await axios.post(apiUrl, requestData, { headers });
       const test = response.data.session;
       setConfigureId(test);
       
-      console.log("tresponse for initiateest", test)
-      console.log("within")
-      console.log("test.updateStatus", test.updateStatus)
     
       
     } catch (error) {
       console.error("Error during Creating Checkout:", error);
-      console.log("Full Error Response:", error.response);
+     
     }
-    console.log("after")
+  
    
   };
 
   if (configureId.updateStatus==='SUCCESS') {
-    console.log("within if")
+    
     window.Checkout.configure({
       session: {
         id: configureId.id,

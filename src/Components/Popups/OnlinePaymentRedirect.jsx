@@ -57,14 +57,12 @@ function OnlinePaymentRedirect() {
             throw new Error("Order information is not available.");
           }
       
-          console.log("res.data", orderInfo);
-          console.log("orderInfo.cartId", orderInfo.cart_id);
       
           const cart = await axios.get(
             `https://www.cosmo.global/laravel/api/cartItems-checkout/${orderInfo.cart_id}`
           );
           const cartItems = cart.data;
-          console.log("cartItems", cartItems)
+        
       
           if (!cartItems) {
             throw new Error("Cart items information is not available.");
