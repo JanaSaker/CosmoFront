@@ -15,35 +15,30 @@ function OnlinePaymentRedirect() {
     },[orderId])
 
     const checkOnlinePaymentStatus=async()=>{
-        const apiUrl = `https://creditlibanais-netcommerce.gateway.mastercard.com/api/rest/version/75/merchant/TEST06107600/order/${orderId}`;
+        // const apiUrl = `https://creditlibanais-netcommerce.gateway.mastercard.com/api/rest/version/75/merchant/TEST06107600/order/${orderId}`;
       
-        const username = "merchant.TEST06107600";
-        const password = "1c04f257c60207b0b17047151e611fd5";
-        const credentials = `${username}:${password}`;
-        const encodedCredentials = btoa(credentials);
+        // const username = "merchant.TEST06107600";
+        // const password = "1c04f257c60207b0b17047151e611fd5";
+        // const credentials = `${username}:${password}`;
+        // const encodedCredentials = btoa(credentials);
     
-        const headers = {
-          Authorization: `Basic ${encodedCredentials}`,
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          "Cache-Control": "no-cache",
-        };
-          const response = await axios.get(apiUrl, { headers });
+        // const headers = {
+        //   Authorization: `Basic ${encodedCredentials}`,
+        //   "Content-Type": "application/json",
+        //   Accept: "application/json",
+        //   "Cache-Control": "no-cache",
+        // };
+        //   const response = await axios.get(apiUrl, { headers });
   
-    if (response.data.result==="SUCCESS" && response.data.status==="CAPTURED" ){
-        await axios.post("https://www.cosmo.global/laravel/api/payment", {
-          paymentMethod: "NetCommerce",
-          status: "Complete",
-          total:response.data.amount,
-          order_id: orderId,
-        });
+    // if (response.data.result==="SUCCESS" && response.data.status==="CAPTURED" ){
+    
         await axios.post(
           `https://www.cosmo.global/laravel/api/decreaseProduct/${orderId}`
         );
 
         await sendConfirmationEmail(orderId);
        
-    }
+    // }
    
 
       }
@@ -56,6 +51,13 @@ function OnlinePaymentRedirect() {
           if (!orderInfo) {
             throw new Error("Order information is not available.");
           }
+
+          await axios.post("https://www.cosmo.global/laravel/api/payment", {
+            paymentMethod: "NetCommerce",
+            status: "Complete",
+            total:orderInfo.totalAmount,
+            order_id: orderId,
+          });
       
       
           const cart = await axios.get(
@@ -98,12 +100,16 @@ function OnlinePaymentRedirect() {
             "https://www.cosmo.global/laravel/api/orderConfirmation",
             emailInfo
           );
+           navigateToThankYou()
       
-          navigate(`/order-successful/${orderId}`);
+          
         } catch (error) {
           console.error("Error fetching order data:", error);
         }
       };
+      const navigateToThankYou=()=>{
+        navigate(`/order-successful/${orderId}`);
+      }
       
       
 

@@ -99,9 +99,10 @@ function Footer() {
               <p className="text-[#E79E7F]">Follow Us</p>
             </div>
             <div className="pl-[2%] pt-[5%] lg:px-[0%] lg:p-[2%] sm:py-[5%] flex justify-center items-start flex-col">
-              <Link className="hover:font-[900]">Facebook</Link>
-              <Link className="hover:font-[900]">Instagram</Link>
-              <Link className="hover:font-[900]">YouTube</Link>
+            <a href="https://www.facebook.com/CosmoLeb/" target="_blank" rel="noopener noreferrer" className="hover:font-[900]">Facebook</a>
+
+              <a href="https://www.instagram.com/cosmo.leb/" target="_blank" rel="noopener noreferrer" className="hover:font-[900]">Instagram</a>
+              <a href="https://www.youtube.com/channel/UCUShyAPOjFMBqt3jMHhCmmQ" target="_blank" rel="noopener noreferrer" className="hover:font-[900]">YouTube</a>
             </div>
           </div>
         </div>

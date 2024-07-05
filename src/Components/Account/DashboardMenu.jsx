@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { SlLocationPin } from "react-icons/sl";
 import { VscAccount } from "react-icons/vsc";
 import { BsBoxSeam } from "react-icons/bs";
@@ -8,6 +8,20 @@ import { RiLogoutBoxRLine } from "react-icons/ri";
 function DashboardMenu() {
   const location = useLocation();
   const [activeLink, setActiveLink] = useState(location.pathname);
+  const navigate = useNavigate();
+  const handleLogout=()=>{
+
+    Object.keys(localStorage).forEach((key) => {
+    
+        if (key !== "selectedCurrency") {
+          localStorage.removeItem(key);
+        }
+      
+    });
+    window.dispatchEvent(new Event("storage"));
+    navigate("/")
+    
+  }
 
   const handleLinkClick = (path) => {
     setActiveLink(path);
@@ -63,7 +77,7 @@ function DashboardMenu() {
       <div className='w-[100%] h-[80px] items-center flex justify-end'>
         <div className='flex w-[150px] bg-[#E79E7F] text-white hover:bg-[#f3b194] cursor-pointer h-[40px] justify-evenly items-center'>
           <RiLogoutBoxRLine className='w-[25px] h-[30px]' />
-          <button className='h-[30px]'>Logout</button>
+          <button className='h-[30px]' onClick={handleLogout}>Logout</button>
         </div> 
       </div>
     </div>
