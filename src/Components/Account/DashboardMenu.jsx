@@ -4,11 +4,13 @@ import { SlLocationPin } from "react-icons/sl";
 import { VscAccount } from "react-icons/vsc";
 import { BsBoxSeam } from "react-icons/bs";
 import { RiLogoutBoxRLine } from "react-icons/ri";
+import wave from "../../images/Account/Hello.png"
 
 function DashboardMenu() {
   const location = useLocation();
   const [activeLink, setActiveLink] = useState(location.pathname);
   const navigate = useNavigate();
+  const name= localStorage.getItem("firstName")
   const handleLogout=()=>{
 
     Object.keys(localStorage).forEach((key) => {
@@ -36,8 +38,9 @@ function DashboardMenu() {
     <div className='w-[19%] flex flex-col lg:w-[100%] justify-end'>
       <div className='bg-white '>
         <div className='border-[1px] h-[50px] flex justify-center px-[10%] flex-col'>
-          <p className='text-[11px]'>Hello</p>
-          <p><strong>John Doe</strong></p>
+        
+          <img className='w-[40px]' src={wave}></img>
+          <p><strong>{name}</strong></p>
         </div>
         <div className='lg:flex'>
         <Link 

@@ -1,99 +1,149 @@
-import React, { useState } from 'react'
-
+import React, { useState, useEffect, useRef } from 'react';
 import PhoneInput from "react-phone-number-input";
 import DashboardMenu from './DashboardMenu';
+import axios from 'axios';
+
 function PersonalInformation() {
-    const [gender, setGender] = useState(""); 
+  const firstNameRef = useRef(null);
+  const lastNameRef = useRef(null);
+  const emailRef = useRef(null);
+  const genderRef = useRef(null);
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [loadingSave, setLoadingSave] = useState(false);
+  const [userAcc, setUserAcc] = useState({});
+
+  const PREFIX_LENGTH = 250;
+  const SUFFIX_LENGTH = 8;
+
+  const extractUserId = (obfuscatedUserId) => {
+    return obfuscatedUserId.slice(PREFIX_LENGTH, obfuscatedUserId.length - SUFFIX_LENGTH);
+  };
+
+  const obfuscatedUser = localStorage.getItem("clientInfo");
+  const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
+
+  const getUserAccount = async () => {
+    try {
+      const res = await axios.get(`http://localhost:8000/api/user-account/${user}`);
+      const userData = res.data.user;
+      setUserAcc(userData);
+      setPhoneNumber(userData.phone_number || ""); // Set phone number here
+    } catch (error) {
+      console.error("Failed to fetch user account:", error);
+    }
+  };
+
+  const fillAddressFields = () => {
+    if (userAcc) {
+      if (firstNameRef.current) firstNameRef.current.value = userAcc.FirstName || "";
+      if (lastNameRef.current) lastNameRef.current.value = userAcc.LastName || "";
+      if (emailRef.current) emailRef.current.value = userAcc.Email || "";
+      if (genderRef.current) genderRef.current.value = userAcc.gender || "";
+    }
+  };
+
+  const updateAccount = async (e) => {
+    e.preventDefault()
+    try {
+      setLoadingSave(true);
+      const updatedUser = {
+        FirstName: firstNameRef.current.value,
+        LastName: lastNameRef.current.value,
+        Email: emailRef.current.value,
+        gender: genderRef.current.value,
+        phone_number: phoneNumber, // Use the state variable for phone number
+      };
+      const res = await axios.post(`http://localhost:8000/api/update-user-account/${user}`, updatedUser);
+      console.log("res.data", res.data);
+    } catch (error) {
+      console.error("Failed to update user account:", error);
+    } finally {
+      setLoadingSave(false);
+    }
+  };
+
+  useEffect(() => {
+    getUserAccount();
+  }, [user]);
+
+  useEffect(() => {
+    fillAddressFields();
+  }, [userAcc]);
+
   return (
-    <div className='  p-[2%] h-[100vh] font-[FrutigerLTCom-Roman]'>
-         <h1 className='text-[40px] font-[FahKwang] md:text-[25px] md:py-[5%] pb-[2%]'>MY PROFILE</h1>
-        <div className=' flex  gap-[2%] items-start lg:flex-col '>
-           <DashboardMenu/>
-            
-            <div className=' bg-white lg:w-[100%] px-[2%] w-[70%] pb-[2%] '>
-            <div className=' flex gap-[1%]  flex-col'>
-               <p className=' h-[40px] flex items-end'> <strong>Edit Your Profile</strong></p>
-               <div className="flex gap-[2%] w-[100%]">
-                  <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                    <label className="h-[30px] flex items-center">
-                      First Name{" "}
-                    </label>
-                    <input
-                    
-                      type="text"
-                      className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
-                      required
-                    />
-                  </div>
-                  <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                    <label className="h-[30px] flex items-center">
-                      Last Name{" "}
-                    </label>
-                    <input
-                      
-                      type="text"
-                      className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
-                      required
-                    />
-                  </div>
-                </div>
-                <div className="flex gap-[2%] w-[100%]">
-                  <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                    <label className="h-[30px] flex items-center">Email </label>
-                    <input
-                     
-                      type="email"
-                      className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
-                      required
-                    />
-                  </div>
-                  <div className="w-[40%] xl:w-[50%]">
-                    <label className="h-[30px] flex items-center">
-                      Phone Number
-                    </label>
-                    <div className="">
-                      <div className="">
-                        <PhoneInput
-                          className="bg-transparent border-[0.5px] border-[black] px-[2%] rounded-[2px] w-[100%] countryCode"
-                          international
-                          required
-                          countryCallingCodeEditable={false}
-                          defaultCountry="LB"
-                          
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className=" md:w-[100%]">
-                    <p className="h-[30px] flex items-center">Gender</p>
-                    <div className="dropdown-container w-[40%] md:w-[100%] xl:w-[50%]">
-                            <select
-                            className="h-[4.5vh] p-[2%] 2xl:py-[0%] lg:px-[1%] border-[0.5px] border-[black] rounded-[2px] custom-select cursor-pointer text-[0.8vw] xl:text-[15px] px-[2%]"
-                            value={gender} required
-                            onChange={(e) => setGender(e.target.value)}
-                        >
-                            <option value="">Select Gender</option>
-                            <option value="Female">Female</option>
-                            <option value="Male">Male</option>
-                        </select>
-                     </div>
-                </div>
-                <div className=' w-[95%] h-[100px] flex justify-end items-end'>
-                <div className=' flex w-[150px] hover:bg-[#2f4672] bg-[#676f98] hover:text-[#E79E7F] text-white cursor-pointer h-[30px] justify-evenly items-center'>
-          
-                 <button className='  h-[30px] '> Save Changes</button>
-                 </div>
-
-                </div>
-               
+    <div className='p-[2%] h-[100vh] font-[FrutigerLTCom-Roman]'>
+      <h1 className='text-[40px] font-[FahKwang] md:text-[25px] md:py-[5%] pb-[2%]'>MY PROFILE</h1>
+      <div className='flex gap-[2%] items-start lg:flex-col'>
+        <DashboardMenu />
+        <div className='bg-white lg:w-[100%] px-[2%] w-[70%] pb-[2%]'>
+          <form onSubmit={updateAccount} className='flex gap-[1%] flex-col'>
+            <p className='h-[40px] flex items-end'><strong>Edit Your Profile</strong></p>
+            <div className="flex gap-[2%] w-[100%]">
+              <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
+                <label className="h-[30px] flex items-center">First Name</label>
+                <input
+                  ref={firstNameRef}
+                  type="text"
+                  className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                  required
+                />
+              </div>
+              <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
+                <label className="h-[30px] flex items-center">Last Name</label>
+                <input
+                  ref={lastNameRef}
+                  type="text"
+                  className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                  required
+                />
+              </div>
             </div>
+            <div className="flex gap-[2%] w-[100%]">
+              <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
+                <label className="h-[30px] flex items-center">Email</label>
+                <input
+                  ref={emailRef}
+                  type="email"
+                  className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                  required
+                />
+              </div>
+              <div className="w-[40%] xl:w-[50%]">
+                <label className="h-[30px] flex items-center">Phone Number</label>
+                <PhoneInput
+                  className="bg-transparent border-[0.5px] border-[black] px-[2%] rounded-[2px] w-[100%] countryCode"
+                  international
+                  required
+                  countryCallingCodeEditable={false}
+                  defaultCountry="LB"
+                  value={phoneNumber}
+                  onChange={setPhoneNumber} // Update state on change
+                />
+              </div>
             </div>
-
+            <div className="md:w-[100%]">
+              <p className="h-[30px] flex items-center">Gender</p>
+              <div className="dropdown-container w-[40%] md:w-[100%] xl:w-[50%]">
+                <select
+                  className="h-[4.5vh] p-[2%] 2xl:py-[0%] lg:px-[1%] border-[0.5px] border-[black] rounded-[2px] custom-select cursor-pointer text-[0.8vw] xl:text-[15px] px-[2%]"
+                  required
+                  ref={genderRef}
+                >
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                </select>
+              </div>
+            </div>
+            <div className='w-[95%] h-[100px] flex justify-end items-end'>
+              <div className='flex w-[150px] hover:bg-[#2f4672] bg-[#676f98] hover:text-[#E79E7F] text-white cursor-pointer h-[30px] justify-evenly items-center'>
+                <button className='h-[30px]' type='submit' disabled={loadingSave}>{loadingSave ? "Loading..." : " Save Changes"}</button>
+              </div>
+            </div>
+          </form>
         </div>
-
+      </div>
     </div>
-  )
+  );
 }
 
-export default PersonalInformation
+export default PersonalInformation;
