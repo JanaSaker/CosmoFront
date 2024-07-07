@@ -24,10 +24,13 @@ import PaymentPolicyPage from './Pages/PaymentPolicyPage';
 import TermsAndConditionsPage from './Pages/TermsAndConditionsPage';
 import PersonalInformationPage from './Pages/PersonalInformationPage';
 import OrdersHistoryPage from './Pages/OrdersHistoryPage';
-import OnlinePaymentRedirect from './Components/Popups/OnlinePaymentRedirect';
 import OnlinePaymentRedirectPage from './Pages/OnlinePaymentRedirectPage';
 import FAQPage from './Pages/FAQPage';
 import PrivacyPolicyPage from './Pages/PrivacyPolicyPage';
+import OrderCanceledPage from './Pages/OrderCanceledPage';
+import RegisterSuccessful from './Components/Popups/RegisterSuccessful';
+import PasswordUpdatedSuccessfully from './Components/Popups/PasswordUpdatedSuccessfully';
+import DoesntExistPage from './Pages/DoesntExistPage';
 
 function App() {
   return (
@@ -76,9 +79,14 @@ function App() {
             Component={OnlinePaymentRedirectPage}
           />
           <Route path="/frequently-asked-questions" Component={FAQPage} />
+          <Route path="/privacy-policy" Component={PrivacyPolicyPage} />
           <Route
-            path="/privacy-policy"
-            Component={PrivacyPolicyPage}
+            path="/order-canceled/:orderId"
+            Component={OrderCanceledPage}
+          />
+          <Route
+            path="/error-404"
+            Component={DoesntExistPage}
           />
         </Routes>
       </CartProvider>

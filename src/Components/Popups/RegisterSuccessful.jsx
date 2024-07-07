@@ -1,7 +1,7 @@
 
 import 'react-phone-number-input/style.css';
 import { Link} from "react-router-dom";
-import cart from "../../images/Navbar/white-cart.png"
+import { IoIosCheckmark } from "react-icons/io";
 
 function RegisterSuccessful() {
   return (
@@ -12,9 +12,9 @@ function RegisterSuccessful() {
            <div className=' flex justify-center items-center flex-col'>
            <div className=' w-[70px] bg-[#D1D4E0] h-[70px] rounded-full flex items-center justify-center'>
            <div className=' w-[55px] bg-[#B1B6CA] h-[55px] rounded-full flex items-center justify-center'>
-           <div className=' pr-[8%] bg-[#656E9A] w-[40px] h-[40px] rounded-full flex items-center justify-center '>
-           <div className=' w-[20px] '>
-            <img className='w-[100%] h-[100%] object-cover' src={cart}></img>
+           <div className='  bg-[#656E9A] w-[40px] h-[40px] rounded-full flex items-center justify-center '>
+           <div className=' flex justify-center items-center '>
+           <IoIosCheckmark className='text-white text-[30px]'/>
             </div>
             </div>
             </div> 
