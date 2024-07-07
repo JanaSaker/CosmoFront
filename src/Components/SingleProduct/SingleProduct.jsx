@@ -329,8 +329,10 @@ function SingleProduct() {
               <div className="h-[100%] w-[100%] flex justify-between flex-col">
                 <div className="w-[100%]">
                   <h1 className="leading-[1]  text-[20px] pb-[2%] sm:text-[19px]">
-                    {productData.productName}
+                    {productData.productName}{" "}
+                    <span className="text-[11px] text-[gray] px-[2%]">{productData.productSKU}</span>
                   </h1>
+
                   <p className=" text-[18px] leading-[1] w-[100%] sm:text-[19px]">
                     {productData.productTitle}
                   </p>

@@ -87,11 +87,18 @@ function Footer() {
               <Link to="/exchange-policy" className="hover:font-[900]">
                 Exchange and Return Policy
               </Link>
-              <Link className="hover:font-[900]">Privacy Policy</Link>
+              <Link to="/privacy-policy" className="hover:font-[900]">
+                Privacy Policy
+              </Link>
               <Link to="/terms-policy" className="hover:font-[900]">
                 Terms & Conditions
               </Link>
-              <Link className="hover:font-[900]">FAQ</Link>
+              <Link
+                to="/frequently-asked-questions"
+                className="hover:font-[900]"
+              >
+                FAQ
+              </Link>
             </div>
           </div>
           <div className="w-[20%] lg:px-[4%] lg:w-[100%] xl:w-[30%] flex justify-evenly items-start lg:flex-col">
@@ -99,10 +106,31 @@ function Footer() {
               <p className="text-[#E79E7F]">Follow Us</p>
             </div>
             <div className="pl-[2%] pt-[5%] lg:px-[0%] lg:p-[2%] sm:py-[5%] flex justify-center items-start flex-col">
-            <a href="https://www.facebook.com/CosmoLeb/" target="_blank" rel="noopener noreferrer" className="hover:font-[900]">Facebook</a>
+              <a
+                href="https://www.facebook.com/CosmoLeb/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:font-[900]"
+              >
+                Facebook
+              </a>
 
-              <a href="https://www.instagram.com/cosmo.leb/" target="_blank" rel="noopener noreferrer" className="hover:font-[900]">Instagram</a>
-              <a href="https://www.youtube.com/channel/UCUShyAPOjFMBqt3jMHhCmmQ" target="_blank" rel="noopener noreferrer" className="hover:font-[900]">YouTube</a>
+              <a
+                href="https://www.instagram.com/cosmo.leb/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:font-[900]"
+              >
+                Instagram
+              </a>
+              <a
+                href="https://www.youtube.com/channel/UCUShyAPOjFMBqt3jMHhCmmQ"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:font-[900]"
+              >
+                YouTube
+              </a>
             </div>
           </div>
         </div>

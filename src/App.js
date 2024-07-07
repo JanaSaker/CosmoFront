@@ -26,40 +26,62 @@ import PersonalInformationPage from './Pages/PersonalInformationPage';
 import OrdersHistoryPage from './Pages/OrdersHistoryPage';
 import OnlinePaymentRedirect from './Components/Popups/OnlinePaymentRedirect';
 import OnlinePaymentRedirectPage from './Pages/OnlinePaymentRedirectPage';
+import FAQPage from './Pages/FAQPage';
+import PrivacyPolicyPage from './Pages/PrivacyPolicyPage';
 
 function App() {
   return (
     <div className="App">
       <CartProvider>
-      <Routes>
-      <Route exact path='/' Component={HomePage}/>
-      <Route path='/collection/:collectionId' Component={ProductsPerCollectionPage}/>
-      <Route path='/subcategory/products/:subcategoryId' Component={ProductsPerSubcategoryPage}/>
-      <Route path='/category/products/:categoryId' Component={ProductsPerCategoryPage}/>
-      <Route path='/sale/products/:saleId' Component={ProductsOnSalePage}/>
-      <Route path='/single/product/:productId' Component={SingleProductPage}/>
-      <Route path='/cart' Component={CartPage}/>
-      <Route path='/login' Component={LoginPage}/>
-      <Route path='/signup-account' Component={RegistrationPage}/>
-      <Route path='/signup-address' Component={AddressPage}/>
-      <Route path='/resetpassword/:userId' Component={ResetPasswordPage}/>
-      <Route path='/contact-us' Component={ContactUsPages}/>
-      <Route path='/about-us' Component={AboutUsPage}/>
-      <Route path='/checkout' Component={CheckoutPage}/>
-      <Route path='/exchange-policy' Component={ExchangePolicyPage}/>
-      <Route path='/size-chart' Component={SizeChartPage}/>
-      <Route path='/order-successful/:orderId' Component={OrderSuccessfulPage}/>
-      <Route path='/shipping-policy' Component={ShippingPolicyPage}/>
-      <Route path='/payment-policy' Component={PaymentPolicyPage}/>
-      <Route path='/terms-policy' Component={TermsAndConditionsPage}/>
-      <Route path='/account' Component={PersonalInformationPage}/>
-      <Route path='/account-orders' Component={OrdersHistoryPage}/>
-      <Route path='/online-redirect/:orderId' Component={OnlinePaymentRedirectPage}/>
-      
-
-      </Routes>
+        <Routes>
+          <Route exact path="/" Component={HomePage} />
+          <Route
+            path="/collection/:collectionId"
+            Component={ProductsPerCollectionPage}
+          />
+          <Route
+            path="/subcategory/products/:subcategoryId"
+            Component={ProductsPerSubcategoryPage}
+          />
+          <Route
+            path="/category/products/:categoryId"
+            Component={ProductsPerCategoryPage}
+          />
+          <Route path="/sale/products/:saleId" Component={ProductsOnSalePage} />
+          <Route
+            path="/single/product/:productId"
+            Component={SingleProductPage}
+          />
+          <Route path="/cart" Component={CartPage} />
+          <Route path="/login" Component={LoginPage} />
+          <Route path="/signup-account" Component={RegistrationPage} />
+          <Route path="/signup-address" Component={AddressPage} />
+          <Route path="/resetpassword/:userId" Component={ResetPasswordPage} />
+          <Route path="/contact-us" Component={ContactUsPages} />
+          <Route path="/about-us" Component={AboutUsPage} />
+          <Route path="/checkout" Component={CheckoutPage} />
+          <Route path="/exchange-policy" Component={ExchangePolicyPage} />
+          <Route path="/size-chart" Component={SizeChartPage} />
+          <Route
+            path="/order-successful/:orderId"
+            Component={OrderSuccessfulPage}
+          />
+          <Route path="/shipping-policy" Component={ShippingPolicyPage} />
+          <Route path="/payment-policy" Component={PaymentPolicyPage} />
+          <Route path="/terms-policy" Component={TermsAndConditionsPage} />
+          <Route path="/account" Component={PersonalInformationPage} />
+          <Route path="/account-orders" Component={OrdersHistoryPage} />
+          <Route
+            path="/online-redirect/:orderId"
+            Component={OnlinePaymentRedirectPage}
+          />
+          <Route path="/frequently-asked-questions" Component={FAQPage} />
+          <Route
+            path="/privacy-policy"
+            Component={PrivacyPolicyPage}
+          />
+        </Routes>
       </CartProvider>
-   
     </div>
   );
 }

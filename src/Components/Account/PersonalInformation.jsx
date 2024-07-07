@@ -24,7 +24,7 @@ function PersonalInformation() {
 
   const getUserAccount = async () => {
     try {
-      const res = await axios.get(`http://localhost:8000/api/user-account/${user}`);
+      const res = await axios.get(`https://cosmo.global/laravel/api/user-account/${user}`);
       const userData = res.data.user;
       setUserAcc(userData);
       setPhoneNumber(userData.phone_number || ""); // Set phone number here
@@ -53,7 +53,7 @@ function PersonalInformation() {
         gender: genderRef.current.value,
         phone_number: phoneNumber, // Use the state variable for phone number
       };
-      const res = await axios.post(`http://localhost:8000/api/update-user-account/${user}`, updatedUser);
+      const res = await axios.post(`https://cosmo.global/laravel/api/update-user-account/${user}`, updatedUser);
       console.log("res.data", res.data);
     } catch (error) {
       console.error("Failed to update user account:", error);
