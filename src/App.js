@@ -31,6 +31,7 @@ import OrderCanceledPage from './Pages/OrderCanceledPage';
 import RegisterSuccessful from './Components/Popups/RegisterSuccessful';
 import PasswordUpdatedSuccessfully from './Components/Popups/PasswordUpdatedSuccessfully';
 import DoesntExistPage from './Pages/DoesntExistPage';
+import ManageAddressPage from './Pages/ManageAddressPage';
 
 function App() {
   return (
@@ -87,6 +88,10 @@ function App() {
           <Route
             path="/error-404"
             Component={DoesntExistPage}
+          />
+           <Route
+            path="/manage-address"
+            Component={ManageAddressPage}
           />
         </Routes>
       </CartProvider>

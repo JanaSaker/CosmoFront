@@ -3,6 +3,7 @@ import DashboardMenu from "./DashboardMenu";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { useQuery } from 'react-query';
+import Loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
 
 function OrdersHistory() {
   const [activeTab, setActiveTab] = useState(() => {
@@ -34,7 +35,6 @@ function OrdersHistory() {
     activeTab === "ongoing" ? order.status === "processing" : order.status === "completed"
   ) || [];
 
-  if (isLoading) return <div>Loading...</div>;
   if (isError) return <div>Error fetching data</div>;
 
   return (
@@ -73,36 +73,44 @@ function OrdersHistory() {
                 Delivered
               </Link>
             </div>
-            {filteredOrders.map((order) => (
-              <div key={order.id} className=" mt-[2%] p-[2%] border-[1px]">
-                <div className=" flex justify-between">
-                  <div className="">
+            {isLoading && (
+              <div className="h-[400px] flex justify-center items-center">
+                <svg className="circular-loader" viewBox="25 25 50 50">
+                  <circle r="20" cy="50" cx="50"></circle>
+                </svg>
+              </div>
+            )}
+            {!isLoading && filteredOrders.length === 0 && (
+              <div className="h-[400px] flex justify-center items-center">
+                <p>You have no orders yet.</p>
+              </div>
+            )}
+            {!isLoading && filteredOrders.length > 0 && filteredOrders.map((order) => (
+              <div key={order.id} className="mt-[2%] p-[2%] border-[1px]">
+                <div className="flex justify-between">
+                  <div>
                     <p>
                       <strong>Order ID: {order.id}</strong>
                     </p>
                     <p className="pb-[1%]">Order date: {new Date(order.created_at).toLocaleDateString()}</p>
                   </div>
                   <div>
-                    {order.status === 'completed'? 
-                    <p className=' h-[30px] w-[100px] flex justify-center items-center  bg-[#95c09592] text-[#49b349]'>Delivered</p>
-                    :<p className="text-[#f16d6d] h-[30px] w-[100px] flex justify-center items-center bg-[#f35e5e77]">Ongoing</p>}
+                    {order.status === 'completed' ? 
+                      <p className="h-[30px] w-[100px] flex justify-center items-center bg-[#95c09592] text-[#49b349]">Delivered</p>
+                      : <p className="text-[#f16d6d] h-[30px] w-[100px] flex justify-center items-center bg-[#f35e5e77]">Ongoing</p>}
                   </div>
-                 
-
                 </div>
-               
                 {order.cart.product.map((product) => (
-                  <div key={product.sizeDetails.id}  className="h-[150px] border-b-[1px] w-[100%] flex justify-between items-center  mt-[1%]">
-                    <div className=" lg:w-[auto] flex justify-start gap-[2%] items-center w-[30%]">
-                      <img src={`https://www.cosmo.global/laravel/api/storage/${product.media1}`} alt={product.productName} className=" md:h-[100px] md:w-[70px] h-[120px] w-[90px]" />
-                      <div className="">
-                      
+                  <div key={product.sizeDetails.id} className="h-[150px] border-b-[1px] w-[100%] flex justify-between items-center mt-[1%]">
+                    <div className="lg:w-[auto] flex justify-start gap-[2%] items-center w-[30%]">
+                      <img src={`https://www.cosmo.global/laravel/api/storage/${product.media1}`} alt={product.productName} className="md:h-[100px] md:w-[70px] h-[120px] w-[90px]" />
+                      <div>
                         <p>{product.productName}</p>
-                        <p> {product.sizeDetails.size}</p>
-                        <p> {product.productSale ? `${product.productSale}% off` : <></>}</p>
+                        <p>{product.sizeDetails.size}</p>
+                        <p>{product.productSale ? `${product.productSale}% off` : <></>}</p>
                       </div>
                     </div>
-                    <p> x {product.pivot.quantity}</p>
+                    <p>x {product.pivot.quantity}</p>
                     <p>{product.pivot.productPrice} USD</p>
                   </div>
                 ))}
