@@ -262,6 +262,157 @@ function PrivacyPolicy() {
                 Information, such as your name, address, and email address you
                 provide to them
               </p>
+
+
+              <p className="font-[FahKwang] text-[20px] pt-[2%] md:pt-[10%]">
+                <strong> 5. Third-Party Account.</strong>
+              </p>
+              <p className="w-[80%] xl:w-[100%]">
+              5.1. The Website may allow you to log in and create an Account through your Facebook, Google, or any other non- “COSMO“ account (each a “Third Party Account”) using your third party ID. If you log in to the Website through your Third-Party Account, you are allowing the Website to access your information and you are agreeing to the Third-Party Account's terms of use in your use of the Website. We may receive information from such Third Party Accounts and that information may be imported to the Website (either as a part of your profile or otherwise). We will use all information available through a Third Party Account in accordance with the Third-Party Account's policies and your account privacy settings selected through the Third Party Account, so please consult such policies and settings. 
+              </p>
+              <p className="w-[80%] xl:w-[100%]">
+              5.2. You acknowledge and agree that you are solely responsible for your use of your Third-Party Account and that it is your responsibility to review the terms of use and privacy policy of each Third Party Account. We will not be liable for: (i) the availability or accuracy of your Third-Party Account; (ii) the content, products or Website on or available on your Third-Party Account; or (iii) your use of your Third-Party Account.
+              </p>
+
+
+
+
+              <p className="font-[FahKwang] text-[20px] pt-[2%] md:pt-[10%]">
+                <strong> 6. Use of Information.</strong>
+              </p>
+              <p className="w-[80%] xl:w-[100%]">
+              6.1. The information, we collect from you, is used to process your inquiries, to respond to your requests, fulfill any orders, and to improve our stores & services. The information is solely used only for the purposes mentioned in this Policy. 
+              </p>
+              <p className="w-[80%] xl:w-[100%]">
+              6.2. Where your consent has been provided in advance, we may allow selected third parties to use your data to enable them to provide you with information regarding unrelated goods and services that we believe may interest you. You can withdraw such consent at any time. 
+              </p>
+              <p className="w-[80%] xl:w-[100%]">
+              6.3. Your information, whether public or private, will not be sold, exchanged, transferred, or given to any other company for any reason whatsoever, without your consent, other than for the express purposes stated in this Policy. 
+              </p>
+              <p className="w-[80%] xl:w-[100%]">
+              6.4. We do not and will never share, disclose, sell, rent, or otherwise provide Personal Information to other companies for the marketing of their own products or services. 
+              </p>
+              <p className="w-[80%] xl:w-[100%]">
+              6.5. We may anonymize and aggregate data collected through the Website and use it for any purpose. Internal Use of Information. 
+              </p>
+              <p className="w-[80%] xl:w-[100%]">
+              6.6. “COSMO“ reserves the right to use your personally identifiable information internally to improve our marketing and promotional efforts, Website content, and product offerings. We can also use information gathered through cookies and weblogs for our internal research. We may use your information to conduct internal research on our users’ demographics, interests, behavior, and actions. These internal research reports and findings will not be disclosed to you. Marketing Campaigns. 
+              </p>
+              <p className="w-[80%] xl:w-[100%]">
+              6.7. With your consent, we may use your email address or other personally identifiable information to send commercial, marketing, or promotional messages. Legal Disclaimer. 
+              </p>
+              <p className="w-[80%] xl:w-[100%]">
+              6.8. “COSMO“ may disclose information, including personally identifiable information, in order to comply with any applicable law, regulation, a judicial proceeding, court order, or governmental request. Fraud Protection. 
+              </p>
+              <p className="w-[80%] xl:w-[100%]">
+              6.9. “COSMO” may disclose information, including personally identifiable information, in order to scrutinize, prevent or take action against suspected frauds or illegal activities. We may also exchange information, including personally identifiable information, with other organizations and companies to protect online and credit frauds. Third-Party Service Providers. 
+              </p>
+              <p className="w-[80%] xl:w-[100%]">
+              6.10. We may employ services of authorized third parties, either companies or individuals, to perform research and other related functions.
+              </p>
+              <p className="w-[80%] py-[1%] xl:w-[100%]">
+              "COSMO" may give access to your information to such third parties and other companies to perform their research and functions. These third parties or other companies may include customer support companies, web hosting companies, payment gateways, financial institutions, shipping companies, data analysis firms, email service providers, etc.
+              </p>
+              <p className="w-[80%] xl:w-[100%]">
+              These third parties are not authorized to use your personally identifiable information for any other purpose(s) other than the purpose(s) set forth by "COSMO".
+              </p>
+
+
+              <p className="font-[FahKwang] text-[20px] pt-[2%] md:pt-[10%]">
+                <strong>7. Business Transfer.</strong>
+              </p>
+              <p className="w-[80%] mt-[1%] xl:w-[100%]">
+               7.1. As we continue to develop our business, we might sell or buy stores, subsidiaries, or business units. In such transactions, customer information generally is one of the transferred business assets but remains subject to the promises made in any pre-existing Privacy Notice (unless, of course, the customer consents otherwise). Also, in the unlikely event that "COSMO", or substantially all of its assets are acquired, customer information will, of course, be one of the transferred assets.
+              </p>
+
+
+              <p className="font-[FahKwang] text-[20px] pt-[2%] md:pt-[10%]">
+                <strong>8. Storing Your Information.</strong>
+              </p>
+              <p className="w-[80%] mt-[1%] xl:w-[100%]">
+              8.1. Your Personal Information is kept secure. Only authorized employees, agents, and contractors (who have agreed to keep information secure and confidential) have access to this information. We limit access to personal information about you to employees who we believe reasonably need to come into contact with that information to provide products or services to you or in order to do their jobs. 
+              </p>
+              <p className="w-[80%] mt-[1%] xl:w-[100%]">
+              8.2. We will continue to store archived copies of your Personal Information for legitimate business purposes and to comply with the law. 
+              </p>
+              <p className="w-[80%] mt-[1%] xl:w-[100%]">
+              8.3. We will continue to store anonymous or anonymized information, such as website visits, without identifiers, in order to improve our Website.
+              </p>
+
+
+              <p className="font-[FahKwang] text-[20px] pt-[2%] md:pt-[10%]">
+                <strong>9. Sharing of Information.</strong>
+              </p>
+              <p className="w-[80%] mt-[1%] xl:w-[100%]">
+              9.1. We are always seeking to improve our business. In accomplishing these objectives, we may buy or sell a company, or one or more of the companies in our corporate family may merge with or be acquired by another company. If we sell a business, we may transfer some or all of your information as a part of the sale in order that the service being provided to you may continue or for other business purposes. Personal information may also be shared with a company that acquires our business, whether through merger, acquisition, bankruptcy, dissolution, reorganization, or other similar transaction or proceeding. If this happens, we will post a notice on our home page. 
+              </p>
+
+              <p className="font-[FahKwang] text-[20px] pt-[2%] md:pt-[10%]">
+                <strong>10. Securing Your Information.</strong>
+              </p>
+              <p className="w-[80%] mt-[1%] xl:w-[100%]">
+              10.1. "COSMO" is committed to protecting your personally identifiable information and uses all precautionary measures to offer a safe and secure online environment. We use very advanced security technologies and procedures to protect your personally identifiable information from unauthorized access, use, or disclosure. We may use Secure Sockets Layer (SSL) software, which encrypts information you input, for transmission of your credit card information. It is important for you to protect against unauthorized access to your password and to your computer. Be sure to sign out when finished using a shared computer. 
+              </p>
+              <p className="w-[80%] mt-[1%] xl:w-[100%]">
+              10.2. No method of transmission over the Internet, or method of electronic storage, is 100% secure. Therefore, we cannot guarantee the absolute security of your Personal Information.
+              </p>
+
+
+
+              <p className="font-[FahKwang] text-[20px] pt-[2%] md:pt-[10%]">
+                <strong>11. Transfer of Information.</strong>
+              </p>
+              <p className="w-[80%] mt-[1%] xl:w-[100%]">
+              11.1. We may transmit Personal Information outside of your jurisdiction of residence. Any Personal Information transferred to a third party for data processing is subject, by law, to a comparable level of protection as that provided by "COSMO". A “comparable level of protection” means a level of protection generally equivalent to that provided by "COSMO". By providing your information, you consent to such transfer.
+              </p>
+
+              <p className="font-[FahKwang] text-[20px] pt-[2%] md:pt-[10%]">
+                <strong>12. Links.</strong>
+              </p>
+              <p className="w-[80%] mt-[1%] xl:w-[100%]">
+              12.1. This Privacy Policy applies to our Website only. Our Website contains links to other sites and we are not responsible for the privacy practices of such other sites. We encourage our users to be aware by reading the privacy statements of each and every website that collects personally identifiable information. These other sites may place their own cookies or other files on your computer, collect data or solicit personal information from you.
+              </p>
+             
+              <p className="font-[FahKwang] text-[20px] pt-[2%] md:pt-[10%]">
+                <strong>13. Access to Your Personal Information.</strong>
+              </p>
+              <p className="w-[80%] mt-[1%] xl:w-[100%]">
+              13.1. You retain all rights to your Personal Information and can access it anytime. In addition, "COSMO" takes reasonable steps to allow you to correct, amend or delete personal information that is shown to be inaccurate or incomplete. 
+              </p>
+              <p className="w-[80%] mt-[1%] xl:w-[100%]">
+              13.2. Upon request, we provide Website visitors with access to all information (including proprietary information) that we maintain about them. If you have any questions about your Personal Information or this Policy, please contact us through the information found at the end of this document.
+              </p>
+
+
+
+              <p className="font-[FahKwang] text-[20px] pt-[2%] md:pt-[10%]">
+                <strong>14. Your Choices. </strong>
+              </p>
+              <p className="w-[80%] mt-[1%] xl:w-[100%]">
+              14.1. You can use some of the features of the Website without registering for an Account, thereby limiting the type of information that we collect. 
+              </p>
+              <p className="w-[80%] mt-[1%] xl:w-[100%]">
+              14.2. You can always opt not to disclose certain information to us, even though it may be needed to take advantage of some of our features. 
+              </p>
+              <p className="w-[80%] mt-[1%] xl:w-[100%]">
+              14.3. You can delete your account. Please note that we will need to verify that you have the authority to delete the Account and activity generated prior to deletion will remain stored by us and may be publicly accessible.
+              </p>
+
+
+              <p className="font-[FahKwang] text-[20px] pt-[2%] md:pt-[10%]">
+                <strong>15. Legal Disputes.</strong>
+              </p>
+              <p className="w-[80%] mt-[1%] xl:w-[100%]">
+              15.1.  If a dispute arises between you and us, our goal is to provide you with a neutral and cost-effective means of resolving the dispute quickly. Accordingly, you and we agree that we will resolve any claim or controversy at law or equity that arises out of this Policy and our services. Before resorting to these alternatives, we strongly encourage you to first contact us directly to seek a resolution by reaching out to us. We will consider reasonable requests to resolve the dispute through alternative dispute resolution procedures, such as mediation or arbitration, as alternatives to litigation. 
+              </p>
+
+              <p className="font-[FahKwang] text-[20px] pt-[2%] md:pt-[10%]">
+                <strong>16. Governing Law and Jurisdiction.</strong>
+              </p>
+              <p className="w-[80%] mt-[1%] xl:w-[100%]">
+              16.1.  This Privacy Policy and our legal obligations hereunder are subject to the laws of Lebanon regardless of your location. You hereby consent to the exclusive jurisdiction of and venue in the courts located in Lebanon in all disputes arising.
+              </p>
+             
             </div>
           </div>
         </div>
