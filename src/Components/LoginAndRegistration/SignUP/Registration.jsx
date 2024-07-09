@@ -71,7 +71,7 @@ function Registration() {
                         <form className="w-[100%] xl:justify-start xl:gap-[5%] h-[80%] flex justify-evenly flex-col">
                             <div className="h-[fit-content] flex flex-col justify-evenly">
                                 <div className="flex justify-start flex-col">
-                                    <label className="h-[30px] flex items-center">First Name<span className="text-[#E79E7F]">*</span></label>
+                                    <label className="h-[30px] flex items-center">First Name<span className="text-[#E79E7F] mt-[-1%]" >*</span></label>
                                     <input required
                                         type="text"
                                         className="h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px]"
@@ -80,7 +80,7 @@ function Registration() {
                                     />
                                 </div>
                                 <div className="flex justify-start flex-col">
-                                    <label className="h-[30px] flex items-center">Last Name<span className="text-[#E79E7F]">*</span></label>
+                                    <label className="h-[30px] flex items-center">Last Name<span className="text-[#E79E7F] mt-[-1%]" >*</span></label>
                                     <input required
                                         className="h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px]"
                                         type="text"
@@ -89,7 +89,7 @@ function Registration() {
                                     />
                                 </div>
                                 <div className="flex justify-start flex-col">
-                                    <label className="h-[30px] flex items-center">Email<span className="text-[#E79E7F]">*</span></label>
+                                    <label className="h-[30px] flex items-center">Email<span className="text-[#E79E7F] mt-[-1%]" >*</span></label>
                                     <input
                                         type="email"
                                         className="h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px]"
@@ -99,7 +99,7 @@ function Registration() {
                                     />
                                 </div>
                                 <div className="">
-                                    <label className="h-[30px] flex items-center">Phone Number <span className="text-[#E79E7F]">*</span></label>
+                                    <label className="h-[30px] flex items-center">Phone Number <span className="text-[#E79E7F] mt-[-1%]" >*</span></label>
                                     <div className="">
                                         <div className="">
                                             <PhoneInput
@@ -114,7 +114,7 @@ function Registration() {
                                     </div>
                                 </div>
                                 <div className="">
-                                    <p className="h-[30px] flex items-center">Gender <span className="text-[#E79E7F]">*</span></p>
+                                    <p className="h-[30px] flex items-center">Gender <span className="text-[#E79E7F] mt-[-1%]" >*</span></p>
                                     <div className="dropdown-container">
                                         <select
                                             className="h-[4.5vh] p-[2%] 2xl:py-[0%] lg:px-[1%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] custom-select cursor-pointer w-[100%] text-[0.8vw] xl:text-[15px] px-[2%]"
@@ -128,7 +128,7 @@ function Registration() {
                                     </div>
                                 </div>
                                 <div className="flex justify-start flex-col pt-[1%] relative">
-                                    <label className="h-[30px] flex items-center">Password <span className="h-[100%] text-[#E79E7F]">*</span></label>
+                                    <label className="h-[30px] flex items-center">Password <span className="h-[100%] text-[#E79E7F] mt-[-1%]" >*</span></label>
                                     <input
                                         type={showPassword ? "text" : "password"}
                                         className="h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] pr-[30px]"
@@ -143,7 +143,7 @@ function Registration() {
                                         <IoEyeOutline className="absolute hover:text-[#E79E7F] right-[10px] top-[74%] transform translate-y-[-50%] cursor-pointer" onClick={() => setShowPassword(!showPassword)} />
                                     )}
                                 </div>
-                                <p className="text-[12px]"><span className="text-[#E79E7F]">*</span> Required Fields</p>
+                                <p className="text-[12px]"><span className="text-[#E79E7F] mt-[-1%]" >*</span> Required Fields</p>
                             </div>
                             <div className="flex items-center justify-end flex-col gap-[2%] h-[100px]">
                                 <button className="w-[100%] h-[4.5vh] text-white flex justify-center items-center bg-[#676f98] hover:bg-[#2f4672] hover:text-[#E79E7F]" disabled={signUpLoading} onClick={handleNextPage}>

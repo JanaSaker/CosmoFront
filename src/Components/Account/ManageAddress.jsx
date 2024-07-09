@@ -87,7 +87,7 @@ function ManageAddress() {
                         <p className='h-[40px] flex items-end'><strong>Edit Your Address</strong></p>
                         <div className="flex gap-[2%] w-[100%]">
                             <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                                <label className="h-[30px] flex items-center">Country</label>
+                                <label className="h-[30px] flex items-center">Country <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
                                 <select
                                     ref={countryRef}
                                     className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
@@ -102,7 +102,7 @@ function ManageAddress() {
                                 </select>
                             </div>
                             <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                                <label className="h-[30px] flex items-center">Zip Code</label>
+                                <label className="h-[30px] flex items-center">Zip Code <span className="text-[#E79E7F]  mt-[-1%]">*</span> </label>
                                 <input
                                     ref={zipCodeRef}
                                     type="text"
@@ -114,7 +114,7 @@ function ManageAddress() {
                         </div>
                         <div className="flex gap-[2%] w-[100%]">
                             <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                                <label className="h-[30px] flex items-center">Region</label>
+                                <label className="h-[30px] flex items-center">Region <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
                                 <input
                                     ref={regionRef}
                                     type="text"
@@ -124,7 +124,7 @@ function ManageAddress() {
                                 />
                             </div>
                             <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                                <label className="h-[30px] flex items-center">City</label>
+                                <label className="h-[30px] flex items-center">City <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
                                 <input
                                     ref={cityRef}
                                     type="text"
@@ -136,7 +136,7 @@ function ManageAddress() {
                         </div>
                         <div className="flex gap-[2%] w-[100%]">
                             <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                                <label className="h-[30px] flex items-center">Address</label>
+                                <label className="h-[30px] flex items-center">Address <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
                                 <input
                                     ref={addressRef}
                                     type="text"
@@ -146,7 +146,7 @@ function ManageAddress() {
                                 />
                             </div>
                             <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                                <label className="h-[30px] flex items-center">Apartment</label>
+                                <label className="h-[30px] flex items-center">Apartment <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
                                 <input
                                     ref={apartmentRef}
                                     type="text"

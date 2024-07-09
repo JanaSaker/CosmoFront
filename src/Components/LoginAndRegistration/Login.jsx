@@ -181,7 +181,7 @@ function Login() {
           >
             <div className="flex justify-start flex-col">
               <label className="h-[30px] flex items-center">
-                Email Address{" "}
+                Email Address <span className="text-[#E79E7F] mt-[-1%]"> *</span>
               </label>
               <input
                 type="email"
@@ -226,7 +226,7 @@ function Login() {
               <div className="h-[150px] flex flex-col justify-between">
                 <div className="flex justify-start flex-col">
                   <label className=" h-[30px] flex items-center">
-                    Email Address{" "}
+                    Email Address<span className="text-[#E79E7F]  mt-[-1%]"> *</span>
                   </label>
                   <input
                     type="email"
@@ -237,7 +237,7 @@ function Login() {
                 </div>
                 <div className="flex justify-start flex-col pt-[1%] relative">
                   <label className=" h-[30px] flex items-center">
-                    Password{" "}
+                    Password<span className="text-[#E79E7F] mt-[-1%]">*</span>
                   </label>
                   <input
                     type={showPassword ? "text" : "password"}

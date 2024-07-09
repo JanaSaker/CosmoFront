@@ -32,7 +32,7 @@ function OrdersHistory() {
   }, [activeTab]);
 
   const filteredOrders = orders?.filter(order =>
-    activeTab === "ongoing" ? order.status === "processing" : order.status === "completed"
+    activeTab === "ongoing" ? order.status === "Order Placed" : order.status === "Delivered"
   ) || [];
 
   if (isError) return <div>Error fetching data</div>;
@@ -95,7 +95,7 @@ function OrdersHistory() {
                     <p className="pb-[1%]">Order date: {new Date(order.created_at).toLocaleDateString()}</p>
                   </div>
                   <div>
-                    {order.status === 'completed' ? 
+                    {order.status === 'Delivered' ? 
                       <p className="h-[30px] w-[100px] flex justify-center items-center bg-[#95c09592] text-[#49b349]">Delivered</p>
                       : <p className="text-[#f16d6d] h-[30px] w-[100px] flex justify-center items-center bg-[#f35e5e77]">Ongoing</p>}
                   </div>

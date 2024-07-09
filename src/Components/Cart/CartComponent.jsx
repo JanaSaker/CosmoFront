@@ -3,6 +3,7 @@ import { BsTrash3Fill } from "react-icons/bs";
 import parrotCart from "../../images/Home/parrot.png";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import Loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
 
 function CartComponent() {
   const [cart, setCart] = useState([]);
@@ -20,6 +21,8 @@ function CartComponent() {
   const [currencyValue, setCurrencyValue] = useState(1);
   const selectedCurrency = localStorage.getItem("selectedCurrency");
   const [loading, setLoading] = useState(false);
+  const [loadingItems, setLoadingItems]= useState(false)
+  const [checkoutLoader, setCheckoutLoader]= useState(false)
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -80,6 +83,7 @@ function CartComponent() {
   const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
 
   const getProductsInCart = async () => {
+    setLoadingItems(true)
     const cart = JSON.parse(localStorage.getItem("cart")) || [];
     if (cart.length > 0) {
       const sizeIds = cart.map((item) => item.selectedSize);
@@ -112,6 +116,7 @@ function CartComponent() {
       setProducts([]);
       setCart([]);
     }
+    setLoadingItems(false)
   };
 
   useEffect(() => {
@@ -208,6 +213,7 @@ function CartComponent() {
   };
 
   const handleRemove = async (productId, selectedSize) => {
+   
     const updatedCart = cart.filter((item) => {
       return !(
         String(item.productId) === String(productId) &&
@@ -218,6 +224,7 @@ function CartComponent() {
     updateProdWeight(updatedCart);
     await updateCartInDatabase(updatedCart);
     await getProductsInCart();
+    
   };
 
   useEffect(() => {
@@ -397,6 +404,7 @@ function CartComponent() {
         navigate("/checkout");
         return res.data;
       } else if (!cartId) {
+        setCheckoutLoader(true)
         const res = await axios.post(
           "https://www.cosmo.global/laravel/api/cart-to-db",
           cartInfo
@@ -404,6 +412,7 @@ function CartComponent() {
         const obfuscatedCartId = obfuscateCartId(res.data.cart.id);
         localStorage.setItem("cartInfo", obfuscatedCartId);
         navigate("/checkout");
+        setCheckoutLoader(false)
         return res.data;
       }
     } catch (error) {
@@ -414,158 +423,170 @@ function CartComponent() {
   };
 
   return (
-    <div className="h-[100vh] pb-[1%] lg:h-[auto] text-[#1e335a] pt-[2%] w-[100%] lg:items-center flex justify-evenly lg:justify-start gap-[2%] lg:flex-col font-[FrutigerLTCom-Roman]">
+    <>
+     {loading? <div className='text-[18px] md:text-[15px] gap-[5%] h-[100vh] w-[100%] flex  flex-col justify-center items-center'>
+    <img className="w-[50px] h-[110px]" src={Loader} alt="parrot-loader"></img>
+   
+    </div> :   <div className="h-[100vh] pb-[1%] lg:h-[auto] text-[#1e335a] pt-[2%] w-[100%] lg:items-center flex justify-evenly lg:justify-start gap-[2%] lg:flex-col font-[FrutigerLTCom-Roman]"> 
       <div className="w-[50%] xl:w-[60%] lg:w-[90%] h-[80vh] lg:h-[50vh] border-[1px] md:pb-[5%]  border-[#2f4672] overflow-auto scrollbar-hidden">
         <div className="w-[100%] flex items-center justify-center bg-[#082252] h-[40px]">
           <p className="text-[20px] text-white font-[FahKwang] ">
             SHOPPING CART
           </p>
         </div>
-        {cartItems == 0 || !cartItems ? (
-          <div className="gap-[5%] flex flex-col items-center p-[10%] h-[100%]">
-            <div className="h-[150px] w-[150px] md:w-[100px] md:h-[100px]">
-              <img
-                className="h-[100%] w-[100%] "
-                src={parrotCart}
-                alt="parrotCart"
-              ></img>
-            </div>
-            <p className="text-[20px] font-[FrutigerLTCom-Roman] w-[300px] md:text-[16px] md:w-[250px] text-center">
-              You have no items in your Shopping Cart
-            </p>
-            <Link
-              to="/"
-              className="bg-[#676f98] font-[FahKwang] flex items-center justify-center hover:text-[#E79E7F] hover:bg-[#2f4672] h-[40px] text-white w-[120px]"
-            >
-              SHOP NOW
-            </Link>
-          </div>
-        ) : (
-          <div className="flex justify-center items-center flex-col w-[100%]">
-            {products &&
-              products.map((prod) => (
-                <div
-                  className="border-b-[1px] w-[90%] lg:w-[100%] border-[#2f4672] py-[2%] flex justify-evenly items-center"
-                  key={prod.size.id}
-                >
-                  <div className="flex sm:h-[90px] justify-evenly items-center w-[100%]">
-                    <div className="h-[150px] flex justify-center items-center sm:w-[50px] sm:h-[60px] w-[130px] xl:w-[120px]">
-                      {prod.size.quantity == 0 && (
-                        <div className=" h-[150px] sm:w-[50px] sm:h-[60px] w-[130px] xl:w-[120px] flex justify-center items-center text-white absolute">
-                          <p className="w-[100%] sm:text-[1.5vw] text-center h-[100%] overlay bg-opacity-50 bg-[#131e43b8] flex justify-center items-center font-[FahKwang] text-[18px] uppercase">
-                            SOLD OUT
-                          </p>
-                        </div>
-                      )}
-                      <img
-                        src={`https://www.cosmo.global/laravel/api/storage/${prod.product.media1}`}
-                        className="object-cover w-[100%] h-[100%]"
-                        alt={prod.product.productName}
-                      />
-                    </div>
-
-                    <div className="flex flex-col justify-start items-start leading-[1] w-[20%]">
-                      <p className="text-[18px] xl:text-[15px] sm:text-[10px]">
-                        {prod.product.productName}
-                      </p>
-                      <p className="text-[15px] xl:text-[12px] sm:text-[8px]">
-                        {prod.product.productColor}, {prod.size.size}
-                      </p>
-                      {prod.product.productSale && (
-                        <p className="text-[15px] xl:text-[12px] sm:text-[8px] text-[#E79E7F] pt-[2%]">
-                          {prod.product.productSale}% OFF
-                        </p>
-                      )}
-                    </div>
-
-                    {prod.size.quantity == 0 ? (
-                      <div className="w-[39%] sm:w-[50%]"></div>
-                    ) : (
-                      <>
-                        {prod.product.productSale ? (
-                          <p className="text-[15px] xl:text-[12px] sm:text-[8px]">
-                            {(
-                              (prod.product.productPrice -
-                                prod.product.productPrice *
-                                  (prod.product.productSale / 100)) *
-                              currencyValue
-                            ).toFixed(2)}
-                            {selectedCurrency}
-                          </p>
-                        ) : (
-                          <div className="">
-                            <p className="text-[15px] xl:text-[12px] sm:text-[8px]">
-                              {(
-                                prod.product.productPrice * currencyValue
-                              ).toFixed(2)}{" "}
-                              {selectedCurrency}
-                            </p>
-                          </div>
-                        )}
-
-                        <div className="h-[25px] border-[1px] border-[#2f4672] rounded-full flex items-center sm:w-[20%] sm:h-[20px] w-[8%] md:w-[15%] justify-evenly">
-                          <button
-                            onClick={() =>
-                              handleDecrease(prod.product.id, prod.size.id)
-                            }
-                            className="w-[35%] hover:border-l-[1px] hover:bg-[#E79E7F] hover:border-[#E79E7F] hover:text-white hover:rounded-l-full border-r-[1px] h-[100%] text-[#E79E7F] border-[#2f4672] flex items-center justify-center"
-                          >
-                            -
-                          </button>
-                          <p className="w-[30%] flex items-center justify-center h-[100%] xl:text-[12px]">
-                            {findQuantity(prod.product.id, prod.size.id)}
-                          </p>
-                          <button
-                            onClick={() =>
-                              handleIncrease(prod.product.id, prod.size.id)
-                            }
-                            className="w-[35%] hover:border-r-[1px] hover:bg-[#E79E7F] hover:border-[#E79E7F] hover:text-white hover:rounded-r-full border-l-[1px] h-[100%] text-[#E79E7F] border-[#2f4672] flex items-center justify-center"
-                          >
-                            +
-                          </button>
-                        </div>
-
-                        {prod.product.productSale ? (
-                          <div className="w-[15%] flex items-center justify-center">
-                            <p className="text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]">
-                              {" "}
-                              {(
-                                prod.product.productPrice *
-                                currencyValue *
-                                (1 - prod.product.productSale / 100) *
-                                findQuantity(prod.product.id, prod.size.id)
-                              ).toFixed(2)}
-                              {selectedCurrency}
-                            </p>
-                          </div>
-                        ) : (
-                          <div className="w-[15%] flex items-center justify-center">
-                            <p className="text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]">
-                              {(
-                                prod.product.productPrice *
-                                currencyValue *
-                                findQuantity(prod.product.id, prod.size.id)
-                              ).toFixed(2)}{" "}
-                              {selectedCurrency}
-                            </p>
-                          </div>
-                        )}
-                      </>
-                    )}
-
-                    <div className="w-[20px] sm:w-[15px] h-[20px]">
-                      <BsTrash3Fill
-                        onClick={() =>
-                          handleRemove(prod.product.id, prod.size.id)
-                        }
-                        className="text-[#E79E7F] cursor-pointer w-[100%] h-[100%] hover:text-[#f5baa1]"
-                      />
-                    </div>
-                  </div>
+         {loadingItems ? (
+              <div className="h-[100%] flex justify-center items-center">
+                <svg className="circular-loader" viewBox="25 25 50 50">
+                  <circle r="20" cy="50" cx="50"></circle>
+                </svg>
+              </div>
+            ):
+            <> {cartItems == 0 || !cartItems ? (
+              <div className="gap-[5%] flex flex-col items-center p-[10%] h-[100%]">
+                <div className="h-[150px] w-[150px] md:w-[100px] md:h-[100px]">
+                  <img
+                    className="h-[100%] w-[100%] "
+                    src={parrotCart}
+                    alt="parrotCart"
+                  ></img>
                 </div>
-              ))}
-          </div>
-        )}
+                <p className="text-[20px] font-[FrutigerLTCom-Roman] w-[300px] md:text-[16px] md:w-[250px] text-center">
+                  You have no items in your Shopping Cart
+                </p>
+                <Link
+                  to="/"
+                  className="bg-[#676f98] font-[FahKwang] flex items-center justify-center hover:text-[#E79E7F] hover:bg-[#2f4672] h-[40px] text-white w-[120px]"
+                >
+                  SHOP NOW
+                </Link>
+              </div>
+            ) : (
+              <div className="flex justify-center items-center flex-col w-[100%]">
+                {products &&
+                  products.map((prod) => (
+                    <div
+                      className="border-b-[1px] w-[90%] lg:w-[100%] border-[#2f4672] py-[2%] flex justify-evenly items-center"
+                      key={prod.size.id}
+                    >
+                      <div className="flex sm:h-[90px] justify-evenly items-center w-[100%]">
+                        <div className="h-[150px] flex justify-center items-center sm:w-[50px] sm:h-[60px] w-[130px] xl:w-[120px]">
+                          {prod.size.quantity == 0 && (
+                            <div className=" h-[150px] sm:w-[50px] sm:h-[60px] w-[130px] xl:w-[120px] flex justify-center items-center text-white absolute">
+                              <p className="w-[100%] sm:text-[1.5vw] text-center h-[100%] overlay bg-opacity-50 bg-[#131e43b8] flex justify-center items-center font-[FahKwang] text-[18px] uppercase">
+                                SOLD OUT
+                              </p>
+                            </div>
+                          )}
+                          <img
+                            src={`https://www.cosmo.global/laravel/api/storage/${prod.product.media1}`}
+                            className="object-cover w-[100%] h-[100%]"
+                            alt={prod.product.productName}
+                          />
+                        </div>
+    
+                        <div className="flex flex-col justify-start items-start leading-[1] w-[20%]">
+                          <p className="text-[18px] xl:text-[15px] sm:text-[10px]">
+                            {prod.product.productName}
+                          </p>
+                          <p className="text-[15px] xl:text-[12px] sm:text-[8px]">
+                            {prod.product.productColor}, {prod.size.size}
+                          </p>
+                          {prod.product.productSale && (
+                            <p className="text-[15px] xl:text-[12px] sm:text-[8px] text-[#E79E7F] pt-[2%]">
+                              {prod.product.productSale}% OFF
+                            </p>
+                          )}
+                        </div>
+    
+                        {prod.size.quantity == 0 ? (
+                          <div className="w-[39%] sm:w-[50%]"></div>
+                        ) : (
+                          <>
+                            {prod.product.productSale ? (
+                              <p className="text-[15px] xl:text-[12px] sm:text-[8px]">
+                                {(
+                                  (prod.product.productPrice -
+                                    prod.product.productPrice *
+                                      (prod.product.productSale / 100)) *
+                                  currencyValue
+                                ).toFixed(2)}
+                                {selectedCurrency}
+                              </p>
+                            ) : (
+                              <div className="">
+                                <p className="text-[15px] xl:text-[12px] sm:text-[8px]">
+                                  {(
+                                    prod.product.productPrice * currencyValue
+                                  ).toFixed(2)}{" "}
+                                  {selectedCurrency}
+                                </p>
+                              </div>
+                            )}
+    
+                            <div className="h-[25px] border-[1px] border-[#2f4672] rounded-full flex items-center sm:w-[20%] sm:h-[20px] w-[8%] md:w-[15%] justify-evenly">
+                              <button
+                                onClick={() =>
+                                  handleDecrease(prod.product.id, prod.size.id)
+                                }
+                                className="w-[35%] hover:border-l-[1px] hover:bg-[#E79E7F] hover:border-[#E79E7F] hover:text-white hover:rounded-l-full border-r-[1px] h-[100%] text-[#E79E7F] border-[#2f4672] flex items-center justify-center"
+                              >
+                                -
+                              </button>
+                              <p className="w-[30%] flex items-center justify-center h-[100%] xl:text-[12px]">
+                                {findQuantity(prod.product.id, prod.size.id)}
+                              </p>
+                              <button
+                                onClick={() =>
+                                  handleIncrease(prod.product.id, prod.size.id)
+                                }
+                                className="w-[35%] hover:border-r-[1px] hover:bg-[#E79E7F] hover:border-[#E79E7F] hover:text-white hover:rounded-r-full border-l-[1px] h-[100%] text-[#E79E7F] border-[#2f4672] flex items-center justify-center"
+                              >
+                                +
+                              </button>
+                            </div>
+    
+                            {prod.product.productSale ? (
+                              <div className="w-[15%] flex items-center justify-center">
+                                <p className="text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]">
+                                  {" "}
+                                  {(
+                                    prod.product.productPrice *
+                                    currencyValue *
+                                    (1 - prod.product.productSale / 100) *
+                                    findQuantity(prod.product.id, prod.size.id)
+                                  ).toFixed(2)}
+                                  {selectedCurrency}
+                                </p>
+                              </div>
+                            ) : (
+                              <div className="w-[15%] flex items-center justify-center">
+                                <p className="text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]">
+                                  {(
+                                    prod.product.productPrice *
+                                    currencyValue *
+                                    findQuantity(prod.product.id, prod.size.id)
+                                  ).toFixed(2)}{" "}
+                                  {selectedCurrency}
+                                </p>
+                              </div>
+                            )}
+                          </>
+                        )}
+    
+                        <div className="w-[20px] sm:w-[15px] h-[20px]">
+                          <BsTrash3Fill
+                            onClick={() =>
+                              handleRemove(prod.product.id, prod.size.id)
+                            }
+                            className="text-[#E79E7F] cursor-pointer w-[100%] h-[100%] hover:text-[#f5baa1]"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            )}</>}
+       
       </div>
       <div className=" w-[30%] xl:w-[35%]  lg:w-[90%]  border-[1px] lg:h-[90vh] lg:my-[10%] border-[#2f4672] flex justify-between flex-col">
         <div className="w-[100%] flex items-center justify-center bg-[#082252] h-[40px]">
@@ -656,7 +677,12 @@ function CartComponent() {
           </div>
         )}
       </div>
-    </div>
+    </div> }
+   
+    </>
+   
+    
+   
   );
 }
 

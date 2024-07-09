@@ -1,8 +1,9 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { IoIosArrowRoundBack } from "react-icons/io";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import PhoneInput from "react-phone-number-input";
 import axios from "axios";
+import Loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
 
 function Checkout() {
   const [phoneNumber, setPhoneNumber] = useState("");
@@ -11,74 +12,63 @@ function Checkout() {
   const [subtotal, setSubtotal] = useState("");
   const [shippingFee, setShippingFee] = useState("");
   const [currencyValue, setCurrencyValue] = useState(1);
-  const selectedCurrency = localStorage.getItem("selectedCurrency");
-  const getCountry = JSON.parse(localStorage.getItem("country"));
+  const [selectedCurrency, setSelectedCurrency] = useState(localStorage.getItem("selectedCurrency") || "");
+  const [getCountry, setGetCountry] = useState(JSON.parse(localStorage.getItem("country")) || {});
   const [configureId, setConfigureId] = useState("");
   const [orderloading, setOrderLoading] = useState(false);
   const [userAddress, setUserAddress] = useState({});
-  const PREFIX_LENGTH = 250;
-  const SUFFIX_LENGTH = 8;
-  const firstNameRef = useRef(null);
-  const lastNameRef = useRef(null);
-  const emailRef = useRef(null);
-  const addressRef = useRef(null);
-  const apartmentRef = useRef(null);
-  const cityRef = useRef(null);
-  const regionRef = useRef(null);
-  const zipCodeRef = useRef(null);
-  const notesRef = useRef(null);
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [address, setAddress] = useState("");
+  const [apartment, setApartment] = useState("");
+  const [city, setCity] = useState("");
+  const [region, setRegion] = useState("");
+  const [zipCode, setZipCode] = useState("");
+  const [notes, setNotes] = useState("");
+  const [loadingUserInfo, setLoadingUserInfo]= useState(false)
   const navigate = useNavigate();
 
-  //In order to extrcat userId and cartId
-  const extractUserId = (obfuscatedUserId) => {
-    return obfuscatedUserId.slice(
-      PREFIX_LENGTH,
-      obfuscatedUserId.length - SUFFIX_LENGTH
-    );
+  const PREFIX_LENGTH = 250;
+  const SUFFIX_LENGTH = 8;
+
+  // Function to extract userId and cartId
+  const extractId = (obfuscatedId) => {
+    return obfuscatedId.slice(PREFIX_LENGTH, obfuscatedId.length - SUFFIX_LENGTH);
   };
 
   const obfuscatedUser = localStorage.getItem("clientInfo");
-  const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
-
-  const extractCartId = (obfuscatedCartId) => {
-    return obfuscatedCartId.slice(
-      PREFIX_LENGTH,
-      obfuscatedCartId.length - SUFFIX_LENGTH
-    );
-  };
+  const user = obfuscatedUser ? extractId(obfuscatedUser) : null;
 
   const obfuscatedCart = localStorage.getItem("cartInfo");
-  const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
-  //In order to extrcat userId and cartId
+  const carthidden = obfuscatedCart ? extractId(obfuscatedCart) : null;
+  // Function to extract userId and cartId
 
-  //fetching users and guest's cart items
+  // Fetching user's and guest's cart items
   const getProductsInCart = async () => {
-    const cartId = carthidden;
-    const res = await axios.get(
-      `https://www.cosmo.global/laravel/api/cartItems-checkout/${cartId}`
-    );
-    setCartItems(res.data);
-    setTotal(res.data.total);
-    setSubtotal(res.data.subtotal);
-    setShippingFee(res.data.shippingFee);
+    try {
+      const res = await axios.get(`https://www.cosmo.global/laravel/api/cartItems-checkout/${carthidden}`);
+      setCartItems(res.data);
+      setTotal(res.data.total);
+      setSubtotal(res.data.subtotal);
+      setShippingFee(res.data.shippingFee);
+    } catch (error) {
+      console.error("Error fetching cart items:", error);
+    }
   };
 
   useEffect(() => {
     getProductsInCart();
   }, []);
-  //fetching users and guest's cart items
+  // Fetching user's and guest's cart items
 
-  //For Currency update when chosing anew currency value
-
+  // Fetching currency value when selecting a new currency
   useEffect(() => {
     const fetchCurrencyValue = async () => {
       try {
-        const response = await axios.post(
-          "https://www.cosmo.global/laravel/api/currency-name",
-          {
-            currency_name: selectedCurrency,
-          }
-        );
+        const response = await axios.post("https://www.cosmo.global/laravel/api/currency-name", {
+          currency_name: selectedCurrency,
+        });
         setCurrencyValue(response.data.currency_value);
       } catch (error) {
         console.error("Error fetching currency value:", error);
@@ -87,25 +77,25 @@ function Checkout() {
 
     fetchCurrencyValue();
   }, [selectedCurrency]);
-  //For Currency update when chosing anew currency value
+  // Fetching currency value when selecting a new currency
 
-  // Functionality for COD and onlinepayment for both guests and users
-  const handleSubmitCOD = async (event) => {
+  // Function to handle form submission for COD and online payment
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     const data = {
-      firstName: firstNameRef.current.value,
-      lastName: lastNameRef.current.value,
-      email: emailRef.current.value,
+      firstName,
+      lastName,
+      email,
       phoneNumber,
-      address: addressRef.current.value,
-      apartment: apartmentRef.current.value,
-      city: cityRef.current.value,
-      region: regionRef.current.value,
-      zipCode: zipCodeRef.current.value,
-      note: notesRef.current.value,
+      address,
+      apartment,
+      city,
+      region,
+      zipCode,
+      note: notes,
       shippingFee,
-      status: "Order Completed",
+      status: "Order Placed",
       totalAmount: total,
       currency: selectedCurrency,
       currencyRate: currencyValue,
@@ -113,54 +103,55 @@ function Checkout() {
       shipping_country_id: getCountry.id,
       user_auth_id: user,
     };
+
     const buttonValue = event.nativeEvent.submitter.value;
 
     if (buttonValue === "online") {
-     initiateCheckoutUserOnline()
-
+      initiateCheckoutUserOnline(data);
     } else if (buttonValue === "COD") {
       try {
         setOrderLoading(true);
 
         const res = await axios.post("https://www.cosmo.global/laravel/api/order", data);
         const orderId = res.data.order.id;
+
         await axios.post("https://www.cosmo.global/laravel/api/payment", {
           paymentMethod: "COD",
           status: "Processing",
           total,
           order_id: orderId,
         });
-        await axios.post(
-          `https://www.cosmo.global/laravel/api/decreaseProduct/${orderId}`
-        );
+
+        await axios.post(`https://www.cosmo.global/laravel/api/decreaseProduct/${orderId}`);
 
         await sendConfirmationEmail(orderId);
         navigate(`/order-successful/${orderId}`);
         setOrderLoading(false);
       } catch (error) {
         console.error("Error submitting COD order:", error);
+        setOrderLoading(false);
       }
-      setOrderLoading(false);
     }
   };
 
+  // Function to send confirmation email
   const sendConfirmationEmail = async (orderId) => {
     const emailInfo = {
       orderId,
-      email: emailRef.current.value,
+      email,
       subtotal,
       shippingFee,
       total,
-      note: notesRef.current.value,
-      address: addressRef.current.value,
-      firstName: firstNameRef.current.value,
-      lastName: lastNameRef.current.value,
+      note: notes,
+      address,
+      firstName,
+      lastName,
       phoneNumber,
-      region: regionRef.current.value,
-      city: cityRef.current.value,
+      region,
+      city,
       countryName: getCountry.name,
-      zipCode: zipCodeRef.current.value,
-      apartment: apartmentRef.current.value,
+      zipCode,
+      apartment,
       product: cartItems.product?.map((item) => ({
         productName: item.productName,
         size: item.pivot.size.size,
@@ -171,59 +162,68 @@ function Checkout() {
       })),
     };
 
-    const res = await axios.post(
-      "https://www.cosmo.global/laravel/api/orderConfirmation",
-      emailInfo
-    );
- 
+    try {
+      await axios.post("https://www.cosmo.global/laravel/api/orderConfirmation", emailInfo);
+    } catch (error) {
+      console.error("Error sending confirmation email:", error);
+    }
   };
 
-  // Functionality for COD and onlinepayment for both guests and users
-
-  // To fetch User Address When Logged In
+  // Function to fetch user address when logged in
   const fetchUserAddress = async () => {
-    const res = await axios.get(
-      `https://www.cosmo.global/laravel/api/user-address/${user}`
-    );
-
-    setUserAddress(res.data.user);
+    try {
+      setLoadingUserInfo(true)
+      const res = await axios.get(`https://www.cosmo.global/laravel/api/user-address/${user}`);
+      setUserAddress(res.data.user);
+    } catch (error) {
+      console.error("Error fetching user address:", error);
+    }
+    setLoadingUserInfo(false)
   };
 
+  // Fill address fields if user address exists
   const fillAddressFields = () => {
     if (userAddress) {
-      firstNameRef.current.value = userAddress.FirstName || "";
-      lastNameRef.current.value = userAddress.LastName || "";
-      emailRef.current.value = userAddress.Email || "";
+      setFirstName(userAddress.FirstName || "");
+      setLastName(userAddress.LastName || "");
+      setEmail(userAddress.Email || "");
       setPhoneNumber(userAddress.phone_number || "");
-      addressRef.current.value = userAddress.address || "";
-      apartmentRef.current.value = userAddress.apartment || "";
-      cityRef.current.value = userAddress.city || "";
-      regionRef.current.value = userAddress.region || "";
-      zipCodeRef.current.value = userAddress.zip_code || "";
+      setAddress(userAddress.address || "");
+      setApartment(userAddress.apartment || "");
+      setCity(userAddress.city || "");
+      setRegion(userAddress.region || "");
+      setZipCode(userAddress.zip_code || "");
     }
   };
 
   useEffect(() => {
     fillAddressFields();
   }, [userAddress]);
+  // Fill address fields if user address exists
+
   // To fetch User Address When Logged In
 
 
   //Online Payment
     const initiateCheckoutUserOnline = async () => {
       const data = {
-      firstName: firstNameRef.current.value,
-      lastName: lastNameRef.current.value,
-      email: emailRef.current.value,
-      phoneNumber,
-      address: addressRef.current.value,
-      apartment: apartmentRef.current.value,
-      city: cityRef.current.value,
-      region: regionRef.current.value,
-      zipCode: zipCodeRef.current.value,
-      note: notesRef.current.value,
+        orderId,
+        email,
+        subtotal,
+        shippingFee,
+        total,
+        note: notes,
+        address,
+        firstName,
+        lastName,
+        phoneNumber,
+        region,
+        city,
+        countryName: getCountry.name,
+        zipCode,
+        apartment,
       shippingFee,
-      status: "Order in progress",
+      status: "processing",
       totalAmount: total,
       currency: selectedCurrency,
       currencyRate: currencyValue,
@@ -236,20 +236,20 @@ function Checkout() {
     const apiUrl = "https://www.cosmo.global/laravel/api/initiate-checkout";
     const requestData = {
       orderId,
-      email: emailRef.current.value,
+      email,
       subtotal,
       shippingFee,
       total,
-      note: notesRef.current.value,
-      address: addressRef.current.value,
-      firstName: firstNameRef.current.value,
-      lastName: lastNameRef.current.value,
-      phoneNumber,
-      region: regionRef.current.value,
-      city: cityRef.current.value,
-      countryName: getCountry.name,
-      zipCode: zipCodeRef.current.value,
-      apartment: apartmentRef.current.value,
+      note: notes,
+      address,
+        firstName,
+        lastName,
+        phoneNumber,
+        region,
+        city,
+        countryName: getCountry.name,
+        zipCode,
+        apartment,
       product: cartItems.product?.map((item) => ({
         productName: item.productName,
         size: item.pivot.size.size,
@@ -303,7 +303,12 @@ function Checkout() {
 
 
   return (
-    <div className="px-[6%] py-[2%] w-[100%] lg:h-[auto]">
+    <>
+    {orderloading? <div className='text-[18px] md:text-[15px] gap-[5%] h-[70vh] w-[100%] flex  flex-col justify-center items-center'>
+      <img className="w-[50px] h-[110px]" src={Loader} alt="parrot-loader"></img>
+      <p className='w-[400px] md:w-[100%] md:p-[5%] text-center'>Please do not close this tab, we are processing your order. </p>
+      <p><strong> Thank you for your patience.</strong></p>
+     </div> : <div className="px-[6%] py-[2%] w-[100%] lg:h-[auto]">
       <div className="flex flex-col justify-evenly sm:justify-start sm:gap-[2%] h-[100%] w-[100%]">
         <div className="pl-[3%]">
           <div className="w-[30px] h-[30px]">
@@ -317,7 +322,7 @@ function Checkout() {
             CHECKOUT
           </h1>
           {obfuscatedUser ? (
-            <button onClick={fetchUserAddress} className="border-none mb-[1%]">
+            <button onClick={fetchUserAddress} className="border-none mb-[1%] pl-[0.5%] underline hover:text-[#E79E7F]">
               Same As Address
             </button>
           ) : (
@@ -328,7 +333,7 @@ function Checkout() {
           <div className="w-[100%] h-[100%] ">
             <form
               className=" flex justify-evenly lg:flex-col"
-              onSubmit={handleSubmitCOD}
+              onSubmit={handleSubmit }
             >
               <div className="bg-[white] px-[5%] py-[2%] rounded-[2px] h-[auto] w-[55%] lg:w-[100%]">
                 <div className="pb-[1%] w-[100%]">
@@ -339,10 +344,11 @@ function Checkout() {
                 <div className="flex justify-between w-[100%]">
                   <div className="flex justify-start flex-col w-[49%]">
                     <label className="h-[30px] flex items-center">
-                      First Name{" "}
+                      First Name <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                     </label>
                     <input
-                      ref={firstNameRef}
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
                       type="text"
                       className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
                       required
@@ -350,10 +356,11 @@ function Checkout() {
                   </div>
                   <div className="flex justify-start flex-col w-[49%]">
                     <label className="h-[30px] flex items-center">
-                      Last Name{" "}
+                      Last Name <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                     </label>
                     <input
-                      ref={lastNameRef}
+                       value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
                       type="text"
                       className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
                       required
@@ -362,9 +369,10 @@ function Checkout() {
                 </div>
                 <div className="flex justify-between w-[100%]">
                   <div className="flex justify-start flex-col w-[49%]">
-                    <label className="h-[30px] flex items-center">Email </label>
+                    <label className="h-[30px] flex items-center">Email<span className="text-[#E79E7F]  mt-[-1%]"> *</span> </label>
                     <input
-                      ref={emailRef}
+                       value={email}
+                      onChange={(e) => setEmail(e.target.value)}
                       type="email"
                       className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
                       required
@@ -372,7 +380,7 @@ function Checkout() {
                   </div>
                   <div className="w-[49%]">
                     <label className="h-[30px] flex items-center">
-                      Phone Number <span className="text-[#E79E7F]">*</span>
+                      Phone Number <span className="text-[#E79E7F] mt-[-1%]">*</span>
                     </label>
                     <div className="">
                       <div className="">
@@ -390,9 +398,10 @@ function Checkout() {
                   </div>
                 </div>
                 <div className="flex justify-start flex-col w-[100%]">
-                  <label className="h-[30px] flex items-center">Address </label>
+                  <label className="h-[30px] flex items-center">Address <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
                   <input
-                    ref={addressRef}
+                     value={address}
+                      onChange={(e) => setAddress(e.target.value)}
                     type="text"
                     className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
                     required
@@ -400,28 +409,31 @@ function Checkout() {
                 </div>
                 <div className="flex justify-start flex-col w-[100%]">
                   <label className="h-[30px] flex items-center">
-                    Apartment{" "}
+                    Apartment <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                   </label>
                   <input
-                    ref={apartmentRef}
+                    value={apartment}
+                      onChange={(e) => setApartment(e.target.value)}
                     type="text"
                     className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
                     required
                   />
                 </div>
                 <div className="flex justify-start flex-col w-[100%]">
-                  <label className="h-[30px] flex items-center">City </label>
+                  <label className="h-[30px] flex items-center">City <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
                   <input
-                    ref={cityRef}
+                    value={city}
+                      onChange={(e) => setAddress(e.target.value)}
                     type="text"
                     className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
                     required
                   />
                 </div>
                 <div className="flex justify-start flex-col w-[100%]">
-                  <label className="h-[30px] flex items-center">Region </label>
+                  <label className="h-[30px] flex items-center">Region <span className="text-[#E79E7F]  mt-[-1%]">*</span> </label>
                   <input
-                    ref={regionRef}
+                    value={region}
+                      onChange={(e) => setRegion(e.target.value)}
                     type="text"
                     className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
                     required
@@ -430,7 +442,7 @@ function Checkout() {
                 <div className="flex justify-between w-[100%]">
                   <div className="flex justify-start flex-col w-[65%]">
                     <label className="h-[30px] flex items-center">
-                      Country{" "}
+                      Country <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                     </label>
                     <div className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] bg-[#E8F0FE]">
                       {getCountry.name}
@@ -438,10 +450,11 @@ function Checkout() {
                   </div>
                   <div className="flex justify-start flex-col w-[33%]">
                     <label className="h-[30px] flex items-center">
-                      Zip Code{" "}
+                      Zip Code <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                     </label>
                     <input
-                      ref={zipCodeRef}
+                       value={zipCode}
+                       onChange={(e) => setZipCode(e.target.value)}
                       type="text"
                       className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
                       required
@@ -451,7 +464,8 @@ function Checkout() {
                 <div className="flex justify-start flex-col w-[100%]">
                   <label className="h-[30px] flex items-center">Notes </label>
                   <input
-                    ref={notesRef}
+                     value={notes}
+                     onChange={(e) => setNotes(e.target.value)}
                     type="text"
                     className="h-[60px] py-0 sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
                   />
@@ -498,7 +512,7 @@ function Checkout() {
                           <p className="font-[600]">
                             {prodInfo.pivot.productPrice *
                               currencyValue *
-                              prodInfo.pivot.quantity}{" "}
+                              prodInfo.pivot.quantity} 
                             {selectedCurrency}
                           </p>
                         </div>
@@ -556,7 +570,10 @@ function Checkout() {
           </div>
         </div>
       </div>
-    </div>
+    </div>}
+    
+    </>
+    
   );
 }
 

@@ -94,7 +94,7 @@ function PersonalInformation() {
               <p className='h-[40px] flex items-end'><strong>Edit Your Profile</strong></p>
               <div className="flex gap-[2%] w-[100%]">
                 <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                  <label className="h-[30px] flex items-center">First Name</label>
+                  <label className="h-[30px] flex items-center">First Name <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
                   <input
                     ref={firstNameRef}
                     type="text"
@@ -103,7 +103,7 @@ function PersonalInformation() {
                   />
                 </div>
                 <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                  <label className="h-[30px] flex items-center">Last Name</label>
+                  <label className="h-[30px] flex items-center">Last Name <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
                   <input
                     ref={lastNameRef}
                     type="text"
@@ -114,7 +114,7 @@ function PersonalInformation() {
               </div>
               <div className="flex gap-[2%] w-[100%]">
                 <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                  <label className="h-[30px] flex items-center">Email</label>
+                  <label className="h-[30px] flex items-center">Email <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
                   <input
                     ref={emailRef}
                     type="email"
@@ -123,7 +123,7 @@ function PersonalInformation() {
                   />
                 </div>
                 <div className="w-[40%] xl:w-[50%]">
-                  <label className="h-[30px] flex items-center">Phone Number</label>
+                  <label className="h-[30px] flex items-center">Phone Number <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
                   <PhoneInput
                     className="bg-transparent border-[0.5px] border-[black] px-[2%] rounded-[2px] w-[100%] countryCode"
                     international
@@ -136,7 +136,7 @@ function PersonalInformation() {
                 </div>
               </div>
               <div className="md:w-[100%]">
-                <p className="h-[30px] flex items-center">Gender</p>
+                <p className="h-[30px] flex items-center">Gender <span className="text-[#E79E7F] mt-[-0.5%] ">*</span></p>
                 <div className="dropdown-container w-[40%] md:w-[100%] xl:w-[50%]">
                   <select
                     className="h-[4.5vh] p-[2%] 2xl:py-[0%] lg:px-[1%] border-[0.5px] border-[black] rounded-[2px] custom-select cursor-pointer text-[0.8vw] xl:text-[15px] px-[2%]"
