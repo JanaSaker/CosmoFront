@@ -3,6 +3,8 @@ import PhoneInput from "react-phone-number-input";
 import DashboardMenu from './DashboardMenu';
 import axios from 'axios';
 import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { IoIosCheckmark } from "react-icons/io";
+import { AiOutlineClose } from "react-icons/ai";
 
 function PersonalInformation() {
   const firstNameRef = useRef(null);
@@ -11,6 +13,11 @@ function PersonalInformation() {
   const genderRef = useRef(null);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [loadingSave, setLoadingSave] = useState(false);
+  const [showPopUpStatus, setShowPopUpStatus] = useState(false);
+  const [popUpInfoEmail, setPopUpInfoEmail] = useState({
+    message: "",
+    success: false,
+  });
 
   const PREFIX_LENGTH = 250;
   const SUFFIX_LENGTH = 8;
@@ -32,6 +39,20 @@ function PersonalInformation() {
     {
       onSuccess: () => {
         queryClient.invalidateQueries('userAccount');
+        setPopUpInfoEmail({
+          message: "Profile updated successfully!",
+          success: true,
+        });
+        setShowPopUpStatus(true);
+        setTimeout(() => setShowPopUpStatus(false), 3000);
+      },
+      onError: () => {
+        setPopUpInfoEmail({
+          message: "Failed to update profile.",
+          success: false,
+        });
+        setShowPopUpStatus(true);
+        setTimeout(() => setShowPopUpStatus(false), 3000);
       },
     }
   );
@@ -55,7 +76,7 @@ function PersonalInformation() {
   };
 
   const updateAccount = async (e) => {
-    e.preventDefault()
+    e.preventDefault();
     try {
       setLoadingSave(true);
       const updatedUser = {
@@ -78,86 +99,110 @@ function PersonalInformation() {
   }, [userAcc]);
 
   return (
-    <div className='p-[2%] h-[100vh] font-[FrutigerLTCom-Roman]'>
-      <h1 className='text-[40px] font-[FahKwang] md:text-[25px] md:py-[5%] pb-[2%]'>MY PROFILE</h1>
-      <div className='flex gap-[2%] items-start lg:flex-col'>
-        <DashboardMenu />
-        <div className='bg-white lg:w-[100%] px-[2%] w-[70%] pb-[2%]'>
-          {isLoading ? (
-            <div className="h-[400px] flex justify-center items-center">
-              <svg className="circular-loader" viewBox="25 25 50 50">
-                <circle r="20" cy="50" cx="50"></circle>
-              </svg>
+    <>
+      {showPopUpStatus && (
+        <div
+          className={`popup flex justify-between w-[280px] bg-[white] px-[1%] fixed right-[2%] top-[15%] z-[20] h-[100px]`}
+        >
+          <div className="h-[100%] w-[50%] justify-evenly items-center flex">
+            <div className="flex justify-center items-center h-[100%]">
+              {popUpInfoEmail.success ? (
+                <div className="w-[40px] h-[40px] flex justify-center items-center rounded-full text-white bg-[#676F98]">
+                  <IoIosCheckmark className="text-[40px]" />
+                </div>
+              ) : (
+                <div className="w-[40px] h-[40px] flex justify-center items-center rounded-full text-white bg-[#FF6F6F]">
+                  <AiOutlineClose className="text-[20px]" />
+                </div>
+              )}
             </div>
-          ) : (
-            <form onSubmit={updateAccount} className='flex gap-[1%] flex-col'>
-              <p className='h-[40px] flex items-end'><strong>Edit Your Profile</strong></p>
-              <div className="flex gap-[2%] w-[100%]">
-                <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                  <label className="h-[30px] flex items-center">First Name <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
-                  <input
-                    ref={firstNameRef}
-                    type="text"
-                    className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
-                    required
-                  />
-                </div>
-                <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                  <label className="h-[30px] flex items-center">Last Name <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
-                  <input
-                    ref={lastNameRef}
-                    type="text"
-                    className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
-                    required
-                  />
-                </div>
+          </div>
+          <div className="h-[100%] w-[60%] flex justify-center flex-col">
+            <p className="text-left text-[12px]">{popUpInfoEmail.message}</p>
+          </div>
+        </div>
+      )}
+      <div className='p-[2%] h-[100vh] font-[FrutigerLTCom-Roman]'>
+        <h1 className='text-[40px] font-[FahKwang] md:text-[25px] md:py-[5%] pb-[2%]'>MY PROFILE</h1>
+        <div className='flex gap-[2%] items-start lg:flex-col'>
+          <DashboardMenu />
+          <div className='bg-white lg:w-[100%] px-[2%] w-[70%] pb-[2%]'>
+            {isLoading ? (
+              <div className="h-[400px] flex justify-center items-center">
+                <svg className="circular-loader" viewBox="25 25 50 50">
+                  <circle r="20" cy="50" cx="50"></circle>
+                </svg>
               </div>
-              <div className="flex gap-[2%] w-[100%]">
-                <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                  <label className="h-[30px] flex items-center">Email <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
-                  <input
-                    ref={emailRef}
-                    type="email"
-                    className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
-                    required
-                  />
+            ) : (
+              <form onSubmit={updateAccount} className='flex gap-[1%] flex-col'>
+                <p className='h-[40px] flex items-end'><strong>Edit Your Profile</strong></p>
+                <div className="flex gap-[2%] w-[100%]">
+                  <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
+                    <label className="h-[30px] flex items-center">First Name <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
+                    <input
+                      ref={firstNameRef}
+                      type="text"
+                      className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                      required
+                    />
+                  </div>
+                  <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
+                    <label className="h-[30px] flex items-center">Last Name <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
+                    <input
+                      ref={lastNameRef}
+                      type="text"
+                      className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                      required
+                    />
+                  </div>
                 </div>
-                <div className="w-[40%] xl:w-[50%]">
-                  <label className="h-[30px] flex items-center">Phone Number <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
-                  <PhoneInput
-                    className="bg-transparent border-[0.5px] border-[black] px-[2%] rounded-[2px] w-[100%] countryCode"
-                    international
-                    required
-                    countryCallingCodeEditable={false}
-                    defaultCountry="LB"
-                    value={phoneNumber}
-                    onChange={setPhoneNumber}
-                  />
+                <div className="flex gap-[2%] w-[100%]">
+                  <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
+                    <label className="h-[30px] flex items-center">Email <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
+                    <input
+                      ref={emailRef}
+                      type="email"
+                      className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                      required
+                    />
+                  </div>
+                  <div className="w-[40%] xl:w-[50%]">
+                    <label className="h-[30px] flex items-center">Phone Number <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
+                    <PhoneInput
+                      className="bg-transparent border-[0.5px] border-[black] px-[2%] rounded-[2px] w-[100%] countryCode"
+                      international
+                      required
+                      countryCallingCodeEditable={false}
+                      defaultCountry="LB"
+                      value={phoneNumber}
+                      onChange={setPhoneNumber}
+                    />
+                  </div>
                 </div>
-              </div>
-              <div className="md:w-[100%]">
-                <p className="h-[30px] flex items-center">Gender <span className="text-[#E79E7F] mt-[-0.5%] ">*</span></p>
-                <div className="dropdown-container w-[40%] md:w-[100%] xl:w-[50%]">
-                  <select
-                    className="h-[4.5vh] p-[2%] 2xl:py-[0%] lg:px-[1%] border-[0.5px] border-[black] rounded-[2px] custom-select cursor-pointer text-[0.8vw] xl:text-[15px] px-[2%]"
-                    required
-                    ref={genderRef}
-                  >
-                    <option value="Female">Female</option>
-                    <option value="Male">Male</option>
-                  </select>
+                <div className="md:w-[100%]">
+                  <p className="h-[30px] flex items-center">Gender <span className="text-[#E79E7F] mt-[-0.5%] ">*</span></p>
+                  <div className="dropdown-container w-[40%] md:w-[100%] xl:w-[50%]">
+                    <select
+                      className="h-[4.5vh] p-[2%] 2xl:py-[0%] lg:px-[1%] border-[0.5px] border-[black] rounded-[2px] custom-select cursor-pointer text-[0.8vw] xl:text-[15px] px-[2%]"
+                      required
+                      ref={genderRef}
+                    >
+                      <option value="Female">Female</option>
+                      <option value="Male">Male</option>
+                    </select>
+                  </div>
                 </div>
-              </div>
-              <div className='w-[95%] h-[100px] flex justify-end items-end'>
-                <div className='flex w-[150px] hover:bg-[#2f4672] bg-[#676f98] hover:text-[#E79E7F] text-white cursor-pointer h-[30px] justify-evenly items-center'>
-                  <button className='h-[30px]' type='submit' disabled={loadingSave}>{loadingSave ? "Loading..." : " Save Changes"}</button>
+                <div className='w-[95%] h-[100px] flex justify-end items-end'>
+                  <div className='flex w-[150px] hover:bg-[#2f4672] bg-[#676f98] hover:text-[#E79E7F] text-white cursor-pointer h-[30px] justify-evenly items-center'>
+                    <button className='h-[30px]' type='submit' disabled={loadingSave}>{loadingSave ? "Loading..." : " Save Changes"}</button>
+                  </div>
                 </div>
-              </div>
-            </form>
-          )}
+              </form>
+            )}
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
 

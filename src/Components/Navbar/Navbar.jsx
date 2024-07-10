@@ -331,7 +331,7 @@ function Navbar() {
           <div className=" text-black xl:justify-end w-[50%] xl:w-[100%] flex justify-center gap-[15%] xl:gap-[5%] px-[5%]">
             <Currency className="" />
 
-            <p>English</p>
+            <p>العربية</p>
           </div>
         </div>
       </div>
@@ -341,7 +341,7 @@ function Navbar() {
       <div className="h-[100px]  border-[1px] md:flex flex-wrap p-[2%] text-white justify-between items-center bg-[#082252] hidden">
         <div className="w-[30%] h-[100%] flex justify-evenly items-center ">
           <Currency className="currencytext bg-[red]" />
-          <p>English</p>
+          <p>العربية</p>
         </div>
 
         <Link
