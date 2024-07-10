@@ -27,6 +27,7 @@ function Checkout() {
   const [zipCode, setZipCode] = useState("");
   const [notes, setNotes] = useState("");
   const [loadingUserInfo, setLoadingUserInfo]= useState(false)
+  const [onlineLoading, setOnlineLoading]= useState(false)
   const navigate = useNavigate();
 
   const PREFIX_LENGTH = 250;
@@ -206,8 +207,8 @@ function Checkout() {
 
   //Online Payment
     const initiateCheckoutUserOnline = async () => {
+      setOnlineLoading(true)
       const data = {
-        orderId,
         email,
         subtotal,
         shippingFee,
@@ -270,6 +271,7 @@ function Checkout() {
       Accept: "application/json",
       "Cache-Control": "no-cache",
     };
+    
 
     try {
       const response = await axios.post(apiUrl, requestData, { headers });
@@ -282,6 +284,7 @@ function Checkout() {
       console.error("Error during Creating Checkout:", error);
      
     }
+    setOnlineLoading(false)
   
    
   };
@@ -304,7 +307,7 @@ function Checkout() {
 
   return (
     <>
-    {orderloading? <div className='text-[18px] md:text-[15px] gap-[5%] h-[70vh] w-[100%] flex  flex-col justify-center items-center'>
+    {orderloading || onlineLoading? <div className='text-[18px] md:text-[15px] gap-[5%] h-[70vh] w-[100%] flex  flex-col justify-center items-center'>
       <img className="w-[50px] h-[110px]" src={Loader} alt="parrot-loader"></img>
       <p className='w-[400px] md:w-[100%] md:p-[5%] text-center'>Please do not close this tab, we are processing your order. </p>
       <p><strong> Thank you for your patience.</strong></p>
@@ -335,12 +338,21 @@ function Checkout() {
               className=" flex justify-evenly lg:flex-col"
               onSubmit={handleSubmit }
             >
-              <div className="bg-[white] px-[5%] py-[2%] rounded-[2px] h-[auto] w-[55%] lg:w-[100%]">
+              <div className="bg-[white] px-[5%] py-[2%] relative rounded-[2px] h-[auto] w-[55%] lg:w-[100%]">
                 <div className="pb-[1%] w-[100%]">
                   <p className="font-[FahKwang] text-[20px]">
                     SHIPPING ADDRESS
                   </p>
+                  {loadingUserInfo &&   <div className=" absolute w-[82%] lg:w-[90%] lg:h-[95%] h-[90%] bg-[#8080802a] flex justify-center items-center">
+                <svg className="circular-loader" viewBox="25 25 50 50">
+                  <circle r="20" cy="50" cx="50"></circle>
+                </svg>
+              </div>}
+                
                 </div>
+               
+             
+           
                 <div className="flex justify-between w-[100%]">
                   <div className="flex justify-start flex-col w-[49%]">
                     <label className="h-[30px] flex items-center">
@@ -551,14 +563,16 @@ function Checkout() {
                         className="w-[48%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
                         type="submit"
                         value="online"
+                        disabled={orderloading || onlineLoading}
                       >
-                        ONLINE PAYMENT
+                        
+                        {onlineLoading ? "Loading..." : "ONLINE PAYMENT"}
                       </button>
                       <button
                         className="w-[48%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
                         type="submit"
                         value="COD"
-                        disabled={orderloading}
+                        disabled={orderloading || onlineLoading}
                       >
                         {orderloading ? "Loading..." : "CASH ON DELIVERY"}
                       </button>
