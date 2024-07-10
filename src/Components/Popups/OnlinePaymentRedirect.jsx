@@ -11,35 +11,17 @@ function OnlinePaymentRedirect() {
     const { orderId } = useParams();
     useEffect(()=>{
         checkOnlinePaymentStatus()
+        updateOrderStatus()
         
     },[orderId])
 
     const checkOnlinePaymentStatus=async()=>{
-        // const apiUrl = `https://creditlibanais-netcommerce.gateway.mastercard.com/api/rest/version/75/merchant/TEST06107600/order/${orderId}`;
-      
-        // const username = "merchant.TEST06107600";
-        // const password = "1c04f257c60207b0b17047151e611fd5";
-        // const credentials = `${username}:${password}`;
-        // const encodedCredentials = btoa(credentials);
-    
-        // const headers = {
-        //   Authorization: `Basic ${encodedCredentials}`,
-        //   "Content-Type": "application/json",
-        //   Accept: "application/json",
-        //   "Cache-Control": "no-cache",
-        // };
-        //   const response = await axios.get(apiUrl, { headers });
   
-    // if (response.data.result==="SUCCESS" && response.data.status==="CAPTURED" ){
-    
         await axios.post(
           `https://www.cosmo.global/laravel/api/decreaseProduct/${orderId}`
         );
 
         await sendConfirmationEmail(orderId);
-       
-    // }
-   
 
       }
 
@@ -110,6 +92,14 @@ function OnlinePaymentRedirect() {
       const navigateToThankYou=()=>{
         navigate(`/order-successful/${orderId}`);
       }
+
+      const updateOrderStatus = async () => {
+        const res = await axios.post(
+          `https://www.cosmo.global/laravel/api/order-status-update/${orderId}`
+        );
+        return res.data;
+      };
+    
       
       
 

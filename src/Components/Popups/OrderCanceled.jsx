@@ -6,7 +6,7 @@ function OrderCanceled() {
   const { orderId } = useParams();
 
   useEffect(() => {
-    // updateCartStatus();
+    updateOrderStatusToCanceled()
     const isLoggedIn =
       localStorage.getItem("firstName") && localStorage.getItem("clientInfo");
 
@@ -28,12 +28,12 @@ function OrderCanceled() {
     window.dispatchEvent(new Event("storage"));
   }, []);
 
-//   const updateCartStatus = async () => {
-//     const res = await axios.get(
-//       `https://www.cosmo.global/laravel/api/cart-status-update/${orderId}`
-//     );
-//     return res.data;
-//   };
+  const updateOrderStatusToCanceled = async () => {
+    const res = await axios.post(
+      `https://www.cosmo.global/laravel/api/order-status-canceled/${orderId}`
+    );
+    return res.data;
+  };
   return (
     <div className="w-[100%] h-[90vh]">
       <div className="w-[100%] h-[90%] absolute z-[2] flex justify-center items-center">

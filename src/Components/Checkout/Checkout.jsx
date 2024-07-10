@@ -435,7 +435,7 @@ function Checkout() {
                   <label className="h-[30px] flex items-center">City <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
                   <input
                     value={city}
-                      onChange={(e) => setAddress(e.target.value)}
+                      onChange={(e) => setCity(e.target.value)}
                     type="text"
                     className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
                     required

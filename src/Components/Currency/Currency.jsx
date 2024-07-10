@@ -18,7 +18,7 @@ function Currency() {
   const handleCurrencyChange = (e) => {
     const selectedCurrency = e.target.value;
     localStorage.setItem("selectedCurrency", selectedCurrency);
-    queryClient.invalidateQueries("currencies"); // Optional: if you want to refetch data on currency change
+    queryClient.invalidateQueries("currencies");
     window.location.reload();
   };
 
