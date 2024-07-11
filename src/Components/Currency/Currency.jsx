@@ -1,19 +1,24 @@
-import React from "react";
+import React, { useEffect } from "react";
 import axios from "axios";
 import { useQuery, useQueryClient } from "react-query";
 
 const fetchCurrencies = async () => {
   const response = await axios.get("https://www.cosmo.global/laravel/api/exchange-rates/USD");
-  console.log("helloo")
   return response.data;
 };
 
 function Currency() {
   const queryClient = useQueryClient();
 
+  useEffect(() => {
+    if (!localStorage.getItem("selectedCurrency")) {
+      localStorage.setItem("selectedCurrency", "USD");
+    }
+  }, []);
+
   const { data: currencies, error, isLoading } = useQuery("currencies", fetchCurrencies);
 
-  const toCurrency = localStorage.getItem("selectedCurrency") || "USD";
+  const toCurrency = localStorage.getItem("selectedCurrency");
 
   const handleCurrencyChange = (e) => {
     const selectedCurrency = e.target.value;
@@ -26,10 +31,10 @@ function Currency() {
   if (error) return <div>{toCurrency}</div>;
 
   return (
-    <div className="">
+    <div>
       <div>
         <select
-          className=" border-none bg-transparent "
+          className="border-none bg-transparent"
           value={toCurrency}
           onChange={handleCurrencyChange}
         >

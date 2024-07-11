@@ -15,7 +15,7 @@ function AboutUs() {
         <div className='w-[50%] lg:w-[80%] lg:py-[5%] md:pt-[10%]  flex justify-center flex-col items-center text-center 2xl:p-[0%]  p-[5%] '>
            <div className=' flex justify-center flex-col items-center '>
             <div className=' flex justify-center w-[100%] items-center flex-col '>
-                <h1 className='text-[50px] md:w-[100%] font-[FahKwang] px-[2%] xl:text-[35px] md:text-[25px] sm:text-[20px]'>ESSENCE OF COSMO</h1>
+                <h1 className='text-[40px] md:w-[100%] font-[FahKwang] px-[2%] xl:text-[35px] md:text-[25px] sm:text-[20px]'>ESSENCE OF COSMO</h1>
                 
                 <img src={diamond} className=' w-[100px] '></img>
                 
@@ -54,7 +54,7 @@ function AboutUs() {
     <div className=' bg-[white]   w-[100%] flex justify-center items-center flex-col p-[5%] text-center'>
     <div className=' flex justify-center  w-[100%] items-center flex-col '>
         <img src={parrot} className=' xl:w-[80px] pb-[1%] w-[100px] '></img>
-         <h1 className='text-[50px] md:w-[100%] font-[FahKwang] px-[2%] xl:text-[35px] md:text-[25px] sm:text-[20px]'>FEARLESS DISTINCTION</h1>
+         <h1 className='text-[40px] md:w-[100%] font-[FahKwang] px-[2%] xl:text-[35px] md:text-[25px] sm:text-[20px]'>FEARLESS DISTINCTION</h1>
     </div>
     <div className=' flex justify-center uppercase flex-col items-center'>
         <p className='w-[84%] xl:w-[100%] py-[1%]'>At COSMO, we take pride in our unconventional approach, embracing the power of distinctive designs that effortlessly captivate the eye and stir the soul. Our dedication to sourcing remarkable fabrics ensures that each piece feels as luxurious as it looks, embodying our commitment to your unparalleled comfort and confidence.</p>
@@ -73,7 +73,7 @@ function AboutUs() {
 <div className='uppercase lg:w-[100%] h-[85%] bg-[#F1F1F1] lg:py-[5%] justify-end items-center flex flex-row '>
     
     <div className=' text-center flex  h-[100%] lg:w-[100%] justify-center w-[50%] items-center flex-col '>
-                <h1 className='text-[50px] md:w-[100%] font-[FahKwang]  xl:text-[35px] md:text-[25px] sm:text-[20px]'>Lasting Impressions</h1>
+                <h1 className='text-[40px] md:w-[100%] font-[FahKwang]  xl:text-[35px] md:text-[25px] sm:text-[20px]'>Lasting Impressions</h1>
                 
                 <img src={diamond} className=' w-[100px] '></img>
      <div className=' flex justify-center items-center  p-[2%]'>

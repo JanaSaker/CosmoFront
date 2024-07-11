@@ -4,7 +4,7 @@ function ShippingPolicy() {
   return (
     <div className='w-[100%] px-[5%] h-[auto] lg:py-[2%] pt-[2%] md:pt-[5%] font-[FrutigerLTCom-Roman]'>
       <div className=' px-[2%]'>
-        <h1 className='text-[50px] font-[FahKwang]  lg:text-[40px] md:text-[23px]'>SHIPPING & DELIVERY</h1>
+        <h1 className='text-[40px] font-[FahKwang]  lg:text-[40px] md:text-[23px]'>SHIPPING & DELIVERY</h1>
           <div className=' text-[16px] h-[auto] '>
             <p>We ship worldwide</p>
             <p>Our shipping methods through <strong>The Net</strong> are fast and easy</p>

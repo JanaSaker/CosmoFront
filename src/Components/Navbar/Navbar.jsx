@@ -2,7 +2,7 @@ import axios from "axios";
 import React, { useContext, useState } from "react";
 import { useQuery } from "react-query";
 import { Link } from "react-router-dom";
-import logo from "../../images/Navbar/Cosmo Logo.gif";
+import logo from "../../images/Navbar/cosmo-logo.gif";
 import { FaBarsStaggered } from "react-icons/fa6";
 import { AiOutlineClose } from "react-icons/ai";
 import cart from "../../images/Navbar/cart-new.png";

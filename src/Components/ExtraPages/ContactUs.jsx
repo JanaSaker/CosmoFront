@@ -5,7 +5,7 @@ import { AiOutlineMail } from "react-icons/ai";
 function ContactUs() {
   return (
     <div className='w-[100%] h-[80vh] px-[5%] lg:h-[auto] lg:py-[2%] pt-[2%] font-[FrutigerLTCom-Roman]'>
-     <h1 className='text-[50px] font-[FahKwang] px-[2%] lg:text-[40px] md:text-[25px]'>CONTACT US</h1>
+     <h1 className='text-[40px] font-[FahKwang] px-[2%] lg:text-[40px] md:text-[25px]'>CONTACT US</h1>
       <div className=' mt-[2%] flex px-[2%] h-[350px] lg:flex-wrap justify-between gap-[2%] '>
       
         <div className=' w-[55%] h-[10%] lg:w-[100%]   '>

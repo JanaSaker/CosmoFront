@@ -4,7 +4,7 @@ function PaymentPolicy() {
   return (
     <div className='w-[100%] px-[5%] h-[auto] lg:py-[2%] pt-[2%] font-[FrutigerLTCom-Roman]'>
     <div className=' px-[2%]'>
-      <h1 className='text-[50px] font-[FahKwang]  lg:text-[40px] md:text-[23px]'>ORDER & PAYMENTS</h1>
+      <h1 className='text-[40px] font-[FahKwang]  lg:text-[40px] md:text-[23px]'>ORDER & PAYMENTS</h1>
         <div className=' text-[16px] h-[auto] '>
           
              <div className=' h-[auto] flex justify-evenly flex-col  text-[15px]' >

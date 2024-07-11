@@ -4,7 +4,7 @@ function ExchangePolicy() {
   return (
     <div className='w-[100%] h-[80vh] px-[5%] lg:h-[auto] lg:py-[2%] pt-[2%] font-[FrutigerLTCom-Roman]'>
     <div className=' px-[2%]'>
-    <h1 className='text-[50px] font-[FahKwang]  lg:text-[40px] md:text-[25px] md:py-[5%]'>EXCHANGE POLICY</h1>
+    <h1 className='text-[40px] font-[FahKwang]  lg:text-[40px] md:text-[25px] md:py-[5%]'>EXCHANGE POLICY</h1>
     <div className='  text-[15px] w-[80%] xl:w-[100%] '>
          <p className=' w-[46vw] xl:w-[100%]'>  We accept to exchange unopened items within 15 days of delivery, or return them for a store credit voucher of the purchased amount.</p>
          <p>The item must be returned unworn, undamaged and unused, with all tags attached and the original packaging included.</p>

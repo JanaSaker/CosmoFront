@@ -29,7 +29,7 @@ function Checkout() {
   const [loadingUserInfo, setLoadingUserInfo]= useState(false)
   const [onlineLoading, setOnlineLoading]= useState(false)
   const navigate = useNavigate();
-
+const [loadCartItems, setLoadCartItems]= useState(false)
   const PREFIX_LENGTH = 250;
   const SUFFIX_LENGTH = 8;
 
@@ -47,6 +47,7 @@ function Checkout() {
 
   // Fetching user's and guest's cart items
   const getProductsInCart = async () => {
+    setLoadCartItems(true)
     try {
       const res = await axios.get(`https://www.cosmo.global/laravel/api/cartItems-checkout/${carthidden}`);
       setCartItems(res.data);
@@ -56,6 +57,7 @@ function Checkout() {
     } catch (error) {
       console.error("Error fetching cart items:", error);
     }
+    setLoadCartItems(false)
   };
 
   useEffect(() => {
@@ -484,7 +486,14 @@ function Checkout() {
                 </div>
               </div>
 
-              <div className="lg:w-[100%] lg:h-[auto] w-[35%]">
+              <div className="lg:w-[100%] lg:h-[auto] w-[35%] relative">
+               {loadCartItems &&  <div className="w-[100%] px-[1%] flex justify-center items-center h-[90%] bg-[#a5a5a554] top-[10%] absolute">
+                <svg className="circular-loader" viewBox="25 25 50 50">
+                  <circle r="20" cy="50" cx="50"></circle>
+                </svg>
+              </div> }  
+         
+           
                 <div className="bg-[white] px-[5%] py-[3%] rounded-[2px] h-[100%] w-[100%]">
                   <div className="w-[100%]">
                     <p className="font-[FahKwang] pb-[3%] text-[20px]">
@@ -495,7 +504,7 @@ function Checkout() {
                     {cartItems.product?.map((prodInfo) => (
                       <div
                         key={prodInfo.pivot.size_id}
-                        className="border-b-[1px] h-[130px] border-[#bbbbbb] flex justify-between items-center"
+                        className="border-b-[1px] h-[130px] border-[#e0e0e054] flex justify-between items-center"
                       >
                         <div className="flex">
                           <div className="w-[80px] h-[100px]">
@@ -522,10 +531,8 @@ function Checkout() {
                         </div>
                         <div>
                           <p className="font-[600]">
-                            {prodInfo.pivot.productPrice *
-                              currencyValue *
-                              prodInfo.pivot.quantity} 
-                            {selectedCurrency}
+                            {(prodInfo.pivot.productPrice * currencyValue * prodInfo.pivot.quantity).toFixed(2)} {selectedCurrency}
+
                           </p>
                         </div>
                       </div>
@@ -535,13 +542,14 @@ function Checkout() {
                     <div className="flex justify-between items-center h-[50px]">
                       <p className="text-[15px]">SUBTOTAL</p>
                       <p className="font-[600]">
-                        {subtotal * currencyValue} {selectedCurrency}
+                      {(subtotal * currencyValue).toFixed(2)} {selectedCurrency}
                       </p>
                     </div>
                     <div className="flex justify-between items-center h-[50px]">
                       <p className="text-[15px]">SHIPPING FEE</p>
                       <p className="font-[600]">
-                        {shippingFee * currencyValue} {selectedCurrency}
+                       
+                        {(shippingFee * currencyValue).toFixed(2)} {selectedCurrency}
                       </p>
                     </div>
                     <div className="border-t-[1px] border-[#bbbbbb] flex justify-between items-center h-[50px]">
@@ -555,7 +563,9 @@ function Checkout() {
                         </div>
                       </div>
                       <p className="font-[600]">
-                        {total * currencyValue} {selectedCurrency}
+                       
+                        {(total * currencyValue).toFixed(2)} {selectedCurrency}
+                        
                       </p>
                     </div>
                     <div className="w-[100%] h-[80px] flex justify-between items-end">
@@ -568,14 +578,22 @@ function Checkout() {
                         
                         {onlineLoading ? "Loading..." : "ONLINE PAYMENT"}
                       </button>
+                      {getCountry.id===109 ?
+                     
                       <button
-                        className="w-[48%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
-                        type="submit"
-                        value="COD"
-                        disabled={orderloading || onlineLoading}
-                      >
-                        {orderloading ? "Loading..." : "CASH ON DELIVERY"}
-                      </button>
+                       className="w-[48%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
+                       type="submit"
+                       value="COD"
+                       disabled={orderloading || onlineLoading}
+                     >
+                       {orderloading ? "Loading..." : "CASH ON DELIVERY"}
+                     </button>:
+                     <div className="w-[48%] h-[50px] flex justify-center items-center  bg-[#878888] font-[FahKwang] text-white text-[1vw] xl:text-[15px]">CASH ON DELIVERY </div>
+                      
+                       
+
+                      }
+                     
                     </div>
                   </div>
                 </div>

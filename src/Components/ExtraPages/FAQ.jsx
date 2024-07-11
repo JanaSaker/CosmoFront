@@ -128,7 +128,7 @@ function FAQ() {
   return (
     <div className="w-[100%] px-[5%] h-[auto] lg:py-[2%] pt-[2%] md:pt-[5%] font-[FrutigerLTCom-Roman]">
       <div className="px-[2%]">
-        <h1 className="text-[50px] font-[FahKwang] lg:text-[40px] md:text-[23px]">
+        <h1 className="text-[40px] font-[FahKwang] lg:text-[40px] md:text-[23px]">
           FAQ
         </h1>
         {data.map((dataInfo, index) => (

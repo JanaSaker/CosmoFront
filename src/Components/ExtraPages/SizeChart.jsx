@@ -4,7 +4,7 @@ function SizeChart() {
   return (
     <div className='w-[100%] px-[5%] h-[auto] lg:py-[2%] pt-[2%] font-[FrutigerLTCom-Roman]'>
     <div className=' px-[2%]'>
-    <h1 className='text-[50px] font-[FahKwang]  lg:text-[40px] md:text-[25px] md:py-[5%]'>SIZE CONVERSION TABLE</h1>
+    <h1 className='text-[40px] font-[FahKwang]  lg:text-[40px] md:text-[25px] md:py-[5%]'>SIZE CONVERSION TABLE</h1>
     <div className='border-[1px] text-[16px] h-[auto] lg:overflow-x-auto'>
     <div className='min-w-[800px]'>
     <div className=' h-[50px] text-center flex justify-between items-center'>
@@ -136,7 +136,7 @@ function SizeChart() {
 
 
     <div className=' px-[2%] py-[4%]'>
-    <h1 className='text-[50px] font-[FahKwang]  lg:text-[40px] md:text-[25px] md:py-[5%]'>TOPS</h1>
+    <h1 className='text-[40px] font-[FahKwang]  lg:text-[40px] md:text-[25px] md:py-[5%]'>TOPS</h1>
   <div className='border-[1px] text-[16px] h-[auto]'>
     <div className=' h-[50px] text-center flex justify-between items-center'>
         <p className='border-[1px] border-[#e3e2e2] flex justify-center items-center h-[100%] text-center w-[25%] bg-[#082252] text-white'>USA/EU SIZE</p>
@@ -195,7 +195,7 @@ function SizeChart() {
 
 
     <div className=' px-[2%] pb-[4%]'>
-    <h1 className='text-[50px] font-[FahKwang]  lg:text-[40px] md:text-[25px] md:py-[5%]'>BOTTOMS</h1>
+    <h1 className='text-[40px] font-[FahKwang]  lg:text-[40px] md:text-[25px] md:py-[5%]'>BOTTOMS</h1>
   <div className='border-[1px] text-[16px] h-[auto]'>
     <div className=' h-[50px] text-center flex justify-between items-center'>
         <p className='border-[1px] border-[#e3e2e2] flex justify-center items-center h-[100%] text-center w-[33.33%]  bg-[#082252] text-white'>USA/EU SIZE</p>

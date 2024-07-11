@@ -23,6 +23,7 @@ function CartComponent() {
   const [loading, setLoading] = useState(false);
   const [loadingItems, setLoadingItems]= useState(false)
   const [checkoutLoader, setCheckoutLoader]= useState(false)
+  const [loadCountry, setLoadCountry]= useState(false)
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -133,6 +134,7 @@ function CartComponent() {
   };
 
   const updateProdWeight = async (updatedCart) => {
+    setLoadCountry(true)
     if (updatedCart.length > 0 && selectedCountry !== 109) {
       const totalWeight = updatedCart.reduce((total, item) => {
         const product = products.find(
@@ -152,13 +154,8 @@ function CartComponent() {
         const price = response.data.shippingFee;
         setCountryPrice(price);
       }
-    } else if (selectedCountry === "109") {
-      setProdWeight(0);
-      setCountryPrice(4);
-    } else {
-      setProdWeight(0);
-      setCountryPrice(0);
-    }
+    } 
+    setLoadCountry(false)
   };
 
   useEffect(() => {
@@ -333,6 +330,7 @@ function CartComponent() {
   };
 
   useEffect(() => {
+   
     const storedCountry = JSON.parse(localStorage.getItem("country"));
     if (storedCountry) {
       setSelectedCountry(storedCountry.id);
@@ -344,6 +342,7 @@ function CartComponent() {
       localStorage.setItem("country", JSON.stringify(defaultCountry));
       setSelectedCountry(defaultCountry.id);
     }
+ 
   }, []);
 
   const handleCountryChange = async (e) => {
@@ -588,13 +587,14 @@ function CartComponent() {
             )}</>}
        
       </div>
-      <div className=" w-[30%] xl:w-[35%]  lg:w-[90%]  border-[1px] lg:h-[90vh] lg:my-[10%] border-[#2f4672] flex justify-between flex-col">
+      <div className=" w-[30%] xl:w-[35%] relative lg:w-[90%]  border-[1px] lg:h-[90vh] lg:my-[10%] border-[#2f4672] flex justify-between flex-col">
         <div className="w-[100%] flex items-center justify-center bg-[#082252] h-[40px]">
           <p className="text-[20px] text-white font-[FahKwang]">
             ORDER SUMMARY
           </p>
         </div>
-        <div className="px-[2%] h-[500px] pt-[5%] flex items-center flex-col ">
+    
+          <div className="px-[2%] h-[500px] pt-[5%] flex items-center flex-col ">
           <div className="w-[100%] px-[1%] flex justify-between items-center h-[90px]">
             <p className="text-[18px] md:text-[15px]">Subtotal:</p>
             <p className="text-[15px]">
@@ -617,12 +617,21 @@ function CartComponent() {
               </select>
             </div>
           </div>
+          {loadCountry &&
+          <div className="w-[100%] px-[1%] flex justify-center items-center h-[95.8%] bg-[#a5a5a554] top-[4.5%] absolute">
+                <svg className="circular-loader" viewBox="25 25 50 50">
+                  <circle r="20" cy="50" cx="50"></circle>
+                </svg>
+              </div>
+           }
           <div className="w-[100%] px-[1%] flex justify-between items-center h-[90px]">
-            <p className="text-[18px] md:text-[15px]">Shipping Fee:</p>
-            <p className="text-[15px]">
-              {(countryPrice * currencyValue).toFixed(2)} {selectedCurrency}
-            </p>
-          </div>
+          <p className="text-[18px] md:text-[15px]">Shipping Fee:</p>
+          <p className="text-[15px]">
+            {(countryPrice * currencyValue).toFixed(2)} {selectedCurrency}
+          </p>
+        </div>
+        
+         
           <div className="w-[100%] px-[1%] flex justify-between items-center h-[90px]">
             <p className="text-[18px] md:text-[15px]">Tax:</p>
             <p className="text-[15px]">0 {selectedCurrency}</p>
@@ -634,6 +643,7 @@ function CartComponent() {
             </p>
           </div>
         </div>
+      
         <div className="flex h-[200px] items-center justify-center ">
           <p className="text-center text-[16px] w-[90%]">
             100% Satisfaction Guaranteed. <br />
