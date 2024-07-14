@@ -20,7 +20,9 @@ function Address() {
   const [apartment, setApartment] = useState("");
 
   const getCountriesReg = async () => {
-    const res = await axios.get("https://www.cosmo.global/laravel/api/shipping-countries");
+    const res = await axios.get(
+      "https://www.cosmo.global/laravel/api/shipping-countries"
+    );
     setCountriesReg(res.data.message);
   };
 

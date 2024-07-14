@@ -5,7 +5,7 @@ import axios from "axios";
 
 function OrderSuccessful() {
   const { orderId } = useParams();
-  
+
   useEffect(() => {
     updateCartStatus();
     const isLoggedIn =
@@ -35,9 +35,6 @@ function OrderSuccessful() {
     );
     return res.data;
   };
-
-
-
 
   return (
     <div className="w-[100%] h-[90vh]">

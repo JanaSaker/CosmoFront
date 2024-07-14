@@ -3,7 +3,9 @@ import axios from "axios";
 import { useQuery, useQueryClient } from "react-query";
 
 const fetchCurrencies = async () => {
-  const response = await axios.get("https://www.cosmo.global/laravel/api/exchange-rates/USD");
+  const response = await axios.get(
+    "https://www.cosmo.global/laravel/api/exchange-rates/USD"
+  );
   return response.data;
 };
 
@@ -16,7 +18,11 @@ function Currency() {
     }
   }, []);
 
-  const { data: currencies, error, isLoading } = useQuery("currencies", fetchCurrencies);
+  const {
+    data: currencies,
+    error,
+    isLoading,
+  } = useQuery("currencies", fetchCurrencies);
 
   const toCurrency = localStorage.getItem("selectedCurrency");
 

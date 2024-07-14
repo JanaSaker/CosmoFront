@@ -54,7 +54,7 @@ function ResetPassword() {
     <>
       <div className="w-[100%] h-[90vh]">
         {updateResponse ? (
-         <PasswordUpdatedSuccessfully/>
+          <PasswordUpdatedSuccessfully />
         ) : (
           <div className="w-[100%] lg:h-[auto] h-[90vh] flex-wrap font-[FrutigerLTCom-Roman] flex items-center justify-center bg-[#F1F5FF]">
             <div className="w-[50%] lg:w-[100%] h-[100%] p-[5%] xl:px-[0%] flex justify-center items-center flex-col">

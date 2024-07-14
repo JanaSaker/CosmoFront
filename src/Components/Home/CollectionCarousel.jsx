@@ -12,7 +12,9 @@ import loaderParrot from "../../images/Loader/cosmo_website_loader_transparent_F
 
 function CollectionCarousel() {
   const getCollection = async () => {
-    const res = await axios.get("https://www.cosmo.global/laravel/api/collection");
+    const res = await axios.get(
+      "https://www.cosmo.global/laravel/api/collection"
+    );
     return res.data.message;
   };
 

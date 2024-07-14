@@ -6,7 +6,7 @@ function OrderCanceled() {
   const { orderId } = useParams();
 
   useEffect(() => {
-    updateOrderStatusToCanceled()
+    updateOrderStatusToCanceled();
     const isLoggedIn =
       localStorage.getItem("firstName") && localStorage.getItem("clientInfo");
 
@@ -50,9 +50,7 @@ function OrderCanceled() {
                 </div>
               </div>
 
-              <p className=" font-[600]  text-center">
-                Order Canceled
-              </p>
+              <p className=" font-[600]  text-center">Order Canceled</p>
             </div>
             <p className="text-center"> Your order has been canceled</p>
             <div className="w-[100%] h-[40px] flex items-center justify-center">

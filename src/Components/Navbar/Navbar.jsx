@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useQuery } from "react-query";
 import { Link } from "react-router-dom";
 import logo from "../../images/Navbar/cosmo-logo.gif";
@@ -10,6 +10,7 @@ import account from "../../images/Navbar/account-new.png";
 import { CartContext } from "../Cart/CartContext";
 import Currency from "../Currency/Currency";
 import AnnouncementBar from "../AnnouncementBar/AnnouncementBar";
+import { useTranslation } from "react-i18next";
 
 function Navbar() {
   const [showCollection, setShowCollection] = useState(false);
@@ -22,7 +23,7 @@ function Navbar() {
   const [openMenu, setOpenMenu] = useState(false);
   const [closeIcon, setCloseIcon] = useState(false);
   const { cartLength } = useContext(CartContext);
-
+  const [t, i18n] = useTranslation("global");
   const Logged = localStorage.getItem("firstName");
 
   const getDepartmentName = async () => {
@@ -120,6 +121,18 @@ function Navbar() {
     setShowResCollection(false);
   };
 
+  const changeLanguage = (lang) => {
+    i18n.changeLanguage(lang);
+    localStorage.setItem("lang", lang);
+  };
+
+  useEffect(() => {
+    const selectedLang = localStorage.getItem("lang");
+    if (selectedLang) {
+      i18n.changeLanguage(selectedLang);
+    }
+  }, [i18n]);
+
   return (
     <div className="border-[1px] sticky top-0 z-50 w-[100%] ">
       <div className="h-[100px]  flex flex-wrap text-white justify-center items-center bg-[#082252] md:hidden ">
@@ -135,7 +148,7 @@ function Navbar() {
             onMouseEnter={handleCollectionHover}
             onMouseLeave={handleCollectionLeave}
           >
-            OUR COLLECTION
+            {t("navbar.ourCollection")}
           </Link>
           {showCollection && (
             <div
@@ -303,7 +316,9 @@ function Navbar() {
           <div className=" w-[50%] xl:w-[100%] flex justify-center items-center lg:justify-center xl:justify-start gap-[15%] xl:gap-[5%] px-[5%]  ">
             <div className="flex justify-center items-center ">
               {Logged ? (
-                <Link to="/account" className="text-black hover:text-[#f1b094]">Hello, {Logged}</Link>
+                <Link to="/account" className="text-black hover:text-[#f1b094]">
+                  Hello, {Logged}
+                </Link>
               ) : (
                 <Link to="/login" className="">
                   {" "}
@@ -331,7 +346,14 @@ function Navbar() {
           <div className=" text-black xl:justify-end w-[50%] xl:w-[100%] flex justify-center gap-[15%] xl:gap-[5%] px-[5%]">
             <Currency className="" />
 
-            <p>العربية</p>
+            <div>
+              {i18n.language === "en" && (
+                <button onClick={() => changeLanguage("ar")}>العربية</button>
+              )}
+              {i18n.language === "ar" && (
+                <button onClick={() => changeLanguage("en")}>English</button>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -506,7 +528,9 @@ function Navbar() {
           <div className=" w-[100%] h-[70px] bg-[#656e9a] text-white flex px-[5%] justify-end gap-[2%]  ">
             <div className="flex justify-center items-center ">
               {Logged ? (
-                <Link to="/account" className="text-black hover:text-[#f1b094]">Hello, {Logged}</Link>
+                <Link to="/account" className="text-black hover:text-[#f1b094]">
+                  Hello, {Logged}
+                </Link>
               ) : (
                 <Link to="/login" className="">
                   {" "}

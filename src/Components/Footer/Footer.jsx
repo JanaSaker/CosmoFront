@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { IoIosCheckmark } from "react-icons/io";
 import { AiOutlineClose } from "react-icons/ai";
-import in2info from "../../images/AboutUs/in2info-logo.png"
+import in2info from "../../images/AboutUs/in2info-logo.png";
 
 function Footer() {
   const [emailSub, setEmailSub] = useState("");
@@ -162,11 +162,15 @@ function Footer() {
           <div className="sm:text-[12px] text-[12px] lg:pb-[2%]">
             <p>Copyright © 2024 Cosmo. All rights reserved</p>
             <div className="flex gap-[5%] items-center">
-            <p>SITEMANAGER V3.1</p>
-           <a target="_blank" href="http://www.in2info.com/"><img src={in2info} className="w-[80px] h-[10px] " alt="in2info-logo"/></a> 
-
+              <p>SITEMANAGER V3.1</p>
+              <a target="_blank" href="http://www.in2info.com/">
+                <img
+                  src={in2info}
+                  className="w-[80px] h-[10px] "
+                  alt="in2info-logo"
+                />
+              </a>
             </div>
-           
           </div>
         </div>
       </div>

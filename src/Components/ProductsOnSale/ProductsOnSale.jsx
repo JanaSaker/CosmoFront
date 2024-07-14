@@ -34,7 +34,9 @@ function ProductsOnSale() {
   }, []);
 
   const getSaleName = async () => {
-    const saleRes = await axios.get(`https://www.cosmo.global/laravel/api/sale/${saleId}`);
+    const saleRes = await axios.get(
+      `https://www.cosmo.global/laravel/api/sale/${saleId}`
+    );
     const saleNameResult = saleRes.data.message.sale;
     return saleNameResult;
   };

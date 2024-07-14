@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from "react";
 import PhoneInput from "react-phone-number-input";
-import DashboardMenu from './DashboardMenu';
-import axios from 'axios';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import DashboardMenu from "./DashboardMenu";
+import axios from "axios";
+import { useMutation, useQuery, useQueryClient } from "react-query";
 import { IoIosCheckmark } from "react-icons/io";
 import { AiOutlineClose } from "react-icons/ai";
 
@@ -23,22 +23,31 @@ function PersonalInformation() {
   const SUFFIX_LENGTH = 8;
 
   const extractUserId = (obfuscatedUserId) => {
-    return obfuscatedUserId.slice(PREFIX_LENGTH, obfuscatedUserId.length - SUFFIX_LENGTH);
+    return obfuscatedUserId.slice(
+      PREFIX_LENGTH,
+      obfuscatedUserId.length - SUFFIX_LENGTH
+    );
   };
 
   const obfuscatedUser = localStorage.getItem("clientInfo");
   const user = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
 
   const fetchUserAccount = async () => {
-    const res = await axios.get(`https://www.cosmo.global/laravel/api/user-account/${user}`);
+    const res = await axios.get(
+      `https://www.cosmo.global/laravel/api/user-account/${user}`
+    );
     return res.data.user;
   };
 
   const mutation = useMutation(
-    (updatedUser) => axios.post(`https://www.cosmo.global/laravel/api/update-user-account/${user}`, updatedUser),
+    (updatedUser) =>
+      axios.post(
+        `https://www.cosmo.global/laravel/api/update-user-account/${user}`,
+        updatedUser
+      ),
     {
       onSuccess: () => {
-        queryClient.invalidateQueries('userAccount');
+        queryClient.invalidateQueries("userAccount");
         setPopUpInfoEmail({
           message: "Profile updated successfully!",
           success: true,
@@ -59,7 +68,11 @@ function PersonalInformation() {
 
   const queryClient = useQueryClient();
 
-  const { data: userAcc, isLoading, error } = useQuery('userAccount', fetchUserAccount, {
+  const {
+    data: userAcc,
+    isLoading,
+    error,
+  } = useQuery("userAccount", fetchUserAccount, {
     enabled: !!user,
     onSuccess: (data) => {
       setPhoneNumber(data.phone_number || "");
@@ -68,8 +81,10 @@ function PersonalInformation() {
 
   const fillAddressFields = () => {
     if (userAcc) {
-      if (firstNameRef.current) firstNameRef.current.value = userAcc.FirstName || "";
-      if (lastNameRef.current) lastNameRef.current.value = userAcc.LastName || "";
+      if (firstNameRef.current)
+        firstNameRef.current.value = userAcc.FirstName || "";
+      if (lastNameRef.current)
+        lastNameRef.current.value = userAcc.LastName || "";
       if (emailRef.current) emailRef.current.value = userAcc.Email || "";
       if (genderRef.current) genderRef.current.value = userAcc.gender || "";
     }
@@ -122,11 +137,13 @@ function PersonalInformation() {
           </div>
         </div>
       )}
-      <div className='p-[2%] h-[100vh] font-[FrutigerLTCom-Roman]'>
-        <h1 className='text-[40px] font-[FahKwang] md:text-[25px] md:py-[5%] pb-[2%]'>MY PROFILE</h1>
-        <div className='flex gap-[2%] items-start lg:flex-col'>
+      <div className="p-[2%] h-[100vh] font-[FrutigerLTCom-Roman]">
+        <h1 className="text-[40px] font-[FahKwang] md:text-[25px] md:py-[5%] pb-[2%]">
+          MY PROFILE
+        </h1>
+        <div className="flex gap-[2%] items-start lg:flex-col">
           <DashboardMenu />
-          <div className='bg-white lg:w-[100%] px-[2%] w-[70%] pb-[2%]'>
+          <div className="bg-white lg:w-[100%] px-[2%] w-[70%] pb-[2%]">
             {isLoading ? (
               <div className="h-[400px] flex justify-center items-center">
                 <svg className="circular-loader" viewBox="25 25 50 50">
@@ -134,11 +151,16 @@ function PersonalInformation() {
                 </svg>
               </div>
             ) : (
-              <form onSubmit={updateAccount} className='flex gap-[1%] flex-col'>
-                <p className='h-[40px] flex items-end'><strong>Edit Your Profile</strong></p>
+              <form onSubmit={updateAccount} className="flex gap-[1%] flex-col">
+                <p className="h-[40px] flex items-end">
+                  <strong>Edit Your Profile</strong>
+                </p>
                 <div className="flex gap-[2%] w-[100%]">
                   <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                    <label className="h-[30px] flex items-center">First Name <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
+                    <label className="h-[30px] flex items-center">
+                      First Name{" "}
+                      <span className="text-[#E79E7F]  mt-[-1%]">*</span>
+                    </label>
                     <input
                       ref={firstNameRef}
                       type="text"
@@ -147,7 +169,10 @@ function PersonalInformation() {
                     />
                   </div>
                   <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                    <label className="h-[30px] flex items-center">Last Name <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
+                    <label className="h-[30px] flex items-center">
+                      Last Name{" "}
+                      <span className="text-[#E79E7F]  mt-[-1%]">*</span>
+                    </label>
                     <input
                       ref={lastNameRef}
                       type="text"
@@ -158,7 +183,9 @@ function PersonalInformation() {
                 </div>
                 <div className="flex gap-[2%] w-[100%]">
                   <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                    <label className="h-[30px] flex items-center">Email <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
+                    <label className="h-[30px] flex items-center">
+                      Email <span className="text-[#E79E7F]  mt-[-1%]">*</span>
+                    </label>
                     <input
                       ref={emailRef}
                       type="email"
@@ -167,7 +194,10 @@ function PersonalInformation() {
                     />
                   </div>
                   <div className="w-[40%] xl:w-[50%]">
-                    <label className="h-[30px] flex items-center">Phone Number <span className="text-[#E79E7F]  mt-[-1%]">*</span></label>
+                    <label className="h-[30px] flex items-center">
+                      Phone Number{" "}
+                      <span className="text-[#E79E7F]  mt-[-1%]">*</span>
+                    </label>
                     <PhoneInput
                       className="bg-transparent border-[0.5px] border-[black] px-[2%] rounded-[2px] w-[100%] countryCode"
                       international
@@ -180,7 +210,9 @@ function PersonalInformation() {
                   </div>
                 </div>
                 <div className="md:w-[100%]">
-                  <p className="h-[30px] flex items-center">Gender <span className="text-[#E79E7F] mt-[-0.5%] ">*</span></p>
+                  <p className="h-[30px] flex items-center">
+                    Gender <span className="text-[#E79E7F] mt-[-0.5%] ">*</span>
+                  </p>
                   <div className="dropdown-container w-[40%] md:w-[100%] xl:w-[50%]">
                     <select
                       className="h-[4.5vh] p-[2%] 2xl:py-[0%] lg:px-[1%] border-[0.5px] border-[black] rounded-[2px] custom-select cursor-pointer text-[0.8vw] xl:text-[15px] px-[2%]"
@@ -192,9 +224,15 @@ function PersonalInformation() {
                     </select>
                   </div>
                 </div>
-                <div className='w-[95%] h-[100px] flex justify-end items-end'>
-                  <div className='flex w-[150px] hover:bg-[#2f4672] bg-[#676f98] hover:text-[#E79E7F] text-white cursor-pointer h-[30px] justify-evenly items-center'>
-                    <button className='h-[30px]' type='submit' disabled={loadingSave}>{loadingSave ? "Loading..." : " Save Changes"}</button>
+                <div className="w-[95%] h-[100px] flex justify-end items-end">
+                  <div className="flex w-[150px] hover:bg-[#2f4672] bg-[#676f98] hover:text-[#E79E7F] text-white cursor-pointer h-[30px] justify-evenly items-center">
+                    <button
+                      className="h-[30px]"
+                      type="submit"
+                      disabled={loadingSave}
+                    >
+                      {loadingSave ? "Loading..." : " Save Changes"}
+                    </button>
                   </div>
                 </div>
               </form>

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import DashboardMenu from "./DashboardMenu";
 import { Link } from "react-router-dom";
 import axios from "axios";
-import { useQuery } from 'react-query';
+import { useQuery } from "react-query";
 import Loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
 
 function OrdersHistory() {
@@ -15,14 +15,23 @@ function OrdersHistory() {
   const SUFFIX_LENGTH = 8;
 
   const extractUserId = (obfuscatedUserId) => {
-    return obfuscatedUserId.slice(PREFIX_LENGTH, obfuscatedUserId.length - SUFFIX_LENGTH);
+    return obfuscatedUserId.slice(
+      PREFIX_LENGTH,
+      obfuscatedUserId.length - SUFFIX_LENGTH
+    );
   };
 
   const obfuscatedUser = localStorage.getItem("clientInfo");
   const userId = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
 
-  const { data: orders, isLoading, isError } = useQuery('orders', async () => {
-    const res = await axios.get(`https://www.cosmo.global/laravel/api/user-orders/${userId}`);
+  const {
+    data: orders,
+    isLoading,
+    isError,
+  } = useQuery("orders", async () => {
+    const res = await axios.get(
+      `https://www.cosmo.global/laravel/api/user-orders/${userId}`
+    );
     return res.data.orders;
   });
 
@@ -31,9 +40,12 @@ function OrdersHistory() {
     localStorage.setItem("activeTab", activeTab);
   }, [activeTab]);
 
-  const filteredOrders = orders?.filter(order =>
-    activeTab === "ongoing" ? order.status === "Order Placed" : order.status === "Delivered"
-  ) || [];
+  const filteredOrders =
+    orders?.filter((order) =>
+      activeTab === "ongoing"
+        ? order.status === "Order Placed"
+        : order.status === "Delivered"
+    ) || [];
 
   if (isError) return <div>Error fetching data</div>;
 
@@ -85,37 +97,61 @@ function OrdersHistory() {
                 <p>You have no orders yet.</p>
               </div>
             )}
-            {!isLoading && filteredOrders.length > 0 && filteredOrders.map((order) => (
-              <div key={order.id} className="mt-[2%] p-[2%] border-[1px]">
-                <div className="flex justify-between">
-                  <div>
-                    <p>
-                      <strong>Order ID: {order.id}</strong>
-                    </p>
-                    <p className="pb-[1%]">Order date: {new Date(order.created_at).toLocaleDateString()}</p>
-                  </div>
-                  <div>
-                    {order.status === 'Delivered' ? 
-                      <p className="h-[30px] w-[100px] flex justify-center items-center bg-[#95c09592] text-[#49b349]">Delivered</p>
-                      : <p className="text-[#f16d6d] h-[30px] w-[100px] flex justify-center items-center bg-[#f35e5e77]">Ongoing</p>}
-                  </div>
-                </div>
-                {order.cart.product.map((product) => (
-                  <div key={product.sizeDetails.id} className="h-[150px] border-b-[1px] w-[100%] flex justify-between items-center mt-[1%]">
-                    <div className="lg:w-[auto] flex justify-start gap-[2%] items-center w-[30%]">
-                      <img src={`https://www.cosmo.global/laravel/api/storage/${product.media1}`} alt={product.productName} className="md:h-[100px] md:w-[70px] h-[120px] w-[90px]" />
-                      <div>
-                        <p>{product.productName}</p>
-                        <p>{product.sizeDetails.size}</p>
-                        <p>{product.productSale ? `${product.productSale}% off` : <></>}</p>
-                      </div>
+            {!isLoading &&
+              filteredOrders.length > 0 &&
+              filteredOrders.map((order) => (
+                <div key={order.id} className="mt-[2%] p-[2%] border-[1px]">
+                  <div className="flex justify-between">
+                    <div>
+                      <p>
+                        <strong>Order ID: {order.id}</strong>
+                      </p>
+                      <p className="pb-[1%]">
+                        Order date:{" "}
+                        {new Date(order.created_at).toLocaleDateString()}
+                      </p>
                     </div>
-                    <p>x {product.pivot.quantity}</p>
-                    <p>{product.pivot.productPrice} USD</p>
+                    <div>
+                      {order.status === "Delivered" ? (
+                        <p className="h-[30px] w-[100px] flex justify-center items-center bg-[#95c09592] text-[#49b349]">
+                          Delivered
+                        </p>
+                      ) : (
+                        <p className="text-[#f16d6d] h-[30px] w-[100px] flex justify-center items-center bg-[#f35e5e77]">
+                          Ongoing
+                        </p>
+                      )}
+                    </div>
                   </div>
-                ))}
-              </div>
-            ))}
+                  {order.cart.product.map((product) => (
+                    <div
+                      key={product.sizeDetails.id}
+                      className="h-[150px] border-b-[1px] w-[100%] flex justify-between items-center mt-[1%]"
+                    >
+                      <div className="lg:w-[auto] flex justify-start gap-[2%] items-center w-[30%]">
+                        <img
+                          src={`https://www.cosmo.global/laravel/api/storage/${product.media1}`}
+                          alt={product.productName}
+                          className="md:h-[100px] md:w-[70px] h-[120px] w-[90px]"
+                        />
+                        <div>
+                          <p>{product.productName}</p>
+                          <p>{product.sizeDetails.size}</p>
+                          <p>
+                            {product.productSale ? (
+                              `${product.productSale}% off`
+                            ) : (
+                              <></>
+                            )}
+                          </p>
+                        </div>
+                      </div>
+                      <p>x {product.pivot.quantity}</p>
+                      <p>{product.pivot.productPrice} USD</p>
+                    </div>
+                  ))}
+                </div>
+              ))}
           </div>
         </div>
       </div>
