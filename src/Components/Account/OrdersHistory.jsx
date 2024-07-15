@@ -30,7 +30,7 @@ function OrdersHistory() {
     isError,
   } = useQuery("orders", async () => {
     const res = await axios.get(
-      `https://www.cosmo.global/laravel/api/user-orders/${userId}`
+      `http://localhost:8000/api/user-orders/${userId}`
     );
     return res.data.orders;
   });
@@ -130,7 +130,7 @@ function OrdersHistory() {
                     >
                       <div className="lg:w-[auto] flex justify-start gap-[2%] items-center w-[30%]">
                         <img
-                          src={`https://www.cosmo.global/laravel/api/storage/${product.media1}`}
+                          src={`http://localhost:8000/api/storage/${product.media1}`}
                           alt={product.productName}
                           className="md:h-[100px] md:w-[70px] h-[120px] w-[90px]"
                         />

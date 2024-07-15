@@ -20,7 +20,7 @@ function ProductsPerCategory() {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
     if (selectedCurrency) {
       axios
-        .post("https://www.cosmo.global/laravel/api/currency-name", {
+        .post("http://localhost:8000/api/currency-name", {
           currency_name: selectedCurrency,
         })
         .then((response) => {
@@ -35,7 +35,7 @@ function ProductsPerCategory() {
 
   const getCategoryName = async () => {
     const res = await axios.get(
-      `https://www.cosmo.global/laravel/api/CategoryCorrespondingDepand/${categoryId}`
+      `http://localhost:8000/api/CategoryCorrespondingDepand/${categoryId}`
     );
 
     const categoryData = res.data;
@@ -52,7 +52,7 @@ function ProductsPerCategory() {
     let response;
     try {
       response = await axios.get(
-        `https://www.cosmo.global/laravel/api/categories/${categoryId}/products/${page}?productVisible=1`
+        `http://localhost:8000/api/categories/${categoryId}/products/${page}?productVisible=1`
       );
       if (page === 1) {
         setCategoryProducts(response.data.data);
@@ -192,7 +192,7 @@ function ProductsPerCategory() {
 
               <img
                 className="w-full h-[100%] object-cover relative z-0"
-                src={`https://www.cosmo.global/laravel/api/storage/${singleColl.media1}`}
+                src={`http://localhost:8000/api/storage/${singleColl.media1}`}
                 alt={`${singleColl.id}`}
               />
             </div>

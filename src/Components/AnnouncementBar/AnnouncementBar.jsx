@@ -1,9 +1,17 @@
 import React from 'react';
 import diamond from "../../images/AboutUs/diamond.png";
+import { useTranslation } from "react-i18next";
+import { useEffect } from 'react';
 
 function AnnouncementBar() {
   const items = Array.from({ length: 200 }, (_, index) => index + 1);
-
+  const [t, i18n] = useTranslation("global");
+   useEffect(() => {
+    const selectedLang = localStorage.getItem("lang");
+    if (selectedLang) {
+      i18n.changeLanguage(selectedLang);
+    }
+  }, [i18n]);
   return (
     <div className='bg-red h-[50px] bg-[#E79E7F] flex overflow-hidden'>
       <div className=' h-full flex slide justify-evenly '>
@@ -11,7 +19,7 @@ function AnnouncementBar() {
           <React.Fragment  key={item}>
            <div className=" w-[500px] flex justify-center items-center">
            <img className=' w-[20px]' src={diamond} alt="diamond" />
-            <p className='text-[16px] font-[FahKwang] w-[500px] text-center'>Use Promo Code Summer 15 for 15% Off Your Order</p>
+            <p className='text-[16px] font-[FahKwang] w-[500px] text-center'>  {t("announcementBar")}</p>
 
            </div>
               

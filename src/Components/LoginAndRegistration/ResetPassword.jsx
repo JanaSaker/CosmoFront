@@ -32,7 +32,7 @@ function ResetPassword() {
     setLoadingUpdate(true);
     try {
       const res = await axios.post(
-        `https://www.cosmo.global/laravel/api/reset-password-update/${user}`,
+        `http://localhost:8000/api/reset-password-update/${user}`,
         {
           password: newPassword,
         }

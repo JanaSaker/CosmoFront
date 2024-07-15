@@ -25,11 +25,14 @@ function Navbar() {
   const { cartLength } = useContext(CartContext);
   const [t, i18n] = useTranslation("global");
   const Logged = localStorage.getItem("firstName");
+   const selectedLang = localStorage.getItem("lang");
 
   const getDepartmentName = async () => {
     try {
       const res = await axios.get(
-        "https://www.cosmo.global/laravel/api/all-departments?visibleForAll=1"
+        "http://localhost:8000/api/all-departments?visibleForAll=1", {
+                    params: { locale: selectedLang},
+                }
       );
       return res.data.departments;
     } catch (error) {
@@ -40,7 +43,9 @@ function Navbar() {
   const getVisibleCollections = async () => {
     try {
       const res = await axios.get(
-        "https://www.cosmo.global/laravel/api/collections?visibleForAll=1"
+        "http://localhost:8000/api/collections?visibleForAll=1", {
+          params: { locale: selectedLang},
+      }
       );
       return res.data.message;
     } catch (error) {
@@ -51,7 +56,9 @@ function Navbar() {
   const getVisibleSales = async () => {
     try {
       const res = await axios.get(
-        "https://www.cosmo.global/laravel/api/sales?saleVisible=1"
+        "http://localhost:8000/api/sales?saleVisible=1", {
+          params: { locale: selectedLang},
+      }
       );
 
       return res.data.message;
@@ -124,6 +131,7 @@ function Navbar() {
   const changeLanguage = (lang) => {
     i18n.changeLanguage(lang);
     localStorage.setItem("lang", lang);
+     window.location.reload();
   };
 
   useEffect(() => {
@@ -278,7 +286,7 @@ function Navbar() {
             onMouseEnter={handleSaleHover}
             onMouseLeave={handleSaleLeave}
           >
-            SALES
+             {t("navbar.sales")}
           </Link>
           {showSales && (
             <div
@@ -344,7 +352,7 @@ function Navbar() {
             </div>
           </div>
           <div className=" text-black xl:justify-end w-[50%] xl:w-[100%] flex justify-center gap-[15%] xl:gap-[5%] px-[5%]">
-            <Currency className="" />
+            {/* <Currency className="" /> */}
 
             <div>
               {i18n.language === "en" && (
@@ -362,7 +370,7 @@ function Navbar() {
 
       <div className="h-[100px]  border-[1px] md:flex flex-wrap p-[2%] text-white justify-between items-center bg-[#082252] hidden">
         <div className="w-[30%] h-[100%] flex justify-evenly items-center ">
-          <Currency className="currencytext bg-[red]" />
+          {/* <Currency className="currencytext bg-[red]" /> */}
           <p>العربية</p>
         </div>
 

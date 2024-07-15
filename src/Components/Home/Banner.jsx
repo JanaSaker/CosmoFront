@@ -1,6 +1,20 @@
+import { useEffect } from "react";
 import cosmovid from "../../images/Home/cosmo.mp4"
 import parrot from "../../images/Home/parrot peach.png"
+import { useTranslation } from "react-i18next";
+
 function Banner() {
+  const [t, i18n] = useTranslation("global");
+
+  useEffect(() => {
+    const selectedLang = localStorage.getItem("lang");
+    if (selectedLang) {
+      i18n.changeLanguage(selectedLang);
+    }
+  }, [i18n]);
+
+  
+
   return (
     <div className=''>
         <div className="w-[99.9%] h-[80vh] sm:h-[30vh]">
@@ -8,7 +22,8 @@ function Banner() {
         </div>
         <div className=" flex justify-center items-center w-[100%] flex-col ">
             <img src={parrot} className="w-[190px] md:w-[140px]" alt="parrot-icon"></img>
-            <p className="text-[20px] font-[ FrutigerLTCom-Roman] w-[40%] text-center pb-[5%] lg:pb-[10%] xl:w-[80%] md:text-[18px] md:w-[90%] sm:text-[15px]">OUR BRANDS STANDS FOR ALL UNIQUE WOMEN WITH A STRONG SENSE OF IDENTITY WHO IS FUNNY, ADVENTUROUS, ROMANTIC AND DO NOT WANT TO CONFORM TO THE TRADITIONAL.</p>
+            <p className="text-[20px] font-[ FrutigerLTCom-Roman] w-[40%] text-center pb-[5%] lg:pb-[10%] xl:w-[80%] md:text-[18px] md:w-[90%] sm:text-[15px]">
+            {t("homePage.ourBrands")}</p>
         </div>
     </div>
   )

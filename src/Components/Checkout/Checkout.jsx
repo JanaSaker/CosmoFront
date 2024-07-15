@@ -57,7 +57,7 @@ function Checkout() {
     setLoadCartItems(true);
     try {
       const res = await axios.get(
-        `https://www.cosmo.global/laravel/api/cartItems-checkout/${carthidden}`
+        `http://localhost:8000/api/cartItems-checkout/${carthidden}`
       );
       setCartItems(res.data);
       setTotal(res.data.total);
@@ -79,7 +79,7 @@ function Checkout() {
     const fetchCurrencyValue = async () => {
       try {
         const response = await axios.post(
-          "https://www.cosmo.global/laravel/api/currency-name",
+          "http://localhost:8000/api/currency-name",
           {
             currency_name: selectedCurrency,
           }
@@ -127,13 +127,10 @@ function Checkout() {
       try {
         setOrderLoading(true);
 
-        const res = await axios.post(
-          "https://www.cosmo.global/laravel/api/order",
-          data
-        );
+        const res = await axios.post("http://localhost:8000/api/order", data);
         const orderId = res.data.order.id;
 
-        await axios.post("https://www.cosmo.global/laravel/api/payment", {
+        await axios.post("http://localhost:8000/api/payment", {
           paymentMethod: "COD",
           status: "Processing",
           total,
@@ -141,7 +138,7 @@ function Checkout() {
         });
 
         await axios.post(
-          `https://www.cosmo.global/laravel/api/decreaseProduct/${orderId}`
+          `http://localhost:8000/api/decreaseProduct/${orderId}`
         );
 
         await sendConfirmationEmail(orderId);
@@ -184,7 +181,7 @@ function Checkout() {
 
     try {
       await axios.post(
-        "https://www.cosmo.global/laravel/api/orderConfirmation",
+        "http://localhost:8000/api/orderConfirmation",
         emailInfo
       );
     } catch (error) {
@@ -197,7 +194,7 @@ function Checkout() {
     try {
       setLoadingUserInfo(true);
       const res = await axios.get(
-        `https://www.cosmo.global/laravel/api/user-address/${user}`
+        `http://localhost:8000/api/user-address/${user}`
       );
       setUserAddress(res.data.user);
     } catch (error) {
@@ -255,12 +252,9 @@ function Checkout() {
       shipping_country_id: getCountry.id,
       user_auth_id: user,
     };
-    const res = await axios.post(
-      "https://www.cosmo.global/laravel/api/order",
-      data
-    );
+    const res = await axios.post("http://localhost:8000/api/order", data);
     const orderId = res.data.order.id;
-    const apiUrl = "https://www.cosmo.global/laravel/api/initiate-checkout";
+    const apiUrl = "http://localhost:8000/api/initiate-checkout";
     const requestData = {
       orderId,
       email,
@@ -561,7 +555,7 @@ function Checkout() {
                             <div className="flex">
                               <div className="w-[80px] h-[100px]">
                                 <img
-                                  src={`https://www.cosmo.global/laravel/api/storage/${prodInfo.media1}`}
+                                  src={`http://localhost:8000/api/storage/${prodInfo.media1}`}
                                   className="h-[100%] w-[100%] object-contain"
                                   alt=""
                                 />

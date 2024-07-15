@@ -1,23 +1,31 @@
 import axios from "axios";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { IoIosCheckmark } from "react-icons/io";
 import { AiOutlineClose } from "react-icons/ai";
 import in2info from "../../images/AboutUs/in2info-logo.png";
+import { useTranslation } from "react-i18next";
 
 function Footer() {
   const [emailSub, setEmailSub] = useState("");
+  const [t, i18n] = useTranslation("global");
   const [showPopUpEmail, setShowPopUpEmail] = useState(false);
   const [popUpInfoEmail, setPopUpInfoEmail] = useState({
     message: "",
     success: false,
   });
-
+  
+  useEffect(() => {
+    const selectedLang = localStorage.getItem("lang");
+    if (selectedLang) {
+      i18n.changeLanguage(selectedLang);
+    }
+  }, [i18n]);
   const emailSubscription = async (e) => {
     e.preventDefault();
     try {
       const res = await axios.post(
-        "https://www.cosmo.global/laravel/api/email-subscription",
+        "http://localhost:8000/api/email-subscription",
         { email: emailSub }
       );
       setPopUpInfoEmail({ message: res.data.message, success: true });
@@ -60,51 +68,51 @@ function Footer() {
         <div className="w-[65%] lg:w-[100%] xl:w-[100%] flex justify-center xl:justify-evenly gap-[2%] items-start lg:flex-col">
           <div className="w-[20%] lg:px-[4%] lg:w-[100%] xl:w-[30%] flex justify-evenly items-start lg:flex-col">
             <div className="border-r-[2px] lg:border-b-[1px] p-[5%] sm:h-[50px] lg:px-[0%] lg:w-[100%] border-[white] h-[20vh] xl:h-[25vh] lg:h-[5px] lg:border-r-[#131e32]">
-              <p className="lg:w-[100%] text-[#E79E7F]">About Us & More</p>
+              <p className="lg:w-[100%] text-[#E79E7F]">  {t("footer.about-title")}</p>
             </div>
             <div className="pl-[2%] pt-[5%] lg:p-[2%] lg:w-[100%] sm:py-[5%] lg:px-[0%] flex justify-center items-start flex-col">
               <Link to="/about-us" className="lg:w-[100%] hover:font-[900]">
-                About Us
+                 {t("footer.aboutUs")}
               </Link>
               <Link to="/contact-us" className="lg:w-[100%] hover:font-[900]">
-                Contact Us
+                 {t("footer.contactUs")}
               </Link>
             </div>
           </div>
           <div className="w-[30%] lg:px-[4%] lg:w-[100%] flex justify-evenly items-start lg:flex-col">
             <div className="border-r-[2px] lg:w-[100%] p-[4%] sm:h-[50px] lg:px-[0%] lg:border-b-[1px] border-[white] h-[20vh] xl:h-[25vh] lg:h-[5px] lg:border-r-[#131e32]">
-              <p className="text-[#E79E7F]">Customer Care</p>
+              <p className="text-[#E79E7F]"> {t("footer.customer-title")}</p>
             </div>
             <div className="flex pl-[2%] lg:p-[2%] lg:px-[0%] sm:py-[5%] pt-[4%] justify-start items-start flex-col">
               <Link to="/shipping-policy" className="hover:font-[900]">
-                Shipping Policy
+              {t("footer.shipping")}
               </Link>
               <Link to="/size-chart" className="hover:font-[900]">
-                Size Chart
+              {t("footer.size")}
               </Link>
               <Link to="/payment-policy" className="hover:font-[900]">
-                Payment Policy
+              {t("footer.payment")}
               </Link>
               <Link to="/exchange-policy" className="hover:font-[900]">
-                Exchange and Return Policy
+              {t("footer.exchange")}
               </Link>
               <Link to="/privacy-policy" className="hover:font-[900]">
-                Privacy Policy
+                {t("footer.privacy")}
               </Link>
               <Link to="/terms-policy" className="hover:font-[900]">
-                Terms & Conditions
+                {t("footer.terms")}
               </Link>
               <Link
                 to="/frequently-asked-questions"
                 className="hover:font-[900]"
               >
-                FAQ
+                {t("footer.faq")}
               </Link>
             </div>
           </div>
           <div className="w-[20%] lg:px-[4%] lg:w-[100%] xl:w-[30%] flex justify-evenly items-start lg:flex-col">
             <div className="border-r-[2px] lg:w-[100%] sm:h-[50px] lg:px-[0%] p-[5%] lg:border-b-[1px] border-[white] h-[20vh] xl:h-[25vh] lg:h-[5px] lg:border-r-[#131e32]">
-              <p className="text-[#E79E7F]">Follow Us</p>
+              <p className="text-[#E79E7F]">{t("footer.follow-title")}</p>
             </div>
             <div className="pl-[2%] pt-[5%] lg:px-[0%] lg:p-[2%] sm:py-[5%] flex justify-center items-start flex-col">
               <a
@@ -138,7 +146,7 @@ function Footer() {
         <div className="flex justify-start gap-[35%] lg:w-[100%] lg:px-[4%] items-start flex-col w-[35%] pl-[3%] xl:p-[1%] pt-[1%]">
           <div className="w-[100%] flex flex-col">
             <p className="pb-[1%]">
-              Subscribe now & Stay up to date with our latest news!
+            {t("footer.subscribe")}
             </p>
             <form
               className="flex w-[100%] text-[black] gap-[1%] lg:pb-[5%] md:pb-[10%]"

@@ -30,7 +30,7 @@ function CartComponent() {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
     if (selectedCurrency) {
       axios
-        .post("https://www.cosmo.global/laravel/api/currency-name", {
+        .post("http://localhost:8000/api/currency-name", {
           currency_name: selectedCurrency,
         })
         .then((response) => {
@@ -89,7 +89,7 @@ function CartComponent() {
     if (cart.length > 0) {
       const sizeIds = cart.map((item) => item.selectedSize);
       const res = await axios.get(
-        "https://www.cosmo.global/laravel/api/product-size-cart",
+        "http://localhost:8000/api/product-size-cart",
         {
           params: {
             sizeIds: sizeIds,
@@ -149,7 +149,7 @@ function CartComponent() {
       );
       if (selectedCountryObj) {
         const response = await axios.get(
-          `https://www.cosmo.global/laravel/api/shipping-details/${selectedCountryObj.id}?totalWeight=${totalWeight}`
+          `http://localhost:8000/api/shipping-details/${selectedCountryObj.id}?totalWeight=${totalWeight}`
         );
         const price = response.data.shippingFee;
         setCountryPrice(price);
@@ -284,7 +284,7 @@ function CartComponent() {
           }),
         };
         const res = await axios.post(
-          `https://www.cosmo.global/laravel/api/edit-cart/${cartId}`,
+          `http://localhost:8000/api/edit-cart/${cartId}`,
           { ...cartInfo, _method: "PATCH" }
         );
         return res.data;
@@ -306,9 +306,7 @@ function CartComponent() {
   };
 
   const getCountries = async () => {
-    const res = await axios.get(
-      "https://www.cosmo.global/laravel/api/shipping-countries"
-    );
+    const res = await axios.get("http://localhost:8000/api/shipping-countries");
     setCountries(res.data.message);
   };
 
@@ -322,7 +320,7 @@ function CartComponent() {
     );
     if (selectedCountryObj && cart.length > 0) {
       const response = await axios.get(
-        `https://www.cosmo.global/laravel/api/shipping-details/${selectedCountryObj.id}?totalWeight=${prodWeight}`
+        `http://localhost:8000/api/shipping-details/${selectedCountryObj.id}?totalWeight=${prodWeight}`
       );
       const price = response.data.shippingFee;
       setCountryPrice(price);
@@ -394,7 +392,7 @@ function CartComponent() {
       setLoading(true);
       if ((user && cartId && cartInfo.status === "Added To Cart") || cartId) {
         const res = await axios.post(
-          `https://www.cosmo.global/laravel/api/edit-cart/${cartId}`,
+          `http://localhost:8000/api/edit-cart/${cartId}`,
           { ...cartInfo, _method: "PATCH" }
         );
 
@@ -403,7 +401,7 @@ function CartComponent() {
       } else if (!cartId) {
         setCheckoutLoader(true);
         const res = await axios.post(
-          "https://www.cosmo.global/laravel/api/cart-to-db",
+          "http://localhost:8000/api/cart-to-db",
           cartInfo
         );
         const obfuscatedCartId = obfuscateCartId(res.data.cart.id);
@@ -483,7 +481,7 @@ function CartComponent() {
                                 </div>
                               )}
                               <img
-                                src={`https://www.cosmo.global/laravel/api/storage/${prod.product.media1}`}
+                                src={`http://localhost:8000/api/storage/${prod.product.media1}`}
                                 className="object-cover w-[100%] h-[100%]"
                                 alt={prod.product.productName}
                               />

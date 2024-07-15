@@ -9,12 +9,17 @@ import { Link } from "react-router-dom";
 import "swiper/swiper-bundle.css";
 import ex from "../../images/Home/collection.png";
 import loaderParrot from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
+import { useTranslation } from "react-i18next";
+import { useEffect } from "react";
 
 function CollectionCarousel() {
+  const [t, i18n] = useTranslation("global");
+  const selectedLang = localStorage.getItem("lang");
+  
   const getCollection = async () => {
-    const res = await axios.get(
-      "https://www.cosmo.global/laravel/api/collection"
-    );
+    const res = await axios.get("http://localhost:8000/api/collection", {
+      params: { locale: selectedLang},
+  });
     return res.data.message;
   };
 
@@ -23,10 +28,18 @@ function CollectionCarousel() {
     getCollection
   );
 
+
+  useEffect(() => {
+    const selectedLang = localStorage.getItem("lang");
+    if (selectedLang) {
+      i18n.changeLanguage(selectedLang);
+    }
+  }, [i18n]);
+  
   return (
     <div className="flex justify-center items-center flex-col">
       <h1 className="text-[3vw] pb-[2%] font-[400] font-[FahKwang] xl:text-[35px] md:text-[8vw]">
-        OUR COLLECTIONS
+      {t("homePage.ourCollection")}
       </h1>
 
       {loaderCollection ? (
@@ -78,7 +91,7 @@ function CollectionCarousel() {
                         to={`/collection/${coll.id}`}
                         className="font-[FrutigerLTCom-Roman] text-[15px] xl:text-[1vw] lg:text-[1.5vw] md:text-[2vw] sm:text-[2.5vw] border-b-[1px] pt-[5%]"
                       >
-                        SHOP NOW
+                        {t("homePage.shopNow")}
                       </Link>
                     </div>
                   </div>

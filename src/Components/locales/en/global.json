@@ -1,11 +1,58 @@
 {
   "navbar": {
-    "ourCollection": "Our Collection",
-    "sales": "Sales",
+    "ourCollection": "OUR COLLECTION",
+    "sales": "SALES",
     "hello": "Hello",
     "account": "Account",
     "cart": "Cart",
     "arabic": "العربية"
    
-  }
+  },
+  "homePage":{
+    "ourBrands":"OUR BRANDS STANDS FOR ALL UNIQUE WOMEN WITH A STRONG SENSE OF IDENTITY WHO IS FUNNY, ADVENTUROUS, ROMANTIC AND DO NOT WANT TO CONFORM TO THE TRADITIONAL.",
+    "ourCollection": "OUR COLLECTION",
+    "shopNow":"SHOP NOW",
+    "characteristics":{
+       "luxury":"LUXURY FOR THE COSMOPOLITAN WOMAN",
+       "designed":"DESIGNED & PRODUCED IN LEBANON",
+       "worldwide":"WORLDWIDE SHIPPING"
+    },
+    "banners":{
+       "viewCollection":" VIEW COLLECTION",
+        "first":{
+          "title":"FASHION AS UNIQUE",
+          "desc":"as you are",
+          "coll":" PRELUDE / SS24"
+        },
+        "second":{
+          "title":"COSMO",
+          "desc":"YOUR LIFESTYLE",
+          "title2":"Partner",
+          "coll":" PRELUDE / SS24"
+        },
+        "third":{
+          "title":"A SYMPHONIC",
+          "desc":"Signature",
+          "coll":" PRELUDE / SS24"
+        }
+    }
+
+  },
+
+  "footer":{
+    "about-title":"About Us & More",
+    "customer-title":"Customer Care",
+    "follow-title":"Follow Us",
+    "shipping":"Shipping Policy",
+    "size":"Size Chart",
+    "payment":"Payment Policy",
+    "exchange":"Exchange and Return Policy",
+    "privacy":"Privacy Policy",
+    "terms":"Terms & Conditions",
+    "faq":"FAQ",
+    "aboutUs":"About Us",
+    "contactUs":"Contact Us",
+    "subscribe":"Subscribe now & Stay up to date with our latest news!"
+  },
+  "announcementBar":"Use Promo Code Summer 15 for 15% Off Your Order"
 }

@@ -31,7 +31,7 @@ function OrderSuccessful() {
 
   const updateCartStatus = async () => {
     const res = await axios.get(
-      `https://www.cosmo.global/laravel/api/cart-status-update/${orderId}`
+      `http://localhost:8000/api/cart-status-update/${orderId}`
     );
     return res.data;
   };

@@ -32,15 +32,13 @@ function ManageAddress() {
   const userId = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
 
   const fetchCountriesReg = async () => {
-    const res = await axios.get(
-      "https://www.cosmo.global/laravel/api/shipping-countries"
-    );
+    const res = await axios.get("http://localhost:8000/api/shipping-countries");
     return res.data.message;
   };
 
   const fetchUserAddress = async () => {
     const res = await axios.get(
-      `https://www.cosmo.global/laravel/api/user-account-address/${userId}`
+      `http://localhost:8000/api/user-account-address/${userId}`
     );
     return res.data.user;
   };
@@ -64,7 +62,7 @@ function ManageAddress() {
   const mutation = useMutation(
     (updatedUser) =>
       axios.post(
-        `https://www.cosmo.global/laravel/api/update-user-address/${userId}`,
+        `http://localhost:8000/api/update-user-address/${userId}`,
         updatedUser
       ),
     {

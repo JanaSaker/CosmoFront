@@ -20,7 +20,7 @@ function ProductsOnSale() {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
     if (selectedCurrency) {
       axios
-        .post("https://www.cosmo.global/laravel/api/currency-name", {
+        .post("http://localhost:8000/api/currency-name", {
           currency_name: selectedCurrency,
         })
         .then((response) => {
@@ -34,9 +34,7 @@ function ProductsOnSale() {
   }, []);
 
   const getSaleName = async () => {
-    const saleRes = await axios.get(
-      `https://www.cosmo.global/laravel/api/sale/${saleId}`
-    );
+    const saleRes = await axios.get(`http://localhost:8000/api/sale/${saleId}`);
     const saleNameResult = saleRes.data.message.sale;
     return saleNameResult;
   };
@@ -47,7 +45,7 @@ function ProductsOnSale() {
     let response;
     try {
       response = await axios.get(
-        `https://www.cosmo.global/laravel/api/sales/${saleId}/products/${page}?productVisible=1`
+        `http://localhost:8000/api/sales/${saleId}/products/${page}?productVisible=1`
       );
       if (page === 1) {
         setSaleProducts(response.data.data);
@@ -173,7 +171,7 @@ function ProductsOnSale() {
               </div>
               <img
                 className="w-full h-[100%] object-cover relative z-0"
-                src={`https://www.cosmo.global/laravel/api/storage/${singleProdSale.media1}`}
+                src={`http://localhost:8000/api/storage/${singleProdSale.media1}`}
                 alt={`${singleProdSale.id}`}
               />
             </div>

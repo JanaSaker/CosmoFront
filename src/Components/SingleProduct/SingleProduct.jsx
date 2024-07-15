@@ -34,7 +34,7 @@ function SingleProduct() {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
     if (selectedCurrency) {
       axios
-        .post("https://www.cosmo.global/laravel/api/currency-name", {
+        .post("http://localhost:8000/api/currency-name", {
           currency_name: selectedCurrency,
         })
         .then((response) => {
@@ -93,7 +93,7 @@ function SingleProduct() {
     isError,
   } = useQuery(["product", productId], async () => {
     const res = await axios.get(
-      `https://www.cosmo.global/laravel/api/getAllproductInfo/${productId}`
+      `http://localhost:8000/api/getAllproductInfo/${productId}`
     );
 
     if (
@@ -124,7 +124,7 @@ function SingleProduct() {
         item.productId === productId && item.selectedSize === selectedSize
     );
     const productDetails = await axios.get(
-      `https://www.cosmo.global/laravel/api/getAllproductInfo/${productId}`
+      `http://localhost:8000/api/getAllproductInfo/${productId}`
     );
     setPopUpInfo(productDetails.data.product);
     setShowPopUp(true);
@@ -172,7 +172,7 @@ function SingleProduct() {
         ],
       };
       const res = await axios.post(
-        "https://www.cosmo.global/laravel/api/add-user-cart",
+        "http://localhost:8000/api/add-user-cart",
         userId
       );
       const obfuscatedCartId = obfuscateCartId(res.data.cart.id);
@@ -235,7 +235,7 @@ function SingleProduct() {
             </div>
             <div className="h-[80%] w-[60px] flex justify-center items-center">
               <img
-                src={`https://www.cosmo.global/laravel/api/storage/${popUpInfo.media1}`}
+                src={`http://localhost:8000/api/storage/${popUpInfo.media1}`}
                 alt={`${popUpInfo.id}`}
                 className="w-[100%] h-[100%]"
               />
@@ -294,7 +294,7 @@ function SingleProduct() {
                     >
                       <img
                         className="cursor-pointer"
-                        src={`https://www.cosmo.global/laravel/api/storage/${prodImages.ImageURL}`}
+                        src={`http://localhost:8000/api/storage/${prodImages.ImageURL}`}
                         alt={`${prodImages.id}`}
                       />
                     </div>
@@ -317,7 +317,7 @@ function SingleProduct() {
 
                   <img
                     className="w-[100%] object-cover"
-                    src={`https://www.cosmo.global/laravel/api/storage/${
+                    src={`http://localhost:8000/api/storage/${
                       imageUrl || productData.images[0].ImageURL
                     }`}
                     alt={`${productData.id}`}

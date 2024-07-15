@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from "react-query";
 
 const fetchCurrencies = async () => {
   const response = await axios.get(
-    "https://www.cosmo.global/laravel/api/exchange-rates/USD"
+    "http://localhost:8000/api/exchange-rates/USD"
   );
   return response.data;
 };
