@@ -54,5 +54,64 @@
     "contactUs":"Contact Us",
     "subscribe":"Subscribe now & Stay up to date with our latest news!"
   },
-  "announcementBar":"Use Promo Code Summer 15 for 15% Off Your Order"
+  "announcementBar":"Use Promo Code Summer 15 for 15% Off Your Order",
+
+  "aboutUs":{
+    "firstSection":{
+      "title":"ESSENCE OF COSMO",
+      "desc1":"COSMO is a Lebanese Designer Brand curated under the visionary expertise of designer Ziad Ghanem since 1996. Here, the threads of tradition intertwine seamlessly with modern aesthetics, resulting in an exquisite harmony of timeless elegance. Our philosophy is elegantly simple yet profoundly impactful – to create a style that stands as a testament to enduring beauty, whispering elegance in every meticulously crafted stitch.",
+      "desc2":"With meticulous attention to detail and a devotion to impeccable tailoring, we at COSMO craft garments that transcend mere fabric and form – they are an artful expression of individuality. Ziad Ghanem's design philosophy breathes life into every piece, infusing them with a touch of his visionary creativity."
+    },
+    "secondSection":{
+      "title":"FEARLESS DISTINCTION",
+      "desc1":"At COSMO, we take pride in our unconventional approach, embracing the power of distinctive designs that effortlessly captivate the eye and stir the soul. Our dedication to sourcing remarkable fabrics ensures that each piece feels as luxurious as it looks, embodying our commitment to your unparalleled comfort and confidence.",
+      "desc2":"In the world of COSMO, every collection is a celebration of the audacity of bold design. Each creation stands as a testament to Ziad Ghanem's unique vision, encapsulating the essence of our brand. We understand that fashion is a deeply personal statement, and our designs empower modern women to embrace their distinct identity with grace and flair."
+    },
+    "ThirdSection":{
+      "title":"Lasting Impressions",
+      "desc1":"Each piece from COSMO is an exquisite embodiment of exclusivity, exuding its own narrative and character. Our designs reflect the diversity of those who wear them, providing a canvas for self-expression.",
+      "desc2":"As we curate for modern businesswomen, and for those who aspire to leave a lasting impression at events and special occasions, COSMO stands as a trusted companion in your pursuit of elegance. Join us on a journey where heritage meets innovation, and where every garment bears witness to a unique story. Explore the captivating world of COSMO and experience the seamless fusion of tradition and contemporary allure, where the pursuit of elegance knows no bounds."
+    }
+
+  },
+  "shipping":{
+    "titleMain":"SHIPPING & DELIVERY",
+    "title":"We ship worldwide",
+    "p1":"Our shipping methods through <strong>The Net</strong> are fast and easy",
+    "shipmentMethod":"Shipment Method",
+    "leb":"Lebanon - The Net",
+    "international":"International - The Net (Sky Net)",
+    "estimated":"Estimated Delivery Time",
+    "lebDays":"1-7 business days",
+    "intDays":"5-15 business days",
+    "cost":"Shipment Cost",
+    "costLeb":"4.00 USD",
+    "costInt":"Calculated on Checkout",
+    "lebanonOrder":{
+      "title":"1-Lebanon Orders:",
+      "desc":"Delivery period goes from 1 to 7 business days after processing your order with a Charge of USD 4.00"
+    },
+    "intOrder":{
+      "title":"2-International Orders:",
+      "section1Title":"DELIVERY",
+      "sec1p1":"Delivery period goes from 5 to15 business days after processing your order. For a better service, please provide us with a detailed address to avoid any conflict.",
+      "sec1p2":"Once your order has been processed and shipped with The Net (SKY NET), you will receive a confirmation e-mail with the tracking number of your package.",
+      "sec1p3":"This will enable you to track your shipment on",
+      "sec1p4":"International shipping tariffs are calculated according to the total package weight,  volumetric weight and shipping location.",
+      "sec1p5":"Payment for shipping will be collected with the purchase and it will be the final price for shipping cost to the customer.",
+      "sec1p6":"We try our best to get deliveries out to you on time, but sometimes international deliveries can take longer than expected.",
+      "sec1p7":"However, feel free to contact us at any time. Our customer care is always ready to help.",
+      "sec1p8":"In some very rare case of unavailability of the products, we undertake to notify you within 24 hours from the purchase date.",
+      "sec1p9":"Under this circumstance, you will be entitled to a full refund.",
+     "section2Title":"CUSTOMS, DUTIES AND TAXES",
+      "sec2p1":"COSMO is not responsible for any customs or import taxes applied to your order. All fees imposed during or after shipping are of the responsibility of the customer (tariffs, taxes, etc.)",
+      "sec2p2":"They will be charged upon the package reaching the destination country and they vary widely depending on the country you are situated in.",
+      "sec2p3":"Payment of these fees is necessary to release your order from customs.",
+      "section3Title":"DAMAGES",
+      "sec3p1": "COSMO is not liable for any products damaged or lost during shipping. If you received your order damaged, please contact The Net on <a href=\"tel:+96171660774\" class='underline underline-offset-2 cursor-pointer hover:text-[#E79E7F]'>+ 961 1 593 400</a> to file a claim.",
+      "sec3p2":"Please save all packaging materials and damaged goods before filing a claim."
+     
+   
+    }
+  }
 }
