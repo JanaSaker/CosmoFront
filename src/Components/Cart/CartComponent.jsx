@@ -4,6 +4,7 @@ import parrotCart from "../../images/Home/parrot.png";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 import Loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
+import { useTranslation } from "react-i18next";
 
 function CartComponent() {
   const [cart, setCart] = useState([]);
@@ -24,7 +25,21 @@ function CartComponent() {
   const [loadingItems, setLoadingItems] = useState(false);
   const [checkoutLoader, setCheckoutLoader] = useState(false);
   const [loadCountry, setLoadCountry] = useState(false);
+   const selectedLang = localStorage.getItem("lang");
   const navigate = useNavigate();
+    const [t, i18n] = useTranslation("global");
+    const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
+
+    useEffect(() => {
+      const selectedLang = localStorage.getItem("lang");
+      if (selectedLang) {
+        i18n.changeLanguage(selectedLang);
+        setLang(selectedLang);
+      }
+    }, [i18n]);
+
+  const isArabic = lang === "ar";
+  
 
   useEffect(() => {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
@@ -93,6 +108,7 @@ function CartComponent() {
         {
           params: {
             sizeIds: sizeIds,
+             locale: selectedLang
           },
         }
       );
@@ -428,11 +444,15 @@ function CartComponent() {
           ></img>
         </div>
       ) : (
-        <div className="h-[100vh] pb-[1%] lg:h-[auto] text-[#1e335a] pt-[2%] w-[100%] lg:items-center flex justify-evenly lg:justify-start gap-[2%] lg:flex-col font-[FrutigerLTCom-Roman]">
+        <div
+          className={`h-[100vh] pb-[1%] lg:h-[auto] text-[#1e335a] pt-[2%] w-[100%] lg:items-center flex justify-evenly lg:justify-start gap-[2%] lg:flex-col font-[FrutigerLTCom-Roman] ${
+            isArabic ? "flex-row-reverse text-right" : ""
+          }`}
+        >
           <div className="w-[50%] xl:w-[60%] lg:w-[90%] h-[80vh] lg:h-[50vh] border-[1px] md:pb-[5%]  border-[#2f4672] overflow-auto scrollbar-hidden">
             <div className="w-[100%] flex items-center justify-center bg-[#082252] h-[40px]">
               <p className="text-[20px] text-white font-[FahKwang] ">
-                SHOPPING CART
+                {t("cart.cartTitle")}
               </p>
             </div>
             {loadingItems ? (
@@ -454,13 +474,13 @@ function CartComponent() {
                       ></img>
                     </div>
                     <p className="text-[20px] font-[FrutigerLTCom-Roman] w-[300px] md:text-[16px] md:w-[250px] text-center">
-                      You have no items in your Shopping Cart
+                      {t("cart.empty")}
                     </p>
                     <Link
                       to="/"
                       className="bg-[#676f98] font-[FahKwang] flex items-center justify-center hover:text-[#E79E7F] hover:bg-[#2f4672] h-[40px] text-white w-[120px]"
                     >
-                      SHOP NOW
+                      {t("cart.shopNow")}
                     </Link>
                   </div>
                 ) : (
@@ -471,7 +491,11 @@ function CartComponent() {
                           className="border-b-[1px] w-[90%] lg:w-[100%] border-[#2f4672] py-[2%] flex justify-evenly items-center"
                           key={prod.size.id}
                         >
-                          <div className="flex sm:h-[90px] justify-evenly items-center w-[100%]">
+                          <div
+                            className={`flex sm:h-[90px] justify-evenly items-center w-[100%] ${
+                              isArabic ? "flex-row-reverse" : ""
+                            }`}
+                          >
                             <div className="h-[150px] flex justify-center items-center sm:w-[50px] sm:h-[60px] w-[130px] xl:w-[120px]">
                               {prod.size.quantity == 0 && (
                                 <div className=" h-[150px] sm:w-[50px] sm:h-[60px] w-[130px] xl:w-[120px] flex justify-center items-center text-white absolute">
@@ -487,7 +511,13 @@ function CartComponent() {
                               />
                             </div>
 
-                            <div className="flex flex-col justify-start items-start leading-[1] w-[20%]">
+                            <div
+                              className={`flex flex-col  leading-[1] w-[20%] ${
+                                isArabic
+                                  ? "text-right"
+                                  : "justify-start items-start"
+                              }`}
+                            >
                               <p className="text-[18px] xl:text-[15px] sm:text-[10px]">
                                 {prod.product.productName}
                               </p>
@@ -611,19 +641,31 @@ function CartComponent() {
           <div className=" w-[30%] xl:w-[35%] relative lg:w-[90%]  border-[1px] lg:h-[90vh] lg:my-[10%] border-[#2f4672] flex justify-between flex-col">
             <div className="w-[100%] flex items-center justify-center bg-[#082252] h-[40px]">
               <p className="text-[20px] text-white font-[FahKwang]">
-                ORDER SUMMARY
+                {t("cart.orderSummary")}
               </p>
             </div>
 
             <div className="px-[2%] h-[500px] pt-[5%] flex items-center flex-col ">
-              <div className="w-[100%] px-[1%] flex justify-between items-center h-[90px]">
-                <p className="text-[18px] md:text-[15px]">Subtotal:</p>
+              <div
+                className={`w-[100%] px-[1%] flex justify-between flex-row items-center h-[90px] ${
+                  isArabic ? "flex-row-reverse" : ""
+                }`}
+              >
+                <p className="text-[18px] md:text-[15px]">
+                  {t("cart.subtotal")}
+                </p>
                 <p className="text-[15px]">
                   {(subtotal * currencyValue).toFixed(2)} {selectedCurrency}
                 </p>
               </div>
-              <div className="w-[100%] px-[1%] flex justify-between items-center h-[90px]">
-                <p className="text-[18px] md:text-[15px]">Shipping To:</p>
+              <div
+                className={`w-[100%] px-[1%] flex justify-between flex-row items-center h-[90px] ${
+                  isArabic ? "flex-row-reverse" : ""
+                }`}
+              >
+                <p className="text-[18px] md:text-[15px]">
+                  {t("cart.shippingTo")}
+                </p>
                 <div className="dropdown-container w-[40%] 2xl:w-[60%] ">
                   <select
                     className="custom-select cursor-pointer w-[100%] text-[0.8vw] xl:text-[15px] h-[40px] bg-[#EEEEEE] border-[0.5px] px-[5%] border-black"
@@ -645,19 +687,25 @@ function CartComponent() {
                   </svg>
                 </div>
               )}
-              <div className="w-[100%] px-[1%] flex justify-between items-center h-[90px]">
-                <p className="text-[18px] md:text-[15px]">Shipping Fee:</p>
+              <div
+                className={`w-[100%] px-[1%] flex justify-between flex-row items-center h-[90px] ${
+                  isArabic ? "flex-row-reverse" : ""
+                }`}
+              >
+                <p className="text-[18px] md:text-[15px]">
+                  {t("cart.shippingFee")}
+                </p>
                 <p className="text-[15px]">
                   {(countryPrice * currencyValue).toFixed(2)} {selectedCurrency}
                 </p>
               </div>
 
-              <div className="w-[100%] px-[1%] flex justify-between items-center h-[90px]">
-                <p className="text-[18px] md:text-[15px]">Tax:</p>
+              <div className={`w-[100%] px-[1%] flex justify-between flex-row items-center h-[90px] ${isArabic?"flex-row-reverse":""}`}>
+                <p className="text-[18px] md:text-[15px]">{t("cart.tax")}</p>
                 <p className="text-[15px]">0 {selectedCurrency}</p>
               </div>
-              <div className="w-[100%] px-[1%] flex justify-between items-center h-[90px]">
-                <p className="text-[18px] md:text-[15px]">Total:</p>
+              <div className={`w-[100%] px-[1%] flex justify-between flex-row items-center h-[90px] ${isArabic?"flex-row-reverse":""}`}>
+                <p className="text-[18px] md:text-[15px]">{t("cart.total")}</p>
                 <p className="text-[15px]">
                   {(total * currencyValue).toFixed(2)} {selectedCurrency}
                 </p>
@@ -666,14 +714,12 @@ function CartComponent() {
 
             <div className="flex h-[200px] items-center justify-center ">
               <p className="text-center text-[16px] w-[90%]">
-                100% Satisfaction Guaranteed. <br />
-                If for any reason you were not completely satisfied with your
-                purchase, you can request for an exchange within 15 days. <br />
+                {t("cart.desc")}
                 <a
                   href="/exchange-policy"
                   className="text-[#E79E7F] cursor-pointer"
                 >
-                  Click here to check our exchange policy
+                  {t("cart.anchor")}
                 </a>
               </p>
             </div>
@@ -682,11 +728,11 @@ function CartComponent() {
                 {soldOut ? (
                   <div className="flex justify-between flex-col w-[100%] items-center h-[100px]">
                     <p className="text-center text-[12px] w-[80%] text-[#ea9e7e]">
-                      Please remove sold-out items to proceed.
+                      {t("cart.remove")}
                     </p>
 
                     <button className="text-white w-[100%] h-[70px] bg-[#676f98] font-[FahKwang] cursor-not-allowed text-center text-[20px]">
-                      CHECKOUT
+                      {t("cart.checkout")}
                     </button>
                   </div>
                 ) : (
@@ -695,14 +741,14 @@ function CartComponent() {
                     className="text-white h-[70px] w-[100%] hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-center text-[20px]"
                     disabled={loading}
                   >
-                    {loading ? "Loading..." : " CHECKOUT"}
+                    {loading ? "Loading..." : t("cart.checkout")}
                   </button>
                 )}
               </div>
             ) : (
               <div className="flex justify-center items-center h-[70px]">
                 <button className="text-white w-[100%] h-[100%] bg-[#676f98] font-[FahKwang] cursor-not-allowed text-center text-[20px]">
-                  CHECKOUT
+                  {t("cart.checkout")}
                 </button>
               </div>
             )}

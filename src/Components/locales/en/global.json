@@ -68,6 +68,22 @@
         "cart": "ADDED TO CART"
   },
 
+  "cart":{
+"empty":"You have no items in your Shopping Cart",
+"cartTitle":"SHOPPING CART",
+"orderSummary":"ORDER SUMMARY",
+"subtotal":"subtotal",
+"total":"total",
+"shippingTo":"Shipping To",
+"shippingFee":"Shipping Fee",
+"tax":"Tax",
+"checkout":"CHECKOUT",
+"shopNow":"SHOP NOW",
+"remove":" Please remove sold-out items to proceed.",
+"desc":" 100% Satisfaction Guaranteed. <br /> If for any reason you were not completely satisfied with your purchase, you can request for an exchange within 15 days. <br />",
+"anchor":"Click here to check our exchange policy"
+  },
+
   "footer":{
     "about-title":"About Us & More",
     "customer-title":"Customer Care",
@@ -389,6 +405,25 @@
     "p2":"Email: <a href=\"mailto:customercare@cosmoleb.com\" class='underline underline-offset-2 cursor-pointer hover:text-[#E79E7F]'>customercare@cosmoleb.com</a>"
 
   }
+},
+
+"Authentication":{
+  "login": {
+    "title": "HAVE AN ACCOUNT?",
+    "desc": "Please login with your credentials below.",
+    "email": "Email Address",
+    "pass": "Password",
+    "forgot": "Forgot Password?",
+    "loginBtn": "Login",
+    "noAccnt": " Don't have an account?",
+    "sign": " Sign Up"
+  },
+  "ForgotPass":{
+    "title":"FORGOT PASSWORD?",
+    "desc":" Please enter your email below. You will receive a link to reset your password.",
+    "resetbtn":"Reset Password"
+  }
 }
+
 
 }

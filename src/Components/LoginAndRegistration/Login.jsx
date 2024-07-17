@@ -5,6 +5,7 @@ import loginImage from "../../images/Authentication/login-bag.png";
 import axios from "axios";
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
 import { AiOutlineClose } from "react-icons/ai";
+import { useTranslation } from "react-i18next";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -18,6 +19,20 @@ function Login() {
   const [forgotPasswordEmail, setForgotPasswordEmail] = useState("");
   const [emailStatus, setEmailStatus] = useState("");
   const [loader, setLoader] = useState(false);
+
+      const [t, i18n] = useTranslation("global");
+      const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
+
+      useEffect(() => {
+        const selectedLang = localStorage.getItem("lang");
+        if (selectedLang) {
+          i18n.changeLanguage(selectedLang);
+          setLang(selectedLang);
+        }
+      }, [i18n]);
+
+      const isArabic = lang === "ar";
+  
 
   const handleOpenPassword = () => {
     setOpenForgotPassword(true);
@@ -168,11 +183,10 @@ function Login() {
           </div>
           <div className="w-[100%] lg:w-[90%] text-center">
             <h1 className="font-[FahKwang] text-[30px] md:text-[15px]">
-              FORGOT PASSWORD?
+              {t("Authentication.ForgotPass.title")}
             </h1>
             <p className="md:text-[12px]">
-              Please enter your email below. You will receive a link to reset
-              your password.
+              {t("Authentication.ForgotPass.desc")}
             </p>
           </div>
           <form
@@ -181,7 +195,7 @@ function Login() {
           >
             <div className="flex justify-start flex-col">
               <label className="h-[30px] flex items-center">
-                Email Address{" "}
+                {t("Authentication.login.email")}
                 <span className="text-[#E79E7F] mt-[-1%]"> *</span>
               </label>
               <input
@@ -202,7 +216,9 @@ function Login() {
                 bg-[#676f98] hover:bg-[#2f4672] hover:text-[#E79E7F]"
                 disabled={loader}
               >
-                {loader ? "Loading..." : " Reset Password"}
+                {loader
+                  ? "Loading..."
+                  : t("Authentication.ForgotPass.resetbtn")}
               </button>
             </div>
           </form>
@@ -214,11 +230,9 @@ function Login() {
           <div className="w-[80%]  xl:w-[100%] h-[100%] flex justify-start items-center flex-col">
             <div className="w-[80%] lg:w-[95%]">
               <h1 className="font-[FahKwang] text-[40px] md:text-[8vw] lg:w-[100%]">
-                HAVE AN ACCOUNT?
+                {t("Authentication.login.title")}
               </h1>
-              <p className="text-[15px]">
-                Please login with your credentials below.
-              </p>
+              <p className="text-[15px]">{t("Authentication.login.desc")}</p>
             </div>
             <form
               className="w-[80%] lg:w-[95%] h-[380px] lg:h-[300px] flex justify-evenly flex-col"
@@ -227,7 +241,7 @@ function Login() {
               <div className="h-[150px] flex flex-col justify-between">
                 <div className="flex justify-start flex-col">
                   <label className=" h-[30px] flex items-center">
-                    Email Address
+                    {t("Authentication.login.email")}
                     <span className="text-[#E79E7F]  mt-[-1%]"> *</span>
                   </label>
                   <input
@@ -239,7 +253,8 @@ function Login() {
                 </div>
                 <div className="flex justify-start flex-col pt-[1%] relative">
                   <label className=" h-[30px] flex items-center">
-                    Password<span className="text-[#E79E7F] mt-[-1%]">*</span>
+                    {t("Authentication.login.pass")}
+                    <span className="text-[#E79E7F] mt-[-1%]">*</span>
                   </label>
                   <input
                     type={showPassword ? "text" : "password"}
@@ -264,7 +279,7 @@ function Login() {
                       onClick={handleOpenPassword}
                       className="text-right text-[12px] text-[#1e335a] hover:text-[#E79E7F] cursor-pointer"
                     >
-                      Forgot Password?
+                      {t("Authentication.login.forgot")}
                     </p>
                   </div>
                 </div>
@@ -276,16 +291,16 @@ function Login() {
                   hover:text-[#E79E7F]"
                   disabled={loading}
                 >
-                  {loading ? "Loading..." : "Login"}
+                  {loading ? "Loading..." : t("Authentication.login.loginBtn")}
                 </button>
                 {error && <p className="text-[#E79E7F] text-[12px]">{error}</p>}
                 <p className="text-[12px] text-[#1e335a]">
-                  Don't have an account?{" "}
+                  {t("Authentication.login.noAccnt")}
                   <Link
                     to="/signup-account"
                     className="font-[700] underline underline-offset-1 hover:text-[#E79E7F]"
                   >
-                    Sign Up
+                    {t("Authentication.login.sign")}
                   </Link>
                 </p>
               </div>
