@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
 import { useQuery } from "react-query";
 import saleFlag from "../../images/Products/sales-flag.png";
-
+import { useTranslation } from "react-i18next";
 function ProductsPerCategory() {
   const { categoryId } = useParams();
   const [page, setPage] = useState(1);
@@ -15,7 +15,8 @@ function ProductsPerCategory() {
   const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
   const [currencyValue, setCurrencyValue] = useState(1);
   const selectedCurrency = localStorage.getItem("selectedCurrency");
-
+  const [t, i18n] = useTranslation("global");
+  const selectedLang = localStorage.getItem("lang");
   useEffect(() => {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
     if (selectedCurrency) {
@@ -35,7 +36,9 @@ function ProductsPerCategory() {
 
   const getCategoryName = async () => {
     const res = await axios.get(
-      `http://localhost:8000/api/CategoryCorrespondingDepand/${categoryId}`
+      `http://localhost:8000/api/CategoryCorrespondingDepand/${categoryId}`, {
+        params: { locale: selectedLang},
+    }
     );
 
     const categoryData = res.data;
@@ -52,7 +55,9 @@ function ProductsPerCategory() {
     let response;
     try {
       response = await axios.get(
-        `http://localhost:8000/api/categories/${categoryId}/products/${page}?productVisible=1`
+        `http://localhost:8000/api/categories/${categoryId}/products/${page}?productVisible=1`, {
+          params: { locale: selectedLang},
+      }
       );
       if (page === 1) {
         setCategoryProducts(response.data.data);

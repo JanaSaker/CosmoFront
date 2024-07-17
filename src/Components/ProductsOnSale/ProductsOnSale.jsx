@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
 import { useQuery } from "react-query";
 import saleFlag from "../../images/Products/sales-flag.png";
+import { useTranslation } from "react-i18next";
 
 function ProductsOnSale() {
   const { saleId } = useParams();
@@ -15,7 +16,8 @@ function ProductsOnSale() {
   const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
   const [currencyValue, setCurrencyValue] = useState(1);
   const selectedCurrency = localStorage.getItem("selectedCurrency");
-
+  const [t, i18n] = useTranslation("global");
+  const selectedLang = localStorage.getItem("lang");
   useEffect(() => {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
     if (selectedCurrency) {
@@ -34,7 +36,9 @@ function ProductsOnSale() {
   }, []);
 
   const getSaleName = async () => {
-    const saleRes = await axios.get(`http://localhost:8000/api/sale/${saleId}`);
+    const saleRes = await axios.get(`http://localhost:8000/api/sale/${saleId}`, {
+      params: { locale: selectedLang},
+  });
     const saleNameResult = saleRes.data.message.sale;
     return saleNameResult;
   };
@@ -45,7 +49,9 @@ function ProductsOnSale() {
     let response;
     try {
       response = await axios.get(
-        `http://localhost:8000/api/sales/${saleId}/products/${page}?productVisible=1`
+        `http://localhost:8000/api/sales/${saleId}/products/${page}?productVisible=1`, {
+          params: { locale: selectedLang},
+      }
       );
       if (page === 1) {
         setSaleProducts(response.data.data);
@@ -110,7 +116,7 @@ function ProductsOnSale() {
           )}
           <p className="border-x-[1.5px] sm:text-[12px] border-r-[black] px-[2%] py-[0.5%] hover:cursor-pointer">
             {" "}
-            <strong>SALE</strong>{" "}
+            <strong> {t("salesPage.title")}</strong>{" "}
           </p>
         </div>
       </div>

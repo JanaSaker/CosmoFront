@@ -5,6 +5,7 @@ import loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gi
 import Clogo from "../../images/Collection/C-peach.png";
 import saleFlag from "../../images/Products/sales-flag.png";
 import { useQuery } from "react-query";
+import { useTranslation } from "react-i18next";
 
 function ProductsPerCollection() {
   const { collectionId } = useParams();
@@ -16,7 +17,8 @@ function ProductsPerCollection() {
   const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
   const [currencyValue, setCurrencyValue] = useState(1);
   const selectedCurrency = localStorage.getItem("selectedCurrency");
-
+  const [t, i18n] = useTranslation("global");
+  const selectedLang = localStorage.getItem("lang");
   useEffect(() => {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
     if (selectedCurrency) {
@@ -38,7 +40,9 @@ function ProductsPerCollection() {
     let response;
     try {
       response = await axios.get(
-        `http://localhost:8000/api/collection/${collectionId}/products/${page}?productVisible=1`
+        `http://localhost:8000/api/collection/${collectionId}/products/${page}?productVisible=1`, {
+          params: { locale: selectedLang},
+      }
       );
 
       if (page === 1) {
@@ -61,7 +65,9 @@ function ProductsPerCollection() {
 
   const getCollectionName = async () => {
     const subcategoryRes = await axios.get(
-      `http://localhost:8000/api/collection/name/${collectionId}`
+      `http://localhost:8000/api/collection/name/${collectionId}`, {
+        params: { locale: selectedLang},
+    }
     );
 
     return subcategoryRes.data;
@@ -117,7 +123,7 @@ function ProductsPerCollection() {
           )}
           <p className="border-x-[1.5px] sm:text-[12px] border-r-[black] px-[2%] py-[0.5%] hover:cursor-pointer">
             {" "}
-            <strong>COLLECTION</strong>{" "}
+            <strong>{t("collectionPage.title")}</strong>{" "}
           </p>
         </div>
       </div>
@@ -126,14 +132,11 @@ function ProductsPerCollection() {
           <div className="w-[100%] h-[auto]  flex-wrap flex justify-end items-start pl-[0.2%] gap-[0.15%] flex-row-reverse  font-[100] text-white font-[FrutigerLTCom-Roman]">
             <div className="  relative w-[33%] mt-[0.4%] text-black flex items-start flex-col pt-[8%] p-[5%]">
               <h1 className=" text-[3vw] font-[FahKwang] leading-[1]">
-                FIND YOUR INNER DIVA
+              {t("collectionPage.p1")}
               </h1>
-              <h2 className=" text-[1.5vw]">COLLECTION-FW 23-24</h2>
+              <h2 className=" text-[1.5vw]">{t("collectionPage.p2")}</h2>
               <p className=" pt-[5%] text-[1vw] leading-[1]">
-                Elevate your wardrobe with our curated collection, blending chic
-                styles and comfort seamlessly. Embrace confidence and
-                sophistication with every purchase at Cosmo – where fashion
-                meets individuality
+              {t("collectionPage.p3")}
               </p>
               <div className="flex justify-center items-center w-[90%]">
                 <img src={Clogo} className="w-[70%]" alt="cosmo-C-Logo"></img>

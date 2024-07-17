@@ -38,6 +38,28 @@
     }
 
   },
+  "salesPage":{
+  "title":"SALE"
+  },
+  "collectionPage":{
+    "title":"COLLECTION",
+    "p1":"FIND YOUR INNER DIVA",
+    "p2":"COLLECTION-FW 23-24",
+    "p3":"Elevate your wardrobe with our curated collection, blending chic styles and comfort seamlessly. Embrace confidence and sophistication with every purchase at Cosmo – where fashion meets individuality"
+
+      },
+  "singleProductPage":{
+        "size":"SIZE",
+        "country":"COUNTRY",
+        "designer":"DESIGN",
+        "fabric":"FABRIC",
+        "washing":"WASHING INSTRUCTIONS",
+        "color":"COLOR",
+        "sizeChart":"To fit you well, kindly refer to our <a href=\"/size-chart\"> <strong class=\"text-[#1e335a] hover:text-[#ea9e7e]\">SIZE CHART</strong></a>",
+        "shipping": "For more info about the shipping process, kindly refer to the <a href=\"/shipping-policy\"> <strong class=\"text-[#1e335a]\"> SHIPPING POLICY. </strong></a>",
+        "wearing":"WEARING",
+        "cart": "ADDED TO CART"
+  },
 
   "footer":{
     "about-title":"About Us & More",

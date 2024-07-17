@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
 import saleFlag from "../../images/Products/sales-flag.png";
 import { useQuery } from "react-query";
+import { useTranslation } from "react-i18next";
 
 function ProductsPerSubcategory() {
   const { subcategoryId } = useParams();
@@ -15,6 +16,8 @@ function ProductsPerSubcategory() {
   const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
   const [currencyValue, setCurrencyValue] = useState(1);
   const selectedCurrency = localStorage.getItem("selectedCurrency");
+  const [t, i18n] = useTranslation("global");
+  const selectedLang = localStorage.getItem("lang");
 
   useEffect(() => {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
@@ -34,9 +37,12 @@ function ProductsPerSubcategory() {
   }, []);
   const getProductBySubcategory = async () => {
     const subcategoryRes = await axios.get(
-      `http://localhost:8000/api/SubcategoryCorrespondingDepandCat/${subcategoryId}`
+      `http://localhost:8000/api/SubcategoryCorrespondingDepandCat/${subcategoryId}`, {
+        params: { locale: selectedLang},
+    }
     );
     const subcategoryData = subcategoryRes.data.subcategory;
+    console.log("subcategoryData", subcategoryData)
 
     return subcategoryData;
   };
@@ -50,8 +56,11 @@ function ProductsPerSubcategory() {
     let response;
     try {
       response = await axios.get(
-        `http://localhost:8000/api/product/${subcategoryId}/${page}?productVisible=1`
+        `http://localhost:8000/api/product/${subcategoryId}/${page}?productVisible=1`, {
+          params: { locale: selectedLang},
+      }
       );
+      console.log("response.data", response.data)
 
       if (page === 1) {
         setSubcategoryProducts(response.data.data);
