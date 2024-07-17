@@ -17,6 +17,13 @@
       "designed":"تصميم وإنتاج في لبنان",
       "worldwide":"شحن في جميع أنحاء العالم"
    },
+   "footer":{
+    "btn":"أرسل",
+    "copyRights":"Copyright © 2024 Cosmo. جميع الحقوق محفوظة ",
+    "siteManager":"SITEMANAGER V3.1",
+    "placeholder":"أدخل بريدك الإلكتروني"
+  },
+
    "banners":{
     "viewCollection":"المجموعة",
      "first":{
@@ -369,5 +376,19 @@
 
 
 
+},
+"cotactUs":{
+  "mainTitle":"تواصل معنا",
+  "call":{
+    "callUs":"اتصل بنا",
+    "p1":"تواصل معنا على الرقم التالي",
+    "p2":" <a href=\"tel:+96171660774\" class='underline underline-offset-2 cursor-pointer hover:text-[#E79E7F]'>+961 71 660 774</a>"
+  },
+  "email":{
+    "writeUs":"اكتب لنا",
+    "p1":"أرسل لنا رسالة على",
+    "p2":" <a href=\"mailto:customercare@cosmoleb.com\" class='underline underline-offset-2 cursor-pointer hover:text-[#E79E7F]'>customercare@cosmoleb.com</a>"
+
+  }
 }
 }

@@ -10,11 +10,13 @@ function Footer() {
   const [emailSub, setEmailSub] = useState("");
   const [t, i18n] = useTranslation("global");
   const [showPopUpEmail, setShowPopUpEmail] = useState(false);
+  const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
+  const isArabic = lang === "ar";
   const [popUpInfoEmail, setPopUpInfoEmail] = useState({
     message: "",
     success: false,
   });
-  
+
   useEffect(() => {
     const selectedLang = localStorage.getItem("lang");
     if (selectedLang) {
@@ -65,25 +67,25 @@ function Footer() {
         </div>
       )}
       <div className="bg-[#082252] border-[white] border-[1px] lg:w-[100%] font-[FahKwang] text-white flex justify-evenly flex-row lg:flex-col">
-        <div className="w-[65%] lg:w-[100%] xl:w-[100%] flex justify-center xl:justify-evenly gap-[2%] items-start lg:flex-col">
-          <div className="w-[20%] lg:px-[4%] lg:w-[100%] xl:w-[30%] flex justify-evenly items-start lg:flex-col">
-            <div className="border-r-[2px] lg:border-b-[1px] p-[5%] sm:h-[50px] lg:px-[0%] lg:w-[100%] border-[white] h-[20vh] xl:h-[25vh] lg:h-[5px] lg:border-r-[#131e32]">
+        <div className={`w-[65%] lg:w-[100%] xl:w-[100%] flex justify-center xl:justify-evenly gap-[2%] items-start lg:flex-col ${isArabic?" text-[15px] text-right":""}`}>
+          <div className={`w-[20%]  lg:px-[4%] lg:w-[100%] xl:w-[30%] flex justify-evenly items-start lg:flex-col ${isArabic?" flex-row-reverse":""}`}>
+            <div className={` lg:border-b-[1px] p-[5%] sm:h-[50px] lg:px-[0%] lg:w-[100%] border-[white] h-[20vh] xl:h-[25vh] lg:h-[5px] lg:border-r-[0px] ${isArabic?"border-l-[2px] lg:border-l-[0px]":"border-r-[2px]"}`}>
               <p className="lg:w-[100%] text-[#E79E7F]">  {t("footer.about-title")}</p>
             </div>
-            <div className="pl-[2%] pt-[5%] lg:p-[2%] lg:w-[100%] sm:py-[5%] lg:px-[0%] flex justify-center items-start flex-col">
-              <Link to="/about-us" className="lg:w-[100%] hover:font-[900]">
+            <div className={` pt-[5%] lg:p-[2%] lg:w-[100%] sm:py-[5%] lg:px-[0%] flex   flex-col ${isArabic?" w-[50%]":"items-start justify-center pl-[2%]"}`}>
+              <Link to="/about-us" className="lg:w-[100%]  hover:font-[900]">
                  {t("footer.aboutUs")}
               </Link>
-              <Link to="/contact-us" className="lg:w-[100%] hover:font-[900]">
+              <Link to="/contact-us" className="lg:w-[100%]  hover:font-[900]">
                  {t("footer.contactUs")}
               </Link>
             </div>
           </div>
-          <div className="w-[30%] lg:px-[4%] lg:w-[100%] flex justify-evenly items-start lg:flex-col">
-            <div className="border-r-[2px] lg:w-[100%] p-[4%] sm:h-[50px] lg:px-[0%] lg:border-b-[1px] border-[white] h-[20vh] xl:h-[25vh] lg:h-[5px] lg:border-r-[#131e32]">
+          <div className={`w-[30%]  lg:px-[4%] lg:w-[100%] xl:w-[30%] flex justify-evenly items-start lg:flex-col ${isArabic?" flex-row-reverse":""}`}>
+            <div className={` lg:border-b-[1px] p-[5%] sm:h-[50px] lg:px-[0%] lg:w-[100%] border-[white] h-[20vh] xl:h-[25vh] lg:h-[5px] lg:border-r-[0px] ${isArabic?"border-l-[2px] lg:border-l-[0px]":"border-r-[2px]"}`}>
               <p className="text-[#E79E7F]"> {t("footer.customer-title")}</p>
             </div>
-            <div className="flex pl-[2%] lg:p-[2%] lg:px-[0%] sm:py-[5%] pt-[4%] justify-start items-start flex-col">
+            <div className={` pt-[5%] lg:p-[2%] lg:w-[100%] sm:py-[5%] lg:px-[0%] flex   flex-col ${isArabic?" w-[60%]":"items-start justify-center pl-[2%]"}`}>
               <Link to="/shipping-policy" className="hover:font-[900]">
               {t("footer.shipping")}
               </Link>
@@ -110,11 +112,11 @@ function Footer() {
               </Link>
             </div>
           </div>
-          <div className="w-[20%] lg:px-[4%] lg:w-[100%] xl:w-[30%] flex justify-evenly items-start lg:flex-col">
-            <div className="border-r-[2px] lg:w-[100%] sm:h-[50px] lg:px-[0%] p-[5%] lg:border-b-[1px] border-[white] h-[20vh] xl:h-[25vh] lg:h-[5px] lg:border-r-[#131e32]">
+          <div className={`w-[20%]  lg:px-[4%] lg:w-[100%] xl:w-[30%] flex justify-evenly items-start lg:flex-col ${isArabic?" flex-row-reverse":""}`}>
+            <div className={` lg:border-b-[1px] p-[5%] sm:h-[50px] lg:px-[0%] lg:w-[100%] border-[white] h-[20vh] xl:h-[25vh] lg:h-[5px] lg:border-r-[0px] ${isArabic?"border-l-[2px] lg:border-l-[0px]":"border-r-[2px]"}`}>
               <p className="text-[#E79E7F]">{t("footer.follow-title")}</p>
             </div>
-            <div className="pl-[2%] pt-[5%] lg:px-[0%] lg:p-[2%] sm:py-[5%] flex justify-center items-start flex-col">
+            <div className={` pt-[5%] lg:p-[2%] lg:w-[100%] sm:py-[5%] lg:px-[0%] flex   flex-col ${isArabic?" w-[70%]":"items-start justify-center pl-[2%]"}`}>
               <a
                 href="https://www.facebook.com/CosmoLeb/"
                 target="_blank"
@@ -143,32 +145,32 @@ function Footer() {
             </div>
           </div>
         </div>
-        <div className="flex justify-start gap-[35%] lg:w-[100%] lg:px-[4%] items-start flex-col w-[35%] pl-[3%] xl:p-[1%] pt-[1%]">
-          <div className="w-[100%] flex flex-col">
+        <div className="flex justify-start  gap-[35%] lg:w-[100%] lg:px-[4%] items-start flex-col w-[35%] pl-[3%] xl:p-[1%] pt-[1%]">
+          <div className={`w-[100%] flex flex-col ${isArabic?" text-right text-[15px] px-[2%]":""}`}>
             <p className="pb-[1%]">
             {t("footer.subscribe")}
             </p>
             <form
-              className="flex w-[100%] text-[black] gap-[1%] lg:pb-[5%] md:pb-[10%]"
+              className={` flex w-[100%] text-[black] gap-[1%] lg:pb-[5%] md:pb-[10%] ${isArabic?" flex-row-reverse":""}`}
               onSubmit={emailSubscription}
             >
               <input
-                className="w-[15vw] p-[2%] lg:w-[40%] md:w-[50%] xl:w-[20vw] sm:w-[80%] bg-[#dedede] rounded-[15px] h-[25px] flex justify-center items-center"
+                className={`w-[15vw] p-[2%] lg:w-[40%] md:w-[50%] xl:w-[20vw] sm:w-[80%] bg-[#dedede] rounded-[15px] h-[25px] flex justify-center items-center ${isArabic?"text-right":""}`}
                 value={emailSub}
                 onChange={(e) => setEmailSub(e.target.value)}
-                placeholder="Enter your email"
+                placeholder={t("homePage.footer.placeholder")}
                 required
               />
               <button
                 type="submit"
                 className="w-[4vw] hover:text-white xl:w-[5vw] lg:w-[10%] md:w-[20%] border-[1px] border-[black] bg-[#ef997b] p-[1%] rounded-[15px] h-[25px] flex justify-center items-center"
               >
-                Send
+                {t("homePage.footer.btn")}
               </button>
             </form>
           </div>
           <div className="sm:text-[12px] text-[12px] lg:pb-[2%]">
-            <p>Copyright © 2024 Cosmo. All rights reserved</p>
+            <p>  {t("homePage.footer.copyRights")}</p>
             <div className="flex gap-[5%] items-center">
               <p>SITEMANAGER V3.1</p>
               <a target="_blank" href="http://www.in2info.com/">

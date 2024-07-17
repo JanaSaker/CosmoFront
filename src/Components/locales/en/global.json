@@ -17,6 +17,13 @@
        "designed":"DESIGNED & PRODUCED IN LEBANON",
        "worldwide":"WORLDWIDE SHIPPING"
     },
+    "footer":{
+      "btn":" Send",
+      "copyRights":"Copyright © 2024 Cosmo. All rights reserved ",
+      "siteManager":"SITEMANAGER V3.1",
+      "placeholder":"Enter your email"
+    },
+
     "banners":{
        "viewCollection":" VIEW COLLECTION",
         "first":{
@@ -368,6 +375,20 @@
 
 
 
+},
+"cotactUs":{
+  "mainTitle":"CONTACT US",
+  "call":{
+    "callUs":"Call To Us",
+    "p1":"You can contact us on",
+    "p2":"Phone: <a href=\"tel:+96171660774\" class='underline underline-offset-2 cursor-pointer hover:text-[#E79E7F]'>+961 71 660 774</a>"
+  },
+  "email":{
+    "writeUs":"Write To Us",
+    "p1":"Send us a message on",
+    "p2":"Email: <a href=\"mailto:customercare@cosmoleb.com\" class='underline underline-offset-2 cursor-pointer hover:text-[#E79E7F]'>customercare@cosmoleb.com</a>"
+
+  }
 }
 
 }
