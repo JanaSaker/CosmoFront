@@ -26,6 +26,7 @@ function Navbar() {
   const [t, i18n] = useTranslation("global");
   const Logged = localStorage.getItem("firstName");
    const selectedLang = localStorage.getItem("lang");
+   const isArabic = localStorage.getItem("lang") === "ar";
 
   const getDepartmentName = async () => {
     try {
@@ -151,8 +152,7 @@ function Navbar() {
           <img src={logo} alt="cosmo-logo" className="w-[150px]"></img>
         </Link>
         <div className="w-[15%]  text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px]">
-          <Link
-            className="w-[100%]  hover:text-[#E79E7F] h-[100%] flex justify-center items-center"
+          <Link className={`w-full bg-red hover:text-[#E79E7F]  h-full flex justify-center items-center ${isArabic ? "text-[20px]" : ""}`}
             onMouseEnter={handleCollectionHover}
             onMouseLeave={handleCollectionLeave}
           >
@@ -160,7 +160,7 @@ function Navbar() {
           </Link>
           {showCollection && (
             <div
-              className=" border-[1px] border-[black] lg:text-[12px] absolute z-[2] w-[15%] bg-white top-[100px]"
+              className={`border-[1px] border-[black] lg:text-[12px] absolute z-[2] w-[15%] bg-white top-[100px] ${isArabic? "text-[15px]":""}`}
               onMouseEnter={handleCollectionHover}
               onMouseLeave={handleCollectionLeave}
             >
@@ -197,9 +197,9 @@ function Navbar() {
               key={department.id}
               onMouseEnter={() => handleDepartmentHover(department.id)}
               onMouseLeave={handleHoverLeave}
-              className="w-[15%] text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px] hover:text-[#E79E7F]"
+              className={`w-[15%] text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px] hover:text-[#E79E7F] ${isArabic?"text-[15px]":""}`}
             >
-              <Link>{department.departmentName}</Link>
+              <Link className={`${isArabic?"text-[20px]":""}`}>{department.departmentName}</Link>
               {(hoveredDepartment === department.id ||
                 hoveredDropdown === department.id) &&
                 department.categories && (
@@ -280,7 +280,7 @@ function Navbar() {
                 )}
             </div>
           ))}
-        <div className="w-[15%]  text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px]">
+        <div className={`w-[15%]  text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px] ${isArabic?"text-[20px] lg:text-[20px]":""}`}>
           <Link
             className="w-[100%]  hover:text-[#E79E7F] h-[100%] flex justify-center items-center"
             onMouseEnter={handleSaleHover}
@@ -290,7 +290,7 @@ function Navbar() {
           </Link>
           {showSales && (
             <div
-              className="border-[1px] border-[black] bg-white z-[2] absolute top-[100px] w-[15%]"
+              className={`border-[1px] border-[black] bg-white z-[2] absolute top-[100px] w-[15%] ${isArabic?"text-[15px]":""}`}
               onMouseEnter={handleSaleHover}
               onMouseLeave={handleSaleLeave}
             >
@@ -371,8 +371,14 @@ function Navbar() {
       <div className="h-[100px]  border-[1px] md:flex flex-wrap p-[2%] text-white justify-between items-center bg-[#082252] hidden">
         <div className="w-[30%] h-[100%] flex justify-evenly items-center ">
           {/* <Currency className="currencytext bg-[red]" /> */}
-          <p>العربية</p>
-        </div>
+          <div>
+              {i18n.language === "en" && (
+                <button onClick={() => changeLanguage("ar")}>العربية</button>
+              )}
+              {i18n.language === "ar" && (
+                <button onClick={() => changeLanguage("en")}>English</button>
+              )}
+            </div>        </div>
 
         <Link
           to="/"
@@ -396,8 +402,8 @@ function Navbar() {
         </div>
       </div>
       {openMenu && (
-        <div className=" absolute h-[auto] w-[100%]  z-[4]  bg-[#082252] mt-[-2px] text-[white] p-[5%] hidden md:block">
-          {departments &&
+        <div className={`absolute h-[auto] w-[100%]  z-[4]  bg-[#082252] mt-[-2px] text-[white] p-[5%] hidden md:block  ${isArabic?"text-right":""}`}>
+         {departments &&
             departments.map((department) => (
               <div
                 key={department.id}
@@ -424,7 +430,7 @@ function Navbar() {
                             }
                           >
                             <Link
-                              className={`h-[fit-content] text-[white] w-[70%] border-b-[1px] border-b-[white] font-[FahKwang] text-[12px]  py-2 ${
+                              className={`h-[fit-content] text-[white] w-[100%] border-b-[1px] border-b-[white] font-[FahKwang] text-[12px]  py-2 ${
                                 hoveredCategory === category.id
                                   ? "font-bold border-b-[#131e32]"
                                   : ""
@@ -438,21 +444,21 @@ function Navbar() {
                             </Link>
                             {hoveredCategory === category.id &&
                               category.subcategories && (
-                                <div className="flex justify-start w-[70%] h-[fit-content] text-[12px] items-start flex-col border-b-[white] pb-[5%] border-b-[1px] ">
+                                <div className={`flex  h-[fit-content] text-[12px] items-start flex-col border-b-[white] pb-[5%] border-b-[1px] ${isArabic?"w-[100%] text-right":"justify-start w-[70%]"}`}>
                                   {category.subcategories.map((subcategory) =>
                                     subcategory.products_count &&
                                     subcategory.products_count > 0 ? (
                                       <Link
                                         to={`/subcategory/products/${subcategory.id}`}
                                         key={subcategory.id}
-                                        className="px-4 py-[0] text-[#cfcfcf] font-[100] hover:font-bold font-[FahKwang]"
+                                        className={`px-4 py-[0] text-[#cfcfcf] font-[100] hover:font-bold font-[FahKwang] ${isArabic?" text-right w-[100%]":""}`}
                                       >
                                         {subcategory.subcategoryName}
                                       </Link>
                                     ) : (
                                       <div
                                         key={subcategory.id}
-                                        className="px-4 py-[0] text-[#a6a6a6] font-[100] font-[FahKwang]"
+                                        className={`px-4 py-[0] text-[#a6a6a6] font-[100] font-[FahKwang] ${isArabic?" text-right w-[100%]":""}`}
                                       >
                                         {subcategory.subcategoryName}
                                       </div>
@@ -469,10 +475,10 @@ function Navbar() {
             ))}
 
           <Link
-            className="w-[100%] text-[15px] pt-[2%] text-start flex justify-start items-start z-[2] "
+            className={`w-[100%] text-[15px] pt-[2%] flex  z-[2] ${isArabic?"text-right flex justify-end items-end":"justify-start items-start text-start"}`}
             onMouseEnter={handleResCollectionClick}
           >
-            COLLECTION
+             {t("navbar.ourCollection")}
           </Link>
           <hr className="w-[100%]"></hr>
           {showResCollection && (
@@ -481,14 +487,14 @@ function Navbar() {
                 collection.map((collections, index) => (
                   <div
                     key={collections.id}
-                    className="flex justify-start items-start flex-col "
+                    className="flex justify-start items-start flex-col"
                   >
                     {collections.products_count &&
                     collections.products_count > 0 ? (
                       <Link
                         onClick={handleCloseMenu}
                         to={`/collection/${collections.id}`}
-                        className={`w-[70%] text-[12px] p-[2%] font-[FahKwang] ${
+                        className={` text-[12px] p-[2%] ${isArabic?"w-[100%] text-[10px] px-[3%]":"w-[70%]"} font-[FahKwang] ${
                           index !== collection.length - 1
                             ? "border-b-[1px] border-b-[white]"
                             : ""
@@ -504,10 +510,10 @@ function Navbar() {
             </div>
           )}
           <Link
-            className="w-[100%] text-[15px] pt-[4%] text-start flex justify-start items-start "
+            className={`w-[100%] text-[15px] pt-[4%] flex ${isArabic?"text-right flex justify-end items-end ":" text-start  justify-start items-start"}`}
             onMouseEnter={handleResSaleClick}
           >
-            SALES
+            {t("navbar.sales")}
           </Link>
           <hr className="w-[100%]"></hr>
 
@@ -521,7 +527,7 @@ function Navbar() {
                   >
                     {sale.products_count && sale.products_count > 0 ? (
                       <Link
-                        className={`w-[70%] text-[12px] p-[2%] font-[FahKwang]`}
+                        className={` text-[12px] p-[2%] font-[FahKwang] ${isArabic?"w-[100%] px-[3%] text-[10px]":"w-[70%]"}`}
                       >
                         {sale.sale}
                       </Link>

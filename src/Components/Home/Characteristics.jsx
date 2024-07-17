@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 function Characteristics() {
 
     const [t, i18n] = useTranslation("global");
-
+    const isArabic = localStorage.getItem("lang") === "ar";
   useEffect(() => {
     const selectedLang = localStorage.getItem("lang");
     if (selectedLang) {
@@ -20,16 +20,16 @@ function Characteristics() {
         <div className="flex justify-evenly items-start">
             <div className=" w-[35%] h-[100%] flex justify-center items-center flex-col">
             <img className="w-[200px] lg:w-[20vw]" src={luxury}></img>
-            <p className="text-[20px] leading-[1] font-[FrutigerLTCom-Roman] w-[60%] xl:w-[100%] lg:text-[2vw] text-center"> {t("homePage.characteristics.luxury")}</p>
+            <p className={`text-[20px] leading-[1] font-[FrutigerLTCom-Roman] w-[60%] xl:w-[100%] lg:text-[2vw] text-center ${isArabic?"text-[25px]":""}`}> {t("homePage.characteristics.luxury")}</p>
             </div>
            
             <div className=" w-[35%]  h-[100%] flex justify-center items-center flex-col">
             <img className=" w-[200px] lg:w-[20vw] " src={designed}></img>
-            <p className="text-[20px] leading-[1] font-[FrutigerLTCom-Roman] w-[55%]  xl:w-[100%] lg:text-[2vw] text-center"> {t("homePage.characteristics.designed")}</p>
+            <p className={`text-[20px] leading-[1] font-[FrutigerLTCom-Roman] w-[55%]  xl:w-[100%] lg:text-[2vw] text-center ${isArabic?"text-[25px]":""}`}> {t("homePage.characteristics.designed")}</p>
             </div>
             <div className="  w-[35%] flex justify-center items-center flex-col">
             <img className="w-[200px] lg:w-[20vw]" src={shipping}></img>
-            <p className="text-[20px] leading-[1] font-[FrutigerLTCom-Roman] w-[45%] xl:w-[80%]  lg:text-[2vw] text-center"> {t("homePage.characteristics.worldwide")}</p>
+            <p className={`text-[20px] leading-[1] font-[FrutigerLTCom-Roman] w-[45%] xl:w-[80%]  lg:text-[2vw] text-center ${isArabic?"text-[25px] w-[50%]":""}`}> {t("homePage.characteristics.worldwide")}</p>
 
             </div>
 
