@@ -17,6 +17,7 @@ function ProductsPerCategory() {
   const selectedCurrency = localStorage.getItem("selectedCurrency");
   const [t, i18n] = useTranslation("global");
   const selectedLang = localStorage.getItem("lang");
+  const isArabic = localStorage.getItem("lang") === "ar";
   useEffect(() => {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
     if (selectedCurrency) {
@@ -116,7 +117,7 @@ function ProductsPerCategory() {
       <div className=" w-[100%] uppercase flex items-center">
         {categoryData?.departments?.map((department) => (
           <div
-            className="flex w-[600px] h-[50px] justify-end items-center flex-row-reverse md:w-[100%]"
+          className={`flex h-[50px] justify-end items-center  md:w-[100%] ${isArabic?" w-[100%] text-[15px] ":"w-[600px] flex-row-reverse"}`}
             key={department.id}
           >
             {categoryData && (
@@ -124,8 +125,8 @@ function ProductsPerCategory() {
                 {categoryData.categoryName}{" "}
               </p>
             )}
-            <p className="border-x-[1.5px] sm:text-[12px] border-r-[black] px-[2%] py-[0.5%] hover:cursor-pointer">
-              {" "}
+             <p className={`border-x-[1.5px] sm:text-[12px]  px-[2%] py-[0.5%] hover:cursor-pointer ${isArabic?"border-l-[black]":"border-r-[black]"}`}>
+             
               <strong>{department.departmentName}</strong>{" "}
             </p>
           </div>
@@ -142,7 +143,7 @@ function ProductsPerCategory() {
               {singleColl.totalQuantity && singleColl.totalQuantity > 0 ? (
                 <Link to={`/single/product/${singleColl.id}`}>
                   <div className="cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#292e3c3b] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]">
-                    <div className="cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#0f1a3a] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]">
+                  <div className={`cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#0f1a3a] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700] ${isArabic?"flex-row-reverse text-right":""}`}>
                       <p className="leading-[1] font-[100] w-[60%] text-[1.2vw] uppercase">
                         {singleColl.productName}
                       </p>
@@ -155,7 +156,7 @@ function ProductsPerCategory() {
                             {selectedCurrency}
                           </p>
 
-                          <p className=" text-[1vw]  font-[FrutigerLTCom-Roman]">
+                          <p className={`w-[50%] font-[FrutigerLTCom-Roman] ${isArabic?"text-left text-[0.9vw]":"text-right text-[1vw]"}`}>
                             {(
                               (singleColl.productPrice -
                                 singleColl.productPrice *
@@ -166,7 +167,7 @@ function ProductsPerCategory() {
                           </p>
                         </div>
                       ) : (
-                        <p className="w-[50%] text-[1vw] text-right font-[FrutigerLTCom-Roman]">
+                        <p className={`w-[50%] font-[FrutigerLTCom-Roman] ${isArabic?"text-left text-[0.9vw]":"text-right text-[1vw]"}`}>
                           {(singleColl.productPrice * currencyValue).toFixed(2)}{" "}
                           {selectedCurrency}
                         </p>

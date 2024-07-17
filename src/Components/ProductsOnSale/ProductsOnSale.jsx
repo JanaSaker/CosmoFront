@@ -18,6 +18,7 @@ function ProductsOnSale() {
   const selectedCurrency = localStorage.getItem("selectedCurrency");
   const [t, i18n] = useTranslation("global");
   const selectedLang = localStorage.getItem("lang");
+  const isArabic = localStorage.getItem("lang") === "ar";
   useEffect(() => {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
     if (selectedCurrency) {
@@ -108,14 +109,13 @@ function ProductsOnSale() {
   return (
     <>
       <div className=" w-[100%] uppercase flex items-center">
-        <div className="flex w-[600px] h-[50px] justify-end items-center flex-row-reverse md:w-[100%]">
+      <div className={`flex h-[50px] justify-end items-center  md:w-[100%] ${isArabic?" w-[100%] text-[15px] ":"w-[600px] flex-row-reverse"}`}>
           {saleNameResult && (
             <p className="px-[2%] py-[0.5%] sm:text-[12px] hover:cursor-pointer">
               {saleNameResult}{" "}
             </p>
           )}
-          <p className="border-x-[1.5px] sm:text-[12px] border-r-[black] px-[2%] py-[0.5%] hover:cursor-pointer">
-            {" "}
+         <p className={`border-x-[1.5px] sm:text-[12px]  px-[2%] py-[0.5%] hover:cursor-pointer ${isArabic?"border-l-[black]":"border-r-[black]"}`}>
             <strong> {t("salesPage.title")}</strong>{" "}
           </p>
         </div>
@@ -132,7 +132,7 @@ function ProductsOnSale() {
               singleProdSale.totalQuantity > 0 ? (
                 <Link to={`/single/product/${singleProdSale.id}`}>
                   <div className="cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#292e3c3b] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]">
-                    <div className="cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#0f1a3a] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]">
+                  <div className={`cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#0f1a3a] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700] ${isArabic?"flex-row-reverse text-right":""}`}>
                       <p className="leading-[1] font-[100] w-[60%] text-[1.2vw] uppercase">
                         {singleProdSale.productName}
                       </p>
@@ -144,7 +144,7 @@ function ProductsOnSale() {
                           {selectedCurrency}
                         </p>
                         {singleProdSale.productSale && (
-                          <p className=" text-[1vw] font-[FrutigerLTCom-Roman]">
+                          <p className={`w-[50%] font-[FrutigerLTCom-Roman] ${isArabic?"text-left text-[0.9vw]":"text-right text-[1vw]"}`}>
                             {(
                               (singleProdSale.productPrice -
                                 singleProdSale.productPrice *

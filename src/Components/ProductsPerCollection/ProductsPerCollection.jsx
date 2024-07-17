@@ -19,6 +19,9 @@ function ProductsPerCollection() {
   const selectedCurrency = localStorage.getItem("selectedCurrency");
   const [t, i18n] = useTranslation("global");
   const selectedLang = localStorage.getItem("lang");
+  const isArabic = localStorage.getItem("lang") === "ar";
+
+
   useEffect(() => {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
     if (selectedCurrency) {
@@ -115,26 +118,26 @@ function ProductsPerCollection() {
   return (
     <div className="">
       <div className=" w-[100%] uppercase flex items-center">
-        <div className="flex w-[600px] h-[50px] justify-end items-center flex-row-reverse md:w-[100%]">
+        <div className={`flex h-[50px] justify-end items-center  md:w-[100%] ${isArabic?" w-[100%] text-[15px] ":"w-[600px] flex-row-reverse"}`}>
           {collectionTitle && (
             <p className="px-[2%] py-[0.5%] sm:text-[12px] hover:cursor-pointer">
               {collectionTitle.collectionName}{" "}
             </p>
           )}
-          <p className="border-x-[1.5px] sm:text-[12px] border-r-[black] px-[2%] py-[0.5%] hover:cursor-pointer">
-            {" "}
+          <p className={`border-x-[1.5px] sm:text-[12px]  px-[2%] py-[0.5%] hover:cursor-pointer ${isArabic?"border-l-[black]":"border-r-[black]"}`}>
+           
             <strong>{t("collectionPage.title")}</strong>{" "}
           </p>
         </div>
       </div>
       {loading ? (
         <>
-          <div className="w-[100%] h-[auto]  flex-wrap flex justify-end items-start pl-[0.2%] gap-[0.15%] flex-row-reverse  font-[100] text-white font-[FrutigerLTCom-Roman]">
-            <div className="  relative w-[33%] mt-[0.4%] text-black flex items-start flex-col pt-[8%] p-[5%]">
-              <h1 className=" text-[3vw] font-[FahKwang] leading-[1]">
+          <div className="w-[100%]  h-[auto]  flex-wrap flex justify-end items-start pl-[0.2%] gap-[0.15%] flex-row-reverse  font-[100] text-white font-[FrutigerLTCom-Roman]">
+            <div className={` relative w-[33%] mt-[0.4%] text-black flex items-start flex-col pt-[8%] p-[5%] ${isArabic?"text-right":""}`}>
+              <h1 className={`text-[3vw] font-[FahKwang] leading-[1] w-[100%]  ${isArabic?"text-[2.8vw]":""}`}>
               {t("collectionPage.p1")}
               </h1>
-              <h2 className=" text-[1.5vw]">{t("collectionPage.p2")}</h2>
+              <h2 className=" text-[1.5vw]  w-[100%]">{t("collectionPage.p2")}</h2>
               <p className=" pt-[5%] text-[1vw] leading-[1]">
               {t("collectionPage.p3")}
               </p>
@@ -152,7 +155,7 @@ function ProductsPerCollection() {
                   {singleColl.totalQuantity && singleColl.totalQuantity > 0 ? (
                     <Link to={`/single/product/${singleColl.id}`}>
                       <div className="cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#292e3c3b] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]">
-                        <div className="cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#0f1a3a] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]">
+                        <div className={`cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#0f1a3a] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700] ${isArabic?"flex-row-reverse text-right":""}`}>
                           <p className="leading-[1] font-[100] w-[50%] text-[1.2vw] uppercase">
                             {singleColl.productName}
                           </p>
@@ -176,7 +179,7 @@ function ProductsPerCollection() {
                               </p>
                             </div>
                           ) : (
-                            <p className="w-[50%] text-[1vw] text-right font-[FrutigerLTCom-Roman]">
+                            <p className={`w-[50%] font-[FrutigerLTCom-Roman] ${isArabic?"text-left text-[0.9vw]":"text-right text-[1vw]"}`}>
                               {(
                                 singleColl.productPrice * currencyValue
                               ).toFixed(2)}{" "}
@@ -217,7 +220,6 @@ function ProductsPerCollection() {
         </>
       ) : (
         <>
-          {" "}
           <div className="h-[80vh] flex justify-center items-center text-[black]">
             <img
               className="w-[50px] md:w-[30px] sm:w-[20px]"

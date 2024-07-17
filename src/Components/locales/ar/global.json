@@ -50,8 +50,8 @@
   },
 
   "singleProductPage":{
-      "size":"اللون ",
-      "country":"اللون ",
+      "size":"المقاس ",
+      "country":"البلد ",
       "designer":"تصميم",
       "fabric":"القماش",
       "washing":"تعليمات الغسيل",
