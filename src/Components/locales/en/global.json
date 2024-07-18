@@ -48,6 +48,7 @@
   "salesPage":{
   "title":"SALE"
   },
+
   "collectionPage":{
     "title":"COLLECTION",
     "p1":"FIND YOUR INNER DIVA",
@@ -422,7 +423,30 @@
     "title":"FORGOT PASSWORD?",
     "desc":" Please enter your email below. You will receive a link to reset your password.",
     "resetbtn":"Reset Password"
+  },
+  "signUp":{
+    "title":"SIGN UP",
+    "desc":"Please enter the following information to create your account.",
+    "phone":"Phone Number",
+    "gender":"Gender",
+    "select":"Select Gender",
+    "female":"Female",
+    "male":"Male",
+    "required":"Required Fields",
+    "haveAccount":"Already have an account?",
+    "lastName":"Last Name",
+    "firstName":"First Name",
+    "address":"address",
+    "addressTitle":"ADDRESS",
+    "addressDesc":"Please enter your address below to complete your account creation",
+    "country":"Country",
+    "region":"Region",
+    "city":"City",
+    "zipCode":"Zip Code",
+    "apartment":"Apartment",
+    "next":"Next"
   }
+ 
 }
 
 

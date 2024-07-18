@@ -6,6 +6,8 @@ import cart from "../../../images/Navbar/white-cart.png";
 import loginImage from "../../../images/Authentication/login-bag.png";
 import { IoIosArrowRoundBack } from "react-icons/io";
 import RegisterSuccessful from "../../Popups/RegisterSuccessful";
+import { useTranslation } from "react-i18next";
+import { IoIosArrowRoundForward } from "react-icons/io";
 
 function Address() {
   const [signUpResult, setSignUpResult] = useState("");
@@ -18,6 +20,20 @@ function Address() {
   const [city, setCity] = useState("");
   const [zipcode, setZipcode] = useState("");
   const [apartment, setApartment] = useState("");
+  const [t, i18n] = useTranslation("global");
+  const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
+
+  useEffect(() => {
+    const selectedLang = localStorage.getItem("lang");
+    if (selectedLang) {
+      i18n.changeLanguage(selectedLang);
+      setLang(selectedLang);
+    }
+  }, [i18n]);
+
+  const isArabic = lang === "ar";
+
+
 
   const getCountriesReg = async () => {
     const res = await axios.get("http://localhost:8000/api/shipping-countries");
@@ -76,37 +92,37 @@ function Address() {
         <RegisterSuccessful />
       ) : (
         <div className="">
-          <div className="w-[100%] h-[90vh] lg:h-[auto] flex-wrap font-[FrutigerLTCom-Roman] flex items-start justify-start bg-[#F1F5FF]">
+          <div className={`w-[100%] h-[90vh] lg:h-[auto] flex-wrap font-[FrutigerLTCom-Roman] flex items-start justify-start bg-[#F1F5FF] ${isArabic?"flex-row-reverse text-right":""}`}>
             <div className="w-[50%] lg:w-[100%] h-[100%] lg:h-[auto] flex justify-center xl:pt-[2%] pt-[5%] lg:py-[5%] items-center">
               <div className="h-[100%] w-[55%] lg:px-[3%] 2xl:w-[80%] lg:w-[100%] flex flex-col">
-                <div className="lg:w-[95%] xl:pb-[2%]">
-                  <div className="w-[30px] h-[30px]">
+                <div className={`lg:w-[95%]  xl:pb-[2%]  ${isArabic?"":""}`}>
+                  <div className={`h-[30px] flex w-[100%] ${isArabic?"justify-end":"justify-start"}`}>
                     <Link to="/signup-account">
                       <div className="border-[0.5px] border-[black] rounded-full w-[100%] h-[100%] hover:border-[#E79E7F] cursor-pointer">
-                        <IoIosArrowRoundBack className="w-[100%] h-[100%] hover:text-[#E79E7F]" />
+                        {isArabic?<IoIosArrowRoundForward className="w-[100%] h-[100%] hover:text-[#E79E7F]" />:<IoIosArrowRoundBack className="w-[100%] h-[100%] hover:text-[#E79E7F]" />}
+                        
                       </div>
                     </Link>
                   </div>
-                  <div className="lg:w-[95%] xl:pb-[5%]">
+                  <div className={`lg:w-[95%] xl:pb-[5%] ${isArabic?"text-right ":""}`}>
                     <h1 className="font-[FahKwang] text-[40px] md:text-[8vw] lg:w-[100%]">
-                      ADDRESS
+                    {t("Authentication.signUp.addressTitle")}
                     </h1>
-                    <p className="text-[15px] w-[350px] lg:w-[100%]">
-                      Please enter your address below to complete your account
-                      creation
+                    <p className={`text-[15px] lg:w-[100%] ${isArabic?" w-[100%] ":" w-[350px] "}`}>
+                    {t("Authentication.signUp.addressDesc")}
                     </p>
                   </div>
                 </div>
                 <form className="w-[100%] xl:justify-start xl:gap-[5%] h-[80%] flex justify-evenly flex-col">
                   <div className="h-[fit-content] flex flex-col justify-evenly">
                     <div className="flex justify-start flex-col">
-                      <label className="h-[30px] flex items-center">
-                        Country{" "}
+                      <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse":""}`}>
+                      {t("Authentication.signUp.country")}
                         <span className="text-[#E79E7F] h-[100%]">*</span>
                       </label>
-                      <div className="dropdown-container">
+                      <div className={`  ${isArabic?"":"dropdown-container"}`}>
                         <select
-                          className="h-[4.5vh] px-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] custom-select cursor-pointer w-[100%] text-[0.8vw] xl:text-[15px]"
+                          className={`h-[4.5vh] px-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] custom-select cursor-pointer w-[100%] text-[0.8vw] xl:text-[15px] ${isArabic?"  text-right":""}`}
                           value={selectedCountry}
                           required
                           onChange={(e) => setSelectedCountry(e.target.value)}
@@ -120,8 +136,8 @@ function Address() {
                       </div>
                     </div>
                     <div className="flex justify-start flex-col">
-                      <label className="h-[30px] flex items-center">
-                        Region{" "}
+                      <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse":""}`}>
+                      {t("Authentication.signUp.region")}
                         <span className="text-[#E79E7F] h-[100%]">*</span>
                       </label>
                       <input
@@ -129,12 +145,12 @@ function Address() {
                         required
                         value={region}
                         onChange={(e) => setRegion(e.target.value)}
-                        className="h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px]"
+                        className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                       />
                     </div>
                     <div className="flex justify-start flex-col">
-                      <label className="h-[30px] flex items-center">
-                        Address{" "}
+                      <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse":""}`}>
+                      {t("Authentication.signUp.address")}
                         <span className="text-[#E79E7F] h-[100%]">*</span>
                       </label>
                       <input
@@ -142,13 +158,13 @@ function Address() {
                         required
                         value={address}
                         onChange={(e) => setAddress(e.target.value)}
-                        className="h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px]"
+                        className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                       />
                     </div>
                     <div className="flex justify-between w-[100%]">
                       <div className="w-[49%]">
-                        <label className="h-[30px] flex items-center">
-                          City{" "}
+                        <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse":""}`}>
+                        {t("Authentication.signUp.city")}
                           <span className="text-[#E79E7F] h-[100%]">*</span>
                         </label>
                         <input
@@ -156,12 +172,12 @@ function Address() {
                           required
                           value={city}
                           onChange={(e) => setCity(e.target.value)}
-                          className="h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] w-[100%]"
+                          className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] w-[100%] ${isArabic?" text-right":""}`}
                         />
                       </div>
                       <div className="w-[49%]">
-                        <label className="h-[30px] flex items-center">
-                          Zip Code{" "}
+                        <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse":""}`}>
+                        {t("Authentication.signUp.zipCode")}
                           <span className="text-[#E79E7F] h-[100%]">*</span>
                         </label>
                         <input
@@ -169,13 +185,13 @@ function Address() {
                           value={zipcode}
                           required
                           onChange={(e) => setZipcode(e.target.value)}
-                          className="h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] w-[100%]"
+                          className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] w-[100%] rounded-[2px] ${isArabic?" text-right":""}`}
                         />
                       </div>
                     </div>
                     <div className="flex justify-start flex-col">
-                      <label className="h-[30px] flex items-center">
-                        Apartment{" "}
+                      <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse":""}`}>
+                      {t("Authentication.signUp.apartment")}
                         <span className="text-[#E79E7F] h-[100%]">*</span>
                       </label>
                       <input
@@ -183,11 +199,11 @@ function Address() {
                         required
                         value={apartment}
                         onChange={(e) => setApartment(e.target.value)}
-                        className="h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px]"
+                        className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                       />
                     </div>
                     <p className="text-[12px]">
-                      <span className="text-[#E79E7F]">*</span> Required Fields
+                      <span className="text-[#E79E7F]">*</span> {t("Authentication.signUp.required")}
                     </p>
                   </div>
                   <div className="flex items-center justify-end flex-col gap-[2%] h-[100px]">
@@ -196,7 +212,7 @@ function Address() {
                       disabled={signUpLoading}
                       onClick={handleSignUp}
                     >
-                      {signUpLoading ? "Loading..." : "Sign Up"}
+                      {signUpLoading ? "Loading..." : t("Authentication.login.sign")}
                     </button>
                     {signUpResult && (
                       <p className="text-[#E79E7F] text-[12px]">
@@ -204,12 +220,12 @@ function Address() {
                       </p>
                     )}
                     <p className="text-[12px] text-[#1e335a]">
-                      Already have an account?{" "}
+                    {t("Authentication.signUp.haveAccount")}
                       <Link
                         to="/login"
                         className="font-[700] underline underline-offset-1 hover:text-[#E79E7F]"
                       >
-                        Login
+                         {t("Authentication.login.loginBtn")}
                       </Link>
                     </p>
                   </div>

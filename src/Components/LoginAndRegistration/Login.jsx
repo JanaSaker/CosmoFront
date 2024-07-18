@@ -194,13 +194,13 @@ function Login() {
             onSubmit={handleForgotPassword}
           >
             <div className="flex justify-start flex-col">
-              <label className="h-[30px] flex items-center">
+              <label className={`h-[30px] flex items-center  ${isArabic?"flex-row-reverse":""}`}>
                 {t("Authentication.login.email")}
                 <span className="text-[#E79E7F] mt-[-1%]"> *</span>
               </label>
               <input
                 type="email"
-                className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                 value={forgotPasswordEmail}
                 onChange={(e) => setForgotPasswordEmail(e.target.value)}
                 required
@@ -225,7 +225,7 @@ function Login() {
         </div>
       )}
 
-      <div className="w-[100%] lg:h-[auto] h-[90vh] flex-wrap font-[FrutigerLTCom-Roman] flex items-center justify-center bg-[#F1F5FF]">
+      <div className={`w-[100%] lg:h-[auto]  h-[90vh] flex-wrap font-[FrutigerLTCom-Roman] flex items-center justify-center bg-[#F1F5FF] ${isArabic?"flex-row-reverse text-right":""}`}>
         <div className="w-[50%] lg:w-[100%] h-[100%] p-[5%] xl:px-[0%] flex justify-center items-center flex-col">
           <div className="w-[80%]  xl:w-[100%] h-[100%] flex justify-start items-center flex-col">
             <div className="w-[80%] lg:w-[95%]">
@@ -240,37 +240,37 @@ function Login() {
             >
               <div className="h-[150px] flex flex-col justify-between">
                 <div className="flex justify-start flex-col">
-                  <label className=" h-[30px] flex items-center">
+                  <label className={` h-[30px] flex  items-center ${isArabic?" flex-row-reverse text-[15px]":""}`}>
                     {t("Authentication.login.email")}
                     <span className="text-[#E79E7F]  mt-[-1%]"> *</span>
                   </label>
                   <input
                     type="email"
-                    className="h-[40px] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px]"
+                    className={`h-[40px] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px] ${isArabic?"text-right":""}`}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
                 </div>
                 <div className="flex justify-start flex-col pt-[1%] relative">
-                  <label className=" h-[30px] flex items-center">
+                  <label className={` h-[30px] flex  items-center ${isArabic?" flex-row-reverse text-[15px]":""}`}>
                     {t("Authentication.login.pass")}
                     <span className="text-[#E79E7F] mt-[-1%]">*</span>
                   </label>
                   <input
                     type={showPassword ? "text" : "password"}
-                    className="h-[40px] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px] pr-[30px]"
+                    className={`h-[40px] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px]  ${isArabic?" flex text-right":"pr-[30px]"}`}
                     value={password}
                     autoComplete="pass"
                     onChange={(e) => setPassword(e.target.value)}
                   />
                   {showPassword ? (
                     <IoEyeOffOutline
-                      className="absolute hover:text-[#E79E7F] right-[10px] top-[55%] transform translate-y-[-50%] cursor-pointer"
+                      className={`absolute hover:text-[#E79E7F] cursor-pointer ${isArabic?"top-[50%] left-[10px]":"right-[10px] top-[55%] transform translate-y-[-50%]"}`}
                       onClick={() => setShowPassword(!showPassword)}
                     />
                   ) : (
                     <IoEyeOutline
-                      className="absolute hover:text-[#E79E7F] right-[10px] top-[55%] transform translate-y-[-50%] cursor-pointer"
+                    className={`absolute hover:text-[#E79E7F] cursor-pointer ${isArabic?"top-[50%] left-[10px]":"right-[10px] top-[55%] transform translate-y-[-50%]"}`}
                       onClick={() => setShowPassword(!showPassword)}
                     />
                   )}
