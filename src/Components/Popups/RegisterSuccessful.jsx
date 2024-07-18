@@ -2,8 +2,25 @@
 import 'react-phone-number-input/style.css';
 import { Link} from "react-router-dom";
 import { IoIosCheckmark } from "react-icons/io";
-
+import { useTranslation } from "react-i18next";
+import { useEffect } from 'react';
+import { useState } from 'react';
 function RegisterSuccessful() {
+  const [t, i18n] = useTranslation("global");
+  const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
+  const selectedLang = localStorage.getItem("lang");
+  
+  useEffect(() => {
+    const selectedLang = localStorage.getItem("lang");
+    if (selectedLang) {
+      i18n.changeLanguage(selectedLang);
+      setLang(selectedLang);
+    }
+  }, [i18n]);
+
+
+  const isArabic = lang === "ar";
+
   return (
     <div className='w-[100%] h-[90vh]'>
     <div className='w-[100%] h-[90%] absolute z-[2] flex justify-center items-center'>
@@ -22,13 +39,13 @@ function RegisterSuccessful() {
             </div>
            
             
-            <p className=' font-[600]  text-center'>Sign Up Successful</p>
+            <p className=' font-[600]  text-center'>{t("popUps.signupSuccess.title")}</p>
             </div>
-            <p className='text-center'> Log in and enjoy your shopping experience.</p>
+            <p className='text-center'> {t("popUps.signupSuccess.p1")}</p>
              <div className='w-[100%] h-[40px] flex items-center justify-center'>
              <Link to="/login" className=" w-[90%] h-[40px] text-white
                     bg-[#676f98] hover:bg-[#2f4672]
-                    hover:text-[#E79E7F] flex justify-center items-center">Back to Login</Link>
+                    hover:text-[#E79E7F] flex justify-center items-center">{t("popUps.signupSuccess.btn")}</Link>
               </div>
           </div>
           

@@ -2,10 +2,24 @@ import { Link, useParams } from "react-router-dom";
 import cart from "../../images/Navbar/white-cart.png";
 import { useEffect } from "react";
 import axios from "axios";
-
+import { useTranslation } from "react-i18next";
+import { useState } from "react";
 function OrderSuccessful() {
   const { orderId } = useParams();
+  const [t, i18n] = useTranslation("global");
+  const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
+  const selectedLang = localStorage.getItem("lang");
+  
+  useEffect(() => {
+    const selectedLang = localStorage.getItem("lang");
+    if (selectedLang) {
+      i18n.changeLanguage(selectedLang);
+      setLang(selectedLang);
+    }
+  }, [i18n]);
 
+
+  const isArabic = lang === "ar";
   useEffect(() => {
     updateCartStatus();
     const isLoggedIn =
@@ -16,12 +30,14 @@ function OrderSuccessful() {
         if (
           key !== "selectedCurrency" &&
           key !== "firstName" &&
-          key !== "clientInfo"
+          key !== "clientInfo" &&
+          key !== "lang"
         ) {
           localStorage.removeItem(key);
         }
       } else {
-        if (key !== "selectedCurrency") {
+        if (key !== "selectedCurrency" &&
+        key !== "lang") {
           localStorage.removeItem(key);
         }
       }
@@ -56,10 +72,10 @@ function OrderSuccessful() {
               </div>
 
               <p className=" font-[600]  text-center">
-                Order Placed Successfully
+              {t("popUps.orderPlaced.title")}
               </p>
             </div>
-            <p className="text-center"> Your order is being processed</p>
+            <p className="text-center">   {t("popUps.orderPlaced.p1")}</p>
             <div className="w-[100%] h-[40px] flex items-center justify-center">
               <Link
                 to="/"
@@ -67,7 +83,7 @@ function OrderSuccessful() {
                     bg-[#676f98] hover:bg-[#2f4672]
                     hover:text-[#E79E7F] flex justify-center items-center"
               >
-                Back to Home
+                  {t("popUps.orderPlaced.btn")}
               </Link>
             </div>
           </div>

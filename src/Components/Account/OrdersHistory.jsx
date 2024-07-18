@@ -4,12 +4,28 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import { useQuery } from "react-query";
 import Loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
-
+import { useTranslation } from "react-i18next";
 function OrdersHistory() {
   const [activeTab, setActiveTab] = useState(() => {
     // Initialize with stored value or default to "ongoing"
     return localStorage.getItem("activeTab") || "ongoing";
   });
+
+  const [t, i18n] = useTranslation("global");
+  const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
+  const selectedLang = localStorage.getItem("lang");
+  
+  useEffect(() => {
+    const selectedLang = localStorage.getItem("lang");
+    if (selectedLang) {
+      i18n.changeLanguage(selectedLang);
+      setLang(selectedLang);
+    }
+  }, [i18n]);
+  
+
+
+  const isArabic = lang === "ar";
 
   const PREFIX_LENGTH = 250;
   const SUFFIX_LENGTH = 8;
@@ -30,8 +46,9 @@ function OrdersHistory() {
     isError,
   } = useQuery("orders", async () => {
     const res = await axios.get(
-      `http://localhost:8000/api/user-orders/${userId}`
-    );
+      `http://localhost:8000/api/user-orders/${userId}`, {
+        params: { locale: selectedLang},
+  });
     return res.data.orders;
   });
 
@@ -51,17 +68,17 @@ function OrdersHistory() {
 
   return (
     <div className="p-[2%] h-[auto] font-[FrutigerLTCom-Roman]">
-      <h1 className="text-[40px] font-[FahKwang] md:text-[25px] md:py-[5%] pb-[2%]">
-        MY PROFILE
+      <h1 className={`text-[40px] font-[FahKwang] md:text-[25px] md:py-[5%] pb-[2%]  ${isArabic?" text-right text-[15px]":""}`}>
+        {t("dashboard.personalInfo.title")}
       </h1>
-      <div className="flex lg:flex-col gap-[2%] items-start">
+      <div className={`flex lg:flex-col gap-[2%] items-start ${isArabic?"flex-row-reverse":""} `}>
         <DashboardMenu />
         <div className="bg-white px-[2%] w-[70%] pb-[2%] lg:w-[100%]">
           <div className="flex gap-[1%] flex-col">
-            <p className="h-[40px] flex items-end">
-              <strong>My Orders</strong>
+            <p className={`h-[40px] flex items-end  ${isArabic?" text-right justify-end text-[15px]":""}`}>
+              <strong>{t("dashboard.personalInfo.orders")}</strong>
             </p>
-            <div className="border-b-[1px] h-[50px] flex items-center ">
+            <div className={`border-b-[1px] h-[50px] flex items-center ${isArabic?" flex-row-reverse text-[15px]":""}`}>
               <Link
                 to="#"
                 className={`w-[150px] text-center h-[100%] hover:text-[#0d0d61] flex justify-center items-center ${
@@ -71,7 +88,7 @@ function OrdersHistory() {
                 }`}
                 onClick={() => setActiveTab("ongoing")}
               >
-                Ongoing
+                {t("dashboard.orders.ongoing")}
               </Link>
               <Link
                 to="#"
@@ -82,7 +99,7 @@ function OrdersHistory() {
                 }`}
                 onClick={() => setActiveTab("delivered")}
               >
-                Delivered
+                {t("dashboard.orders.delivered")}
               </Link>
             </div>
             {isLoading && (
@@ -94,31 +111,31 @@ function OrdersHistory() {
             )}
             {!isLoading && filteredOrders.length === 0 && (
               <div className="h-[400px] flex justify-center items-center">
-                <p>You have no orders yet.</p>
+                <p> {t("dashboard.orders.noOrders")}</p>
               </div>
             )}
             {!isLoading &&
               filteredOrders.length > 0 &&
               filteredOrders.map((order) => (
                 <div key={order.id} className="mt-[2%] p-[2%] border-[1px]">
-                  <div className="flex justify-between">
+                  <div className={`flex justify-between  ${isArabic?" flex-row-reverse text-[15px]":""}`}>
                     <div>
                       <p>
-                        <strong>Order ID: {order.id}</strong>
+                        <strong> {t("dashboard.orders.orderId")} {order.id}</strong>
                       </p>
                       <p className="pb-[1%]">
-                        Order date:{" "}
+                      {t("dashboard.orders.orderDate")}
                         {new Date(order.created_at).toLocaleDateString()}
                       </p>
                     </div>
                     <div>
                       {order.status === "Delivered" ? (
                         <p className="h-[30px] w-[100px] flex justify-center items-center bg-[#95c09592] text-[#49b349]">
-                          Delivered
+                          {t("dashboard.orders.delivered")}
                         </p>
                       ) : (
                         <p className="text-[#f16d6d] h-[30px] w-[100px] flex justify-center items-center bg-[#f35e5e77]">
-                          Ongoing
+                          {t("dashboard.orders.ongoing")}
                         </p>
                       )}
                     </div>
@@ -126,9 +143,9 @@ function OrdersHistory() {
                   {order.cart.product.map((product) => (
                     <div
                       key={product.sizeDetails.id}
-                      className="h-[150px] border-b-[1px] w-[100%] flex justify-between items-center mt-[1%]"
+                      className={`h-[150px] border-b-[1px] w-[100%] flex justify-between items-center mt-[1%] ${isArabic?" flex-row-reverse text-[15px]":""}`}
                     >
-                      <div className="lg:w-[auto] flex justify-start gap-[2%] items-center w-[30%]">
+                      <div className={`lg:w-[auto] flex justify-start gap-[2%] items-center w-[30%] ${isArabic?"flex-row-reverse text-[15px]":""}`}>
                         <img
                           src={`http://localhost:8000/api/storage/${product.media1}`}
                           alt={product.productName}

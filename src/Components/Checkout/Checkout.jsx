@@ -4,6 +4,8 @@ import { Link, useNavigate } from "react-router-dom";
 import PhoneInput from "react-phone-number-input";
 import axios from "axios";
 import Loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
+import { useTranslation } from "react-i18next";
+import { IoIosArrowRoundForward } from "react-icons/io";
 
 function Checkout() {
   const [phoneNumber, setPhoneNumber] = useState("");
@@ -36,6 +38,20 @@ function Checkout() {
   const [loadCartItems, setLoadCartItems] = useState(false);
   const PREFIX_LENGTH = 250;
   const SUFFIX_LENGTH = 8;
+  const [t, i18n] = useTranslation("global");
+  const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
+  const selectedLang = localStorage.getItem("lang");
+  
+  useEffect(() => {
+    const selectedLang = localStorage.getItem("lang");
+    if (selectedLang) {
+      i18n.changeLanguage(selectedLang);
+      setLang(selectedLang);
+    }
+  }, [i18n]);
+
+
+  const isArabic = lang === "ar";
 
   // Function to extract userId and cartId
   const extractId = (obfuscatedId) => {
@@ -57,7 +73,9 @@ function Checkout() {
     setLoadCartItems(true);
     try {
       const res = await axios.get(
-        `http://localhost:8000/api/cartItems-checkout/${carthidden}`
+        `http://localhost:8000/api/cartItems-checkout/${carthidden}`, {
+          params: { locale: selectedLang},
+      }
       );
       setCartItems(res.data);
       setTotal(res.data.total);
@@ -324,32 +342,31 @@ function Checkout() {
             alt="parrot-loader"
           ></img>
           <p className="w-[400px] md:w-[100%] md:p-[5%] text-center">
-            Please do not close this tab, we are processing your order.{" "}
+          {t("checkout.redirectTitle")}
           </p>
           <p>
-            <strong> Thank you for your patience.</strong>
+            <strong>  {t("checkout.thankYou")}</strong>
           </p>
         </div>
       ) : (
         <div className="px-[6%] py-[2%] w-[100%] lg:h-[auto]">
           <div className="flex flex-col justify-evenly sm:justify-start sm:gap-[2%] h-[100%] w-[100%]">
-            <div className="pl-[3%]">
-              <div className="w-[30px] h-[30px]">
+            <div className={`pl-[3%]  ${isArabic?"text-right pr-[3%]":""}`}>
+              <div className={`h-[30px] flex w-[100%] ${isArabic?"justify-end":"justify-start"}`}>
                 <Link to="/cart">
                   <div className="border-[0.5px] border-[black] rounded-full w-[100%] h-[100%] hover:border-[#E79E7F] cursor-pointer">
-                    <IoIosArrowRoundBack className="w-[100%] h-[100%] hover:text-[#E79E7F]" />
+                  {isArabic?<IoIosArrowRoundForward className="w-[100%] h-[100%] hover:text-[#E79E7F]" />:<IoIosArrowRoundBack className="w-[100%] h-[100%] hover:text-[#E79E7F]" />}
                   </div>
                 </Link>
               </div>
               <h1 className="text-[40px] md:w-[100%] font-[FahKwang] xl:text-[35px] md:text-[25px] sm:text-[20px]">
-                CHECKOUT
-              </h1>
+              {t("cart.checkout")}              </h1>
               {obfuscatedUser ? (
                 <button
                   onClick={fetchUserAddress}
                   className="border-none mb-[1%] pl-[0.5%] underline hover:text-[#E79E7F]"
                 >
-                  Same As Address
+                   {t("checkout.sameAddress")}
                 </button>
               ) : (
                 <></>
@@ -358,13 +375,13 @@ function Checkout() {
             <div className="flex justify-evenly lg:flex-col">
               <div className="w-[100%] h-[100%] ">
                 <form
-                  className=" flex justify-evenly lg:flex-col"
+                  className={`flex justify-evenly lg:flex-col${isArabic?" flex-row-reverse text-right":""}`}
                   onSubmit={handleSubmit}
                 >
                   <div className="bg-[white] px-[5%] py-[2%] relative rounded-[2px] h-[auto] w-[55%] lg:w-[100%]">
                     <div className="pb-[1%] w-[100%]">
                       <p className="font-[FahKwang] text-[20px]">
-                        SHIPPING ADDRESS
+                      {t("checkout.shippingAddress")}
                       </p>
                       {loadingUserInfo && (
                         <div className=" absolute w-[82%] lg:w-[90%] lg:h-[95%] h-[90%] bg-[#8080802a] flex justify-center items-center">
@@ -380,36 +397,36 @@ function Checkout() {
 
                     <div className="flex justify-between w-[100%]">
                       <div className="flex justify-start flex-col w-[49%]">
-                        <label className="h-[30px] flex items-center">
-                          First Name{" "}
+                        <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                        {t("Authentication.signUp.firstName")}
                           <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                         </label>
                         <input
                           value={firstName}
                           onChange={(e) => setFirstName(e.target.value)}
                           type="text"
-                          className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                           className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                           required
                         />
                       </div>
                       <div className="flex justify-start flex-col w-[49%]">
-                        <label className="h-[30px] flex items-center">
-                          Last Name{" "}
+                        <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                        {t("Authentication.signUp.lastName")}
                           <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                         </label>
                         <input
                           value={lastName}
                           onChange={(e) => setLastName(e.target.value)}
                           type="text"
-                          className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                           className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                           required
                         />
                       </div>
                     </div>
                     <div className="flex justify-between w-[100%]">
                       <div className="flex justify-start flex-col w-[49%]">
-                        <label className="h-[30px] flex items-center">
-                          Email
+                        <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                        {t("Authentication.login.email")}
                           <span className="text-[#E79E7F]  mt-[-1%]">
                             {" "}
                             *
@@ -419,13 +436,13 @@ function Checkout() {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           type="email"
-                          className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                           className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                           required
                         />
                       </div>
                       <div className="w-[49%]">
-                        <label className="h-[30px] flex items-center">
-                          Phone Number{" "}
+                        <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                        {t("Authentication.signUp.phone")}
                           <span className="text-[#E79E7F] mt-[-1%]">*</span>
                         </label>
                         <div className="">
@@ -444,60 +461,60 @@ function Checkout() {
                       </div>
                     </div>
                     <div className="flex justify-start flex-col w-[100%]">
-                      <label className="h-[30px] flex items-center">
-                        Address{" "}
+                      <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                      {t("Authentication.signUp.address")}
                         <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                       </label>
                       <input
                         value={address}
                         onChange={(e) => setAddress(e.target.value)}
                         type="text"
-                        className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                         className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                         required
                       />
                     </div>
                     <div className="flex justify-start flex-col w-[100%]">
-                      <label className="h-[30px] flex items-center">
-                        Apartment{" "}
+                      <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                      {t("Authentication.signUp.apartment")}
                         <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                       </label>
                       <input
                         value={apartment}
                         onChange={(e) => setApartment(e.target.value)}
                         type="text"
-                        className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                         className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                         required
                       />
                     </div>
                     <div className="flex justify-start flex-col w-[100%]">
-                      <label className="h-[30px] flex items-center">
-                        City <span className="text-[#E79E7F]  mt-[-1%]">*</span>
+                      <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                      {t("Authentication.signUp.city")} <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                       </label>
                       <input
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
                         type="text"
-                        className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                         className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                         required
                       />
                     </div>
                     <div className="flex justify-start flex-col w-[100%]">
-                      <label className="h-[30px] flex items-center">
-                        Region{" "}
+                      <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                      {t("Authentication.signUp.region")}
                         <span className="text-[#E79E7F]  mt-[-1%]">*</span>{" "}
                       </label>
                       <input
                         value={region}
                         onChange={(e) => setRegion(e.target.value)}
                         type="text"
-                        className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                         className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                         required
                       />
                     </div>
                     <div className="flex justify-between w-[100%]">
                       <div className="flex justify-start flex-col w-[65%]">
-                        <label className="h-[30px] flex items-center">
-                          Country{" "}
+                        <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                        {t("Authentication.signUp.country")}
                           <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                         </label>
                         <div className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] bg-[#E8F0FE]">
@@ -505,28 +522,28 @@ function Checkout() {
                         </div>
                       </div>
                       <div className="flex justify-start flex-col w-[33%]">
-                        <label className="h-[30px] flex items-center">
-                          Zip Code{" "}
+                        <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                        {t("Authentication.signUp.zipCode")}
                           <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                         </label>
                         <input
                           value={zipCode}
                           onChange={(e) => setZipCode(e.target.value)}
                           type="text"
-                          className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                           className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                           required
                         />
                       </div>
                     </div>
                     <div className="flex justify-start flex-col w-[100%]">
-                      <label className="h-[30px] flex items-center">
-                        Notes{" "}
+                      <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                      {t("checkout.notes")}
                       </label>
                       <input
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         type="text"
-                        className="h-[60px] py-0 sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                        className={`h-[5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                       />
                     </div>
                   </div>
@@ -543,16 +560,16 @@ function Checkout() {
                     <div className="bg-[white] px-[5%] py-[3%] rounded-[2px] h-[100%] w-[100%]">
                       <div className="w-[100%]">
                         <p className="font-[FahKwang] pb-[3%] text-[20px]">
-                          CART ITEMS
+                        {t("checkout.cartItems")}
                         </p>
                       </div>
                       <div className="overflow-auto h-[350px] scrollbar-hidden">
                         {cartItems.product?.map((prodInfo) => (
                           <div
                             key={prodInfo.pivot.size_id}
-                            className="border-b-[1px] h-[130px] border-[#e0e0e054] flex justify-between items-center"
+                            className={`border-b-[1px] h-[130px] border-[#e0e0e054] flex justify-between items-center ${isArabic?" flex-row-reverse":""}`}
                           >
-                            <div className="flex">
+                            <div className={`flex ${isArabic?" flex-row-reverse":""}`}>
                               <div className="w-[80px] h-[100px]">
                                 <img
                                   src={`http://localhost:8000/api/storage/${prodInfo.media1}`}
@@ -589,23 +606,23 @@ function Checkout() {
                         ))}
                       </div>
                       <div className="w-[100%] h-[150px] lg:h-[auto]">
-                        <div className="flex justify-between items-center h-[50px]">
-                          <p className="text-[15px]">SUBTOTAL</p>
+                        <div className={`flex justify-between items-center h-[50px]  ${isArabic? "flex-row-reverse":""}`}>
+                          <p className="text-[15px]">{t("cart.subtotal")}</p>
                           <p className="font-[600]">
                             {(subtotal * currencyValue).toFixed(2)}{" "}
                             {selectedCurrency}
                           </p>
                         </div>
-                        <div className="flex justify-between items-center h-[50px]">
-                          <p className="text-[15px]">SHIPPING FEE</p>
+                        <div className={`flex justify-between items-center h-[50px] ${isArabic? "flex-row-reverse":""}`}>
+                          <p className="text-[15px]">  {t("cart.shippingFee")}</p>
                           <p className="font-[600]">
                             {(shippingFee * currencyValue).toFixed(2)}{" "}
                             {selectedCurrency}
                           </p>
                         </div>
-                        <div className="border-t-[1px] border-[#bbbbbb] flex justify-between items-center h-[50px]">
-                          <div className="flex justify-between items-center w-[150px]">
-                            <p className="text-[15px]">TOTAL</p>
+                        <div className={`border-t-[1px] border-[#bbbbbb] flex justify-between items-center h-[50px]  ${isArabic?"flex-row-reverse":""}`}>
+                          <div className={`flex justify-between items-center w-[150px] ${isArabic? "flex-row-reverse":""} `}>
+                            <p className="text-[15px]">{t("cart.total")}</p>
                             <div className="w-[90px]">
                               <img
                                 src="https://www.netcommercepay.com/logo/NCseal_M.gif"
@@ -618,14 +635,14 @@ function Checkout() {
                             {selectedCurrency}
                           </p>
                         </div>
-                        <div className="w-[100%] h-[80px] flex justify-between items-end">
+                        {/* <div className="w-[100%] h-[80px] flex justify-between items-end">
                           <button
                             className="w-[48%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
                             type="submit"
                             value="online"
                             disabled={orderloading || onlineLoading}
                           >
-                            {onlineLoading ? "Loading..." : "ONLINE PAYMENT"}
+                            {onlineLoading ? "Loading..." :  t("checkout.onlinePayment")}
                           </button>
                           {getCountry.id === 109 ? (
                             <button
@@ -634,14 +651,40 @@ function Checkout() {
                               value="COD"
                               disabled={orderloading || onlineLoading}
                             >
-                              {orderloading ? "Loading..." : "CASH ON DELIVERY"}
+                              {orderloading ? "Loading..." : t("checkout.cod")}
                             </button>
                           ) : (
                             <div className="w-[48%] h-[50px] flex justify-center items-center  bg-[#878888] font-[FahKwang] text-white text-[1vw] xl:text-[15px]">
-                              CASH ON DELIVERY{" "}
+                              {t("checkout.cod")}
                             </div>
                           )}
+                        </div> */}
+                       
+                            
+                        
+                         <div className="w-[100%] h-[80px] flex justify-between items-end">
+                         {getCountry.id===109?(
+                           <button
+                           className="w-[100%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
+                           type="submit"
+                           value="COD"
+                           disabled={orderloading || onlineLoading}
+                         >
+                           {orderloading ? "Loading..." : t("checkout.cod")}
+                         </button>
+                        ):(
+                          <button
+                              className="w-[100%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
+                              type="submit"
+                              value="COD"
+                              disabled={orderloading || onlineLoading}
+                            >
+                              {orderloading ? "Loading..." : t("checkout.cod")}
+                            </button>
+                        )}
                         </div>
+
+                        
                       </div>
                     </div>
                   </div>

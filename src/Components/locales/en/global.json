@@ -73,15 +73,15 @@
 "empty":"You have no items in your Shopping Cart",
 "cartTitle":"SHOPPING CART",
 "orderSummary":"ORDER SUMMARY",
-"subtotal":"subtotal",
-"total":"total",
+"subtotal":"Subtotal",
+"total":"Total",
 "shippingTo":"Shipping To",
 "shippingFee":"Shipping Fee",
 "tax":"Tax",
 "checkout":"CHECKOUT",
 "shopNow":"SHOP NOW",
 "remove":" Please remove sold-out items to proceed.",
-"desc":" 100% Satisfaction Guaranteed. <br /> If for any reason you were not completely satisfied with your purchase, you can request for an exchange within 15 days. <br />",
+"desc":" 100% Satisfaction Guaranteed.  If for any reason you were not completely satisfied with your purchase, you can request for an exchange within 15 days. ",
 "anchor":"Click here to check our exchange policy"
   },
 
@@ -447,6 +447,48 @@
     "next":"Next"
   }
  
+},
+"checkout":{
+  "redirectTitle":" Please do not close this tab, we are processing your order.",
+  "thankYou":"Thank you for your patience.",
+  "sameAddress":"Same As Address",
+  "shippingAddress":" SHIPPING ADDRESS",
+  "notes":"Notes",
+  "cartItems":"CART ITEMS",
+  "cod":"CASH ON DELIVERY",
+  "onlinePayment":"ONLINE PAYMENT"
+},
+
+"popUps":{
+  "signupSuccess":{
+    "title":"Sign Up Successful",
+    "p1":"Log in and enjoy your shopping experience.",
+    "btn":"Back to Login"
+},
+"orderPlaced":{
+  "title":"Order Placed Successfully",
+  "p1":"Your order is being processed",
+  "btn":"Back to Home"
+
+}
+},
+"dashboard":{
+  "personalInfo":{
+    "myProfile":"Edit Your Profile",
+    "personalInfo":"Personal Information",
+    "manageAddress":"Manage Address",
+    "orders":"My Orders",
+    "logout":"Logout",
+    "title":"MY PROFILE",
+    "save":"Save Changes"
+  },
+  "orders":{
+    "ongoing":"Ongoing",
+    "delivered":"Delivered",
+    "orderId":"Order Id:",
+    "orderDate":"Order Date",
+    "noOrders":"You have no orders yet."
+  }
 }
 
 

@@ -4,6 +4,7 @@ import axios from "axios";
 import { useMutation, useQuery, useQueryClient } from "react-query";
 import { IoIosCheckmark } from "react-icons/io";
 import { AiOutlineClose } from "react-icons/ai";
+import { useTranslation } from "react-i18next";
 
 function ManageAddress() {
   const countryRef = useRef(null);
@@ -20,6 +21,23 @@ function ManageAddress() {
 
   const PREFIX_LENGTH = 250;
   const SUFFIX_LENGTH = 8;
+
+  
+  const [t, i18n] = useTranslation("global");
+  const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
+  const selectedLang = localStorage.getItem("lang");
+  
+  useEffect(() => {
+    const selectedLang = localStorage.getItem("lang");
+    if (selectedLang) {
+      i18n.changeLanguage(selectedLang);
+      setLang(selectedLang);
+    }
+  }, [i18n]);
+  
+
+
+  const isArabic = lang === "ar";
 
   const extractUserId = (obfuscatedUserId) => {
     return obfuscatedUserId.slice(

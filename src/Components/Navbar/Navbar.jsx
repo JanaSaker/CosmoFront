@@ -324,8 +324,8 @@ function Navbar() {
           <div className=" w-[50%] xl:w-[100%] flex justify-center items-center lg:justify-center xl:justify-start gap-[15%] xl:gap-[5%] px-[5%]  ">
             <div className="flex justify-center items-center ">
               {Logged ? (
-                <Link to="/account" className="text-black hover:text-[#f1b094]">
-                  Hello, {Logged}
+                <Link to="/account" className={`text-black hover:text-[#f1b094]  ${isArabic?" flex flex-row-reverse gap-[5%]":""}`}>
+                  {t("navbar.hello")} <span>{Logged}</span>
                 </Link>
               ) : (
                 <Link to="/login" className="">
@@ -543,7 +543,7 @@ function Navbar() {
             <div className="flex justify-center items-center ">
               {Logged ? (
                 <Link to="/account" className="text-black hover:text-[#f1b094]">
-                  Hello, {Logged}
+                  {t("navbar.hello")}, {Logged}
                 </Link>
               ) : (
                 <Link to="/login" className="">
