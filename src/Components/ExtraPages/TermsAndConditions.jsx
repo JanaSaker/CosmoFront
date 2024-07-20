@@ -30,7 +30,7 @@ function TermsAndConditions() {
         <div
           className={`text-[16px] h-[auto] ${
             isArabic
-              ? " text-[20px] lg:text-[15px] text-right w-[100%] text-[20px] lg:text-[15px]"
+              ? " text-[20px] lg:text-[15px] text-right w-[100%]"
               : ""
           }`}
         >

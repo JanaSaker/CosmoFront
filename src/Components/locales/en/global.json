@@ -489,7 +489,28 @@
     "orderDate":"Order Date",
     "noOrders":"You have no orders yet."
   }
-}
+},
+
+
+  "faq": {
+    "title": "FAQ",
+    "questions": [
+      {
+        "question": "1-How do I order and Pay?",
+        "answer1": "Please refer to the section <Link className='text-[#E79E7F] cursor-pointer' to='/payment-policy'>Orders & Payments</Link> for information."
+      },
+      {
+        "question": "2-DO I NEED TO SET UP AN ACCOUNT TO PLACE AN ORDER?",
+        "answer1": "No, you don't need to create an account to be able to shop on the official <Link className='text-[#E79E7F] cursor-pointer' to='/'>cosmoleb.com</Link> website.",
+        "answer2": "You just enter the website; add an item/several items to your bag; click on the bag icon on the upper-right corner of the page; verify your pick(s); proceed to checkout; enter your shipping details; proceed to payment details; confirm your order and you're done!"
+      },
+      {
+        "question": "3-IS MY PERSONAL INFORMATION KEPT PRIVATE?",
+        "answer1": "Please be assured that your personal information is kept private and confidential and at no point will we sell it to a third party for marketing purposes. For more information, please read our <Link className='text-[#E79E7F] cursor-pointer' to='/privacy-policy'>Privacy Policy</Link> published on our website in full."
+      }
+    ]
+  },
+  "addedToCart":"added to cart"
 
 
 }

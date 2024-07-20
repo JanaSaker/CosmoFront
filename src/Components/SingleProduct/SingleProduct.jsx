@@ -131,7 +131,8 @@ function SingleProduct() {
         item.productId === productId && item.selectedSize === selectedSize
     );
     const productDetails = await axios.get(
-      `http://localhost:8000/api/getAllproductInfo/${productId}`
+      `http://localhost:8000/api/getAllproductInfo/${productId}`,
+      { params: { locale: selectedLang } }
     );
     setPopUpInfo(productDetails.data.product);
     setShowPopUp(true);
@@ -235,8 +236,16 @@ function SingleProduct() {
   return (
     <div className="">
       {popUpInfo && showPopUp && (
-        <div className="popup flex justify-between w-[280px] px-[1%] fixed right-[2%] bg-[#FFFFFF] top-[15%] z-[20] h-[100px]">
-          <div className="h-[100%] w-[50%] justify-evenly items-center flex">
+        <div
+          className={`popup flex justify-between w-[280px] px-[1%] fixed right-[2%] bg-[#FFFFFF] top-[15%] z-[20] h-[100px] ${
+            isArabic ? "flex-row-reverse" : ""
+          }`}
+        >
+          <div
+            className={`h-[100%] w-[50%] justify-evenly items-center flex ${
+              isArabic ? "flex-row-reverse" : ""
+            }`}
+          >
             <div className="flex justify-center items-center h-[100%]">
               <IoIosCheckmark className="text-[30px] rounded-full bg-[#676F98] text-white" />
             </div>
@@ -249,8 +258,12 @@ function SingleProduct() {
             </div>
           </div>
           <div className="h-[100%] w-[60%] flex justify-center flex-col">
-            <p className="text-left text-[12px]">
-              {popUpInfo.productName} added to cart
+            <p
+              className={` text-[12px] ${
+                isArabic ? "text-right" : "text-left"
+              }`}
+            >
+              {popUpInfo.productName} {t("addedToCart")}
             </p>
             <p></p>
           </div>
@@ -334,8 +347,14 @@ function SingleProduct() {
             </div>
             <div className="h-[100%]  w-[26%] xl:w-[35%] lg:w-[100%] lg:p-[5%] flex justify-between flex-col">
               <div className="h-[100%] w-[100%] flex justify-between flex-col">
-                <div className={`w-[100%] ${isArabic?"  text-right":""}`}>
-                  <h1 className={`leading-[1]   text-[20px] pb-[2%] sm:text-[19px] ${isArabic?" flex flex-row-reverse items-center gap-[1%] text-[25px]":""}`}>
+                <div className={`w-[100%] ${isArabic ? "  text-right" : ""}`}>
+                  <h1
+                    className={`leading-[1]   text-[20px] pb-[2%] sm:text-[19px] ${
+                      isArabic
+                        ? " flex flex-row-reverse items-center gap-[1%] text-[25px]"
+                        : ""
+                    }`}
+                  >
                     {productData.productName}{" "}
                     <span className="text-[11px] text-[gray] px-[2%]">
                       {productData.productSKU}
@@ -372,10 +391,18 @@ function SingleProduct() {
                 </div>
 
                 <div className="">
-                  <h2 className={`text-[15px] xl:text-[15px] text-[#1e335a] ${isArabic?" text-[20px] text-right w-[100%]":""}`}>
-                  {t("singleProductPage.color")}
+                  <h2
+                    className={`text-[15px] xl:text-[15px] text-[#1e335a] ${
+                      isArabic ? " text-[20px] text-right w-[100%]" : ""
+                    }`}
+                  >
+                    {t("singleProductPage.color")}
                   </h2>
-                  <div className={`flex items-center gap-[1%]  ${isArabic?"flex-row-reverse ":""}`}>
+                  <div
+                    className={`flex items-center gap-[1%]  ${
+                      isArabic ? "flex-row-reverse " : ""
+                    }`}
+                  >
                     <input type="radio" id="colorRadio" checked></input>
                     <label for="colorRadio">
                       {productData.productColor ?? "---"}
@@ -383,10 +410,18 @@ function SingleProduct() {
                   </div>
                 </div>
                 <div className="">
-                  <h2 className={`text-[15px] xl:text-[15px] text-[#1e335a] ${isArabic?" text-[20px] text-right w-[100%]":""}`}>
-                  {t("singleProductPage.size")}
+                  <h2
+                    className={`text-[15px] xl:text-[15px] text-[#1e335a] ${
+                      isArabic ? " text-[20px] text-right w-[100%]" : ""
+                    }`}
+                  >
+                    {t("singleProductPage.size")}
                   </h2>
-                  <div className={`w-[100%] h-[auto] py-[1%] flex gap-[2%] flex-wrap ${isArabic?" flex-row-reverse":""}`}>
+                  <div
+                    className={`w-[100%] h-[auto] py-[1%] flex gap-[2%] flex-wrap ${
+                      isArabic ? " flex-row-reverse" : ""
+                    }`}
+                  >
                     {productData.sizes?.map((prodSize) => (
                       <button
                         key={prodSize.id}
@@ -408,20 +443,36 @@ function SingleProduct() {
                 <div className="flex flex-col items-start h-[60%]  mt-[2%] bg-[#e6e5e5]">
                   <div className=" h-[13.5%]  px-[3%] lg:pl-[0%]  w-[100%] leading-[1.2] flex justify-center items-start flex-col">
                     <div className="border-b-[0.5px] md:py-[5%] border-white h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
-                      <h2 className={`text-[15px] xl:text-[15px] text-[#1e335a] ${isArabic?" text-[20px] text-right w-[100%]":""}`}>
-                      {t("singleProductPage.designer")}
+                      <h2
+                        className={`text-[15px] xl:text-[15px] text-[#1e335a] ${
+                          isArabic ? " text-[20px] text-right w-[100%]" : ""
+                        }`}
+                      >
+                        {t("singleProductPage.designer")}
                       </h2>
-                      <p className={`text-[0.8vw] xl:text-[12px] text-[#7d7d7d] ${isArabic?" w-[100%] text-right ":""}`}>
+                      <p
+                        className={`text-[0.8vw] xl:text-[12px] text-[#7d7d7d] ${
+                          isArabic ? " w-[100%] text-right " : ""
+                        }`}
+                      >
                         {productData.productDesign}
                       </p>
                     </div>
                   </div>
                   <div className=" h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col">
                     <div className="border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
-                      <h2 className={`text-[15px] xl:text-[15px] text-[#1e335a] ${isArabic?" text-[20px] text-right w-[100%]":""}`}>
-                      {t("singleProductPage.country")}
+                      <h2
+                        className={`text-[15px] xl:text-[15px] text-[#1e335a] ${
+                          isArabic ? " text-[20px] text-right w-[100%]" : ""
+                        }`}
+                      >
+                        {t("singleProductPage.country")}
                       </h2>
-                      <p className={`text-[0.8vw] xl:text-[12px] text-[#7d7d7d] ${isArabic?" w-[100%] text-right ":""}`}>
+                      <p
+                        className={`text-[0.8vw] xl:text-[12px] text-[#7d7d7d] ${
+                          isArabic ? " w-[100%] text-right " : ""
+                        }`}
+                      >
                         {productData.productCountry}
                       </p>
                     </div>
@@ -429,10 +480,18 @@ function SingleProduct() {
 
                   <div className=" h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col">
                     <div className="border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
-                      <h2 className={`text-[15px] xl:text-[15px] text-[#1e335a] ${isArabic?" text-[20px] text-right w-[100%]":""}`}>
-                      {t("singleProductPage.fabric")}
+                      <h2
+                        className={`text-[15px] xl:text-[15px] text-[#1e335a] ${
+                          isArabic ? " text-[20px] text-right w-[100%]" : ""
+                        }`}
+                      >
+                        {t("singleProductPage.fabric")}
                       </h2>
-                      <p className={`text-[0.8vw] xl:text-[12px] text-[#7d7d7d] ${isArabic?" w-[100%] text-right":""}`}>
+                      <p
+                        className={`text-[0.8vw] xl:text-[12px] text-[#7d7d7d] ${
+                          isArabic ? " w-[100%] text-right" : ""
+                        }`}
+                      >
                         {productData.productFabric}
                       </p>
                     </div>
@@ -440,34 +499,62 @@ function SingleProduct() {
 
                   <div className=" h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col">
                     <div className="border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
-                      <h2 className={`text-[15px] xl:text-[15px] text-[#1e335a] ${isArabic?" text-[20px] text-right w-[100%]":""}`}>
-                      {t("singleProductPage.washing")}
+                      <h2
+                        className={`text-[15px] xl:text-[15px] text-[#1e335a] ${
+                          isArabic ? " text-[20px] text-right w-[100%]" : ""
+                        }`}
+                      >
+                        {t("singleProductPage.washing")}
                       </h2>
-                      <p className={`text-[0.8vw] xl:text-[12px] text-[#7d7d7d] ${isArabic?" w-[100%] text-right":""}`}>
+                      <p
+                        className={`text-[0.8vw] xl:text-[12px] text-[#7d7d7d] ${
+                          isArabic ? " w-[100%] text-right" : ""
+                        }`}
+                      >
                         {productData.productWashing}
                       </p>
                     </div>
                   </div>
                   <div className=" h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col">
                     <div className="border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
-                      <h2 className={`text-[15px] xl:text-[15px] text-[#1e335a] ${isArabic?" text-[20px] text-right w-[100%]":""}`}>
-                      {t("singleProductPage.wearing")}
+                      <h2
+                        className={`text-[15px] xl:text-[15px] text-[#1e335a] ${
+                          isArabic ? " text-[20px] text-right w-[100%]" : ""
+                        }`}
+                      >
+                        {t("singleProductPage.wearing")}
                       </h2>
-                      <p className={`text-[0.8vw] xl:text-[12px] text-[#7d7d7d] ${isArabic?" w-[100%] text-right":""}`}>
+                      <p
+                        className={`text-[0.8vw] xl:text-[12px] text-[#7d7d7d] ${
+                          isArabic ? " w-[100%] text-right" : ""
+                        }`}
+                      >
                         {productData.productWearing}
                       </p>
                     </div>
                   </div>
                   <div className=" h-[13.5%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col">
                     <div className="border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
-                      <p className={`text-[0.8vw] xl:text-[12px] xl:w-[100%]   text-[#7d7d7d] ${isArabic?" w-[100%] text-right":"w-[12vw]"}`}  dangerouslySetInnerHTML={{ __html: t("singleProductPage.sizeChart") }} />
+                      <p
+                        className={`text-[0.8vw] xl:text-[12px] xl:w-[100%]   text-[#7d7d7d] ${
+                          isArabic ? " w-[100%] text-right" : "w-[12vw]"
+                        }`}
+                        dangerouslySetInnerHTML={{
+                          __html: t("singleProductPage.sizeChart"),
+                        }}
+                      />
                     </div>
                   </div>
                   <div className=" h-[15%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-center flex-col">
                     <div className=" h-[100%] w-[100%]  p-[2%] md:py-[5%] flex items-start flex-col justify-center">
-                      <p className={`text-[0.8vw] xl:text-[12px] xl:w-[100%]   text-[#7d7d7d] ${isArabic?" w-[100%] text-right":"w-[12vw]"}`} dangerouslySetInnerHTML={{ __html: t("singleProductPage.shipping") }} />
-                     
-                      
+                      <p
+                        className={`text-[0.8vw] xl:text-[12px] xl:w-[100%]   text-[#7d7d7d] ${
+                          isArabic ? " w-[100%] text-right" : "w-[12vw]"
+                        }`}
+                        dangerouslySetInnerHTML={{
+                          __html: t("singleProductPage.shipping"),
+                        }}
+                      />
                     </div>
                   </div>
                 </div>
@@ -483,7 +570,7 @@ function SingleProduct() {
                 <div className="md:mt-[2%] h-[50px] leading-[1.2] flex justify-center items-center flex-col">
                   {selectedSize === "" ? (
                     <button className="w-[100%] h-[50px] bg-[#676f98] text-white text-[1vw] xl:text-[15px] cursor-not-allowed">
-                       {t("singleProductPage.cart")}
+                      {t("singleProductPage.cart")}
                     </button>
                   ) : (
                     <button
@@ -495,7 +582,7 @@ function SingleProduct() {
                           : "bg-[#676f98]"
                       } hover:text-[#ea9e7e] hover:bg-[#2f4672]`}
                     >
-                       {t("singleProductPage.cart")}
+                      {t("singleProductPage.cart")}
                     </button>
                   )}
                 </div>
