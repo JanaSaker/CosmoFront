@@ -53,7 +53,6 @@ function OrdersHistory() {
   });
 
   useEffect(() => {
-    // Store activeTab in localStorage whenever it changes
     localStorage.setItem("activeTab", activeTab);
   }, [activeTab]);
 
@@ -143,7 +142,7 @@ function OrdersHistory() {
                   {order.cart.product.map((product) => (
                     <div
                       key={product.sizeDetails.id}
-                      className={`h-[150px] border-b-[1px] w-[100%] flex justify-between items-center mt-[1%] ${isArabic?" flex-row-reverse text-[15px]":""}`}
+                      className={`h-[180px] border-b-[1px] w-[100%] flex justify-between items-center mt-[1%] ${isArabic?" flex-row-reverse text-[15px]":""}`}
                     >
                       <div className={`lg:w-[auto] flex justify-start gap-[2%] items-center w-[30%] ${isArabic?"flex-row-reverse text-[15px]":""}`}>
                         <img

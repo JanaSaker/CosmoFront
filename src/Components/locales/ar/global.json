@@ -63,7 +63,8 @@
     "sizeChart": "   لإيجاد المقاس الملائم <a href=\"/size-chart\"> <strong class=\"text-[#1e335a] hover:text-[#ea9e7e]\"> دليل المقاسات</strong></a> يرجى التوجه إلى     ",
     "shipping": " <a href=\"/shipping-policy\"> <strong class=\"text-[#1e335a] hover:text-[#ea9e7e]\">  سياسة الشحن </strong></a> للمزيد من المعلومات حول عملية الشحن ، يرجى التوجه إلى",
     "wearing": "الإطلالة",
-    "cart": "أضف إلى السلة"
+    "cart": "أضف إلى السلة",
+    "maxQuantity": ".لقد وصلت إلى الحد الأقصى من الكميات المتاحة للمقاس المحدد"
   },
 
   "cart": {

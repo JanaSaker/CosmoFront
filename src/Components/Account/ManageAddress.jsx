@@ -156,27 +156,45 @@ function ManageAddress() {
           </div>
         </div>
       )}
-      <div className="p-[2%] h-[100vh] font-[FrutigerLTCom-Roman]">
+      <div className="p-[2%] h-[100vh] font-[FrutigerLTCom-Roman] text-right">
         <h1 className="text-[40px] font-[FahKwang] md:text-[25px] md:py-[5%] pb-[2%]">
-          MY PROFILE
+          {t("dashboard.personalInfo.title")}
         </h1>
-        <div className="flex gap-[2%] items-start lg:flex-col">
+        <div
+          className={`flex gap-[2%] items-start lg:flex-col ${
+            isArabic ? "flex-row-reverse" : ""
+          }`}
+        >
           <DashboardMenu />
           <div className="bg-white lg:w-[100%] px-[2%] w-[70%] pb-[2%]">
             {!countriesLoading && !userAddressLoading && (
               <form onSubmit={updateAccount} className="flex gap-[1%] flex-col">
-                <p className="h-[40px] flex items-end">
-                  <strong>Edit Your Address</strong>
+                <p
+                  className={`h-[40px] flex items-end ${
+                    isArabic ? "justify-end text-right" : ""
+                  }`}
+                >
+                  <strong>{t("dashboard.orders.editAddress")}</strong>
                 </p>
-                <div className="flex gap-[2%] w-[100%]">
+                <div
+                  className={`flex gap-[2%] w-[100%] ${
+                    isArabic ? " justify-end" : ""
+                  }`}
+                >
                   <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                    <label className="h-[30px] flex items-center">
-                      Country{" "}
+                    <label
+                      className={`h-[30px] flex items-center ${
+                        isArabic ? "justify-end" : ""
+                      }`}
+                    >
+                      {t("Authentication.signUp.country")}
                       <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                     </label>
                     <select
                       ref={countryRef}
-                      className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                      className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${
+                        isArabic ? "text-right" : ""
+                      }`}
                       defaultValue={userAddress?.countryName || ""}
                       required
                     >
@@ -189,81 +207,127 @@ function ManageAddress() {
                     </select>
                   </div>
                   <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                    <label className="h-[30px] flex items-center">
-                      Zip Code{" "}
+                    <label
+                      className={`h-[30px] flex items-center ${
+                        isArabic ? "justify-end" : ""
+                      }`}
+                    >
+                      {t("Authentication.signUp.zipCode")}
                       <span className="text-[#E79E7F]  mt-[-1%]">*</span>{" "}
                     </label>
                     <input
                       ref={zipCodeRef}
                       type="text"
-                      className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                      className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${
+                        isArabic ? "text-right" : ""
+                      }`}
                       defaultValue={userAddress?.zip_code || ""}
                       required
                     />
                   </div>
                 </div>
-                <div className="flex gap-[2%] w-[100%]">
+                <div
+                  className={`flex gap-[2%] w-[100%] ${
+                    isArabic ? " justify-end" : ""
+                  }`}
+                >
                   <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                    <label className="h-[30px] flex items-center">
-                      Region <span className="text-[#E79E7F]  mt-[-1%]">*</span>
+                    <label
+                      className={`h-[30px] flex items-center ${
+                        isArabic ? "justify-end" : ""
+                      }`}
+                    >
+                      {t("Authentication.signUp.region")}
+                      <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                     </label>
                     <input
                       ref={regionRef}
                       type="text"
-                      className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                      className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${
+                        isArabic ? "text-right" : ""
+                      }`}
                       defaultValue={userAddress?.region || ""}
                       required
                     />
                   </div>
                   <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                    <label className="h-[30px] flex items-center">
-                      City <span className="text-[#E79E7F]  mt-[-1%]">*</span>
+                    <label
+                      className={`h-[30px] flex items-center ${
+                        isArabic ? "justify-end" : ""
+                      }`}
+                    >
+                      {t("Authentication.signUp.city")}
+                      <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                     </label>
                     <input
                       ref={cityRef}
                       type="text"
-                      className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                      className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${
+                        isArabic ? "text-right" : ""
+                      }`}
                       defaultValue={userAddress?.city || ""}
                       required
                     />
                   </div>
                 </div>
-                <div className="flex gap-[2%] w-[100%]">
+                <div
+                  className={`flex gap-[2%] w-[100%] ${
+                    isArabic ? " justify-end" : ""
+                  }`}
+                >
                   <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                    <label className="h-[30px] flex items-center">
-                      Address{" "}
+                    <label
+                      className={`h-[30px] flex items-center ${
+                        isArabic ? "justify-end" : ""
+                      }`}
+                    >
+                      {t("Authentication.signUp.address")}
                       <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                     </label>
                     <input
                       ref={addressRef}
                       type="text"
-                      className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                      className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${
+                        isArabic ? "text-right" : ""
+                      }`}
                       defaultValue={userAddress?.address || ""}
                       required
                     />
                   </div>
                   <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
-                    <label className="h-[30px] flex items-center">
-                      Apartment{" "}
+                    <label
+                      className={`h-[30px] flex items-center ${
+                        isArabic ? "justify-end" : ""
+                      }`}
+                    >
+                      {t("Authentication.signUp.apartment")}
                       <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                     </label>
                     <input
                       ref={apartmentRef}
                       type="text"
-                      className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px]"
+                      className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${
+                        isArabic ? "text-right" : ""
+                      }`}
                       defaultValue={userAddress?.apartment || ""}
                       required
                     />
                   </div>
                 </div>
-                <div className="w-[95%] h-[100px] flex justify-end items-end">
+                <div
+                  className={`w-[95%] h-[100px] flex  items-end ${
+                    isArabic ? "" : "justify-end items-end"
+                  }`}
+                >
                   <div className="flex w-[150px] hover:bg-[#2f4672] bg-[#676f98] hover:text-[#E79E7F] text-white cursor-pointer h-[30px] justify-evenly items-center">
                     <button
                       className="h-[30px]"
                       type="submit"
                       disabled={mutation.isLoading}
                     >
-                      {mutation.isLoading ? "Loading..." : " Save Changes"}
+                      {mutation.isLoading
+                        ? "Loading..."
+                        : t("dashboard.personalInfo.save")}
                     </button>
                   </div>
                 </div>

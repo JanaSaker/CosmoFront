@@ -66,7 +66,8 @@
         "sizeChart":"To fit you well, kindly refer to our <a href=\"/size-chart\"> <strong class=\"text-[#1e335a] hover:text-[#ea9e7e]\">SIZE CHART</strong></a>",
         "shipping": "For more info about the shipping process, kindly refer to the <a href=\"/shipping-policy\"> <strong class=\"text-[#1e335a]\"> SHIPPING POLICY. </strong></a>",
         "wearing":"WEARING",
-        "cart": "ADDED TO CART"
+        "cart": "ADDED TO CART",
+        "maxQuantity":"  You have reached the maximum quantities available of the selected size."
   },
 
   "cart":{
@@ -436,7 +437,7 @@
     "haveAccount":"Already have an account?",
     "lastName":"Last Name",
     "firstName":"First Name",
-    "address":"address",
+    "address":"Address",
     "addressTitle":"ADDRESS",
     "addressDesc":"Please enter your address below to complete your account creation",
     "country":"Country",
@@ -488,7 +489,8 @@
     "orderId":"Order Id:",
     "orderDate":"Order Date",
     "noOrders":"You have no orders yet."
-  }
+  },
+  "editAddress":"Edit Your Address"
 },
 
 
@@ -511,6 +513,7 @@
     ]
   },
   "addedToCart":"added to cart"
+  
 
 
 }

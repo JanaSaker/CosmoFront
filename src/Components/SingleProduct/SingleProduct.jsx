@@ -561,8 +561,7 @@ function SingleProduct() {
                 {isMaxQuantityReached && (
                   <div className=" w-[100%] flex items-center justify-center">
                     <p className="text-center text-[12px] w-[80%] text-[#ea9e7e]">
-                      You have reached the maximum quantities available of this
-                      size
+                      {t("singleProductPage.maxQuantity")}
                     </p>
                   </div>
                 )}
