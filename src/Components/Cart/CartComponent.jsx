@@ -463,7 +463,7 @@ function CartComponent() {
               </div>
             ) : (
               <>
-                {" "}
+              
                 {cartItems == 0 || !cartItems ? (
                   <div className="gap-[5%] flex flex-col items-center p-[10%] h-[100%]">
                     <div className="h-[150px] w-[150px] md:w-[100px] md:h-[100px]">
@@ -638,7 +638,7 @@ function CartComponent() {
               </>
             )}
           </div>
-          <div className=" w-[30%] xl:w-[35%] relative lg:w-[90%]  border-[1px] lg:h-[90vh] lg:my-[10%] border-[#2f4672] flex justify-between flex-col">
+          <div className=" w-[30%] xl:w-[35%] relative lg:w-[90%] h-[auto] border-[1px] lg:my-[10%] border-[#2f4672] flex justify-between flex-col">
             <div className="w-[100%] flex items-center justify-center bg-[#082252] h-[40px]">
               <p className="text-[20px] text-white font-[FahKwang]">
                 {t("cart.orderSummary")}
