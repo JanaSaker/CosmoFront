@@ -634,53 +634,28 @@ function Checkout() {
                             {(total * currencyValue).toFixed(2)}{" "}
                             {selectedCurrency}
                           </p>
-                        </div>
-                        {/* <div className="w-[100%] h-[80px] flex justify-between items-end">
-                          <button
-                            className="w-[48%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
-                            type="submit"
-                            value="online"
-                            disabled={orderloading || onlineLoading}
-                          >
-                            {onlineLoading ? "Loading..." :  t("checkout.onlinePayment")}
-                          </button>
-                          {getCountry.id === 109 ? (
-                            <button
-                              className="w-[48%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
-                              type="submit"
-                              value="COD"
-                              disabled={orderloading || onlineLoading}
-                            >
-                              {orderloading ? "Loading..." : t("checkout.cod")}
-                            </button>
-                          ) : (
-                            <div className="w-[48%] h-[50px] flex justify-center items-center  bg-[#878888] font-[FahKwang] text-white text-[1vw] xl:text-[15px]">
-                              {t("checkout.cod")}
-                            </div>
-                          )}
-                        </div> */}
-                       
-                            
-                        
+                        </div>                    
                          <div className="w-[100%] h-[80px] flex justify-between items-end">
                          {getCountry.id===109?(
-                           <button
-                           className="w-[100%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
-                           type="submit"
-                           value="COD"
-                           disabled={orderloading || onlineLoading}
-                         >
-                           {orderloading ? "Loading..." : t("checkout.cod")}
-                         </button>
+                            <button
+                            className="w-[100%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
+                            type="submit"
+                            value="COD"
+                            disabled={orderloading || onlineLoading}
+                          >
+                            {orderloading ? "Loading..." : t("checkout.cod")}
+                          </button>
+                         
                         ):(
                           <button
-                              className="w-[100%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
-                              type="submit"
-                              value="COD"
-                              disabled={orderloading || onlineLoading}
-                            >
-                              {orderloading ? "Loading..." : t("checkout.cod")}
-                            </button>
+                          className="w-[100%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
+                          type="submit"
+                          value="online"
+                          disabled={orderloading || onlineLoading}
+                        >
+                          {onlineLoading ? "Loading..." :  t("checkout.onlinePayment")}
+                        </button>
+                        
                         )}
                         </div>
 

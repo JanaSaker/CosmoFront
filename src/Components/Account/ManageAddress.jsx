@@ -156,7 +156,7 @@ function ManageAddress() {
           </div>
         </div>
       )}
-      <div className="p-[2%] h-[100vh] font-[FrutigerLTCom-Roman] text-right">
+      <div className={` p-[2%] h-[100vh] font-[FrutigerLTCom-Roman] ${isArabic?"text-right":""}`}>
         <h1 className="text-[40px] font-[FahKwang] md:text-[25px] md:py-[5%] pb-[2%]">
           {t("dashboard.personalInfo.title")}
         </h1>
@@ -174,7 +174,7 @@ function ManageAddress() {
                     isArabic ? "justify-end text-right" : ""
                   }`}
                 >
-                  <strong>{t("dashboard.orders.editAddress")}</strong>
+                  <strong>{t("dashboard.editAddress")}</strong>
                 </p>
                 <div
                   className={`flex gap-[2%] w-[100%] ${
@@ -184,7 +184,7 @@ function ManageAddress() {
                   <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
                     <label
                       className={`h-[30px] flex items-center ${
-                        isArabic ? "justify-end" : ""
+                        isArabic ? " flex-row-reverse" : ""
                       }`}
                     >
                       {t("Authentication.signUp.country")}
@@ -209,7 +209,7 @@ function ManageAddress() {
                   <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
                     <label
                       className={`h-[30px] flex items-center ${
-                        isArabic ? "justify-end" : ""
+                        isArabic ? " flex-row-reverse" : ""
                       }`}
                     >
                       {t("Authentication.signUp.zipCode")}
@@ -234,7 +234,7 @@ function ManageAddress() {
                   <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
                     <label
                       className={`h-[30px] flex items-center ${
-                        isArabic ? "justify-end" : ""
+                        isArabic ? " flex-row-reverse" : ""
                       }`}
                     >
                       {t("Authentication.signUp.region")}
@@ -253,7 +253,7 @@ function ManageAddress() {
                   <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
                     <label
                       className={`h-[30px] flex items-center ${
-                        isArabic ? "justify-end" : ""
+                        isArabic ? " flex-row-reverse" : ""
                       }`}
                     >
                       {t("Authentication.signUp.city")}
@@ -278,7 +278,7 @@ function ManageAddress() {
                   <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
                     <label
                       className={`h-[30px] flex items-center ${
-                        isArabic ? "justify-end" : ""
+                        isArabic ? " flex-row-reverse" : ""
                       }`}
                     >
                       {t("Authentication.signUp.address")}
@@ -297,7 +297,7 @@ function ManageAddress() {
                   <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
                     <label
                       className={`h-[30px] flex items-center ${
-                        isArabic ? "justify-end" : ""
+                        isArabic ? " flex-row-reverse" : ""
                       }`}
                     >
                       {t("Authentication.signUp.apartment")}

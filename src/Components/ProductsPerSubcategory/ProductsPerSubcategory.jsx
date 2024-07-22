@@ -42,7 +42,6 @@ function ProductsPerSubcategory() {
     }
     );
     const subcategoryData = subcategoryRes.data.subcategory;
-    console.log("subcategoryData", subcategoryData)
 
     return subcategoryData;
   };
@@ -60,7 +59,6 @@ function ProductsPerSubcategory() {
           params: { locale: selectedLang},
       }
       );
-      console.log("response.data", response.data)
 
       if (page === 1) {
         setSubcategoryProducts(response.data.data);

@@ -376,7 +376,7 @@ function Navbar() {
             </div>
           </div>
           <div className=" text-black xl:justify-end w-[50%] xl:w-[100%] flex justify-center gap-[15%] xl:gap-[5%] px-[5%]">
-            {/* <Currency className="" /> */}
+            <Currency className="" />
 
             <div>
               {i18n.language === "en" && (
@@ -394,7 +394,7 @@ function Navbar() {
 
       <div className="h-[100px]  border-[1px] md:flex flex-wrap p-[2%] text-white justify-between items-center bg-[#082252] hidden">
         <div className="w-[30%] h-[100%] flex justify-evenly items-center ">
-          {/* <Currency className="currencytext bg-[red]" /> */}
+          <Currency className="currencytext bg-[red]" />
           <div>
             {i18n.language === "en" && (
               <button onClick={() => changeLanguage("ar")}>العربية</button>
