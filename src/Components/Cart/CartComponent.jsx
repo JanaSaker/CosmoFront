@@ -500,7 +500,7 @@ function CartComponent() {
                               {prod.size.quantity == 0 && (
                                 <div className=" h-[150px] sm:w-[50px] sm:h-[60px] w-[130px] xl:w-[120px] flex justify-center items-center text-white absolute">
                                   <p className="w-[100%] sm:text-[1.5vw] text-center h-[100%] overlay bg-opacity-50 bg-[#131e43b8] flex justify-center items-center font-[FahKwang] text-[18px] uppercase">
-                                    SOLD OUT
+                                  {t("soldOut")}
                                   </p>
                                 </div>
                               )}

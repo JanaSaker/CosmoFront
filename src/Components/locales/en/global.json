@@ -56,7 +56,9 @@
     "p3":"Elevate your wardrobe with our curated collection, blending chic styles and comfort seamlessly. Embrace confidence and sophistication with every purchase at Cosmo – where fashion meets individuality"
 
       },
-  "singleProductPage":{
+
+      "soldOut":"Sold Out",
+       "singleProductPage":{
         "size":"SIZE",
         "country":"COUNTRY",
         "designer":"DESIGN",
@@ -66,7 +68,7 @@
         "sizeChart":"To fit you well, kindly refer to our <a href=\"/size-chart\"> <strong class=\"text-[#1e335a] hover:text-[#ea9e7e]\">SIZE CHART</strong></a>",
         "shipping": "For more info about the shipping process, kindly refer to the <a href=\"/shipping-policy\"> <strong class=\"text-[#1e335a]\"> SHIPPING POLICY. </strong></a>",
         "wearing":"WEARING",
-        "cart": "ADDED TO CART",
+        "cart": "ADD TO CART",
         "maxQuantity":"  You have reached the maximum quantities available of the selected size."
   },
 

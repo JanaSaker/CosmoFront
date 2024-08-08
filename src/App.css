@@ -157,18 +157,13 @@ input[type="radio"]:checked {
 }
 
 .swiperTrial{
-  width: 350px;
+  width: 290px;
   margin: 0 !important;
+
 }
 
-::-webkit-scrollbar {
-  display: none;
-}
-
-/* Hide scrollbar for IE, Edge and Firefox */
-.scrollbar-hidden {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+.imageSlide{
+  object-fit: cover !important;
 }
 
 
