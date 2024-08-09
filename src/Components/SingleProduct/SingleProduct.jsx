@@ -327,7 +327,7 @@ function SingleProduct() {
                   {showSale && (
                     <div className="flex justify-center items-start absolute z-[1]">
                       <div className="flex justify-center items-center py-[20%] w-[100%] text-center">
-                        <img className=" w-[11vw]" src={saleFlag}></img>
+                        <img className=" w-[8vw]" src={saleFlag}></img>
                         <p className="leading-[1] font-[100] font-[FahKwang] text-[0.8vw] uppercase absolute  top-[42%] right-[30%]">
                           {productData.productSale}%
                         </p>
