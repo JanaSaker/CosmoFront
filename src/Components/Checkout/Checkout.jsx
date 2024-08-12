@@ -634,9 +634,10 @@ function Checkout() {
                             {(total * currencyValue).toFixed(2)}{" "}
                             {selectedCurrency}
                           </p>
-                        </div>                    
+                        </div> 
+                       
                          <div className="w-[100%] h-[80px] flex justify-between items-end">
-                         {getCountry.id===109?(
+                         {cartItems.shipping_country_id===109?(
                             <button
                             className="w-[100%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
                             type="submit"

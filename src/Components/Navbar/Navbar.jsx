@@ -159,7 +159,7 @@ function Navbar() {
         >
           <img src={logo} alt="cosmo-logo" className="w-[150px]"></img>
         </Link>
-        <div className="w-[15%]  text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px]">
+        <div className="w-[12%]   text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px]">
           <Link
             className={`w-full bg-red hover:text-[#E79E7F]  h-full flex justify-center items-center ${
               isArabic ? "text-[20px]" : ""
@@ -171,7 +171,7 @@ function Navbar() {
           </Link>
           {showCollection && (
             <div
-              className={`border-[1px] border-[black] lg:text-[12px] absolute z-[2] w-[15%] bg-white top-[80px] ${
+              className={`border-[1px] border-[black] lg:text-[12px] absolute z-[2] w-[12%]  bg-white top-[80px] ${
                 isArabic ? "text-[15px]" : ""
               }`}
               onMouseEnter={handleCollectionHover}
@@ -210,95 +210,86 @@ function Navbar() {
               key={department.id}
               onMouseEnter={() => handleDepartmentHover(department.id)}
               onMouseLeave={handleHoverLeave}
-              className={`w-[15%] text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px] hover:text-[#E79E7F] ${
+              className={`w-[12%]  text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px] hover:text-[#E79E7F] ${
                 isArabic ? "text-[15px]" : ""
               }`}
             >
               <Link className={`${isArabic ? "text-[20px]" : ""}`}>
                 {department.departmentName}
               </Link>
-              {(hoveredDepartment === department.id ||
-                hoveredDropdown === department.id) &&
-                department.categories && (
-                  <div
-                    onMouseEnter={() => handleDropdownHover(department.id)}
-                    onMouseLeave={handleHoverLeave}
-                    className=" absolute top-[80px] w-[15%] h-[75vh] z-[2]"
-                  >
-                    <div className="border-black bg-white border-[1px]">
-                      {department.categories.map((category, index) => (
-                        <div
-                          key={category.id}
-                          className=" flex justify-center items-center flex-col "
-                          onMouseEnter={() =>
-                            handleCategoryHover(category.id, department.id)
-                          }
-                        >
-                          {category.products_count &&
-                          category.products_count > 0 ? (
-                            <Link
-                              to={`/category/products/${category.id}`}
-                              className={` w-[70%] border-b-[1px] flex justify-center items-center  font-[FahKwang] hover:font-[900] bg-white h-[40px] border-b-${
-                                index !== department.categories.length - 1
-                                  ? "[black]"
-                                  : "none"
-                              } px-4 py-2 text-black ${
-                                hoveredCategory === category.id
-                                  ? "font-bold border-b-[white]"
-                                  : ""
-                              }`}
-                            >
-                              {category.categoryName}
-                            </Link>
-                          ) : (
-                            <div
-                              className={` w-[70%] border-b-[1px] flex justify-center items-center  font-[FahKwang] hover:font-[900] bg-white h-[40px] border-b-${
-                                index !== department.categories.length - 1
-                                  ? "[black]"
-                                  : "none"
-                              } px-4 py-2 text-black ${
-                                hoveredCategory === category.id
-                                  ? "font-bold border-b-[white]"
-                                  : ""
-                              }`}
-                            >
-                              {category.categoryName}
-                            </div>
-                          )}
+              {(hoveredDepartment === department.id || hoveredDropdown === department.id) &&
+  department.categories && (
+    <div
+      onMouseEnter={() => handleDropdownHover(department.id)}
+      onMouseLeave={handleHoverLeave}
+      className="absolute top-[80px] w-[12%] h-[75vh] z-[2]"
+    >
+      <div className="border-black bg-white border-[1px]">
+        {department.categories
+          .filter(category => category.visibility === 1) // Filter categories by visibility
+          .map((category, index) => (
+            <div
+              key={category.id}
+              className="flex justify-center items-center flex-col"
+              onMouseEnter={() => handleCategoryHover(category.id, department.id)}
+            >
+              {category.products_count && category.products_count > 0 ? (
+                <Link
+                  to={`/category/products/${category.id}`}
+                  className={`w-[70%] border-b-[1px] flex justify-center items-center font-[FahKwang] hover:font-[900] bg-white h-[40px] border-b-${
+                    index !== department.categories.length - 1 ? "[black]" : "none"
+                  } px-4 py-2 text-black ${
+                    hoveredCategory === category.id ? "font-bold border-b-[white]" : ""
+                  }`}
+                >
+                  {category.categoryName}
+                </Link>
+              ) : (
+                <div
+                  className={`w-[70%] border-b-[1px] flex justify-center items-center font-[FahKwang] hover:font-[900] bg-white h-[40px] border-b-${
+                    index !== department.categories.length - 1 ? "[black]" : "none"
+                  } px-4 py-2 text-black ${
+                    hoveredCategory === category.id ? "font-bold border-b-[white]" : ""
+                  }`}
+                >
+                  {category.categoryName}
+                </div>
+              )}
 
-                          {hoveredCategory === category.id &&
-                            category.subcategories && (
-                              <div className="flex justify-center w-[70%] h-[fit-content] items-center flex-col px-[5%] border-b-[black] pb-[5%] border-b-[1px] ">
-                                {category.subcategories.map((subcategory) =>
-                                  subcategory.products_count &&
-                                  subcategory.products_count > 0 ? (
-                                    <Link
-                                      to={`/subcategory/products/${subcategory.id}`}
-                                      key={subcategory.id}
-                                      className="px-4 py-[0] text-[#a6a6a6] font-[100]  font-[FahKwang] hover:font-[900]"
-                                    >
-                                      {subcategory.subcategoryName}
-                                    </Link>
-                                  ) : (
-                                    <div
-                                      key={subcategory.id}
-                                      className="px-4 py-[0] text-[#a6a6a6] font-[100] font-[FahKwang]"
-                                    >
-                                      {subcategory.subcategoryName}
-                                    </div>
-                                  )
-                                )}
-                              </div>
-                            )}
+              {hoveredCategory === category.id && category.subcategories && (
+                <div className="flex justify-center w-[70%] h-[fit-content] items-center flex-col px-[5%] border-b-[black] pb-[5%] border-b-[1px]">
+                  {category.subcategories
+                    .filter(subcategory => subcategory.visibility === 1) // Filter subcategories by visibility
+                    .map(subcategory =>
+                      subcategory.products_count && subcategory.products_count > 0 ? (
+                        <Link
+                          to={`/subcategory/products/${subcategory.id}`}
+                          key={subcategory.id}
+                          className="px-4 py-[0] text-[#a6a6a6] font-[100] font-[FahKwang] hover:font-[900]"
+                        >
+                          {subcategory.subcategoryName}
+                        </Link>
+                      ) : (
+                        <div
+                          key={subcategory.id}
+                          className="px-4 py-[0] text-[#a6a6a6] font-[100] font-[FahKwang]"
+                        >
+                          {subcategory.subcategoryName}
                         </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                      )
+                    )}
+                </div>
+              )}
+            </div>
+          ))}
+      </div>
+    </div>
+  )}
+
             </div>
           ))}
         <div
-          className={`w-[15%]  text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px] ${
+          className={`w-[12%]   text-[100%] lg:text-[12px] text-center flex justify-center items-center h-[100%] border-[1px] ${
             isArabic ? "text-[20px] lg:text-[20px]" : ""
           }`}
         >
@@ -311,7 +302,7 @@ function Navbar() {
           </Link>
           {showSales && (
             <div
-              className={`border-[1px] border-[black] bg-white z-[2] absolute top-[80px] w-[15%] ${
+              className={`border-[1px] border-[black] bg-white z-[2] absolute top-[80px] w-[12%]  ${
                 isArabic ? "text-[15px]" : ""
               }`}
               onMouseEnter={handleSaleHover}

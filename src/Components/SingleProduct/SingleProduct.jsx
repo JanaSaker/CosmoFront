@@ -109,6 +109,7 @@ function SingleProduct() {
     ) {
       setShowSale(true);
     }
+   
     setSizes(res.data.product.sizes);
     return res.data.product;
   });
@@ -338,7 +339,7 @@ function SingleProduct() {
                   <img
                     className="w-[100%] h-[100%] object-cover"
                     src={`http://localhost:8000/api/storage/${
-                      imageUrl || productData.images[0].ImageURL
+                      imageUrl || productData.images[0]?.ImageURL
                     }`}
                     alt={`${productData.id}`}
                   />
@@ -365,8 +366,8 @@ function SingleProduct() {
                     {productData.productTitle}
                   </p>
                   {showSale ? (
-                    <div className="flex justify-start gap-[2%] w-[100%]  my-[2%]">
-                      <p className=" text-[12px] sm:text-[17px] font-[100] flex justify-start items-center  font-[FrutigerLTCom-Roman] line-through text-[#9f9f9f]">
+                    <div className={`flex  gap-[2%] w-[100%]  my-[2%] ${isArabic?"justify-end":"justify-start"}`}>
+                      <p className=" text-[12px]  sm:text-[17px] font-[100] flex justify-start items-center  font-[FrutigerLTCom-Roman] line-through text-[#9f9f9f]">
                         {(productData.productPrice * currencyValue).toFixed(2)}{" "}
                         {selectedCurrency}
                       </p>
@@ -438,6 +439,8 @@ function SingleProduct() {
                       </button>
                     ))}
                   </div>
+                  {productData.importantNote==null?<></>:<p className="text-[red] text-[12px]">{productData.importantNote}</p>}
+                  
                 </div>
 
                 <div className="flex flex-col items-start justify-evenly h-[55%]  mt-[2%] bg-[#e6e5e5]">
