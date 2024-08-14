@@ -69,7 +69,8 @@
         "shipping": "For more info about the shipping process, kindly refer to the <a href=\"/shipping-policy\"> <strong class=\"text-[#1e335a] hover:text-[#ea9e7e]\"> SHIPPING POLICY. </strong></a>",
         "wearing":"WEARING",
         "cart": "ADD TO CART",
-        "maxQuantity":"  You have reached the maximum quantities available of the selected size. "
+        "maxQuantity":"  You have reached the maximum quantities available of the selected size. ",
+        "selectSize":"Select a size before adding to cart"
   },
 
   "cart":{

@@ -28,6 +28,7 @@ function SingleProduct() {
   const [currencyValue, setCurrencyValue] = useState(1);
   const selectedCurrency = localStorage.getItem("selectedCurrency");
   const [t, i18n] = useTranslation("global");
+  const [sizetoChoose, setSizeToChoose]=useState(false)
   const selectedLang = localStorage.getItem("lang");
   const isArabic = localStorage.getItem("lang") === "ar";
 
@@ -119,6 +120,7 @@ function SingleProduct() {
   };
 
   const handleStoreInLS = async () => {
+    
     const quantity = 1;
     const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
 
@@ -198,6 +200,10 @@ function SingleProduct() {
     window.dispatchEvent(new Event("storage"));
   };
 
+  const chooseSize=()=>{
+    setSizeToChoose(true)
+  }
+
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth <= 950) {
@@ -273,7 +279,7 @@ function SingleProduct() {
 
       {isLoading ? (
         <div className="flex justify-center items-center h-[100vh] lg:h-[auto] w-[100%]">
-          <img className="w-[50px]" src={Loader} alt="parrot-loader"></img>
+          <img className="w-[50px] md:w-[25px]" src={Loader} alt="parrot-loader"></img>
         </div>
       ) : (
         <div className=" h-[85vh] xl:h-[80vh] font-[FrutigerLTCom-Roman] lg:h-[auto] mb-[5%]  ">
@@ -289,7 +295,7 @@ function SingleProduct() {
                 mousewheel={swiperModules.includes(Mousewheel)}
                 navigation={swiperModules.includes(Navigation)}
                 modules={swiperModules}
-                className="h-[100%] w-full swiperTrial"
+                className="h-[100%] w-full swiperTrial lg:h-[500px]"
                 breakpoints={{
                   950: {
                     slidesPerView: 3,
@@ -300,9 +306,9 @@ function SingleProduct() {
                   <SwiperSlide key={prodImages.id} className="single-slide">
                     {showSale && (
                       <div className=" justify-end items-start hidden lg:flex absolute w-[100%] z-[1]">
-                        <div className="flex justify-center items-center py-[10%] w-[20%] text-center">
+                        <div className="flex justify-center items-center py-[10%] w-[20%] sm:w-[30%] sm:py-[5%] text-center lg:py-[1%]">
                           <img className=" w-[11vw]" src={saleFlag}></img>
-                          <p className="leading-[1] font-[100] font-[FahKwang] text-[2vw] uppercase absolute text-white  top-[47%] right-[4%]">
+                          <p className="leading-[1] font-[100] font-[FahKwang] text-[2vw] uppercase absolute text-white lg:top-[35%] sm:top-[44%] sm:text-[3vw] top-[47%]  right-[4%]">
                             {productData.productSale}% off
                           </p>
                         </div>
@@ -346,7 +352,7 @@ function SingleProduct() {
                 </div>
               )}
             </div>
-            {/* <div className="  border-[1px] border-[red] lg:h-[auto] w-[26%] xl:w-[35%] lg:w-[100%] lg:p-[5%] flex justify-between flex-col"> */}
+          
               <div className="h-[100%]  w-[26%] xl:w-[35%]  lg:w-[100%] lg:p-[5%] flex justify-between flex-col">
                 <div className={`w-[100%] ${isArabic ? "  text-right" : ""}`}>
                   <h1
@@ -561,6 +567,12 @@ function SingleProduct() {
                     </div>
                   </div>
                 </div>
+                {sizetoChoose && selectedSize === "" && 
+                <div className=" w-[100%] flex items-center justify-center">
+                  <p className=" text-center text-[12px] w-[80%] text-[#ea9e7e]">
+                {t("singleProductPage.selectSize")}</p>
+                </div>
+                }
                 {isMaxQuantityReached && (
                   <div className=" w-[100%] flex items-center justify-center">
                     <p className="text-center text-[12px] w-[80%] text-[#ea9e7e]">
@@ -571,9 +583,15 @@ function SingleProduct() {
 
                 <div className="md:mt-[2%] h-[50px] leading-[1.2] flex justify-center items-center flex-col">
                   {selectedSize === "" ? (
-                    <button className="w-[100%] h-[50px] bg-[#676f98] text-white text-[1vw] xl:text-[12px] cursor-not-allowed">
+                   <>
+                  
+
+                      <button onClick={chooseSize} className="w-[100%] h-[50px] bg-[#676f98] text-white text-[1vw] xl:text-[12px]">
                       {t("singleProductPage.cart")}
                     </button>
+                   </>
+                  
+
                   ) : (
                     <button
                       onClick={handleStoreInLS}
@@ -589,7 +607,7 @@ function SingleProduct() {
                   )}
                 </div>
               </div>
-            {/* </div> */}
+          
           </div>
         </div>
       )}

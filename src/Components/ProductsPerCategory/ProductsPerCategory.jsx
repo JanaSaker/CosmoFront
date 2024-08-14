@@ -134,29 +134,29 @@ function ProductsPerCategory() {
       </div>
 
       {loading ? (
-        <div className="w-[100%] h-[auto]  flex-wrap flex justify-start items-start pl-[0.2%] gap-[0.1%] flex-row  font-[100] text-white font-[FahKwang]">
+        <div className="w-[100%] h-[auto]  flex-wrap flex justify-start items-start md:justify-evenly pl-[0.2%] gap-[0.1%] flex-row  font-[100] text-white font-[FahKwang]">
           {categoryProducts?.map((singleColl, index) => (
             <div
               key={index}
-              className="relative w-[19.8%] mt-[0.1%]  lg:h-min "
+               className="relative xl:h-[600px] lg:h-[450px] md:h-[50%]  w-[19.8%] xl:w-[33%] md:w-[49.2%]  mt-[0.1%] md:mt-[0.5%] "
             >
               {singleColl.totalQuantity && singleColl.totalQuantity > 0 ? (
                 <Link to={`/single/product/${singleColl.id}`}>
                   <div className="cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#292e3c3b] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]">
                   <div className={`cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#0f1a3a] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700] ${isArabic?"flex-row-reverse text-right":""}`}>
-                  <p className={`leading-[1] font-[100]   uppercase ${isArabic?"text-[1vw]":"text-[0.8vw]"}`}>
+                  <p className={`leading-[1] font-[100]   uppercase ${isArabic?"text-[1vw] xl:text-[1.5vw] md:text-[2vw]":"text-[0.8vw] xl:text-[1.3vw] md:text-[1.9vw]"}`}>
                         {singleColl.productName}
                       </p>
                       {singleColl.productSale ? (
                        <div className={`flex gap-[2%]  items-center w-[8vw]  ${isArabic?"justify-start":"justify-end"}`}>
-                          <p className=" text-[0.5vw]  font-[FrutigerLTCom-Roman] line-through text-[#cccccc]">
+                           <p className=" text-[0.5vw] xl:text-[0.9vw] md:text-[1.3vw]  font-[FrutigerLTCom-Roman] line-through text-[#cccccc]">
                             {(singleColl.productPrice * currencyValue).toFixed(
                               2
                             )}{" "}
                             {selectedCurrency}
                           </p>
 
-                          <p className={` font-[FrutigerLTCom-Roman] ${isArabic?"text-left text-[0.6vw]":"text-right text-[0.6vw]"}`}>
+                          <p className={` text-[0.6vw] xl:text-[1vw] md:text-[1.5vw] font-[FrutigerLTCom-Roman] ${isArabic?"text-left":"text-right"}`}>
                             {(
                               (singleColl.productPrice -
                                 singleColl.productPrice *
@@ -167,7 +167,7 @@ function ProductsPerCategory() {
                           </p>
                         </div>
                       ) : (
-                        <p className={`w-[50%] font-[FrutigerLTCom-Roman] ${isArabic?"text-left text-[0.6vw]":"text-right text-[0.6vw]"}`}>
+                        <p className={` w-[50%] font-[FrutigerLTCom-Roman] ${isArabic?"text-left text-[0.6vw] xl:text-[1vw] md:text-[1.5vw]":"text-right text-[0.6vw] xl:text-[1vw] md:text-[1.5vw]"}`}>
                           {(singleColl.productPrice * currencyValue).toFixed(2)}{" "}
                           {selectedCurrency}
                         </p>
@@ -188,8 +188,8 @@ function ProductsPerCategory() {
               {singleColl.productSale && (
                 <div className="flex justify-center items-start absolute top-0 right-0 z-[1]">
                   <div className="flex justify-center items-center py-[20%] w-[100%] text-center">
-                    <img className=" w-[7vw]" src={saleFlag}></img>
-                    <p className="leading-[1] font-[100] font-[FahKwang] text-[0.8vw] uppercase absolute  top-[42%] right-[30%]">
+                    <img className="  w-[7vw] xl:w-[10vw] md:w-[15vw]" src={saleFlag}></img>
+                    <p className="leading-[1] font-[100] font-[FahKwang] text-[0.8vw] xl:text-[1vw] md:text-[2vw] uppercase absolute  top-[42%] right-[30%]">
                       {singleColl.productSale}%
                     </p>
                   </div>
@@ -197,7 +197,7 @@ function ProductsPerCategory() {
               )}
 
               <img
-                className="w-full h-[100%] object-contain relative z-0"
+                  className=" w-[100%] h-[100%] object-cover relative z-0"
                 src={`http://localhost:8000/api/storage/${singleColl.media1}`}
                 alt={`${singleColl.id}`}
               />

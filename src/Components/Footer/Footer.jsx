@@ -171,12 +171,12 @@ function Footer() {
           </div>
           <div className="sm:text-[12px] text-[12px] lg:pb-[2%]">
             <p>  {t("homePage.footer.copyRights")}</p>
-            <div className="flex gap-[5%] items-center">
-              <p>SITEMANAGER V3.1</p>
-              <a target="_blank" href="http://www.in2info.com/">
+            <div className="flex items-center gap-[5%] h-[20px]">
+              <p className="">SITEMANAGER V4.0</p>
+              <a target="_blank" className="h-[10px] w-[85px]" href="http://www.in2info.com/">
                 <img
                   src={in2info}
-                  className="w-[80px] h-[10px] "
+                  className="w-[100%] h-[100%]"
                   alt="in2info-logo"
                 />
               </a>
