@@ -10,9 +10,11 @@ function ProductsPerCategory() {
   const [page, setPage] = useState(1);
   const [categoryProducts, setCategoryProducts] = useState([]);
   const [loading, setIsLoading] = useState(false);
-  const [moreItems, setMoreItems] = useState(false);
-  const [noMoreItems, setNoMoreItems] = useState(false);
-  const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
+  const [showMoreLoading, setShowMoreLoading]= useState(false) 
+  // const [moreItems, setMoreItems] = useState(false);
+  // const [noMoreItems, setNoMoreItems] = useState(false);
+  // const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
+   const [moreItems, setMoreItems] = useState(true);
   const [currencyValue, setCurrencyValue] = useState(1);
   const selectedCurrency = localStorage.getItem("selectedCurrency");
   const [t, i18n] = useTranslation("global");
@@ -71,9 +73,11 @@ function ProductsPerCategory() {
     } catch (error) {
       throw new Error(error.response.data.message);
     } finally {
+       setShowMoreLoading(false)
       if (page > 1 && response.data.data.length === 0) {
-        setMoreItems(false);
-        setNoMoreItems(true);
+        // setMoreItems(false);
+        // setNoMoreItems(true);
+         setMoreItems(false);
       }
     }
   };
@@ -81,9 +85,9 @@ function ProductsPerCategory() {
   useEffect(() => {
     setTimeout(() => {
       setIsLoading(true);
-      setInitialLoadingComplete(true);
+      // setInitialLoadingComplete(true);
     }, 3000);
-  }, []);
+  }, [categoryId]);
 
   useEffect(() => {
     getProductsPerCategory();
@@ -92,26 +96,33 @@ function ProductsPerCategory() {
   useEffect(() => {
     setCategoryProducts([]);
     setPage(1);
+    setMoreItems(true);
   }, [categoryId]);
 
-  const handleScroll = () => {
-    if (!initialLoadingComplete) {
-      return;
-    }
-    if (
-      window.innerHeight + document.documentElement.scrollTop + 1 >=
-      document.documentElement.scrollHeight
-    ) {
-      setMoreItems(true);
+  // const handleScroll = () => {
+  //   if (!initialLoadingComplete) {
+  //     return;
+  //   }
+  //   if (
+  //     window.innerHeight + document.documentElement.scrollTop + 1 >=
+  //     document.documentElement.scrollHeight
+  //   ) {
+  //     setMoreItems(true);
+  //     setPage((prevPage) => prevPage + 1);
+  //   }
+  // };
+
+  // useEffect(() => {
+  //   window.addEventListener("scroll", handleScroll);
+  //   return () => window.removeEventListener("scroll", handleScroll);
+  // }, [initialLoadingComplete]);
+ const handleLoadMore = () => {
+    setShowMoreLoading(true)
+    if (moreItems) {
       setPage((prevPage) => prevPage + 1);
     }
+
   };
-
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [initialLoadingComplete]);
-
   return (
     <div>
       <div className=" w-[100%] uppercase flex items-center">
@@ -134,11 +145,12 @@ function ProductsPerCategory() {
       </div>
 
       {loading ? (
-        <div className="w-[100%] h-[auto]  flex-wrap flex justify-start items-start md:justify-evenly pl-[0.2%] gap-[0.1%] flex-row  font-[100] text-white font-[FahKwang]">
+        <div>
+        <div className="min-h-[100vh]  h-[auto] flex-wrap flex justify-start md:justify-evenly pl-[0.2%] items-start gap-[0.1%] flex-row font-[100] text-white font-[FahKwang]">
           {categoryProducts?.map((singleColl, index) => (
             <div
               key={index}
-               className="relative xl:h-[600px] lg:h-[450px] md:h-[50%]  w-[19.8%] xl:w-[33%] md:w-[49.2%]  mt-[0.1%] md:mt-[0.5%] "
+               className="relative bg-[#c1c1c1] h-[600px] xl:h-[600px] xl:min-h-[600px] min-h-[500px] 2xl:min-h-[400px] lg:h-[450px] lg:min-h-[450px] md:h-[50%] md:min-h-[50%]  w-[19.8%] xl:w-[33%] md:w-[49.2%]  mt-[0.1%] md:mt-[0.5%] "
             >
               {singleColl.totalQuantity && singleColl.totalQuantity > 0 ? (
                 <Link to={`/single/product/${singleColl.id}`}>
@@ -204,6 +216,20 @@ function ProductsPerCategory() {
             </div>
           ))}
         </div>
+          <div className="p-[2%] flex justify-center items-center">
+      {moreItems && (
+        <button
+          onClick={handleLoadMore}
+          className="w-[200px] py-[1%] text-center bg-[#676f98] text-white font-bold uppercase hover:text-[#ea9e7e] hover:bg-[#2f4672]"
+          disabled={showMoreLoading}
+       >
+        {showMoreLoading?"Loading...":"Show More"}
+          
+        </button>
+      )}
+
+      </div>
+      </div>
       ) : (
         <div className="h-[80vh] flex justify-center items-center text-[black]">
           <img

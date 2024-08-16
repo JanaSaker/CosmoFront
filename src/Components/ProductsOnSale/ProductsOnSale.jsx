@@ -11,9 +11,11 @@ function ProductsOnSale() {
   const [page, setPage] = useState(1);
   const [saleProducts, setSaleProducts] = useState([]);
   const [loading, setIsLoading] = useState(false);
-  const [moreItems, setMoreItems] = useState(false);
-  const [noMoreItems, setNoMoreItems] = useState(false);
-  const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
+   const [moreItems, setMoreItems] = useState(true);
+    const [showMoreLoading, setShowMoreLoading]= useState(false)
+  // const [moreItems, setMoreItems] = useState(false);
+  // const [noMoreItems, setNoMoreItems] = useState(false);
+  // const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
   const [currencyValue, setCurrencyValue] = useState(1);
   const selectedCurrency = localStorage.getItem("selectedCurrency");
   const [t, i18n] = useTranslation("global");
@@ -65,9 +67,10 @@ function ProductsOnSale() {
     } catch (error) {
       throw new Error(error.response.data.message);
     } finally {
+         setShowMoreLoading(false)
       if (page > 1 && response.data.data.length === 0) {
         setMoreItems(false);
-        setNoMoreItems(true);
+        // setNoMoreItems(true);
       }
     }
   };
@@ -75,9 +78,9 @@ function ProductsOnSale() {
   useEffect(() => {
     setTimeout(() => {
       setIsLoading(true);
-      setInitialLoadingComplete(true);
+      // setInitialLoadingComplete(true);
     }, 3000);
-  }, []);
+  }, [saleId]);
 
   useEffect(() => {
     getProductsPerSaleId();
@@ -86,25 +89,34 @@ function ProductsOnSale() {
   useEffect(() => {
     setSaleProducts([]);
     setPage(1);
+     setMoreItems(true);
   }, [saleId]);
 
-  const handleScroll = () => {
-    if (!initialLoadingComplete) {
-      return;
-    }
-    if (
-      window.innerHeight + document.documentElement.scrollTop + 1 >=
-      document.documentElement.scrollHeight
-    ) {
-      setMoreItems(true);
+  // const handleScroll = () => {
+  //   if (!initialLoadingComplete) {
+  //     return;
+  //   }
+  //   if (
+  //     window.innerHeight + document.documentElement.scrollTop + 1 >=
+  //     document.documentElement.scrollHeight
+  //   ) {
+  //     setMoreItems(true);
+  //     setPage((prevPage) => prevPage + 1);
+  //   }
+  // };
+
+  // useEffect(() => {
+  //   window.addEventListener("scroll", handleScroll);
+  //   return () => window.removeEventListener("scroll", handleScroll);
+  // }, [initialLoadingComplete]);
+
+    const handleLoadMore = () => {
+    setShowMoreLoading(true)
+    if (moreItems) {
       setPage((prevPage) => prevPage + 1);
     }
-  };
 
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [initialLoadingComplete]);
+  };
 
   return (
     <>
@@ -122,11 +134,12 @@ function ProductsOnSale() {
       </div>
 
       {loading ? (
-        <div className="w-[100%] h-[auto] flex-wrap flex justify-start pl-[0.2%] md:justify-evenly items-start gap-[0.1%] flex-row font-[100] text-white font-[FahKwang]">
+        <div>
+          <div className="min-h-[100vh]  h-[auto] flex-wrap flex justify-start md:justify-evenly pl-[0.2%] items-start gap-[0.1%] flex-row font-[100] text-white font-[FahKwang]">
           {saleProducts?.map((singleProdSale, index) => (
             <div
               key={index}
-                className="relative xl:h-[600px] lg:h-[450px] md:h-[50%]  w-[19.8%] xl:w-[33%] md:w-[49.2%]  mt-[0.1%] md:mt-[0.5%] "
+                className="relative bg-[#c1c1c1] h-[600px] xl:h-[600px] xl:min-h-[600px] min-h-[500px] 2xl:min-h-[400px] lg:h-[450px] lg:min-h-[450px] md:h-[50%] md:min-h-[50%]  w-[19.8%] xl:w-[33%] md:w-[49.2%]  mt-[0.1%] md:mt-[0.5%] "
             >
               {singleProdSale.totalQuantity &&
               singleProdSale.totalQuantity > 0 ? (
@@ -183,6 +196,22 @@ function ProductsOnSale() {
             </div>
           ))}
         </div>
+          <div className="p-[2%] flex justify-center items-center">
+      {moreItems && (
+        <button
+          onClick={handleLoadMore}
+          className="w-[200px] py-[1%] text-center bg-[#676f98] text-white font-bold uppercase hover:text-[#ea9e7e] hover:bg-[#2f4672]"
+          disabled={showMoreLoading}
+       >
+        {showMoreLoading?"Loading...":"Show More"}
+          
+        </button>
+      )}
+
+      </div>
+
+        </div>
+        
       ) : (
         <div className="h-[80vh] flex justify-center items-center text-[black]">
           <img

@@ -11,9 +11,11 @@ function ProductsPerSubcategory() {
   const [page, setPage] = useState(1);
   const [subcategoryProducts, setSubcategoryProducts] = useState([]);
   const [loading, setIsLoading] = useState(false);
-  const [moreItems, setMoreItems] = useState(false);
-  const [noMoreItems, setNoMoreItems] = useState(false);
-  const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
+  // const [moreItems, setMoreItems] = useState(false);
+  const [moreItems, setMoreItems] = useState(true); 
+  // const [noMoreItems, setNoMoreItems] = useState(false);
+  // const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
+  const [showMoreLoading, setShowMoreLoading]= useState(false)
   const [currencyValue, setCurrencyValue] = useState(1);
   const selectedCurrency = localStorage.getItem("selectedCurrency");
   const [t, i18n] = useTranslation("global");
@@ -71,9 +73,10 @@ function ProductsPerSubcategory() {
     } catch (error) {
       throw new Error(error.response.data.message);
     } finally {
+      setShowMoreLoading(false)
       if (page > 1 && response.data.data.length === 0) {
         setMoreItems(false);
-        setNoMoreItems(true);
+        // setNoMoreItems(true);
       }
     }
   };
@@ -81,9 +84,9 @@ function ProductsPerSubcategory() {
   useEffect(() => {
     setTimeout(() => {
       setIsLoading(true);
-      setInitialLoadingComplete(true);
+      // setInitialLoadingComplete(true);
     }, 3000);
-  }, []);
+  }, [subcategoryId]);
 
   useEffect(() => {
     getProductsPerSubcategory();
@@ -92,25 +95,36 @@ function ProductsPerSubcategory() {
   useEffect(() => {
     setSubcategoryProducts([]);
     setPage(1);
+    setMoreItems(true);
+  
+    // setNoMoreItems(false);
   }, [subcategoryId]);
 
-  const handleScroll = () => {
-    if (!initialLoadingComplete) {
-      return;
-    }
-    if (
-      window.innerHeight + document.documentElement.scrollTop + 1 >=
-      document.documentElement.scrollHeight
-    ) {
-      setMoreItems(true);
+  // const handleScroll = () => {
+  //   if (!initialLoadingComplete) {
+  //     return;
+  //   }
+  //   if (
+  //     window.innerHeight + document.documentElement.scrollTop + 1 >=
+  //     document.documentElement.scrollHeight
+  //   ) {
+  //     setMoreItems(true);
+  //     setPage((prevPage) => prevPage + 1);
+  //   }
+  // };
+
+  const handleLoadMore = () => {
+    setShowMoreLoading(true)
+    if (moreItems) {
       setPage((prevPage) => prevPage + 1);
     }
+
   };
 
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [initialLoadingComplete]);
+  // useEffect(() => {
+  //   window.addEventListener("scroll", handleScroll);
+  //   return () => window.removeEventListener("scroll", handleScroll);
+  // }, [initialLoadingComplete]);
 
   return (
     <div>
@@ -142,11 +156,12 @@ function ProductsPerSubcategory() {
       </div>
 
       {loading ? (
-        <div className=" h-[auto] flex-wrap flex justify-start md:justify-evenly pl-[0.2%] items-start gap-[0.1%] flex-row font-[100] text-white font-[FahKwang]">
+        <div className="">
+        <div className="min-h-[100vh]  h-[auto] flex-wrap flex justify-start md:justify-evenly pl-[0.2%] items-start gap-[0.1%] flex-row font-[100] text-white font-[FahKwang]">
           {subcategoryProducts?.map((singleProdSub, index) => (
             <div
               key={index}
-              className="relative xl:h-[600px] lg:h-[450px] md:h-[50%]  w-[19.8%] xl:w-[33%] md:w-[49.2%]  mt-[0.1%] md:mt-[0.5%] "
+              className="relative bg-[#c1c1c1] h-[600px] xl:h-[600px] xl:min-h-[600px] min-h-[500px] 2xl:min-h-[400px] lg:h-[450px] lg:min-h-[450px] md:h-[50%] md:min-h-[50%]  w-[19.8%] xl:w-[33%] md:w-[49.2%]  mt-[0.1%] md:mt-[0.5%] "
             >
               {singleProdSub.totalQuantity &&
               singleProdSub.totalQuantity > 0 ? (
@@ -197,7 +212,7 @@ function ProductsPerSubcategory() {
               )}
               {singleProdSub.productSale && (
                 <div className="flex justify-center items-start absolute top-0 right-0 z-[1]">
-                  <div className="flex justify-center items-center py-[20%] w-[100%] text-center">
+                  <div className="flex  justify-center items-center py-[20%] w-[100%] text-center">
                     <img className=" w-[7vw] xl:w-[10vw] md:w-[15vw]" src={saleFlag}></img>
                     <p className="leading-[1] font-[100] font-[FahKwang] text-[0.8vw] xl:text-[1vw] md:text-[2vw] uppercase absolute  top-[42%] right-[30%]">
                       {singleProdSub.productSale}%
@@ -214,7 +229,23 @@ function ProductsPerSubcategory() {
   
             </div>
           ))}
+         
         </div>
+        <div className="p-[2%] flex justify-center items-center">
+      {moreItems && (
+        <button
+          onClick={handleLoadMore}
+          className="w-[200px] py-[1%] text-center bg-[#676f98] text-white font-bold uppercase hover:text-[#ea9e7e] hover:bg-[#2f4672]"
+          disabled={showMoreLoading}
+       >
+        {showMoreLoading?"Loading...":"Show More"}
+          
+        </button>
+      )}
+
+      </div>
+        </div>
+        
       ) : (
         <div className="h-[80vh]  flex justify-center items-center text-[black]">
           <img
@@ -224,6 +255,8 @@ function ProductsPerSubcategory() {
           />
         </div>
       )}
+     
+       
     </div>
   );
 }

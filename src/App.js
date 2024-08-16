@@ -32,6 +32,9 @@ import RegisterSuccessful from './Components/Popups/RegisterSuccessful';
 import PasswordUpdatedSuccessfully from './Components/Popups/PasswordUpdatedSuccessfully';
 import DoesntExistPage from './Pages/DoesntExistPage';
 import ManageAddressPage from './Pages/ManageAddressPage';
+import TestTrial from './Components/TestTrial';
+
+
 
 function App() {
   return (
@@ -93,6 +96,11 @@ function App() {
             path="/manage-address"
             Component={ManageAddressPage}
           />
+          <Route
+            path="/test"
+            Component={TestTrial}
+          />
+        
         </Routes>
       </CartProvider>
     </div>
