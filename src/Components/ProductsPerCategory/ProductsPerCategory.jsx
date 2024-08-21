@@ -5,6 +5,8 @@ import loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gi
 import { useQuery } from "react-query";
 import saleFlag from "../../images/Products/sales-flag.png";
 import { useTranslation } from "react-i18next";
+import fallout from "../../images/Products/C-image-missing.png"
+
 function ProductsPerCategory() {
   const { categoryId } = useParams();
   const [page, setPage] = useState(1);
@@ -150,9 +152,21 @@ function ProductsPerCategory() {
           {categoryProducts?.map((singleColl, index) => (
             <div
               key={index}
-               className="relative bg-[#c1c1c1] h-[600px] xl:h-[600px] xl:min-h-[600px] min-h-[500px] 2xl:min-h-[400px] lg:h-[450px] lg:min-h-[450px] md:h-[50%] md:min-h-[50%]  w-[19.8%] xl:w-[33%] md:w-[49.2%]  mt-[0.1%] md:mt-[0.5%] "
+               className="relative bg-[#eeeeee] w-[19.8%] xl:w-[33%] md:w-[49.2%] mt-[0.1%] md:mt-[0.5%] "
             >
-              {singleColl.totalQuantity && singleColl.totalQuantity > 0 ? (
+              {singleColl.productSale && (
+                <div className="flex justify-center items-start absolute top-0 right-0 z-[1]">
+                  <div className="flex justify-center items-center py-[20%] w-[100%] text-center">
+                    <img className="  w-[7vw] xl:w-[10vw] md:w-[15vw]" src={saleFlag}></img>
+                    <p className="leading-[1] font-[100] font-[FahKwang] text-[0.8vw] xl:text-[1vw] md:text-[2vw] uppercase absolute  top-[42%] right-[30%]">
+                      {singleColl.productSale}%
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              <>
+                {/* {singleColl.totalQuantity && singleColl.totalQuantity > 0 ? (
                 <Link to={`/single/product/${singleColl.id}`}>
                   <div className="cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#292e3c3b] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700]">
                   <div className={`cursor-pointer flex justify-between h-[100%] p-[5%] items-end top-0 left-0 w-[100%] text-left overlay bg-opacity-50 bg-[#0f1a3a] absolute inset-0 z-[1] transition-opacity duration-300 opacity-0 hover:opacity-[700] ${isArabic?"flex-row-reverse text-right":""}`}>
@@ -195,24 +209,78 @@ function ProductsPerCategory() {
                     </p>
                   </div>
                 </div>
-              )}
+              )} */}
+              </>
 
-              {singleColl.productSale && (
-                <div className="flex justify-center items-start absolute top-0 right-0 z-[1]">
-                  <div className="flex justify-center items-center py-[20%] w-[100%] text-center">
-                    <img className="  w-[7vw] xl:w-[10vw] md:w-[15vw]" src={saleFlag}></img>
-                    <p className="leading-[1] font-[100] font-[FahKwang] text-[0.8vw] xl:text-[1vw] md:text-[2vw] uppercase absolute  top-[42%] right-[30%]">
-                      {singleColl.productSale}%
-                    </p>
-                  </div>
-                </div>
-              )}
 
-              <img
-                  className=" w-[100%] h-[100%] object-cover relative z-0"
+                            <>
+             
+                
+              <div className=" flex flex-col justify-between min-h-[20rem] sm:min-h-[16rem] my-[1%]">
+              <Link to={`/single/product/${singleColl.id}`}>
+                <div className="min-h-[20rem] sm:min-h-[15rem] mt-[0.1%] md:mt-[0.5%] ">
+                <img
+                className=" w-[100%] h-[100%] object-cover "
                 src={`http://localhost:8000/api/storage/${singleColl.media1}`}
                 alt={`${singleColl.id}`}
-              />
+                onError={(e) => { e.target.src = fallout; }}
+               />
+
+                </div>
+              {console.log("singleColl", singleColl.productAllowPurchase)}
+              {console.log("singleProdSubTotal quantity", singleColl.totalQuantity)}
+              </Link>
+              {(!singleColl.totalQuantity && singleColl.totalQuantity <= 0 && 
+  (singleColl.productAllowPurchase === null || singleColl.productAllowPurchase === 0)) && (
+  <>
+              <div className="flex justify-center items-center w-full h-[90%] absolute top-0 left-0 z-[1]">
+                   <div className="flex justify-center items-center p-[5%] w-[100%] text-center overlay bg-opacity-50 bg-[#223574bd] opacity-[700]">
+                     <p className="leading-[1] font-[100] font-[FahKwang] text-[1.5vw] lg:text-[4vw] uppercase">
+                     {t("soldOut")}
+                     </p>
+                   </div>
+                 </div>
+                 </>
+)}
+               <div className=" h-[75px] md:h-[60px] py-[3%] text-black">
+             <p className={`leading-[1] font-[100]  uppercase ${isArabic?"text-[20px] lg:text-[18px] md:text-[15px] text-right":" md:text-[12px] sm:text-[10px]"}`}>
+                       {singleColl.productName}
+                     </p>
+                     {singleColl.productSale ? (
+                      <div className={`flex gap-[2%] flex-col w-[100%]   ${isArabic?"text-right":""}`}>
+                         <p className=" font-[FrutigerLTCom-Roman] sm:text-[10px]">
+                           {(
+                             (singleColl.productPrice -
+                               singleColl.productPrice *
+                                 (singleColl.productSale / 100)) *
+                             currencyValue
+                           ).toFixed(2)}
+                           {selectedCurrency}
+                         </p>
+                          <p className=" text-[12px] sm:text-[10px]  font-[FrutigerLTCom-Roman] line-through text-[#a9a9a9]">
+                           {(
+                             singleColl.productPrice * currencyValue
+                           ).toFixed(2)}
+                           {selectedCurrency}
+                         </p>
+
+                        
+                       </div>
+                     ) : (
+                       <p className={` w-[100%] sm:text-[10px] font-[FrutigerLTCom-Roman] ${isArabic?"text-right":""}`}>
+                         {(singleColl.productPrice * currencyValue).toFixed(
+                           2
+                         )}
+                         {selectedCurrency}
+                       </p>
+                     )}
+
+             </div>
+                    </div>
+             
+              </>
+
+          
             </div>
           ))}
         </div>

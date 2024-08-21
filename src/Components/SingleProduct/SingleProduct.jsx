@@ -110,7 +110,7 @@ function SingleProduct() {
     ) {
       setShowSale(true);
     }
-   
+   console.log("res.data.product", res.data.product)
     setSizes(res.data.product.sizes);
     return res.data.product;
   });
@@ -449,7 +449,7 @@ function SingleProduct() {
                   
                 </div>
 
-                <div className="flex flex-col items-start justify-evenly h-[55%]  mt-[2%] bg-[#e6e5e5]">
+                {productData.productDescription==null?  <div className="flex flex-col items-start justify-evenly h-[55%]  mt-[2%] bg-[#e6e5e5]">
                   <div className="   px-[3%] lg:pl-[0%]  w-[100%] leading-[1.2] flex justify-center items-start flex-col">
                     <div className="border-b-[0.5px] md:py-[5%] border-white h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
                       <h2
@@ -566,7 +566,12 @@ function SingleProduct() {
                       />
                     </div>
                   </div>
-                </div>
+                </div>:
+                <div dangerouslySetInnerHTML={{ __html: productData.productDescription }} />
+                }
+
+                
+              
                 {sizetoChoose && selectedSize === "" && 
                 <div className=" w-[100%] flex items-center justify-center">
                   <p className=" text-center text-[12px] w-[80%] text-[#ea9e7e]">
