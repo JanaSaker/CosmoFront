@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -18,13 +18,18 @@ function SingleProduct() {
   const { productId } = useParams();
   const [imageUrl, setImageUrl] = useState("");
   const [sizes, setSizes] = useState([]);
+  const [selectedSize, setSelectedSize] = useState(null);
+  const [selectedQuantity, setSelectedQuantity] = useState(null);
+  
+  const quantityRef = useRef(""); 
   const [showPopUp, setShowPopUp] = useState(false);
   const [swiperDirection, setSwiperDirection] = useState("vertical");
   const [swiperModules, setSwiperModules] = useState([Mousewheel, Pagination]);
-  const [selectedSize, setSelectedSize] = useState("");
   const [popUpInfo, setPopUpInfo] = useState({});
   const [isMaxQuantityReached, setIsMaxQuantityReached] = useState(false);
-  const [showSale, setShowSale] = useState(false);
+ 
+  const showSaleRef = useRef(false);
+
   const [currencyValue, setCurrencyValue] = useState(1);
   const selectedCurrency = localStorage.getItem("selectedCurrency");
   const [t, i18n] = useTranslation("global");
@@ -33,8 +38,11 @@ function SingleProduct() {
   const isArabic = localStorage.getItem("lang") === "ar";
 
   const handleSizeClick = (sizeId) => {
+    const size = productData.sizes.find((prodSize) => prodSize.id === sizeId);
     setSelectedSize(sizeId);
-  };
+    setSelectedQuantity(size?.quantity);
+};
+
 
   useEffect(() => {
     const selectedCurrency = localStorage.getItem("selectedCurrency");
@@ -108,9 +116,11 @@ function SingleProduct() {
       res.data.product.productSale !== 0 &&
       res.data.product.productSale !== null
     ) {
-      setShowSale(true);
+      showSaleRef.current = true;
     }
-   console.log("res.data.product", res.data.product)
+    
+   console.log("res.data.product", res.data.product.productQuantity)
+   quantityRef.current = res.data.product.productQuantity;
     setSizes(res.data.product.sizes);
     return res.data.product;
   });
@@ -139,7 +149,7 @@ function SingleProduct() {
     );
     setPopUpInfo(productDetails.data.product);
     setShowPopUp(true);
-
+console.log("productDetails", productDetails)
     setTimeout(() => {
       setShowPopUp(false);
     }, 2000);
@@ -204,39 +214,43 @@ function SingleProduct() {
     setSizeToChoose(true)
   }
 
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth <= 950) {
-        setSwiperDirection("horizontal");
-        setSwiperModules([Navigation, Pagination]);
-      } else {
-        setSwiperDirection("vertical");
-        setSwiperModules([Mousewheel, Pagination, Navigation]);
-      }
-    };
+  // useEffect(() => {
+  //   const handleResize = () => {
+  //     if (window.innerWidth <= 950) {
+  //       setSwiperDirection("horizontal");
+  //       setSwiperModules([Navigation, Pagination]);
+  //     } else {
+  //       setSwiperDirection("vertical");
+  //       setSwiperModules([Mousewheel, Pagination, Navigation]);
+  //     }
+  //   };
 
-    window.addEventListener("resize", handleResize);
-    handleResize();
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  //   window.addEventListener("resize", handleResize);
+  //   handleResize();
+  //   return () => window.removeEventListener("resize", handleResize);
+  // }, []);
 
-  useEffect(() => {
-    const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
-    const sizeInfo = sizes.find(
-      (size) => size.id === parseInt(selectedSize, 10)
-    );
-    const maxQuantity = sizeInfo ? parseInt(sizeInfo.quantity, 10) : 0;
+  // useEffect(() => {
+  //   if (quantityRef.current === null ){
+  //     const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
+  //     const sizeInfo = sizes.find(
+  //       (size) => size.id === parseInt(selectedSize, 10)
+  //     );
+  //     const maxQuantity = sizeInfo ? parseInt(sizeInfo.quantity, 10) : 0;
+  
+  //     const existingItem = existingCart.find(
+  //       (item) =>
+  //         item.productId === productId && item.selectedSize === selectedSize
+  //     );
+  //     if (existingItem && existingItem.quantity >= maxQuantity) {
+  //       setIsMaxQuantityReached(true);
+  //     } else {
+  //       setIsMaxQuantityReached(false);
+  //     }
 
-    const existingItem = existingCart.find(
-      (item) =>
-        item.productId === productId && item.selectedSize === selectedSize
-    );
-    if (existingItem && existingItem.quantity >= maxQuantity) {
-      setIsMaxQuantityReached(true);
-    } else {
-      setIsMaxQuantityReached(false);
-    }
-  }, [selectedSize, sizes, productId]);
+  //   }
+  
+  // }, [selectedSize, sizes, productId]);
 
   if (isError) return <div>Error fetching data</div>;
 
@@ -282,10 +296,10 @@ function SingleProduct() {
           <img className="w-[50px] md:w-[25px]" src={Loader} alt="parrot-loader"></img>
         </div>
       ) : (
-        <div className=" h-[85vh] xl:h-[80vh] font-[FrutigerLTCom-Roman] lg:h-[auto] mb-[5%]  ">
-          <div className="flex px-[3%]  h-[94%]  mt-[2%] 2xl:pl-[0] xl:gap-[2%] pl-[10%] lg:p-[0] gap-[2%] justify-center items-start lg:items-center flex-row lg:flex-col lg:h-[auto] w-[100%]">
+        <div className=" h-[750px] xl:h-[650px] font-[FrutigerLTCom-Roman] lg:h-[auto] mb-[5%]  ">
+          <div className="flex px-[3%]  h-[94%]  mt-[2%] xl:gap-[2%] pl-[10%] xl:p-[0] gap-[2%] justify-center items-start lg:items-center flex-row lg:flex-col lg:h-[auto] w-[100%]">
             <div
-              className={`flex h-[100%] gap-[0.2%] justify-center items-start flex-row lg:flex-col w-[50%] lg:w-[100%] lg:mb-4 ${
+              className={`flex h-[100%] gap-[0.2%] justify-center items-start flex-row lg:flex-col  lg:w-[100%] lg:mb-4 ${
                 swiperDirection === "horizontal" ? "w-full" : ""
               }`}
             >
@@ -295,7 +309,7 @@ function SingleProduct() {
                 mousewheel={swiperModules.includes(Mousewheel)}
                 navigation={swiperModules.includes(Navigation)}
                 modules={swiperModules}
-                className="h-[100%] w-full swiperTrial lg:h-[500px]"
+                className="h-[100%] w-full swiperTrial xl:w-[150px]  "
                 breakpoints={{
                   950: {
                     slidesPerView: 3,
@@ -304,11 +318,11 @@ function SingleProduct() {
               >
                 {productData.images?.map((prodImages) => (
                   <SwiperSlide key={prodImages.id} className="single-slide">
-                    {showSale && (
-                      <div className=" justify-end items-start hidden lg:flex absolute w-[100%] z-[1]">
-                        <div className="flex justify-center items-center py-[10%] w-[20%] sm:w-[30%] sm:py-[5%] text-center lg:py-[1%]">
-                          <img className=" w-[11vw]" src={saleFlag}></img>
-                          <p className="leading-[1] font-[100] font-[FahKwang] text-[2vw] uppercase absolute text-white lg:top-[35%] sm:top-[44%] sm:text-[3vw] top-[47%]  right-[4%]">
+                    {showSaleRef.current &&  (
+                      <div className=" h-[50px]  hidden lg:flex justify-end absolute w-[100%] z-[1]">
+                        <div className="flex justify-center items-center w-[120px] text-center">
+                          <img className="" src={saleFlag}></img>
+                          <p className="leading-[1] font-[100] font-[FahKwang] text-[12px]  uppercase absolute text-white ">
                             {productData.productSale}% off
                           </p>
                         </div>
@@ -316,11 +330,11 @@ function SingleProduct() {
                     )}
 
                     <div
-                      className="h-[100%] lg:w-[100%] "
+                      className="h-[100%] lg:w-[100%] w-[180px] "
                       onClick={() => setImageChange(prodImages.ImageURL)}
                     >
                       <img
-                        className="cursor-pointer"
+                        className="cursor-pointer slidersImage"
                         src={`http://localhost:8000/api/storage/${prodImages.ImageURL}`}
                         alt={`${prodImages.id}`}
                       />
@@ -330,13 +344,13 @@ function SingleProduct() {
               </Swiper>
 
               {productData && (
-                <div className="flex h-[100%] w-[88%] lg:hidden lg:w-[0] justify-end text-white">
-                  {showSale && (
+                <div className="flex  h-[100%] w-[500px] xl:w-[400px] lg:hidden lg:w-[0] justify-end text-white">
+                  {showSaleRef.current &&  (
                     <div className="flex justify-center items-start absolute z-[1]">
                       <div className="flex justify-center items-center py-[20%] w-[100%] text-center">
-                        <img className=" w-[8vw]" src={saleFlag}></img>
-                        <p className="leading-[1] font-[100] font-[FahKwang] text-[0.8vw] uppercase absolute  top-[42%] right-[30%]">
-                          {productData.productSale}%
+                        <img className=" xl:w-[10vw] w-[8vw]" src={saleFlag}></img>
+                        <p className="leading-[1] font-[100] font-[FahKwang] text-[0.8vw] xl:text-[1vw] uppercase absolute ">
+                          {productData.productSale}% OFF
                         </p>
                       </div>
                     </div>
@@ -353,8 +367,9 @@ function SingleProduct() {
               )}
             </div>
           
-              <div className="h-[100%]  w-[26%] xl:w-[35%]  lg:w-[100%] lg:p-[5%] flex justify-between flex-col">
-                <div className={`w-[100%] ${isArabic ? "  text-right" : ""}`}>
+              <div className="h-[100%]  w-[400px] xl:w-[350px] lg:w-[75%] md:w-[80%] sm:w-[95%] flex justify-between flex-col">
+                <div className=" flex flex-col h-[100%] gap-[5px]">
+                  <div className={`w-[100%] ${isArabic ? "  text-right" : ""}`}>
                   <h1
                     className={`leading-[1]   text-[20px] pb-[2%] sm:text-[19px] ${
                       isArabic
@@ -371,7 +386,7 @@ function SingleProduct() {
                   <p className=" text-[18px] leading-[1] w-[100%] sm:text-[19px]">
                     {productData.productTitle}
                   </p>
-                  {showSale ? (
+                  {showSaleRef.current ? (
                     <div className={`flex  gap-[2%] w-[100%]  my-[2%] ${isArabic?"justify-end":"justify-start"}`}>
                       <p className=" text-[12px]  sm:text-[17px] font-[100] flex justify-start items-center  font-[FrutigerLTCom-Roman] line-through text-[#9f9f9f]">
                         {(productData.productPrice * currencyValue).toFixed(2)}{" "}
@@ -390,7 +405,7 @@ function SingleProduct() {
                       )}
                     </div>
                   ) : (
-                    <p className="py-[2%] xl:pt-[5%] lg:py-[1%] text-[18px] sm:text-[17px]">
+                    <p className="py-[2%]  lg:py-[1%] text-[18px] sm:text-[17px]">
                       {(productData.productPrice * currencyValue).toFixed(2)}{" "}
                       {selectedCurrency}
                     </p>
@@ -416,7 +431,8 @@ function SingleProduct() {
                     </label>
                   </div>
                 </div>
-                <div className="">
+
+                {quantityRef.current === null ? <div className="">
                   <h2
                     className={`text-[12px] xl:text-[12px] text-[#1e335a] ${
                       isArabic ? " text-[20px] text-right w-[100%]" : ""
@@ -425,7 +441,7 @@ function SingleProduct() {
                     {t("singleProductPage.size")}
                   </h2>
                   <div
-                    className={`w-[100%] h-[auto] py-[1%] flex gap-[2%] flex-wrap ${
+                    className={`w-[100%] border-[1px] border-[red] h-[auto] py-[1%] flex gap-[2%] flex-wrap ${
                       isArabic ? " flex-row-reverse" : ""
                     }`}
                   >
@@ -439,19 +455,37 @@ function SingleProduct() {
                             : "hover:text-white hover:bg-[#ea9e7e]"
                         }`}
                       >
+                        
                         <p className="text-[0.8vw] xl:text-[13px] w-[100%] h-[100%] flex justify-center items-center">
                           {prodSize.size}
                         </p>
+                        {console.log("prodSize", prodSize.quantity)}
                       </button>
                     ))}
+                   
                   </div>
-                  {productData.importantNote==null?<></>:<p className="text-[red] text-[12px]">{productData.importantNote}</p>}
+                  {selectedQuantity !== null && (
+    <p className="text-[12px] text-[#ea9e7e] py-[0.5px]">
+      Only {selectedQuantity} item(s) left!
+    </p>)}
+                  {productData.importantNote==null?<></>:<p className="text-[red] text-[10px]">{productData.importantNote}</p>}
                   
-                </div>
+                </div>:
+                <div className="mt-[20px]">
+                <h2
+                className={`text-[12px] py-[0.5%] xl:text-[12px] text-[#1e335a]  ${
+                  isArabic ? " text-[20px] text-right w-[100%]" : ""
+                }`}
+              >
+                {t("singleProductPage.quantity")}
+              </h2>
+              <p className="border-[1px] py-[1%] border-[#1e335a] px-[2%] rounded-[5px]"> {quantityRef.current} </p>
+              </div>}
+               
 
-                {productData.productDescription==null?  <div className="flex flex-col items-start justify-evenly h-[55%]  mt-[2%] bg-[#e6e5e5]">
-                  <div className="   px-[3%] lg:pl-[0%]  w-[100%] leading-[1.2] flex justify-center items-start flex-col">
-                    <div className="border-b-[0.5px] md:py-[5%] border-white h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
+                {productData.productDescription==null?  <div className="flex flex-col items-start justify-evenly h-[55%]  mt-[5px] bg-[#e6e5e5]">
+                  <div className="   px-[3%]  w-[100%] leading-[1.2] flex justify-center items-start flex-col">
+                    <div className="border-b-[0.5px] md:py-[3%] border-white h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
                       <h2
                         className={`text-[12px] xl:text-[12px] text-[#1e335a] ${
                           isArabic ? " text-[20px] text-right w-[100%]" : ""
@@ -468,8 +502,8 @@ function SingleProduct() {
                       </p>
                     </div>
                   </div>
-                  <div className="   px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col">
-                    <div className="border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
+                  <div className="   px-[3%]  w-[100%]  leading-[1.2] flex justify-center items-start flex-col">
+                    <div className="border-b-[0.5px] border-white md:py-[3%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
                       <h2
                         className={`text-[12px] xl:text-[12px] text-[#1e335a] ${
                           isArabic ? " text-[20px] text-right w-[100%]" : ""
@@ -487,8 +521,8 @@ function SingleProduct() {
                     </div>
                   </div>
 
-                  <div className="   px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col">
-                    <div className="border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
+                  <div className="   px-[3%]  w-[100%]  leading-[1.2] flex justify-center items-start flex-col">
+                    <div className="border-b-[0.5px] border-white md:py-[3%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
                       <h2
                         className={`text-[12px] xl:text-[12px] text-[#1e335a] ${
                           isArabic ? " text-[20px] text-right w-[100%]" : ""
@@ -506,8 +540,8 @@ function SingleProduct() {
                     </div>
                   </div>
 
-                  <div className="   px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col">
-                    <div className="border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
+                  <div className="   px-[3%]  w-[100%]  leading-[1.2] flex justify-center items-start flex-col">
+                    <div className="border-b-[0.5px] border-white md:py-[3%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
                       <h2
                         className={`text-[12px] xl:text-[12px] text-[#1e335a] ${
                           isArabic ? " text-[20px] text-right w-[100%]" : ""
@@ -524,8 +558,8 @@ function SingleProduct() {
                       </p>
                     </div>
                   </div>
-                  <div className="   px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col">
-                    <div className="border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
+                  <div className="   px-[3%]  w-[100%]  leading-[1.2] flex justify-center items-start flex-col">
+                    <div className="border-b-[0.5px] border-white md:py-[3%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
                       <h2
                         className={`text-[12px] xl:text-[12px] text-[#1e335a] ${
                           isArabic ? " text-[20px] text-right w-[100%]" : ""
@@ -542,11 +576,11 @@ function SingleProduct() {
                       </p>
                     </div>
                   </div>
-                  <div className="   px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-start flex-col">
-                    <div className="border-b-[0.5px] border-white md:py-[5%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
+                  <div className="   px-[3%]  w-[100%]  leading-[1.2] flex justify-center items-start flex-col">
+                    <div className="border-b-[0.5px] border-white md:py-[3%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
                       <p
                         className={`text-[12px] xl:text-[12px] xl:w-[100%]   text-[#7d7d7d] ${
-                          isArabic ? " w-[100%] text-right" : "w-[12vw]"
+                          isArabic ? " w-[100%] text-right" : "w-[200px]"
                         }`}
                         dangerouslySetInnerHTML={{
                           __html: t("singleProductPage.sizeChart"),
@@ -554,11 +588,11 @@ function SingleProduct() {
                       />
                     </div>
                   </div>
-                  <div className=" h-[15%]  px-[3%]  w-[100%]  lg:pl-[0%] leading-[1.2] flex justify-center items-center flex-col">
-                    <div className=" h-[100%] w-[100%]  p-[2%] md:py-[5%] flex items-start flex-col justify-center">
+                  <div className=" h-[15%]  px-[3%]  w-[100%]  leading-[1.2] flex justify-center items-center flex-col">
+                    <div className=" h-[100%] w-[100%]  p-[2%] md:py-[3%] flex items-start flex-col justify-center">
                       <p
                         className={`text-[12px] xl:text-[12px] xl:w-[100%]   text-[#7d7d7d] ${
-                          isArabic ? " w-[100%] text-right" : "w-[12vw]"
+                          isArabic ? " w-[100%] text-right" : "w-[290px]"
                         }`}
                         dangerouslySetInnerHTML={{
                           __html: t("singleProductPage.shipping"),
@@ -567,10 +601,88 @@ function SingleProduct() {
                     </div>
                   </div>
                 </div>:
-                <div dangerouslySetInnerHTML={{ __html: productData.productDescription }} />
+                <div className="flex flex-col items-center w-[100%] mt-[50px] xl:mt-[20px] bg-[#e6e5e5]">
+                <div className="  border-b-[0.5px] border-[white]  py-[3%]   w-[90%] leading-[1.2] flex justify-center items-start flex-col">
+                 
+                    <h2
+                      className="text-[12px] xl:text-[12px] text-[#1e335a] pb-[1%]"
+                    >
+                      DESIGN
+                    </h2>
+                    <p
+                      className="text-[12px] xl:text-[12px] text-[#7d7d7d]" 
+                    >
+                      ZG
+                    </p>
+                 
+                </div>
+               
+
+                <div className="     border-b-[0.5px] border-[white]  py-[3%]   w-[90%] leading-[1.2] flex justify-center items-start flex-col">
+                 
+                    <h2
+                      className="text-[12px] xl:text-[12px] text-[#1e335a] pb-[1%]"
+                    >
+                     FABRIC
+                    </h2>
+                    <p
+                      className="text-[12px] xl:text-[12px] text-[#7d7d7d]" 
+                    >
+                      Woven Jacquard
+                    </p>
+                 
+                </div>
+
+                <div className="     border-b-[0.5px] border-[white]  py-[3%]   w-[90%] leading-[1.2] flex justify-center items-start flex-col">
+                 
+                 <h2
+                   className="text-[12px] xl:text-[12px] text-[#1e335a] pb-[1%]"
+                 >
+                   LINING
+                 </h2>
+                 <p
+                   className="text-[12px] xl:text-[12px] text-[#7d7d7d]" 
+                 >
+                  Genuine Croco Leather & Vegan Suede
+                 </p>
+              
+             </div>
+             <div className="     border-b-[0.5px] border-[white] py-[3%]   w-[90%] leading-[1.2] flex justify-center items-start flex-col">
+                 
+                 <h2
+                   className="text-[12px] xl:text-[12px] text-[#1e335a] pb-[1%]"
+                 >
+                  FERMOIR & HANDLE
+                 </h2>
+                 <p
+                   className="text-[12px] xl:text-[12px] text-[#7d7d7d]" 
+                 >
+                   Copper
+                 </p>
+              
+             </div>
+
+                <div className="      py-[3%]   w-[90%] leading-[1.2] flex justify-center items-start flex-col">
+                 
+                    <h2
+                      className="text-[12px] xl:text-[12px] text-[#1e335a] pb-[1%]"
+                    >
+                     SIZE
+                    </h2>
+                    <p
+                      className="text-[12px] xl:text-[12px] text-[#7d7d7d]" 
+                    >
+                     Width: 29 cm
+                    </p>
+                    <p className="text-[12px] xl:text-[12px] text-[#7d7d7d]">Height: 26 cm</p>
+                    <p className="text-[12px] xl:text-[12px] text-[#7d7d7d]">Depth: 11 cm</p>
+                 
+                </div>
+          
+              </div>
                 }
 
-                
+</div>
               
                 {sizetoChoose && selectedSize === "" && 
                 <div className=" w-[100%] flex items-center justify-center">

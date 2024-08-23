@@ -157,13 +157,23 @@ input[type="radio"]:checked {
 }
 
 .swiperTrial{
-  width: 290px;
+  width: 170px;
   margin: 0 !important;
 
 }
+.slidersImage{
+  object-fit: contain !important;
+  display: flex !important;
+  
+}
 
-.imageSlide{
-  object-fit: cover !important;
+.swiper-slide {
+ 
+  width: 20px !important;
+  padding: 0 !important;
+}
+.single-slide{
+  width: 20px !important;
 }
 
 
@@ -174,7 +184,7 @@ input[type="radio"]:checked {
   }
   
   .single-slide img{
- 
+ height: 500px !important;
    object-fit: contain !important;
     
   }
@@ -281,7 +291,12 @@ height: 40px !important;
   border-left:0.5px solid black;
   color:#E79E7F;
 }
+.swiper-button-next,
+.swiper-button-prev {
+ 
+ color: rgb(191, 191, 191) !important;
 
+}
 
 /* FOR SINGLE PRODUCTS ARROW POSITION */
 @media (min-width: 950px) {
@@ -290,19 +305,19 @@ height: 40px !important;
 .swiper-button-prev {
   top: 50% !important;
   transform: translateY(-50%) !important;
-  width: 50px;
-  height: 50px; 
+  width: 20px;
+  height: 20px; 
  color: white !important;
 
 }
 
 .swiper-button-next {
-  right: 45% !important;
+  left: 48% !important;
   top: 100% !important;
 }
 
 .swiper-button-prev {
-  left: 45% !important;
+  left: 48% !important;
   top: 5% !important; 
 }
 

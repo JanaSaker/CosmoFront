@@ -70,7 +70,8 @@
         "wearing":"WEARING",
         "cart": "ADD TO CART",
         "maxQuantity":"  You have reached the maximum quantities available of the selected size. ",
-        "selectSize":"Select a size before adding to cart"
+        "selectSize":"Select a size before adding to cart",
+        "quantity":"QUANTITY"
   },
 
   "cart":{
