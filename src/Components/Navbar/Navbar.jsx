@@ -161,8 +161,8 @@ function Navbar() {
 
   return (
     <div>
-      <div className="w-[100%] gap-[1%] md:gap-[2%] h-[40px] flex justify-end items-center px-[2%] ">
-      <SearchComponent />
+      <div className="w-[100%] gap-[1%] md:gap-[2%] h-[40px] flex justify-end  items-center px-[2%] ">
+      <SearchComponent className="z-[700]" />
       <div className="hidden md:block">
             {i18n.language === "en" && (
               <button onClick={() => changeLanguage("ar")}>العربية</button>
@@ -171,7 +171,7 @@ function Navbar() {
               <button onClick={() => changeLanguage("en")}>English</button>
             )}
           </div>
-      {/* <span >|| </span> <Currency/> */}
+      <span >|| </span> <Currency/>
      
       </div>
 
@@ -414,25 +414,13 @@ function Navbar() {
 
       <div className="h-[80px]  md:flex flex-wrap p-[2%] text-white justify-between items-center bg-[#082252] hidden">
       <div className=" w-[35%]">
-{/* <div className=" flex">
-          {closeIcon ? (
-            <AiOutlineClose
-              className=" w-[25px] h-[25px]"
-              onClick={handleCloseMenu}
-            />
-          ) : (
-            <FaBarsStaggered
-              onClick={handleOpenMenu}
-              className=" w-[20px] h-[20px]"
-            />
-          )}
-        </div> */}
+
       
       <div className="flex items-center">
           {menuOpen ? (
-            <AiOutlineClose onClick={toggleMenu}  className=" w-[20px] h-[20px] z-[500] text-white" />
+            <AiOutlineClose onClick={toggleMenu}  className=" w-[20px] h-[20px] z-[500] text-white " />
           ) : (
-            <FaBarsStaggered onClick={toggleMenu}  className=" w-[20px] h-[20px] z-[500] text-white" />
+            <FaBarsStaggered onClick={toggleMenu}  className=" w-[20px] h-[20px] z-[500] text-white " />
           )}
         </div>
 </div>
@@ -476,189 +464,18 @@ function Navbar() {
      
            
       </div>
-      {/* {openMenu && (
-        <div 
-          className={`absolute h-[auto] w-[100%]  z-[4]  bg-[#082252] mt-[-2px] text-[white] p-[5%] hidden md:block  ${
-            isArabic ? "text-right" : ""
-          }`}
-        >
-          {departments &&
-            departments.map((department) => (
-              <div
-                key={department.id}
-                onMouseEnter={() => handleDepartmentHover(department.id)}
-                onMouseLeave={handleHoverLeave}
-                className=" z-[4]  text-[15px] pt-[2%]"
-              >
-                <Link>{department.departmentName}</Link>
-                <hr className="w-[100%] pb-[2%]"></hr>
-                {(hoveredDepartment === department.id ||
-                  hoveredDropdown === department.id) &&
-                  department.categories && (
-                    <div
-                      onMouseEnter={() => handleDropdownHover(department.id)}
-                      onMouseLeave={handleHoverLeave}
-                    >
-                      <div className=" flex justify-start items-start flex-col">
-                        {department.categories
-                        .filter(category => category.visibility === 1)
-                        .map((category, index) => (
-                          <div
-                            key={category.id}
-                            className="flex justify-start items-start flex-col w-[100%] px-[2%]"
-                            onClick={() =>
-                              handleCategoryHover(category.id, department.id)
-                            }
-                          >
-                            <Link
-                              className={`h-[fit-content] text-[white] w-[100%] border-b-[1px] border-b-[white] font-[FahKwang] text-[12px]  py-2 ${
-                                hoveredCategory === category.id
-                                  ? "font-bold border-b-[#131e32]"
-                                  : ""
-                              } ${
-                                index === department.categories.length - 1
-                                  ? "border-b-[0px]"
-                                  : ""
-                              }`}
-                            >
-                              {category.categoryName}
-                            </Link>
-                            {hoveredCategory === category.id &&
-                              category.subcategories && (
-                                <div
-                                  className={`flex  h-[fit-content] text-[12px] items-start flex-col border-b-[white] pb-[5%] border-b-[1px] ${
-                                    isArabic
-                                      ? "w-[100%] text-right"
-                                      : "justify-start w-[90%] xl:w-[100%]"
-                                  }`}
-                                >
-                                  {category.subcategories
-                                   .filter(subcategory => subcategory.visibility === 1)
-                                   .map((subcategory) =>
-                                    subcategory.products_count &&
-                                    subcategory.products_count > 0 ? (
-                                      <Link
-                                        to={`/subcategory/products/${subcategory.id}`}
-                                        key={subcategory.id}
-                                        className={`px-4 py-[0] text-[#cfcfcf] font-[100] hover:font-bold font-[FahKwang] ${
-                                          isArabic ? " text-right w-[100%]" : ""
-                                        }`}
-                                      >
-                                        {subcategory.subcategoryName}
-                                      </Link>
-                                    ) : (
-                                      <div
-                                        key={subcategory.id}
-                                        className={`px-4 py-[0] text-[#a6a6a6] font-[100] font-[FahKwang] ${
-                                          isArabic ? " text-right w-[100%]" : ""
-                                        }`}
-                                      >
-                                        {subcategory.subcategoryName}
-                                      </div>
-                                    )
-                                  )}
-                                </div>
-                              )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-              </div>
-            ))}
-
-          <Link
-            className={`w-[100%] text-[15px] pt-[2%]   z-[2] ${
-              isArabic
-                ? "text-right flex justify-end items-end"
-                : "justify-start items-start text-start"
-            }`}
-            onMouseEnter={handleResCollectionClick}
-          >
-            {t("navbar.ourCollection")}
-          </Link>
-          <hr className="w-[100%]"></hr>
-          {showResCollection && (
-            <div className=" w-[100%]">
-              {collection &&
-                collection.map((collections, index) => (
-                  <div
-                    key={collections.id}
-                    className="flex justify-start items-start flex-col"
-                  >
-                    {collections.products_count &&
-                    collections.products_count > 0 ? (
-                      <Link
-                        onClick={handleCloseMenu}
-                        to={`/collection/${collections.id}`}
-                        className={` text-[12px] p-[2%] ${
-                          isArabic ? "w-[100%] text-[10px] px-[3%]" : "w-[90%] xl:w-[100%]"
-                        } font-[FahKwang] ${
-                          index !== collection.length - 1
-                            ? "border-b-[1px] border-b-[white]"
-                            : ""
-                        }`}
-                      >
-                        {collections.collectionName}
-                      </Link>
-                    ) : (
-                      <p> {collections.collectionName}</p>
-                    )}
-                  </div>
-                ))}
-            </div>
-          )}
-          <Link
-            className={`w-[100%] text-[15px] pt-[4%] flex ${
-              isArabic
-                ? "text-right flex justify-end items-end "
-                : " text-start  justify-start items-start"
-            }`}
-            onMouseEnter={handleResSaleClick}
-          >
-            {t("navbar.sales")}
-          </Link>
-          <hr className="w-[100%]"></hr>
-
-          {showResSales && (
-            <div className=" w-[100%]">
-              {sales &&
-                sales.map((sale, index) => (
-                  <div
-                    key={sale.id}
-                    className="flex justify-start items-start flex-col"
-                  >
-                    {sale.products_count && sale.products_count > 0 ? (
-                      <Link
-                        className={` text-[12px] p-[2%] font-[FahKwang] ${
-                          isArabic ? "w-[100%] px-[3%] text-[10px]" : "w-[90%] xl:w-[100%]"
-                        }`}
-                      >
-                        {sale.sale}
-                      </Link>
-                    ) : (
-                      <p>{sale.sale}</p>
-                    )}
-                  </div>
-                ))}
-            </div>
-          )}
-
-        
-        </div>
-      )} */}
-
+     
 
      <div
-        className={`fixed inset-0 transform ${menuOpen ? '-translate-x-[30%] ' : '-translate-x-[100%]'} transition-transform duration-300 ease-in-out z-50`}
+        className={`fixed inset-0 transform ${menuOpen ? '-translate-x-[32%] ' : '-translate-x-[100%]'} transition-transform duration-300 ease-in-out z-50`}
       >
-        <div className=" bg-[#082252] hidden md:flex mt-[40px] pt-[30%]  flex-col pl-[35%] h-full">
+        <div className=" bg-[#082252] hidden md:flex pt-[30%]  flex-col pl-[35%] h-full">
           <> 
          
           <Link
             className={`w-[100%]  text-white text-[18px] pt-[2%]  z-[2] ${
               isArabic
-                ? "text-right flex justify-end items-end"
+                ? "text-right px-[2%] flex justify-end items-end"
                 : "justify-start items-start text-start"
             }`}
             onMouseEnter={handleResCollectionClick}
@@ -680,7 +497,7 @@ function Navbar() {
                         onClick={toggleMenu}
                         to={`/collection/${collections.id}`}
                         className={` text-[15px] text-white p-[2%] ${
-                          isArabic ? "w-[100%] text-[10px] px-[3%]" : "w-[90%] xl:w-[100%]"
+                          isArabic ? "w-[100%] text-[10px] px-[3%] text-right " : "w-[90%] xl:w-[100%]"
                         } font-[FahKwang] ${
                           index !== collection.length - 1
                             ? "border-b-[1px] border-b-[white]"
@@ -702,7 +519,7 @@ function Navbar() {
                 key={department.id}
                 onMouseEnter={() => handleDepartmentHover(department.id)}
                 onMouseLeave={handleHoverLeave}
-                className=" z-[4]   text-white text-[18px] pt-[2%]"
+                className={`z-[4] text-white text-[18px] pt-[2%] ${isArabic?"text-right px-[2%]":""}`}
               >
                 <Link>{department.departmentName}</Link>
                 <hr className="w-[100%] pb-[2%]"></hr>
@@ -742,7 +559,7 @@ function Navbar() {
                                 <div
                                   className={`flex  h-[fit-content] text-[15px] items-start flex-col border-b-[white] pb-[5%] border-b-[1px] ${
                                     isArabic
-                                      ? "w-[100%] text-right"
+                                      ? "w-[100%] text-right px-[2%]"
                                       : "justify-start w-[90%] xl:w-[100%]"
                                   }`}
                                 >
@@ -757,7 +574,7 @@ function Navbar() {
                                         key={subcategory.id}
 
                                         className={` py-[0] text-[#cfcfcf] font-[100] hover:font-bold font-[FahKwang] ${
-                                          isArabic ? " text-right w-[100%]" : ""
+                                          isArabic ? " text-right px-[2%] w-[100%]" : ""
                                         }`}
                                       >
                                         {subcategory.subcategoryName}
@@ -766,7 +583,7 @@ function Navbar() {
                                       <div
                                         key={subcategory.id}
                                         className={`px-4 py-[0] text-[#a6a6a6] font-[100] font-[FahKwang] ${
-                                          isArabic ? " text-right w-[100%]" : ""
+                                          isArabic ? " text-right px-[2%] w-[100%]" : ""
                                         }`}
                                       >
                                         {subcategory.subcategoryName}
@@ -785,7 +602,7 @@ function Navbar() {
  <Link
             className={`w-[100%] text-white text-[18px]  flex ${
               isArabic
-                ? "text-right flex justify-end items-end "
+                ? "text-right px-[2%] flex justify-end items-end "
                 : " text-start  justify-start items-start"
             }`}
             onMouseEnter={handleResSaleClick}

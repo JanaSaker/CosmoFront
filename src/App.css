@@ -167,14 +167,14 @@ input[type="radio"]:checked {
   
 }
 
-.swiper-slide {
+/* .swiper-slide {
  
   width: 20px !important;
   padding: 0 !important;
 }
 .single-slide{
   width: 20px !important;
-}
+} */
 
 
 @media (max-width: 950px) {

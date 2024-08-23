@@ -193,7 +193,7 @@ function ProductsPerCategory() {
                 </div>
                 </>
 )}
-            <div className=" h-[75px] md:h-[60px] py-[3%] text-black ">
+            <div className=" h-[75px] xl:h-[70px] md:h-[60px] py-[3%] text-black ">
             <p className={`leading-[1] font-[100]  uppercase ${isArabic?"text-[18px] md:text-[15px] text-right":"xl:text-[12px] sm:text-[10px]"}`}>
                       {singleColl.productName}
                     </p>

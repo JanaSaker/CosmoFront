@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -18,18 +18,16 @@ function SingleProduct() {
   const { productId } = useParams();
   const [imageUrl, setImageUrl] = useState("");
   const [sizes, setSizes] = useState([]);
-  const [selectedSize, setSelectedSize] = useState(null);
+  const [selectedSize, setSelectedSize] = useState('');
   const [selectedQuantity, setSelectedQuantity] = useState(null);
-  
-  const quantityRef = useRef(""); 
+  const [loading, setLoading]= useState(false)
+  const [quantity, setQuantity]= useState("")
   const [showPopUp, setShowPopUp] = useState(false);
   const [swiperDirection, setSwiperDirection] = useState("vertical");
   const [swiperModules, setSwiperModules] = useState([Mousewheel, Pagination]);
   const [popUpInfo, setPopUpInfo] = useState({});
   const [isMaxQuantityReached, setIsMaxQuantityReached] = useState(false);
- 
-  const showSaleRef = useRef(false);
-
+  const [showSale, setShowSale] = useState(false);
   const [currencyValue, setCurrencyValue] = useState(1);
   const selectedCurrency = localStorage.getItem("selectedCurrency");
   const [t, i18n] = useTranslation("global");
@@ -105,7 +103,9 @@ function SingleProduct() {
     data: productData,
     isLoading,
     isError,
+    
   } = useQuery(["product", productId], async () => {
+   
     const res = await axios.get(
       `http://localhost:8000/api/getAllproductInfo/${productId}`, {
         params: { locale: selectedLang},
@@ -116,15 +116,16 @@ function SingleProduct() {
       res.data.product.productSale !== 0 &&
       res.data.product.productSale !== null
     ) {
-      showSaleRef.current = true;
+      setShowSale(true);
     }
-    
    console.log("res.data.product", res.data.product.productQuantity)
-   quantityRef.current = res.data.product.productQuantity;
+   setQuantity(res.data.product.productQuantity)
     setSizes(res.data.product.sizes);
+  
     return res.data.product;
   });
 
+  console.log("productData", )
   const setImageChange = (imageUrl) => {
     setImageUrl(imageUrl);
   };
@@ -214,43 +215,44 @@ console.log("productDetails", productDetails)
     setSizeToChoose(true)
   }
 
-  // useEffect(() => {
-  //   const handleResize = () => {
-  //     if (window.innerWidth <= 950) {
-  //       setSwiperDirection("horizontal");
-  //       setSwiperModules([Navigation, Pagination]);
-  //     } else {
-  //       setSwiperDirection("vertical");
-  //       setSwiperModules([Mousewheel, Pagination, Navigation]);
-  //     }
-  //   };
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth <= 950) {
+        setSwiperDirection("horizontal");
+        setSwiperModules([Navigation, Pagination]);
+      } else {
+        setSwiperDirection("vertical");
+        setSwiperModules([Mousewheel, Pagination, Navigation]);
+      }
+    };
 
-  //   window.addEventListener("resize", handleResize);
-  //   handleResize();
-  //   return () => window.removeEventListener("resize", handleResize);
-  // }, []);
+    window.addEventListener("resize", handleResize);
+    handleResize();
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
-  // useEffect(() => {
-  //   if (quantityRef.current === null ){
-  //     const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
-  //     const sizeInfo = sizes.find(
-  //       (size) => size.id === parseInt(selectedSize, 10)
-  //     );
-  //     const maxQuantity = sizeInfo ? parseInt(sizeInfo.quantity, 10) : 0;
+  useEffect(() => {
+    
+    if (quantity== null){
+      const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
+      const sizeInfo = sizes.find(
+        (size) => size.id === parseInt(selectedSize, 10)
+      );
+      const maxQuantity = sizeInfo ? parseInt(sizeInfo.quantity, 10) : 0;
   
-  //     const existingItem = existingCart.find(
-  //       (item) =>
-  //         item.productId === productId && item.selectedSize === selectedSize
-  //     );
-  //     if (existingItem && existingItem.quantity >= maxQuantity) {
-  //       setIsMaxQuantityReached(true);
-  //     } else {
-  //       setIsMaxQuantityReached(false);
-  //     }
+      const existingItem = existingCart.find(
+        (item) =>
+          item.productId === productId && item.selectedSize === selectedSize
+      );
+      if (existingItem && existingItem.quantity >= maxQuantity) {
+        setIsMaxQuantityReached(true);
+      } else {
+        setIsMaxQuantityReached(false);
+      }
 
-  //   }
+    }
   
-  // }, [selectedSize, sizes, productId]);
+  }, [selectedSize, sizes, productId]);
 
   if (isError) return <div>Error fetching data</div>;
 
@@ -291,7 +293,7 @@ console.log("productDetails", productDetails)
         </div>
       )}
 
-      {isLoading ? (
+      {isLoading || loading ? (
         <div className="flex justify-center items-center h-[100vh] lg:h-[auto] w-[100%]">
           <img className="w-[50px] md:w-[25px]" src={Loader} alt="parrot-loader"></img>
         </div>
@@ -318,7 +320,7 @@ console.log("productDetails", productDetails)
               >
                 {productData.images?.map((prodImages) => (
                   <SwiperSlide key={prodImages.id} className="single-slide">
-                    {showSaleRef.current &&  (
+                    {showSale && (
                       <div className=" h-[50px]  hidden lg:flex justify-end absolute w-[100%] z-[1]">
                         <div className="flex justify-center items-center w-[120px] text-center">
                           <img className="" src={saleFlag}></img>
@@ -345,7 +347,7 @@ console.log("productDetails", productDetails)
 
               {productData && (
                 <div className="flex  h-[100%] w-[500px] xl:w-[400px] lg:hidden lg:w-[0] justify-end text-white">
-                  {showSaleRef.current &&  (
+                  {showSale && (
                     <div className="flex justify-center items-start absolute z-[1]">
                       <div className="flex justify-center items-center py-[20%] w-[100%] text-center">
                         <img className=" xl:w-[10vw] w-[8vw]" src={saleFlag}></img>
@@ -386,7 +388,7 @@ console.log("productDetails", productDetails)
                   <p className=" text-[18px] leading-[1] w-[100%] sm:text-[19px]">
                     {productData.productTitle}
                   </p>
-                  {showSaleRef.current ? (
+                  {showSale ? (
                     <div className={`flex  gap-[2%] w-[100%]  my-[2%] ${isArabic?"justify-end":"justify-start"}`}>
                       <p className=" text-[12px]  sm:text-[17px] font-[100] flex justify-start items-center  font-[FrutigerLTCom-Roman] line-through text-[#9f9f9f]">
                         {(productData.productPrice * currencyValue).toFixed(2)}{" "}
@@ -432,7 +434,7 @@ console.log("productDetails", productDetails)
                   </div>
                 </div>
 
-                {quantityRef.current === null ? <div className="">
+                {quantity== null? <div className="">
                   <h2
                     className={`text-[12px] xl:text-[12px] text-[#1e335a] ${
                       isArabic ? " text-[20px] text-right w-[100%]" : ""
@@ -441,7 +443,7 @@ console.log("productDetails", productDetails)
                     {t("singleProductPage.size")}
                   </h2>
                   <div
-                    className={`w-[100%] border-[1px] border-[red] h-[auto] py-[1%] flex gap-[2%] flex-wrap ${
+                    className={`w-[100%] h-[auto] py-[1%] flex gap-[2%] flex-wrap ${
                       isArabic ? " flex-row-reverse" : ""
                     }`}
                   >
@@ -479,7 +481,7 @@ console.log("productDetails", productDetails)
               >
                 {t("singleProductPage.quantity")}
               </h2>
-              <p className="border-[1px] py-[1%] border-[#1e335a] px-[2%] rounded-[5px]"> {quantityRef.current} </p>
+              <p className="border-[1px] py-[1%] border-[#1e335a] px-[2%] rounded-[5px]"> {quantity} </p>
               </div>}
                
 
@@ -699,7 +701,7 @@ console.log("productDetails", productDetails)
                 )}
 
                 <div className="md:mt-[2%] h-[50px] leading-[1.2] flex justify-center items-center flex-col">
-                  {selectedSize === "" ? (
+                  {selectedSize === ""? (
                    <>
                   
 

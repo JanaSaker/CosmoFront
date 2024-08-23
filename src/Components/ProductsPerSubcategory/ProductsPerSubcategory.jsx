@@ -158,7 +158,7 @@ function ProductsPerSubcategory() {
 
       {loading ? (
         <div className="">
-        <div className="min-h-[100vh]  h-[auto] flex-wrap flex justify-start md:justify-evenly pl-[0.2%] items-start gap-[0.1%] flex-row font-[100] text-white font-[FahKwang]">
+        <div className="min-h-[100vh] xl:min-h-[80vh]  h-[auto] flex-wrap flex justify-start md:justify-evenly pl-[0.2%] items-start gap-[0.1%] flex-row font-[100] text-white font-[FahKwang]">
           {subcategoryProducts?.map((singleProdSub, index) => (
             <div
               key={index}
@@ -204,7 +204,7 @@ function ProductsPerSubcategory() {
                  </div>
                  </>
 )}
-             <div className=" h-[75px] md:h-[60px] py-[3%] text-black ">
+             <div className=" h-[75px] xl:h-[70px] md:h-[60px] py-[3%] text-black ">
              <p className={`leading-[1] font-[100]  uppercase ${isArabic?"text-[18px] md:text-[15px] text-right":"xl:text-[12px] sm:text-[10px]"}`}>
                        {singleProdSub.productName}
                      </p>

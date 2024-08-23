@@ -2,7 +2,7 @@ import React from 'react'
 
 function SearchComponent() {
   return (
-    <div className="flex items-center relative">
+    <div className="flex items-center relative ">
       <svg
         className="absolute left-4 w-4 h-4 fill-current text-indigo-800"
         aria-hidden="true"
