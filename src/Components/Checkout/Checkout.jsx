@@ -14,8 +14,8 @@ function Checkout() {
   const [subtotal, setSubtotal] = useState("");
   const [shippingFee, setShippingFee] = useState("");
   const [currencyValue, setCurrencyValue] = useState(1);
-  const [selectedCurrency, setSelectedCurrency] = useState(
-    localStorage.getItem("selectedCurrency") || ""
+  const [currencyUsed, setcurrencyUsed] = useState(
+    localStorage.getItem("currencyUsed") || ""
   );
   const [getCountry, setGetCountry] = useState(
     JSON.parse(localStorage.getItem("country")) || {}
@@ -99,7 +99,7 @@ function Checkout() {
         const response = await axios.post(
           "http://localhost:8000/api/currency-name",
           {
-            currency_name: selectedCurrency,
+            currency_name: currencyUsed,
           }
         );
         setCurrencyValue(response.data.currency_value);
@@ -109,7 +109,7 @@ function Checkout() {
     };
 
     fetchCurrencyValue();
-  }, [selectedCurrency]);
+  }, [currencyUsed]);
   // Fetching currency value when selecting a new currency
 
   // Function to handle form submission for COD and online payment
@@ -130,7 +130,7 @@ function Checkout() {
       shippingFee,
       status: "Order Placed",
       totalAmount: total,
-      currency: selectedCurrency,
+      currency: currencyUsed,
       currencyRate: currencyValue,
       cart_id: carthidden,
       shipping_country_id: getCountry.id,
@@ -264,7 +264,7 @@ function Checkout() {
       shippingFee,
       status: "processing",
       totalAmount: total,
-      currency: selectedCurrency,
+      currency: currencyUsed,
       currencyRate: currencyValue,
       cart_id: carthidden,
       shipping_country_id: getCountry.id,
@@ -599,7 +599,7 @@ function Checkout() {
                                   currencyValue *
                                   prodInfo.pivot.quantity
                                 ).toFixed(2)}{" "}
-                                {selectedCurrency}
+                                {currencyUsed}
                               </p>
                             </div>
                           </div>
@@ -610,14 +610,14 @@ function Checkout() {
                           <p className="text-[15px]">{t("cart.subtotal")}</p>
                           <p className="font-[600]">
                             {(subtotal * currencyValue).toFixed(2)}{" "}
-                            {selectedCurrency}
+                            {currencyUsed}
                           </p>
                         </div>
                         <div className={`flex justify-between items-center h-[50px] ${isArabic? "flex-row-reverse":""}`}>
                           <p className="text-[15px]">  {t("cart.shippingFee")}</p>
                           <p className="font-[600]">
                             {(shippingFee * currencyValue).toFixed(2)}{" "}
-                            {selectedCurrency}
+                            {currencyUsed}
                           </p>
                         </div>
                         <div className={`border-t-[1px] border-[#bbbbbb] flex justify-between items-center h-[50px]  ${isArabic?"flex-row-reverse":""}`}>
@@ -632,7 +632,7 @@ function Checkout() {
                           </div>
                           <p className="font-[600]">
                             {(total * currencyValue).toFixed(2)}{" "}
-                            {selectedCurrency}
+                            {currencyUsed}
                           </p>
                         </div> 
                        

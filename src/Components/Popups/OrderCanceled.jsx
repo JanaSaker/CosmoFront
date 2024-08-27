@@ -13,14 +13,14 @@ function OrderCanceled() {
     Object.keys(localStorage).forEach((key) => {
       if (isLoggedIn) {
         if (
-          key !== "selectedCurrency" &&
+          key !== "currencyUsed" &&
           key !== "firstName" &&
           key !== "clientInfo"
         ) {
           localStorage.removeItem(key);
         }
       } else {
-        if (key !== "selectedCurrency") {
+        if (key !== "currencyUsed") {
           localStorage.removeItem(key);
         }
       }

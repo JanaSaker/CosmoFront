@@ -35,7 +35,7 @@ function DashboardMenu() {
 
     Object.keys(localStorage).forEach((key) => {
     
-        if (key !== "selectedCurrency") {
+        if (key !== "currencyUsed") {
           localStorage.removeItem(key);
         }
       

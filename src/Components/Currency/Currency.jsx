@@ -27,7 +27,7 @@ const allowedCurrencies = ["USD", "AED", "EGP", "BHD", "IQD", "SAR", "QAR", "KWD
 
 const useInitialCurrency = () => {
   return useQuery("initialCurrency", async () => {
-    const storedCurrency = localStorage.getItem("selectedCurrency");
+    const storedCurrency = localStorage.getItem("currencyUsed");
     
     if (storedCurrency) {
       return storedCurrency;
@@ -37,10 +37,10 @@ const useInitialCurrency = () => {
     const userCurrency = locationData.currency || "USD";
 
     if (allowedCurrencies.includes(userCurrency)) {
-      localStorage.setItem("selectedCurrency", userCurrency);
+      localStorage.setItem("currencyUsed", userCurrency);
       return userCurrency;
     } else {
-      localStorage.setItem("selectedCurrency", "USD");
+      localStorage.setItem("currencyUsed", "USD");
       return "USD";
     }
   });
@@ -53,8 +53,8 @@ const Currency = () => {
   const { data: currencies, error, isLoading } = useQuery("currencies", fetchCurrencies);
 
   const mutation = useMutation(
-    (selectedCurrency) => {
-      localStorage.setItem("selectedCurrency", selectedCurrency);
+    (currencyUsed) => {
+      localStorage.setItem("currencyUsed", currencyUsed);
       queryClient.invalidateQueries("currencies");
       window.location.reload();
     }
@@ -74,7 +74,7 @@ const Currency = () => {
           {currencies.map((currency) => (
             <option
               key={currency.currency}
-              className="bg-[#656E9A]"
+             
               value={currency.currency}
             >
               {currency.currency}

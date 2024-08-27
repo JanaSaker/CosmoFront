@@ -5,7 +5,7 @@ import "swiper/css/navigation";
 import "swiper/css/free-mode";
 import "swiper/css/pagination";
 import "swiper/swiper-bundle.css";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import axios from "axios";
 import { useQuery } from "react-query";
 import { IoIosCheckmark } from "react-icons/io";
@@ -21,19 +21,19 @@ function SingleProduct() {
   const [selectedSize, setSelectedSize] = useState('');
   const [selectedQuantity, setSelectedQuantity] = useState(null);
   const [loading, setLoading]= useState(false)
-  const [quantity, setQuantity]= useState("")
+  const [quantityForAcc, setQuantity]= useState("")
   const [showPopUp, setShowPopUp] = useState(false);
   const [swiperDirection, setSwiperDirection] = useState("vertical");
   const [swiperModules, setSwiperModules] = useState([Mousewheel, Pagination]);
   const [popUpInfo, setPopUpInfo] = useState({});
   const [isMaxQuantityReached, setIsMaxQuantityReached] = useState(false);
-  const [showSale, setShowSale] = useState(false);
   const [currencyValue, setCurrencyValue] = useState(1);
-  const selectedCurrency = localStorage.getItem("selectedCurrency");
+  const currencyUsed = localStorage.getItem("currencyUsed");
   const [t, i18n] = useTranslation("global");
   const [sizetoChoose, setSizeToChoose]=useState(false)
   const selectedLang = localStorage.getItem("lang");
   const isArabic = localStorage.getItem("lang") === "ar";
+  const [loadingSizeType, setLoadingSizeType]= useState(false)
 
   const handleSizeClick = (sizeId) => {
     const size = productData.sizes.find((prodSize) => prodSize.id === sizeId);
@@ -43,11 +43,11 @@ function SingleProduct() {
 
 
   useEffect(() => {
-    const selectedCurrency = localStorage.getItem("selectedCurrency");
-    if (selectedCurrency) {
+    const currencyUsed = localStorage.getItem("currencyUsed");
+    if (currencyUsed) {
       axios
         .post("http://localhost:8000/api/currency-name", {
-          currency_name: selectedCurrency,
+          currency_name: currencyUsed,
         })
         .then((response) => {
           setCurrencyValue(response.data.currency_value);
@@ -111,49 +111,52 @@ function SingleProduct() {
         params: { locale: selectedLang},
     }
     );
-
-    if (
-      res.data.product.productSale !== 0 &&
-      res.data.product.productSale !== null
-    ) {
-      setShowSale(true);
-    }
-   console.log("res.data.product", res.data.product.productQuantity)
+    
    setQuantity(res.data.product.productQuantity)
     setSizes(res.data.product.sizes);
-  
     return res.data.product;
   });
 
-  console.log("productData", )
   const setImageChange = (imageUrl) => {
     setImageUrl(imageUrl);
   };
 
   const handleStoreInLS = async () => {
-    
+   
     const quantity = 1;
     const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
 
-    const sizeInfo = sizes.find(
-      (size) => size.id === parseInt(selectedSize, 10)
-    );
-    const maxQuantity = sizeInfo ? parseInt(sizeInfo.quantity, 10) : 0;
+    let sizeInfo;
+    let existingItemIndex
 
-    const existingItemIndex = existingCart.findIndex(
-      (item) =>
-        item.productId === productId && item.selectedSize === selectedSize
-    );
+    if (quantityForAcc == null) {
+      sizeInfo = sizes.find((size) => size.id === parseInt(selectedSize, 10));
+      // Use the declared existingItemIndex variable
+      existingItemIndex = existingCart.findIndex(
+        (item) =>
+          item.productId === productId && item.selectedSize === selectedSize
+      );
+    } else {
+      sizeInfo = productData.sizes[0]; // Default to the first size for accessories
+      // Use the declared existingItemIndex variable
+      existingItemIndex = existingCart.findIndex(
+        (item) =>
+          item.productId === productId // No size for accessories
+      );
+    }
+  
+
+    const maxQuantity = sizeInfo ? parseInt(sizeInfo.quantity, 10) : 0;
+   
     const productDetails = await axios.get(
       `http://localhost:8000/api/getAllproductInfo/${productId}`,
       { params: { locale: selectedLang } }
     );
     setPopUpInfo(productDetails.data.product);
     setShowPopUp(true);
-console.log("productDetails", productDetails)
     setTimeout(() => {
       setShowPopUp(false);
-    }, 2000);
+    }, 8000);
     if (existingItemIndex !== -1) {
       if (existingCart[existingItemIndex].quantity < maxQuantity) {
         existingCart[existingItemIndex].quantity += quantity;
@@ -165,8 +168,15 @@ console.log("productDetails", productDetails)
         }
       }
     } else {
+      let newCartItem
       if (quantity <= maxQuantity) {
-        const newCartItem = { productId, selectedSize, quantity };
+        if (quantityForAcc == null) {
+          newCartItem = { productId, selectedSize, quantity };
+        } else{
+          newCartItem = { productId, selectedSize: productData.sizes[0].id, quantity };
+        }
+
+       
         existingCart.push(newCartItem);
         setIsMaxQuantityReached(quantity === maxQuantity);
       }
@@ -180,7 +190,7 @@ console.log("productDetails", productDetails)
           {
             product_id: productId,
             quantity: quantity,
-            size_id: selectedSize,
+            size_id: quantityForAcc == null ? selectedSize : productData.sizes[0].id,
             productPrice: productDetails
               ? productDetails.data.product.productSale &&
                 productDetails.data.product.productSale !== 0
@@ -192,7 +202,9 @@ console.log("productDetails", productDetails)
               : 0,
           },
         ],
+       
       };
+     
       const res = await axios.post(
         "http://localhost:8000/api/add-user-cart",
         userId
@@ -211,8 +223,14 @@ console.log("productDetails", productDetails)
     window.dispatchEvent(new Event("storage"));
   };
 
+ 
+
   const chooseSize=()=>{
     setSizeToChoose(true)
+  }
+
+  const closePopup=()=>{
+    setShowPopUp(false)
   }
 
   useEffect(() => {
@@ -232,27 +250,37 @@ console.log("productDetails", productDetails)
   }, []);
 
   useEffect(() => {
+    const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
     
-    if (quantity== null){
-      const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
-      const sizeInfo = sizes.find(
-        (size) => size.id === parseInt(selectedSize, 10)
-      );
-      const maxQuantity = sizeInfo ? parseInt(sizeInfo.quantity, 10) : 0;
-  
-      const existingItem = existingCart.find(
-        (item) =>
-          item.productId === productId && item.selectedSize === selectedSize
-      );
+    const checkQuantity = (existingItem, maxQuantity) => {
       if (existingItem && existingItem.quantity >= maxQuantity) {
         setIsMaxQuantityReached(true);
       } else {
         setIsMaxQuantityReached(false);
       }
-
-    }
+    };
   
-  }, [selectedSize, sizes, productId]);
+    if (quantityForAcc == null) {
+      const sizeInfo = sizes.find(size => size.id === parseInt(selectedSize, 10));
+      const maxQuantity = sizeInfo ? parseInt(sizeInfo.quantity, 10) : 0;
+      
+      const existingItem = existingCart.find(
+        item => item.productId === productId && item.selectedSize === selectedSize
+      );
+  
+      checkQuantity(existingItem, maxQuantity);
+    } else {
+      const maxQuantity = sizes[0]?.quantity || 0;
+  
+      const existingItem = existingCart.find(
+        item => item.productId === productId
+      );
+  
+      checkQuantity(existingItem, maxQuantity);
+    }
+    
+  }, [selectedSize, sizes, productId, quantityForAcc]);
+  
 
   if (isError) return <div>Error fetching data</div>;
 
@@ -260,10 +288,11 @@ console.log("productDetails", productDetails)
     <div className="">
       {popUpInfo && showPopUp && (
         <div
-          className={`popup flex justify-between w-[280px] px-[1%] fixed right-[2%] bg-[#FFFFFF] top-[15%] z-[20] h-[100px] ${
+          className={` popup w-[300px] fixed right-[2%] bg-[#FFFFFF] top-[15%] z-[20] h-[200px] ${
             isArabic ? "flex-row-reverse" : ""
           }`}
         >
+          <div className="h-[80%] flex justify-evenly">
           <div
             className={`h-[100%] w-[50%] justify-evenly items-center flex ${
               isArabic ? "flex-row-reverse" : ""
@@ -272,7 +301,7 @@ console.log("productDetails", productDetails)
             <div className="flex justify-center items-center h-[100%]">
               <IoIosCheckmark className="text-[30px] rounded-full bg-[#676F98] text-white" />
             </div>
-            <div className="h-[80%] w-[60px] flex justify-center items-center">
+            <div className=" w-[80px] flex justify-center items-center">
               <img
                 src={`http://localhost:8000/api/storage/${popUpInfo.media1}`}
                 alt={`${popUpInfo.id}`}
@@ -280,7 +309,7 @@ console.log("productDetails", productDetails)
               />
             </div>
           </div>
-          <div className="h-[100%] w-[60%] flex justify-center flex-col">
+          <div className="  flex justify-center flex-col">
             <p
               className={` text-[12px] ${
                 isArabic ? "text-right" : "text-left"
@@ -290,8 +319,15 @@ console.log("productDetails", productDetails)
             </p>
             <p></p>
           </div>
+
+          </div>
+          <div className=" flex justify-evenly text-[12px]">
+            <button onClick={closePopup} className="hover:text-[#E79E7F]"> {t("continue")}</button>
+            <Link to="/cart" className="hover:text-[#E79E7F]">{t("viewCart")}</Link>
+          </div>
+         
         </div>
-      )}
+       )}
 
       {isLoading || loading ? (
         <div className="flex justify-center items-center h-[100vh] lg:h-[auto] w-[100%]">
@@ -320,7 +356,8 @@ console.log("productDetails", productDetails)
               >
                 {productData.images?.map((prodImages) => (
                   <SwiperSlide key={prodImages.id} className="single-slide">
-                    {showSale && (
+                    {productData.productSale !== 0 &&
+      productData.productSale !== null && (
                       <div className=" h-[50px]  hidden lg:flex justify-end absolute w-[100%] z-[1]">
                         <div className="flex justify-center items-center w-[120px] text-center">
                           <img className="" src={saleFlag}></img>
@@ -347,7 +384,8 @@ console.log("productDetails", productDetails)
 
               {productData && (
                 <div className="flex  h-[100%] w-[500px] xl:w-[400px] lg:hidden lg:w-[0] justify-end text-white">
-                  {showSale && (
+                  {productData.productSale !== 0 &&
+      productData.productSale !== null && (
                     <div className="flex justify-center items-start absolute z-[1]">
                       <div className="flex justify-center items-center py-[20%] w-[100%] text-center">
                         <img className=" xl:w-[10vw] w-[8vw]" src={saleFlag}></img>
@@ -388,11 +426,12 @@ console.log("productDetails", productDetails)
                   <p className=" text-[18px] leading-[1] w-[100%] sm:text-[19px]">
                     {productData.productTitle}
                   </p>
-                  {showSale ? (
+                   {productData.productSale !== 0 &&
+      productData.productSale !== null ? (
                     <div className={`flex  gap-[2%] w-[100%]  my-[2%] ${isArabic?"justify-end":"justify-start"}`}>
                       <p className=" text-[12px]  sm:text-[17px] font-[100] flex justify-start items-center  font-[FrutigerLTCom-Roman] line-through text-[#9f9f9f]">
                         {(productData.productPrice * currencyValue).toFixed(2)}{" "}
-                        {selectedCurrency}
+                        {currencyUsed}
                       </p>
                       {productData.productSale && (
                         <p className=" text-[18px] sm:text-[17px]  flex justify-center items-center font-[FrutigerLTCom-Roman]">
@@ -402,14 +441,14 @@ console.log("productDetails", productDetails)
                                 (productData.productSale / 100)) *
                             currencyValue
                           ).toFixed(2)}
-                          {selectedCurrency}
+                          {currencyUsed}
                         </p>
                       )}
                     </div>
                   ) : (
                     <p className="py-[2%]  lg:py-[1%] text-[18px] sm:text-[17px]">
                       {(productData.productPrice * currencyValue).toFixed(2)}{" "}
-                      {selectedCurrency}
+                      {currencyUsed}
                     </p>
                   )}
                 </div>
@@ -417,7 +456,7 @@ console.log("productDetails", productDetails)
                 <div className="">
                   <h2
                     className={`text-[12px] xl:text-[12px] text-[#1e335a] ${
-                      isArabic ? " text-[20px] text-right w-[100%]" : ""
+                      isArabic ? " text-[18px] text-right w-[100%]" : ""
                     }`}
                   >
                     {t("singleProductPage.color")}
@@ -433,11 +472,12 @@ console.log("productDetails", productDetails)
                     </label>
                   </div>
                 </div>
+{loadingSizeType && <div className="bg-[#cfcfcf] h-[50px]"></div> }
 
-                {quantity== null? <div className="">
+                {productData.productQuantity== null? <div className="">
                   <h2
                     className={`text-[12px] xl:text-[12px] text-[#1e335a] ${
-                      isArabic ? " text-[20px] text-right w-[100%]" : ""
+                      isArabic ? " text-[18px] text-right w-[100%]" : ""
                     }`}
                   >
                     {t("singleProductPage.size")}
@@ -461,14 +501,15 @@ console.log("productDetails", productDetails)
                         <p className="text-[0.8vw] xl:text-[13px] w-[100%] h-[100%] flex justify-center items-center">
                           {prodSize.size}
                         </p>
-                        {console.log("prodSize", prodSize.quantity)}
+                   
                       </button>
                     ))}
                    
                   </div>
                   {selectedQuantity !== null && (
-    <p className="text-[12px] text-[#ea9e7e] py-[0.5px]">
-      Only {selectedQuantity} item(s) left!
+    <p className={` text-[12px] text-[#ea9e7e] py-[0.5px] ${isArabic?"text-right":""}`}>
+      {t("singleProductPage.only")} <span>{selectedQuantity}</span>  {t("singleProductPage.availableSize")}
+     
     </p>)}
                   {productData.importantNote==null?<></>:<p className="text-[red] text-[10px]">{productData.importantNote}</p>}
                   
@@ -476,12 +517,12 @@ console.log("productDetails", productDetails)
                 <div className="mt-[20px]">
                 <h2
                 className={`text-[12px] py-[0.5%] xl:text-[12px] text-[#1e335a]  ${
-                  isArabic ? " text-[20px] text-right w-[100%]" : ""
+                  isArabic ? " text-[18px] text-right w-[100%]" : ""
                 }`}
               >
                 {t("singleProductPage.quantity")}
               </h2>
-              <p className="border-[1px] py-[1%] border-[#1e335a] px-[2%] rounded-[5px]"> {quantity} </p>
+              <p className={`border-[1px] py-[1%] border-[#1e335a] px-[2%] rounded-[5px] ${isArabic?"text-right":""}`}> {productData.sizes[0].quantity} </p>
               </div>}
                
 
@@ -490,7 +531,7 @@ console.log("productDetails", productDetails)
                     <div className="border-b-[0.5px] md:py-[3%] border-white h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
                       <h2
                         className={`text-[12px] xl:text-[12px] text-[#1e335a] ${
-                          isArabic ? " text-[20px] text-right w-[100%]" : ""
+                          isArabic ? " text-[18px] text-right w-[100%]" : ""
                         }`}
                       >
                         {t("singleProductPage.designer")}
@@ -508,7 +549,7 @@ console.log("productDetails", productDetails)
                     <div className="border-b-[0.5px] border-white md:py-[3%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
                       <h2
                         className={`text-[12px] xl:text-[12px] text-[#1e335a] ${
-                          isArabic ? " text-[20px] text-right w-[100%]" : ""
+                          isArabic ? " text-[18px] text-right w-[100%]" : ""
                         }`}
                       >
                         {t("singleProductPage.country")}
@@ -527,7 +568,7 @@ console.log("productDetails", productDetails)
                     <div className="border-b-[0.5px] border-white md:py-[3%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
                       <h2
                         className={`text-[12px] xl:text-[12px] text-[#1e335a] ${
-                          isArabic ? " text-[20px] text-right w-[100%]" : ""
+                          isArabic ? " text-[18px] text-right w-[100%]" : ""
                         }`}
                       >
                         {t("singleProductPage.fabric")}
@@ -546,7 +587,7 @@ console.log("productDetails", productDetails)
                     <div className="border-b-[0.5px] border-white md:py-[3%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
                       <h2
                         className={`text-[12px] xl:text-[12px] text-[#1e335a] ${
-                          isArabic ? " text-[20px] text-right w-[100%]" : ""
+                          isArabic ? " text-[18px] text-right w-[100%]" : ""
                         }`}
                       >
                         {t("singleProductPage.washing")}
@@ -564,7 +605,7 @@ console.log("productDetails", productDetails)
                     <div className="border-b-[0.5px] border-white md:py-[3%] h-[100%] w-[100%] p-[2%] flex items-start flex-col justify-center">
                       <h2
                         className={`text-[12px] xl:text-[12px] text-[#1e335a] ${
-                          isArabic ? " text-[20px] text-right w-[100%]" : ""
+                          isArabic ? " text-[18px] text-right w-[100%]" : ""
                         }`}
                       >
                         {t("singleProductPage.wearing")}
@@ -603,86 +644,9 @@ console.log("productDetails", productDetails)
                     </div>
                   </div>
                 </div>:
-                <div className="flex flex-col items-center w-[100%] mt-[50px] xl:mt-[20px] bg-[#e6e5e5]">
-                <div className="  border-b-[0.5px] border-[white]  py-[3%]   w-[90%] leading-[1.2] flex justify-center items-start flex-col">
-                 
-                    <h2
-                      className="text-[12px] xl:text-[12px] text-[#1e335a] pb-[1%]"
-                    >
-                      DESIGN
-                    </h2>
-                    <p
-                      className="text-[12px] xl:text-[12px] text-[#7d7d7d]" 
-                    >
-                      ZG
-                    </p>
-                 
-                </div>
-               
-
-                <div className="     border-b-[0.5px] border-[white]  py-[3%]   w-[90%] leading-[1.2] flex justify-center items-start flex-col">
-                 
-                    <h2
-                      className="text-[12px] xl:text-[12px] text-[#1e335a] pb-[1%]"
-                    >
-                     FABRIC
-                    </h2>
-                    <p
-                      className="text-[12px] xl:text-[12px] text-[#7d7d7d]" 
-                    >
-                      Woven Jacquard
-                    </p>
-                 
-                </div>
-
-                <div className="     border-b-[0.5px] border-[white]  py-[3%]   w-[90%] leading-[1.2] flex justify-center items-start flex-col">
-                 
-                 <h2
-                   className="text-[12px] xl:text-[12px] text-[#1e335a] pb-[1%]"
-                 >
-                   LINING
-                 </h2>
-                 <p
-                   className="text-[12px] xl:text-[12px] text-[#7d7d7d]" 
-                 >
-                  Genuine Croco Leather & Vegan Suede
-                 </p>
-              
-             </div>
-             <div className="     border-b-[0.5px] border-[white] py-[3%]   w-[90%] leading-[1.2] flex justify-center items-start flex-col">
-                 
-                 <h2
-                   className="text-[12px] xl:text-[12px] text-[#1e335a] pb-[1%]"
-                 >
-                  FERMOIR & HANDLE
-                 </h2>
-                 <p
-                   className="text-[12px] xl:text-[12px] text-[#7d7d7d]" 
-                 >
-                   Copper
-                 </p>
-              
-             </div>
-
-                <div className="      py-[3%]   w-[90%] leading-[1.2] flex justify-center items-start flex-col">
-                 
-                    <h2
-                      className="text-[12px] xl:text-[12px] text-[#1e335a] pb-[1%]"
-                    >
-                     SIZE
-                    </h2>
-                    <p
-                      className="text-[12px] xl:text-[12px] text-[#7d7d7d]" 
-                    >
-                     Width: 29 cm
-                    </p>
-                    <p className="text-[12px] xl:text-[12px] text-[#7d7d7d]">Height: 26 cm</p>
-                    <p className="text-[12px] xl:text-[12px] text-[#7d7d7d]">Depth: 11 cm</p>
-                 
-                </div>
-          
-              </div>
-                }
+                <>
+              {isArabic?<div dangerouslySetInnerHTML={{ __html: productData.productDescription_ar }} />: <div dangerouslySetInnerHTML={{ __html: productData.productDescription }} />}
+              </> }
 
 </div>
               
@@ -700,31 +664,31 @@ console.log("productDetails", productDetails)
                   </div>
                 )}
 
-                <div className="md:mt-[2%] h-[50px] leading-[1.2] flex justify-center items-center flex-col">
-                  {selectedSize === ""? (
-                   <>
-                  
+<div className="md:mt-[2%] h-[50px] leading-[1.2] flex justify-center items-center flex-col">
+  {selectedSize === "" && quantityForAcc == null ? (
+    // Handle case when no size is selected and it's not a bag
+    <button
+      onClick={chooseSize}
+      className="w-[100%] h-[50px] bg-[#676f98] text-white text-[1vw] xl:text-[12px]"
+    >
+      {t("singleProductPage.cart")}
+    </button>
+  ) : (
+    // Handle case when size is selected or when it's a bag (handled by quantityForAcc !== null)
+    <button
+      onClick={handleStoreInLS}
+      disabled={isMaxQuantityReached}
+      className={`w-[100%] h-[50px] text-white text-[1vw] xl:text-[12px] ${
+        isMaxQuantityReached
+          ? "bg-[#475164] cursor-not-allowed hover:bg-[#475164] text-[#c1c1c1] hover:text-[#c1c1c1]"
+          : "bg-[#676f98]"
+      } hover:text-[#ea9e7e] hover:bg-[#2f4672]`}
+    >
+      {t("singleProductPage.cart")}
+    </button>
+  )}
+</div>
 
-                      <button onClick={chooseSize} className="w-[100%] h-[50px] bg-[#676f98] text-white text-[1vw] xl:text-[12px]">
-                      {t("singleProductPage.cart")}
-                    </button>
-                   </>
-                  
-
-                  ) : (
-                    <button
-                      onClick={handleStoreInLS}
-                      disabled={isMaxQuantityReached}
-                      className={`w-[100%] h-[50px] text-white text-[1vw] xl:text-[12px] ${
-                        isMaxQuantityReached
-                          ? "bg-[#475164] cursor-not-allowed hover:bg-[#475164] text-[#c1c1c1] hover:text-[#c1c1c1]"
-                          : "bg-[#676f98]"
-                      } hover:text-[#ea9e7e] hover:bg-[#2f4672]`}
-                    >
-                      {t("singleProductPage.cart")}
-                    </button>
-                  )}
-                </div>
               </div>
           
           </div>

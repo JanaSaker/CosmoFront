@@ -18,16 +18,16 @@ function ProductsPerCategory() {
   // const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
    const [moreItems, setMoreItems] = useState(true);
   const [currencyValue, setCurrencyValue] = useState(1);
-  const selectedCurrency = localStorage.getItem("selectedCurrency");
+  const currencyUsed = localStorage.getItem("currencyUsed");
   const [t, i18n] = useTranslation("global");
   const selectedLang = localStorage.getItem("lang");
   const isArabic = localStorage.getItem("lang") === "ar";
   useEffect(() => {
-    const selectedCurrency = localStorage.getItem("selectedCurrency");
-    if (selectedCurrency) {
+    const currencyUsed = localStorage.getItem("currencyUsed");
+    if (currencyUsed) {
       axios
         .post("http://localhost:8000/api/currency-name", {
-          currency_name: selectedCurrency,
+          currency_name: currencyUsed,
         })
         .then((response) => {
           setCurrencyValue(response.data.currency_value);
@@ -178,11 +178,9 @@ function ProductsPerCategory() {
               />
 
                </div>
-             {console.log("singleColl", singleColl.productQuantity)}
-             {console.log("singleProdSubTotal quantity", singleColl.totalQuantity)}
+            
              </Link>
-             {(!singleColl.totalQuantity && singleColl.totalQuantity <= 0 && 
- (singleColl.productQuantity === null || singleColl.productQuantity === 0)) && (
+             {!singleColl.totalQuantity && singleColl.totalQuantity <= 0 && (
  <>
              <div className="flex justify-center items-center w-full h-[90%] xl:h-[80%] absolute top-0 left-0 z-[1]">
                   <div className="flex justify-center items-center p-[5%] w-[100%] text-center overlay bg-opacity-50 bg-[#223574bd] opacity-[700]">
@@ -206,13 +204,13 @@ function ProductsPerCategory() {
                                 (singleColl.productSale / 100)) *
                             currencyValue
                           ).toFixed(2)}
-                          {selectedCurrency}
+                          {currencyUsed}
                         </p>
                          <p className=" text-[12px] xl:text-[10px]  font-[FrutigerLTCom-Roman] line-through text-[#a9a9a9]">
                           {(
                             singleColl.productPrice * currencyValue
                           ).toFixed(2)}
-                          {selectedCurrency}
+                          {currencyUsed}
                         </p>
 
                        
@@ -222,7 +220,7 @@ function ProductsPerCategory() {
                         {(singleColl.productPrice * currencyValue).toFixed(
                           2
                         )}
-                        {selectedCurrency}
+                        {currencyUsed}
                       </p>
                     )}
 

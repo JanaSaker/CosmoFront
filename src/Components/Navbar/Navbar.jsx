@@ -316,13 +316,11 @@ function Navbar() {
 
             </div>
           ))}
-        <div
-          className={`w-[12%]   xl:text-[1.1vw] text-center flex justify-center items-center h-[100%] border-[1px] ${
-            isArabic ? "text-[20px] lg:text-[20px]" : ""
-          }`}
-        >
+        <div className="w-[12%]   xl:text-[1.1vw] text-center flex justify-center items-center h-[100%] border-[1px]">
           <Link
-            className="w-[100%]  hover:text-[#E79E7F] h-[100%] flex justify-center items-center"
+             className={`w-full hover:text-[#E79E7F]  h-full flex justify-center items-center ${
+              isArabic ? "text-[20px]" : ""
+            }`}
             onMouseEnter={handleSaleHover}
             onMouseLeave={handleSaleLeave}
           >

@@ -20,7 +20,7 @@ function CartComponent() {
   const [soldOut, setSoldOut] = useState(false);
   const cartItems = localStorage.getItem("cartLength");
   const [currencyValue, setCurrencyValue] = useState(1);
-  const selectedCurrency = localStorage.getItem("selectedCurrency");
+  const currencyUsed = localStorage.getItem("currencyUsed");
   const [loading, setLoading] = useState(false);
   const [loadingItems, setLoadingItems] = useState(false);
   const [checkoutLoader, setCheckoutLoader] = useState(false);
@@ -42,11 +42,11 @@ function CartComponent() {
   
 
   useEffect(() => {
-    const selectedCurrency = localStorage.getItem("selectedCurrency");
-    if (selectedCurrency) {
+    const currencyUsed = localStorage.getItem("currencyUsed");
+    if (currencyUsed) {
       axios
         .post("http://localhost:8000/api/currency-name", {
-          currency_name: selectedCurrency,
+          currency_name: currencyUsed,
         })
         .then((response) => {
           setCurrencyValue(response.data.currency_value);
@@ -543,7 +543,7 @@ function CartComponent() {
                                           (prod.product.productSale / 100)) *
                                       currencyValue
                                     ).toFixed(2)}
-                                    {selectedCurrency}
+                                    {currencyUsed}
                                   </p>
                                 ) : (
                                   <div className="">
@@ -552,7 +552,7 @@ function CartComponent() {
                                         prod.product.productPrice *
                                         currencyValue
                                       ).toFixed(2)}{" "}
-                                      {selectedCurrency}
+                                      {currencyUsed}
                                     </p>
                                   </div>
                                 )}
@@ -601,7 +601,7 @@ function CartComponent() {
                                           prod.size.id
                                         )
                                       ).toFixed(2)}
-                                      {selectedCurrency}
+                                      {currencyUsed}
                                     </p>
                                   </div>
                                 ) : (
@@ -615,7 +615,7 @@ function CartComponent() {
                                           prod.size.id
                                         )
                                       ).toFixed(2)}{" "}
-                                      {selectedCurrency}
+                                      {currencyUsed}
                                     </p>
                                   </div>
                                 )}
@@ -655,7 +655,7 @@ function CartComponent() {
                   {t("cart.subtotal")}
                 </p>
                 <p className="text-[15px]">
-                  {(subtotal * currencyValue).toFixed(2)} {selectedCurrency}
+                  {(subtotal * currencyValue).toFixed(2)} {currencyUsed}
                 </p>
               </div>
               <div
@@ -696,18 +696,18 @@ function CartComponent() {
                   {t("cart.shippingFee")}
                 </p>
                 <p className="text-[15px]">
-                  {(countryPrice * currencyValue).toFixed(2)} {selectedCurrency}
+                  {(countryPrice * currencyValue).toFixed(2)} {currencyUsed}
                 </p>
               </div>
 
               <div className={`w-[100%] px-[1%] flex justify-between flex-row items-center h-[90px] ${isArabic?"flex-row-reverse":""}`}>
                 <p className="text-[18px] md:text-[15px]">{t("cart.tax")}</p>
-                <p className="text-[15px]">0 {selectedCurrency}</p>
+                <p className="text-[15px]">0 {currencyUsed}</p>
               </div>
               <div className={`w-[100%] px-[1%] flex justify-between flex-row items-center h-[90px] ${isArabic?"flex-row-reverse":""}`}>
                 <p className="text-[18px] md:text-[15px]">{t("cart.total")}</p>
                 <p className="text-[15px]">
-                  {(total * currencyValue).toFixed(2)} {selectedCurrency}
+                  {(total * currencyValue).toFixed(2)} {currencyUsed}
                 </p>
               </div>
             </div>

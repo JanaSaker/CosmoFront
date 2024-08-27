@@ -83,7 +83,7 @@ function OrdersHistory() {
                 className={`w-[150px] text-center h-[100%] hover:text-[#0d0d61] flex justify-center items-center ${
                   activeTab === "ongoing"
                     ? "text-[#0d0d61] border-b-[2px] border-[#0d0d61]"
-                    : "border-b-[1px] border-green"
+                    : "border-b-[1px] "
                 }`}
                 onClick={() => setActiveTab("ongoing")}
               >
@@ -94,7 +94,7 @@ function OrdersHistory() {
                 className={`w-[150px] text-center h-[100%] hover:text-[#0d0d61] flex justify-center items-center ${
                   activeTab === "delivered"
                     ? "text-[#0d0d61] border-b-[2px] border-[#0d0d61]"
-                    : "border-b-[1px] border-green"
+                    : "border-b-[1px] "
                 }`}
                 onClick={() => setActiveTab("delivered")}
               >

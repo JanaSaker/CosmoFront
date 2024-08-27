@@ -65,9 +65,11 @@
     "shipping": "   للمزيد من المعلومات حول عملية الشحن ، يرجى التوجه إلى <a href=\"/shipping-policy\"> <strong class=\"text-[#1e335a] hover:text-[#ea9e7e]\">  سياسة الشحن </strong></a>",
     "wearing": "الإطلالة",
     "cart": "أضف إلى السلة",
-    "maxQuantity": ".لقد وصلت إلى الحد الأقصى من الكميات المتاحة للمقاس المحدد",
+    "maxQuantity": "لقد وصلت إلى الكمية القصوى",
     "selectSize":"إختر مقاسًا قبل إضافته إلى السلة",
-    "quantity":"كمية"
+    "quantity":"كمية",
+    "only":"باقي",
+    "availableSize":" منتج(ات) فقط"
   },
 
   "cart": {
@@ -526,7 +528,9 @@
       }
     ]
   },
-  "addedToCart":"تمت إضافته إلى السلة"
+  "addedToCart":"أضيف مؤخراً",
+  "continue":"مواصلة التسوق",
+  "viewCart":"عرض السلة"
   
 
 

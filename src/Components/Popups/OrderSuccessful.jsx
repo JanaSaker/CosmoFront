@@ -28,7 +28,7 @@ function OrderSuccessful() {
     Object.keys(localStorage).forEach((key) => {
       if (isLoggedIn) {
         if (
-          key !== "selectedCurrency" &&
+          key !== "currencyUsed" &&
           key !== "firstName" &&
           key !== "clientInfo" &&
           key !== "lang"
@@ -36,7 +36,7 @@ function OrderSuccessful() {
           localStorage.removeItem(key);
         }
       } else {
-        if (key !== "selectedCurrency" &&
+        if (key !== "currencyUsed" &&
         key !== "lang") {
           localStorage.removeItem(key);
         }
