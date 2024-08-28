@@ -7,7 +7,7 @@ import axios from "axios";
 import { useQuery } from "react-query";
 import { Link } from "react-router-dom";
 import "swiper/swiper-bundle.css";
-import ex from "../../images/Home/collection.png";
+import ex from "../../images/Home/collectionNew.jpg";
 import loaderParrot from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
@@ -82,7 +82,7 @@ function CollectionCarousel() {
                     src={ex}
                     alt={`Slide ${index + 1}`}
                   />
-                  <div className="absolute inset-0 bg-[#243043c5] hover:bg-[#677eabb5] flex justify-center items-center">
+                  <div className="absolute inset-0 bg-[#1d34569c] hover:bg-[#677eabb5] flex justify-center items-center">
                     <div className="text-center">
                       <p className="font-[200] text-[35px] xl:text-[3vw] lg:text-[4vw] md:text-[6vw] sm:text-[7vw] w-[100%] font-[FahKwang]">
                         {coll.collectionName}

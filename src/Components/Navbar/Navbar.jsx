@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
 import { PiShoppingCartThin } from "react-icons/pi";
 import { VscAccount } from "react-icons/vsc";
 import { BsCart3 } from "react-icons/bs";
-import SearchComponent from "../Search/SearchComponent";
+import { GrSearch } from "react-icons/gr";
 
 function Navbar() {
   const [showCollection, setShowCollection] = useState(false);
@@ -25,6 +25,7 @@ function Navbar() {
   const [hoveredDropdown, setHoveredDropdown] = useState(null);
   const [hoveredCategory, setHoveredCategory] = useState(null);
   const [openMenu, setOpenMenu] = useState(false);
+  const[openSearch, setOpenSearch]= useState(false)
   const [closeIcon, setCloseIcon] = useState(false);
   const { cartLength } = useContext(CartContext);
   const [t, i18n] = useTranslation("global");
@@ -43,6 +44,13 @@ function Navbar() {
    const closeMenu = () => {
      setMenuOpen(false);
    };
+
+   const handleSearchClick=()=>{
+    setOpenSearch(true)
+   }
+   const handleSearchClose=()=>{
+    setOpenSearch(false)
+   }
  
 
   const getDepartmentName = async () => {
@@ -161,23 +169,20 @@ function Navbar() {
 
   return (
     <div>
-      <div className="w-[100%] gap-[1%] md:gap-[2%] h-[40px] flex justify-end  items-center px-[2%] ">
-      <SearchComponent className="z-[700]" />
-      <div className="hidden md:block">
-            {i18n.language === "en" && (
-              <button onClick={() => changeLanguage("ar")}>العربية</button>
-            )}
-            {i18n.language === "ar" && (
-              <button onClick={() => changeLanguage("en")}>English</button>
-            )}
-          </div>
-      <span >|| </span> <Currency/>
-     
-      </div>
 
+      {openSearch && 
+       <div  className='h-[100%] fixed z-[500] bg-[#242424e0] w-[100%] p-[5%] flex items-end flex-col'>  
+       <div className='h-[50px] cursor-pointer'>
+       <AiOutlineClose onClick={() => handleSearchClose()} className='text-[white] text-[30px]' />
+   
+       </div>
+        <input placeholder='Search...' className='w-[100%] px-[2%] h-[35px]  rounded-[5px]'/>
+       
+      </div>
+}
     <div className="border-[1px] sticky top-0 z-50 w-[100%] ">
       <div
-        className={`h-[80px] xl:h-[70px] lg:h-[50px] flex flex-wrap text-white justify-center items-center bg-[#082252] md:hidden ${
+        className={`h-[80px] xl:h-[70px] lg:h-[55px] flex flex-wrap text-white justify-center items-center bg-[#082252] md:hidden ${
           isArabic ? "flex-row-reverse" : ""
         }`}
       >
@@ -185,12 +190,12 @@ function Navbar() {
           to="/"
           className="w-[20%] h-[100%] border-[1px] flex justify-center items-center "
         >
-          <img src={logo} alt="cosmo-logo" className="w-[150px] 2xl:w-[50%] lg:w-[60%]"></img>
+          <img src={logo} alt="cosmo-logo" className="w-[150px] 2xl:w-[45%] lg:w-[50%]"></img>
         </Link>
         <div className="w-[12%]   xl:text-[1.1vw] text-center flex justify-center items-center h-[100%] border-[1px]">
           <Link
             className={`w-full hover:text-[#E79E7F]  h-full flex justify-center items-center ${
-              isArabic ? "text-[20px]" : ""
+              isArabic ? "text-[15px]" : ""
             }`}
             onMouseEnter={handleCollectionHover}
             onMouseLeave={handleCollectionLeave}
@@ -242,7 +247,7 @@ function Navbar() {
                 isArabic ? "text-[15px]" : ""
               }`}
             >
-              <Link className={`${isArabic ? "text-[20px]" : ""}`}>
+              <Link className={`${isArabic ? "text-[15px]" : ""}`}>
                 {department.departmentName}
               </Link>
               {(hoveredDepartment === department.id || hoveredDropdown === department.id) &&
@@ -319,7 +324,7 @@ function Navbar() {
         <div className="w-[12%]   xl:text-[1.1vw] text-center flex justify-center items-center h-[100%] border-[1px]">
           <Link
              className={`w-full hover:text-[#E79E7F]  h-full flex justify-center items-center ${
-              isArabic ? "text-[20px]" : ""
+              isArabic ? "text-[15px]" : ""
             }`}
             onMouseEnter={handleSaleHover}
             onMouseLeave={handleSaleLeave}
@@ -360,40 +365,8 @@ function Navbar() {
           )}
         </div>
 
-        <div className="w-[20%] flex-wrap lg:text-[12px] flex justify-evenly items-center  h-[100%] border-[1px] border-b-[1px] bg-[#656e9a] ">
-          <div className=" w-[60%]  flex justify-evenly items-center   ">
-            <div className="flex justify-center items-center ">
-              {Logged ? (
-                <Link
-                  to="/account"
-                  className={`text-black hover:text-[#f1b094] lg:text-[1.5vw]   ${
-                    isArabic ? " flex flex-row-reverse gap-[5%]" : ""
-                  }`}
-                >
-                  {t("navbar.hello")} <span>{Logged}</span>
-                </Link>
-              ) : (
-                <Link to="/login" className="">
-                  {" "}
-                 <VscAccount className="xl:w-[20px] w-[25px] h-[25px] xl:h-[20px] text-black"/>
-                </Link>
-              )}
-            </div>
-            <div className="relative  ">
-              <Link to="/cart" className="flex justify-end items-start ">
-                {cartLength == 0 ? (
-                  <p></p>
-                ) : (
-                  <p className=" w-[15px] text-[center] flex items-center absolute top-[-35%] left-[80%] justify-center h-[15px] rounded-[100px] text-[10px] bg-[#d98865]">
-                    {cartLength}
-                  </p>
-                )}
-                <BsCart3 className="xl:w-[20px] w-[25px] h-[25px] xl:h-[20px] text-black"  />
-              
-              </Link>
-            </div>
-          </div>
-          <div className=" text-black">
+        <div className={`w-[20%] lg:text-[12px] lg:flex-col-reverse flex justify-between px-[1%] xl:px-[0%] lg:justify-center lg:items-center h-[100%] border-[1px] border-b-[1px] bg-[#656e9a] ${isArabic?"flex-row-reverse":""}`}>
+           <div className=" text-black flex items-center gap-[7%] xl:gap-[5%] px-[3%]">
           
 
             <div>
@@ -404,9 +377,49 @@ function Navbar() {
                 <button onClick={() => changeLanguage("en")}>English</button>
               )}
             </div>
+            <Currency/>
           </div>
+          <div className={`w-[55%] flex  items-center justify-center gap-[5%] lg:justify-center lg:w-[100%] ${isArabic?" flex-row-reverse":""}`}>
+           
+           <div>
+           <GrSearch className="lg:w-[15px] w-[18px] h-[18px] text-black cursor-pointer" onClick={() => handleSearchClick()} />
+           </div>
+            
+            <div className="flex justify-center items-center ">
+              {Logged ? (
+                <Link
+                  to="/account"
+                  className={`text-black hover:text-[#f1b094] text-[12px] xl:tw   ${
+                    isArabic ? " flex flex-row-reverse gap-[5%]" : ""
+                  }`}
+                >
+                   <span>{Logged}</span>
+                </Link>
+              ) : (
+                <Link to="/login" className="">
+                  {" "}
+                 <VscAccount className="lg:w-[15px] w-[18px] h-[18px] text-black"/>
+                </Link>
+              )}
+            </div>
+            <div className="relative  ">
+              <Link to="/cart" className="flex justify-end items-start  ">
+                {cartLength == 0 ? (
+                  <p></p>
+                ) : (
+                  <p className=" w-[12px] text-[center] flex items-center absolute top-[-52%] lg:top-[-30%]  left-[80%] justify-center h-[12px] rounded-[100px] text-[8px] bg-[#d98865]">
+                    {cartLength}
+                  </p>
+                )}
+                <BsCart3 className="lg:w-[15px] w-[18px] h-[18px] text-black"  />
+              
+              </Link>
+            </div>
+          </div>
+        
         </div>
       </div>
+     
 
       {/* Responsive section */}
 
@@ -414,12 +427,26 @@ function Navbar() {
       <div className=" w-[35%]">
 
       
-      <div className="flex items-center">
+      <div className="flex items-center gap-[2%]">
           {menuOpen ? (
-            <AiOutlineClose onClick={toggleMenu}  className=" w-[20px] h-[20px] z-[500] text-white " />
+            <AiOutlineClose onClick={toggleMenu}  className=" w-[18px] h-[18px] z-[500] text-white " />
           ) : (
-            <FaBarsStaggered onClick={toggleMenu}  className=" w-[20px] h-[20px] z-[500] text-white " />
+            <FaBarsStaggered onClick={toggleMenu}  className=" w-[18px] h-[18px] z-[500] text-white " />
           )}
+           <div className=" text-black flex items-center gap-[7%] xl:gap-[5%] px-[3%]">
+          
+
+          <div className="text-white text-[12px]  flex px-[1%]">
+            {i18n.language === "en" && (
+              <button onClick={() => changeLanguage("ar")}>العربية</button>
+            )}
+            {i18n.language === "ar" && (
+              <button className="text-[10px]" onClick={() => changeLanguage("en")}>English</button>
+            )}
+                      <Currency/>
+          </div>
+
+        </div>
         </div>
 </div>
       
@@ -430,16 +457,19 @@ function Navbar() {
           <img src={logo} alt="cosmo-logo" className="w-[200px] "></img>
         </Link>
 
-        <div className="flex  justify-evenly w-[35%]">
+        <div className="flex  justify-evenly w-[35%] ">
+        <div>
+           <GrSearch className="w-[18px] h-[18px] cursor-pointer" onClick={() => handleSearchClick()} />
+           </div>
             <div className="flex justify-center items-center ">
               {Logged ? (
                 <Link to="/account" className="text-white hover:text-[#f1b094] text-[2vw] sm:text-[3vw]">
-                  {t("navbar.hello")}, {Logged}
+                 {Logged}
                 </Link>
               ) : (
                 <Link to="/login" className="">
                  
-                  <VscAccount  className="w-[22px] h-[22px]" />
+                  <VscAccount  className="w-[18px] h-[18px]" />
                 </Link>
               )}
             </div>
@@ -448,12 +478,12 @@ function Navbar() {
                 {cartLength == 0 ? (
                   <p></p>
                 ) : (
-                  <p className="  absolute top-[-40%] left-[90%] w-[15px] text-[center] flex items-center justify-center h-[15px] rounded-[100px] text-[10px] bg-[#d98865]">
+                  <p className="  absolute top-[-50%] left-[80%] w-[12px] text-[center] flex items-center justify-center h-[12px] rounded-[100px] text-[8px] bg-[#d98865]">
                     {cartLength}
                   </p>
                 )}
                
-                <BsCart3  className="w-[22px]  h-[22px]"/>
+                <BsCart3  className="w-[18px] h-[18px]"/>
               </Link>
             </div>
           </div>

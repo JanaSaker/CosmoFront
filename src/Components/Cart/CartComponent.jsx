@@ -445,11 +445,11 @@ function CartComponent() {
         </div>
       ) : (
         <div
-          className={`h-[100vh] pb-[1%] lg:h-[auto] text-[#1e335a] pt-[2%] w-[100%] lg:items-center flex justify-evenly lg:justify-start gap-[2%] lg:flex-col font-[FrutigerLTCom-Roman] ${
+          className={`  lg:h-[auto] text-[#1e335a] py-[2%] w-[100%] lg:items-center flex justify-evenly lg:justify-start gap-[2%] lg:flex-col font-[FrutigerLTCom-Roman] ${
             isArabic ? "flex-row-reverse text-right" : ""
           }`}
         >
-          <div className="w-[50%] xl:w-[60%] lg:w-[90%] h-[80vh] lg:h-[50vh] border-[1px] md:pb-[5%]  border-[#2f4672] overflow-auto scrollbar-hidden">
+          <div className="w-[50%] xl:w-[60%] lg:w-[90%] h-[800px] 2xl:h-[700px] lg:h-[400px] border-[1px] md:pb-[5%] lg:my-[2%]  border-[#2f4672] overflow-auto scrollbar-hidden">
             <div className="w-[100%] flex items-center justify-center bg-[#082252] h-[40px]">
               <p className="text-[20px] text-white font-[FahKwang] ">
                 {t("cart.cartTitle")}
@@ -492,7 +492,7 @@ function CartComponent() {
                           key={prod.size.id}
                         >
                           <div
-                            className={`flex sm:h-[90px] justify-evenly items-center w-[100%] ${
+                            className={`flex sm: justify-evenly items-center w-[100%] ${
                               isArabic ? "flex-row-reverse" : ""
                             }`}
                           >
@@ -638,16 +638,17 @@ function CartComponent() {
               </>
             )}
           </div>
-          <div className=" w-[30%] xl:w-[35%] relative lg:w-[90%] h-[auto] border-[1px] lg:my-[10%] border-[#2f4672] flex justify-between flex-col">
+          <div className=" w-[30%] xl:w-[35%] h-[800px] 2xl:h-[700px] lg:h-[auto] relative lg:w-[90%] border-[1px] border-[#2f4672] flex flex-col ">
             <div className="w-[100%] flex items-center justify-center bg-[#082252] h-[40px]">
               <p className="text-[20px] text-white font-[FahKwang]">
                 {t("cart.orderSummary")}
               </p>
             </div>
+<div className=" h-[100%] flex flex-col items-center gap-[10%] xl:gap-[5%]">
 
-            <div className="px-[2%] h-[500px] pt-[5%] flex items-center flex-col ">
+            <div className="px-[2%]  pt-[5%] flex items-center flex-col w-[100%] ">
               <div
-                className={`w-[100%] px-[1%] flex justify-between flex-row items-center h-[90px] ${
+                className={`w-[100%] px-[1%] flex justify-between h-[60px]  flex-row items-center ${
                   isArabic ? "flex-row-reverse" : ""
                 }`}
               >
@@ -659,7 +660,7 @@ function CartComponent() {
                 </p>
               </div>
               <div
-                className={`w-[100%] px-[1%] flex justify-between flex-row items-center h-[90px] ${
+                className={`w-[100%] px-[1%] flex justify-between h-[60px] flex-row items-center  ${
                   isArabic ? "flex-row-reverse" : ""
                 }`}
               >
@@ -688,7 +689,7 @@ function CartComponent() {
                 </div>
               )}
               <div
-                className={`w-[100%] px-[1%] flex justify-between flex-row items-center h-[90px] ${
+                className={`w-[100%] px-[1%] h-[60px] flex justify-between flex-row items-center  ${
                   isArabic ? "flex-row-reverse" : ""
                 }`}
               >
@@ -700,11 +701,11 @@ function CartComponent() {
                 </p>
               </div>
 
-              <div className={`w-[100%] px-[1%] flex justify-between flex-row items-center h-[90px] ${isArabic?"flex-row-reverse":""}`}>
+              <div className={`w-[100%] px-[1%] flex justify-between flex-row items-center h-[60px]  ${isArabic?"flex-row-reverse":""}`}>
                 <p className="text-[18px] md:text-[15px]">{t("cart.tax")}</p>
                 <p className="text-[15px]">0 {currencyUsed}</p>
               </div>
-              <div className={`w-[100%] px-[1%] flex justify-between flex-row items-center h-[90px] ${isArabic?"flex-row-reverse":""}`}>
+              <div className={`w-[100%] px-[1%] flex justify-between flex-row items-center h-[60px] ${isArabic?"flex-row-reverse":""}`}>
                 <p className="text-[18px] md:text-[15px]">{t("cart.total")}</p>
                 <p className="text-[15px]">
                   {(total * currencyValue).toFixed(2)} {currencyUsed}
@@ -712,8 +713,8 @@ function CartComponent() {
               </div>
             </div>
 
-            <div className="flex h-[200px] items-center justify-center ">
-              <p className="text-center text-[16px] w-[90%]">
+            <div className="flex lg:w-[90%] lg:py-[2%]  items-center justify-center w-[80%] ">
+              <p className="text-center text-[16px] ">
                 {t("cart.desc")}
                 <a
                   href="/exchange-policy"
@@ -723,10 +724,12 @@ function CartComponent() {
                 </a>
               </p>
             </div>
+            </div>
+
             {cart.length > 0 ? (
               <div className="flex justify-center items-center h-[auto]">
                 {soldOut ? (
-                  <div className="flex justify-between flex-col w-[100%] items-center h-[100px]">
+                  <div className="flex justify-between flex-col w-[100%] items-center">
                     <p className="text-center text-[12px] w-[80%] text-[#ea9e7e]">
                       {t("cart.remove")}
                     </p>

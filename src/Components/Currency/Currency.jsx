@@ -67,7 +67,7 @@ const Currency = () => {
     <div>
       <div>
         <select
-          className="border-none bg-transparent"
+          className="border-none bg-transparent md:text-[12px] md:text-white"
           value={initialCurrency}
           onChange={(e) => mutation.mutate(e.target.value)}
         >

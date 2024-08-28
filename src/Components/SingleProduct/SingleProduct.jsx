@@ -156,7 +156,7 @@ function SingleProduct() {
     setShowPopUp(true);
     setTimeout(() => {
       setShowPopUp(false);
-    }, 8000);
+    }, 800000);
     if (existingItemIndex !== -1) {
       if (existingCart[existingItemIndex].quantity < maxQuantity) {
         existingCart[existingItemIndex].quantity += quantity;
