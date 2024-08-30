@@ -76,6 +76,9 @@
         "availableSize":" item(s) left!"
   },
 
+  "allProducts":"ALL PRODUCTS",
+  "search":"Search...",
+
   "cart":{
 "empty":"You have no items in your Shopping Cart",
 "cartTitle":"SHOPPING CART",

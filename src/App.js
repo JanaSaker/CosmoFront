@@ -32,6 +32,7 @@ import RegisterSuccessful from './Components/Popups/RegisterSuccessful';
 import PasswordUpdatedSuccessfully from './Components/Popups/PasswordUpdatedSuccessfully';
 import DoesntExistPage from './Pages/DoesntExistPage';
 import ManageAddressPage from './Pages/ManageAddressPage';
+import AllProductsForSearchPage from './Pages/AllProductsForSearchPage';
 
 
 
@@ -49,6 +50,10 @@ function App() {
           <Route
             path="/subcategory/products/:subcategoryId"
             Component={ProductsPerSubcategoryPage}
+          />
+            <Route
+            path="/products"
+            Component={AllProductsForSearchPage}
           />
           <Route
             path="/category/products/:categoryId"

@@ -1,7 +1,7 @@
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import { useQuery } from "react-query";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import logo from "../../images/Navbar/cosmo-logo.gif";
 import { FaBarsStaggered } from "react-icons/fa6";
 import { AiOutlineClose } from "react-icons/ai";
@@ -34,6 +34,63 @@ function Navbar() {
    const isArabic = localStorage.getItem("lang") === "ar";
    const [menuOpen, setMenuOpen] = useState(false);
 
+   const [query, setQuery] = useState('');
+   const [results, setResults] = useState([]);
+   const [message, setMessage] = useState('');
+   const [visibleCount, setVisibleCount] = useState(8); // State for visible items
+   const navigate = useNavigate();
+   
+
+  const handleSearch = async (searchQuery) => {
+    try {
+        const response = await axios.get(`http://localhost:8000/api/search-products`, {
+            params: { query: searchQuery, locale: selectedLang },
+        });
+        setResults(response.data);
+        setMessage('');
+        setVisibleCount(8);
+    } catch (error) {
+        if (error.response && error.response.status === 404) {
+            setMessage(error.response.data.message);
+        } else {
+            console.error('Search error:', error);
+        }
+        setResults([]);
+    }
+};
+
+
+const handleChange = (e) => {
+    const searchQuery = e.target.value;
+    setQuery(searchQuery);
+    console.log("searchQuery", searchQuery);
+    if (searchQuery.trim()) {
+        handleSearch(searchQuery);
+    } else {
+        setResults([]);
+        setMessage('');
+        setVisibleCount(8); // Reset visible count on empty query
+    }
+};
+
+const handleKeyPress = (e) => {
+  if (e.key === 'Enter' && query.trim() && results.length > 0) {
+      navigate(`/products?query=${query}`);
+      handleSearchClose()
+  }
+  
+};
+
+
+
+const highlightMatch = (text, query) => {
+  if (!query) return text;
+  const regex = new RegExp(`(${query})`, 'gi');
+  const parts = text.split(regex);
+  return parts.map((part, index) =>
+      regex.test(part) ? <strong key={index}>{part}</strong> : part
+  );
+};
  
    const toggleMenu = () => {
      setMenuOpen(!menuOpen);
@@ -41,15 +98,15 @@ function Navbar() {
      setShowResCollection(false)
    };
  
-   const closeMenu = () => {
-     setMenuOpen(false);
-   };
 
    const handleSearchClick=()=>{
     setOpenSearch(true)
    }
    const handleSearchClose=()=>{
     setOpenSearch(false)
+    setResults([]);
+    setQuery('');
+    setMessage('')
    }
  
 
@@ -143,16 +200,6 @@ function Navbar() {
     setHoveredCategory(categoryId);
     setHoveredDropdown(departmentId);
   };
-  const handleOpenMenu = () => {
-    setOpenMenu(true);
-    setCloseIcon(true);
-  };
-  const handleCloseMenu = () => {
-    setOpenMenu(false);
-    setCloseIcon(false);
-    setShowResSales(false);
-    setShowResCollection(false);
-  };
 
   const changeLanguage = (lang) => {
     i18n.changeLanguage(lang);
@@ -171,14 +218,42 @@ function Navbar() {
     <div>
 
       {openSearch && 
-       <div  className='h-[100%] fixed z-[500] bg-[#242424e0] w-[100%] p-[5%] flex items-end flex-col'>  
-       <div className='h-[50px] cursor-pointer'>
-       <AiOutlineClose onClick={() => handleSearchClose()} className='text-[white] text-[30px]' />
-   
-       </div>
-        <input placeholder='Search...' className='w-[100%] px-[2%] h-[35px]  rounded-[5px]'/>
-       
-      </div>
+        <div className={`h-[100%] fixed z-[500] bg-[#242424e0] w-[100%] p-[5%] flex  flex-col ${isArabic?"text-right":"items-end"}`}>
+        <div className='h-[50px] cursor-pointer'>
+            <AiOutlineClose onClick={handleSearchClose} className='text-[white] text-[30px]' />
+        </div>
+        <input 
+            placeholder= {t("search")}
+            className={`w-[100%] px-[2%] text-[18px] h-[40px] rounded-[5px] ${isArabic?"text-right":""}`}
+            value={query}
+            onChange={handleChange}
+            onKeyDown={handleKeyPress} // Handle key down for Enter key
+        />
+        <div className='mt-[10px] w-[100%]  bg-white text-[20px] rounded-[10px] '>
+            {message && <p className='text-[black] h-[auto] p-[1%]'>{message}</p>}
+            {results.length > 0 && (
+                <ul className='text-[black] h-[auto] p-[1%] w-[100%]'>
+                    {results.slice(0, visibleCount).map(product => (
+                        <Link  to={`/products?query=${product.productName}`}  onClick={handleSearchClose} key={product.id}>
+                            <li className=" rounded-[2px] hover:bg-[#e3e0e0] py-[0.5%]">
+                                {highlightMatch(product.productName, query, selectedLang)}
+                            </li>
+                            {console.log("product.productName", product.productName)}
+                        </Link>
+                    ))}
+                </ul>
+            )}
+            <div className=" w-[100%]  bg-[#676f98] hover:bg-[#2f4672] rounded-b flex justify-center items-center text-center">
+            {results.length > visibleCount && (
+                <Link to={`/products?query=${query}`} onClick={handleSearchClose} className='text-[white] hover:text-[#ea9e7e] font-[FrutigerLTCom-Roman] w-[100%]  px-2 py-[0.5%]'>
+                    View All Results
+                </Link>
+            )}
+            </div>
+
+           
+        </div>
+    </div>
 }
     <div className="border-[1px] sticky top-0 z-50 w-[100%] ">
       <div
