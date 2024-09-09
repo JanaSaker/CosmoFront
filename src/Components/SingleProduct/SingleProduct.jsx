@@ -11,7 +11,7 @@ import { useQuery } from "react-query";
 import { IoIosCheckmark } from "react-icons/io";
 import { Mousewheel, Pagination, Navigation } from "swiper/modules";
 import Loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
-import saleFlag from "../../images/Products/sales-flag.png";
+import saleFlag from "../../images/Products/sales-flag-blue.png";
 import { useTranslation } from "react-i18next";
 
 function SingleProduct() {

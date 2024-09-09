@@ -5,11 +5,8 @@ import { Link, useNavigate } from "react-router-dom";
 import logo from "../../images/Navbar/cosmo-logo.gif";
 import { FaBarsStaggered } from "react-icons/fa6";
 import { AiOutlineClose } from "react-icons/ai";
-import cart from "../../images/Navbar/cart-new.png";
-import account from "../../images/Navbar/account-new.png";
 import { CartContext } from "../Cart/CartContext";
 import Currency from "../Currency/Currency";
-import AnnouncementBar from "../AnnouncementBar/AnnouncementBar";
 import { useTranslation } from "react-i18next";
 import { PiShoppingCartThin } from "react-icons/pi";
 import { VscAccount } from "react-icons/vsc";
@@ -224,12 +221,12 @@ const highlightMatch = (text, query) => {
         </div>
         <input 
             placeholder= {t("search")}
-            className={`w-[100%] px-[2%] text-[18px] h-[40px] rounded-[5px] ${isArabic?"text-right":""}`}
+            className={`w-[100%] px-[2%] text-[18px] md:text-[15px] h-[40px] rounded-[5px] ${isArabic?"text-right":""}`}
             value={query}
             onChange={handleChange}
             onKeyDown={handleKeyPress} // Handle key down for Enter key
         />
-        <div className='mt-[10px] w-[100%]  bg-white text-[20px] rounded-[10px] '>
+        <div className='mt-[10px] w-[100%] md:p-[2%]  bg-white text-[20px] md:text-[15px] rounded-[10px] '>
             {message && <p className='text-[black] h-[auto] p-[1%]'>{message}</p>}
             {results.length > 0 && (
                 <ul className='text-[black] h-[auto] p-[1%] w-[100%]'>
@@ -243,9 +240,9 @@ const highlightMatch = (text, query) => {
                     ))}
                 </ul>
             )}
-            <div className=" w-[100%]  bg-[#676f98] hover:bg-[#2f4672] rounded-b flex justify-center items-center text-center">
+            <div className=" w-[100%]  bg-[#676f98] hover:bg-[#2f4672] md:text-[12px] rounded-b flex justify-center items-center text-center">
             {results.length > visibleCount && (
-                <Link to={`/products?query=${query}`} onClick={handleSearchClose} className='text-[white] hover:text-[#ea9e7e] font-[FrutigerLTCom-Roman] w-[100%]  px-2 py-[0.5%]'>
+                <Link to={`/products?query=${query}`} onClick={handleSearchClose} className='text-[white] hover:text-[#ea9e7e] font-[FrutigerLTCom-Roman] w-[100%]  px-2 py-[0.5%] md:py-[2%]'>
                     View All Results
                 </Link>
             )}
@@ -255,19 +252,20 @@ const highlightMatch = (text, query) => {
         </div>
     </div>
 }
-    <div className="border-[1px] sticky top-0 z-50 w-[100%] ">
+
+    <div className=" sticky top-0 z-50 w-[100%] ">
       <div
-        className={`h-[80px] xl:h-[70px] lg:h-[55px] flex flex-wrap text-white justify-center items-center bg-[#082252] md:hidden ${
+        className={`h-[80px] xl:h-[70px] lg:h-[55px] flex flex-wrap text-[#082252] justify-center items-center  md:hidden ${
           isArabic ? "flex-row-reverse" : ""
         }`}
       >
         <Link
           to="/"
-          className="w-[20%] h-[100%] border-[1px] flex justify-center items-center "
+          className="w-[20%] bg-[#082252] h-[100%] border-[1px]  flex justify-center items-center "
         >
-          <img src={logo} alt="cosmo-logo" className="w-[150px] 2xl:w-[45%] lg:w-[50%]"></img>
+          <img src={logo} alt="cosmo-logo" className="w-[100px] 2xl:w-[40%]  "></img>
         </Link>
-        <div className="w-[12%]   xl:text-[1.1vw] text-center flex justify-center items-center h-[100%] border-[1px]">
+        <div className="w-[12%]   xl:text-[1.1vw] text-center flex justify-center items-center h-[100%] border-[1px] ">
           <Link
             className={`w-full hover:text-[#E79E7F]  h-full flex justify-center items-center ${
               isArabic ? "text-[15px]" : ""
@@ -304,7 +302,8 @@ const highlightMatch = (text, query) => {
                         {collections.collectionName}
                       </Link>
                     ) : (
-                      <p> {collections.collectionName}</p>
+                      // <p> {collections.collectionName}</p>
+                      <></>
                     )}
                   </div>
                 ))}
@@ -318,7 +317,7 @@ const highlightMatch = (text, query) => {
               key={department.id}
               onMouseEnter={() => handleDepartmentHover(department.id)}
               onMouseLeave={handleHoverLeave}
-              className={`w-[12%] xl:text-[1.1vw] text-center flex justify-center items-center h-[100%] border-[1px] hover:text-[#E79E7F] ${
+              className={`w-[12%] xl:text-[1.1vw] text-center flex justify-center items-center h-[100%] border-[1px]  hover:text-[#E79E7F] ${
                 isArabic ? "text-[15px]" : ""
               }`}
             >
@@ -353,15 +352,16 @@ const highlightMatch = (text, query) => {
                   {category.categoryName}
                 </Link>
               ) : (
-                <div
-                  className={`w-[90%] xl:w-[100%] border-b-[1px] flex justify-center items-center font-[FahKwang] hover:font-[900] bg-white h-[40px] lg:h-[auto] border-b-${
-                    index !== department.categories.length - 1 ? "[black]" : "none"
-                  } px-4 py-2 text-black ${
-                    hoveredCategory === category.id ? "font-bold border-b-[white]" : ""
-                  }`}
-                >
-                  {category.categoryName}
-                </div>
+                // <div
+                //   className={`w-[90%] xl:w-[100%] border-b-[1px] flex justify-center items-center font-[FahKwang] hover:font-[900] bg-white h-[40px] lg:h-[auto] border-b-${
+                //     index !== department.categories.length - 1 ? "[black]" : "none"
+                //   } px-4 py-2 text-black ${
+                //     hoveredCategory === category.id ? "font-bold border-b-[white]" : ""
+                //   }`}
+                // >
+                //   {category.categoryName}
+                // </div>
+                <></>
               )}
 
               {hoveredCategory === category.id && category.subcategories && (
@@ -378,12 +378,13 @@ const highlightMatch = (text, query) => {
                           {subcategory.subcategoryName}
                         </Link>
                       ) : (
-                        <div
-                          key={subcategory.id}
-                          className="px-4 py-[0] text-[#a6a6a6] font-[100] font-[FahKwang]"
-                        >
-                          {subcategory.subcategoryName}
-                        </div>
+                        // <div
+                        //   key={subcategory.id}
+                        //   className="px-4 py-[0] text-[#a6a6a6] font-[100] font-[FahKwang]"
+                        // >
+                        //   {subcategory.subcategoryName}
+                        // </div>
+                        <></>
                       )
                     )}
                 </div>
@@ -396,7 +397,7 @@ const highlightMatch = (text, query) => {
 
             </div>
           ))}
-        <div className="w-[12%]   xl:text-[1.1vw] text-center flex justify-center items-center h-[100%] border-[1px]">
+        <div className="w-[12%]   xl:text-[1.1vw] text-center flex justify-center items-center h-[100%] border-[1px] ">
           <Link
              className={`w-full hover:text-[#E79E7F]  h-full flex justify-center items-center ${
               isArabic ? "text-[15px]" : ""
@@ -432,7 +433,8 @@ const highlightMatch = (text, query) => {
                         {sale.sale}
                       </Link>
                     ) : (
-                      <p>{sale.sale}</p>
+                      // <p>{sale.sale}</p>
+                      <></>
                     )}
                   </div>
                 ))}
@@ -440,7 +442,7 @@ const highlightMatch = (text, query) => {
           )}
         </div>
 
-        <div className={`w-[20%] lg:text-[12px] lg:flex-col-reverse flex justify-between px-[1%] xl:px-[0%] lg:justify-center lg:items-center h-[100%] border-[1px] border-b-[1px] bg-[#656e9a] ${isArabic?"flex-row-reverse":""}`}>
+        <div className={`w-[20%] lg:text-[12px] lg:flex-col-reverse flex justify-between px-[1%] xl:px-[0%] lg:justify-center lg:items-center h-[100%] border-[1px]  border-b-[1px] bg-[#656e9a] ${isArabic?"flex-row-reverse":""}`}>
            <div className=" text-black flex items-center gap-[7%] xl:gap-[5%] px-[3%]">
           
 
@@ -478,7 +480,7 @@ const highlightMatch = (text, query) => {
               )}
             </div>
             <div className="relative  ">
-              <Link to="/cart" className="flex justify-end items-start  ">
+              <Link to="/cart" className="flex justify-end items-start text-white  ">
                 {cartLength == 0 ? (
                   <p></p>
                 ) : (
@@ -502,7 +504,7 @@ const highlightMatch = (text, query) => {
       <div className=" w-[35%]">
 
       
-      <div className="flex items-center gap-[2%]">
+      <div className="flex items-center justify-evenly gap-[2%]">
           {menuOpen ? (
             <AiOutlineClose onClick={toggleMenu}  className=" w-[18px] h-[18px] z-[500] text-white " />
           ) : (
@@ -511,25 +513,27 @@ const highlightMatch = (text, query) => {
            <div className=" text-black flex items-center gap-[7%] xl:gap-[5%] px-[3%]">
           
 
-          <div className="text-white text-[12px]  flex px-[1%]">
+          <div className="text-white text-[12px] w-[35px] flex ">
             {i18n.language === "en" && (
               <button onClick={() => changeLanguage("ar")}>العربية</button>
             )}
             {i18n.language === "ar" && (
               <button className="text-[10px]" onClick={() => changeLanguage("en")}>English</button>
             )}
-                      <Currency/>
+                     
           </div>
-
+          <div className=" text-white">
+          <Currency />
+          </div>
         </div>
         </div>
 </div>
       
         <Link
           to="/"
-          className="w-[30%] h-[100%] flex justify-center items-center "
+          className="w-[25%] h-[100%] flex justify-center items-center "
         >
-          <img src={logo} alt="cosmo-logo" className="w-[200px] "></img>
+          <img src={logo} alt="cosmo-logo" className="  "></img>
         </Link>
 
         <div className="flex  justify-evenly w-[35%] ">
@@ -610,7 +614,8 @@ const highlightMatch = (text, query) => {
                         {collections.collectionName}
                       </Link>
                     ) : (
-                      <p> {collections.collectionName}</p>
+                      // <p> {collections.collectionName}</p>
+                      <></>
                     )}
                   </div>
                 ))}
@@ -683,14 +688,15 @@ const highlightMatch = (text, query) => {
                                         {subcategory.subcategoryName}
                                       </Link>
                                     ) : (
-                                      <div
-                                        key={subcategory.id}
-                                        className={`px-4 py-[0] text-[#a6a6a6] font-[100] font-[FahKwang] ${
-                                          isArabic ? " text-right px-[2%] w-[100%]" : ""
-                                        }`}
-                                      >
-                                        {subcategory.subcategoryName}
-                                      </div>
+                                      // <div
+                                      //   key={subcategory.id}
+                                      //   className={`px-4 py-[0] text-[#a6a6a6] font-[100] font-[FahKwang] ${
+                                      //     isArabic ? " text-right px-[2%] w-[100%]" : ""
+                                      //   }`}
+                                      // >
+                                      //   {subcategory.subcategoryName}
+                                      // </div>
+                                      <></>
                                     )
                                   )}
                                 </div>
@@ -746,7 +752,7 @@ const highlightMatch = (text, query) => {
       </div>
      
     </div>
-    <AnnouncementBar />
+   
     </div>
   );
 }

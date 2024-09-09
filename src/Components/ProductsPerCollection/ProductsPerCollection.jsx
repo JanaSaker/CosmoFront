@@ -3,10 +3,11 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
 import Clogo from "../../images/Collection/C-peach.png";
-import saleFlag from "../../images/Products/sales-flag.png";
+import saleFlag from "../../images/Products/sales-flag-blue.png";
 import { useQuery } from "react-query";
 import { useTranslation } from "react-i18next";
 import fallout from "../../images/Products/C-image-missing.png"
+import test from "../../images/Home/Banner3.jpg"
 
 function ProductsPerCollection() {
   const { collectionId } = useParams();
@@ -15,9 +16,6 @@ function ProductsPerCollection() {
   const [loading, setIsLoading] = useState(false);
   const [moreItems, setMoreItems] = useState(true);
    const [showMoreLoading, setShowMoreLoading]= useState(false)
-  // const [moreItems, setMoreItems] = useState(false);
-  // const [noMoreItems, setNoMoreItems] = useState(false);
-  // const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
   const [currencyValue, setCurrencyValue] = useState(1);
   const currencyUsed = localStorage.getItem("currencyUsed");
   const [t, i18n] = useTranslation("global");
@@ -102,23 +100,7 @@ function ProductsPerCollection() {
      setMoreItems(true);
   }, [collectionId]);
 
-  // const handleScroll = () => {
-  //   if (!initialLoadingComplete) {
-  //     return;
-  //   }
-  //   if (
-  //     window.innerHeight + document.documentElement.scrollTop + 1 >=
-  //     document.documentElement.scrollHeight
-  //   ) {
-  //     setMoreItems(true);
-  //     setPage((prevPage) => prevPage + 1);
-  //   }
-  // };
 
-  // useEffect(() => {
-  //   window.addEventListener("scroll", handleScroll);
-  //   return () => window.removeEventListener("scroll", handleScroll);
-  // }, [initialLoadingComplete]);
 
     const handleLoadMore = () => {
     setShowMoreLoading(true)
@@ -130,7 +112,7 @@ function ProductsPerCollection() {
 
   return (
     <div className="">
-      <div className=" w-[100%] uppercase flex items-center">
+      <div className=" w-[100%] uppercase flex items-center  h-[60px]">
         <div className={`flex h-[50px] justify-end items-center  md:w-[100%] ${isArabic?" w-[100%] text-[15px] ":"w-[600px] flex-row-reverse"}`}>
           {collectionTitle && (
             <p className="px-[2%] py-[0.5%] sm:text-[12px] hover:cursor-pointer">
@@ -145,25 +127,31 @@ function ProductsPerCollection() {
       </div>
       {loading ? (
         <>
-          <div className="w-[100%] min-h-[100vh]   h-[auto]  flex-wrap flex items-start md:justify-evenly pl-[0.2%] gap-[0.15%] flex-row  font-[100] text-white font-[FrutigerLTCom-Roman]">
-            <div className={` relative  w-[19.8%] lg:w-[24.7%] md:w-[49.2%] pt-[8%] xl:pt-[5%] min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] sm:min-h-[16rem] lg:hidden py-[3%] pr-[2%]  mt-[0.4%] text-black flex justify-center flex-col ${isArabic?"text-right":"items-start "}`}>
-              <h1 className={` font-[FahKwang] leading-[1] ${isArabic?"":" w-[70%] 2xl:w-[100%] xl:text-[25px]"}`}>
+          <div className="w-[100%] min-h-[100vh] h-[auto]  p-[7%]  flex-wrap flex items-start justify-evenly  gap-[0.15%] flex-row  font-[100] text-white font-[FrutigerLTCom-Roman]">
+            <div className={` px-[0.6%] md:w-[90%] mb-[3%]  gap-[4.2%] flex md:flex-col-reverse h-[550px] xl:h-[380px] lg:h-[250px] md:h-[auto] justify-center ${isArabic?"flex-row-reverse":""}`}>
+              <div className=" w-[69%] md:w-[100%]">
+              <img className="object-cover w-[100%]  h-[100%]" src={test}/>
+
+              </div>
+              
+              <div className={` md:pt-[0%]  relative w-[20%] md:w-[100%] pt-[8%] md:py-[0%] xl:pt-[5%] min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] md:min-h-[7rem] sm:min-h-[6rem]  py-[3%]  mt-[0.4%] text-black flex justify-center md:justify-start flex-col ${isArabic?"text-right":"items-start "}`}>
+              <h1 className={` font-[FahKwang] leading-[1] md:text-[4.5vw] ${isArabic?"text-[3vw]":" w-[80%] text-[2vw] 2xl:w-[100%] "}`}>
               {t("collectionPage.p1")}
               </h1>
-              <h2 className=" w-[100%]">{t("collectionPage.p2")}</h2>
-              <p className={` pt-[5%]  leading-[1] ${isArabic?"":"xl:text-[12px]"}`}>
+              <h2 className=" w-[100%] text-[1.2vw] lg:text-[1.5vw] md:text-[2.5vw]">{t("collectionPage.p2")}</h2>
+              <p className={` pt-[5%] md:text-[10px] md:w-[70%] sm:w-[90%] leading-[1] ${isArabic?"xl:text-[12px] text-[18px]":"xl:text-[12px] text-[18px]"}`}>
               {t("collectionPage.p3")}
               </p>
-              <div className={`flex justify-center items-center  ${isArabic?" w-[100%]":"w-[70%]"}`}>
-                <img src={Clogo} className={` ${isArabic?"w-[50%]":"w-[70%]"}`} alt="cosmo-C-Logo"></img>
+              <div className={`flex justify-center items-center md:hidden  ${isArabic?" w-[100%]":"w-[100%]"}`}>
+                <img src={Clogo} className={` ${isArabic?"w-[50%]":"w-[40%]"}`} alt="cosmo-C-Logo"></img>
+              </div>
               </div>
             </div>
-
             {collectionProducts &&
               collectionProducts?.map((singleColl) => (
                 <div
                   key={singleColl.id}
-                  className="relative bg-[#eeeeee]  w-[19.8%] lg:w-[24.7%] md:w-[49.2%]  mt-[0.1%] md:mt-[0.5%] "
+                  className="relative bg-[#eeeeee]  w-[20%]  md:w-[40%]  mt-[0.1%] md:mt-[0.5%] "
                 >
 
 {singleColl.productSale && (
@@ -179,9 +167,9 @@ function ProductsPerCollection() {
              <>
              
                 
-             <div className=" flex flex-col justify-between min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] sm:min-h-[16rem] my-[1%]">
+             <div className=" flex flex-col justify-between min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] sm:min-h-[5rem] my-[1%]">
              <Link to={`/single/product/${singleColl.id}`}>
-               <div className="min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] sm:min-h-[15rem] mt-[0.1%] md:mt-[0.5%] ">
+               <div className="min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] sm:min-h-[5rem] mt-[0.1%] md:mt-[0.5%] ">
                <img
                className=" w-[100%] h-[100%] object-cover "
                src={`http://localhost:8000/api/storage/${singleColl.media1}`}

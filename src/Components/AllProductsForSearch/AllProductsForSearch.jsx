@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
 import { useQuery } from "react-query";
-import saleFlag from "../../images/Products/sales-flag.png";
+import saleFlag from "../../images/Products/sales-flag-blue.png";
 import { useTranslation } from "react-i18next";
 import fallout from "../../images/Products/C-image-missing.png"
 
@@ -116,12 +116,12 @@ function AllProductsForSearch({ searchQuery }) {
         </div>
   
         {loading ? (
-          <div>
-          <div className={`min-h-[100vh] h-[auto] flex-wrap flex  md:justify-evenly pl-[0.2%]  gap-[0.1%] flex-row font-[100] text-white font-[FahKwang] ${isArabic?"justify-end":"items-start justify-start"}`}>
+          <div className="flex justify-evenly items-center flex-col px-[7%]">
+          <div className="min-h-[100vh] w-[95%] xl:min-h-[80vh] py-[7%]  h-[auto] flex-wrap flex justify-start md:justify-center gap-[4%]   items-start  flex-row font-[100] text-white font-[FahKwang]">
             {allProducts?.map((prodSearch, index) => (
               <div
                 key={index}
-                className="relative bg-[#eeeeee]  w-[19.8%] lg:w-[24.7%] md:w-[49.2%]  mt-[0.1%] md:mt-[0.5%] "
+                className="relative bg-[#eeeeee]  w-[21.5%]  md:w-[40%] mt-[0.1%] md:mt-[0.5%] "
               >
                 {prodSearch.productSale && (
                    <div className="flex justify-center items-start absolute top-0 right-0 z-[1]">
@@ -136,9 +136,9 @@ function AllProductsForSearch({ searchQuery }) {
                 <>
                
                   
-               <div className=" flex flex-col justify-between min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] sm:min-h-[16rem] my-[1%]">
+               <div className=" flex flex-col justify-between min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] my-[1%]">
                <Link to={`/single/product/${prodSearch.id}`}>
-                 <div className="min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] sm:min-h-[15rem] mt-[0.1%] md:mt-[0.5%] ">
+                 <div className="min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem]  mt-[0.1%] md:mt-[0.5%] ">
                  <img
                  className=" w-[100%] h-[100%] object-cover "
                  src={`http://localhost:8000/api/storage/${prodSearch.media1}`}
@@ -206,7 +206,7 @@ function AllProductsForSearch({ searchQuery }) {
         {moreItems && (
           <button
             onClick={handleLoadMore}
-            className="w-[200px] py-[1%] text-center bg-[#676f98] text-white font-bold uppercase hover:text-[#ea9e7e] hover:bg-[#2f4672]"
+            className="w-[200px] h-[50px] py-[1%] text-center bg-[#676f98] text-white font-bold uppercase hover:text-[#ea9e7e] hover:bg-[#2f4672]"
             disabled={showMoreLoading}
          >
           {showMoreLoading?"Loading...":"Show More"}

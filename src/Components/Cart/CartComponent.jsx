@@ -449,7 +449,7 @@ function CartComponent() {
             isArabic ? "flex-row-reverse text-right" : ""
           }`}
         >
-          <div className="w-[50%] xl:w-[60%] lg:w-[90%] h-[800px] 2xl:h-[700px] lg:h-[400px] border-[1px] md:pb-[5%] lg:my-[2%]  border-[#2f4672] overflow-auto scrollbar-hidden">
+          <div className="w-[50%] xl:w-[60%] lg:w-[90%] h-[750px] 2xl:h-[650px] lg:h-[auto] border-[1px] md:pb-[5%] lg:my-[2%]  border-[#2f4672] overflow-auto scrollbar-hidden">
             <div className="w-[100%] flex items-center justify-center bg-[#082252] h-[40px]">
               <p className="text-[20px] text-white font-[FahKwang] ">
                 {t("cart.cartTitle")}
@@ -638,7 +638,7 @@ function CartComponent() {
               </>
             )}
           </div>
-          <div className=" w-[30%] xl:w-[35%] h-[800px] 2xl:h-[700px] lg:h-[auto] relative lg:w-[90%] border-[1px] border-[#2f4672] flex flex-col ">
+          <div className=" w-[30%] xl:w-[35%] h-[750px] 2xl:h-[650px] lg:h-[auto] relative lg:w-[90%] border-[1px] border-[#2f4672] flex flex-col ">
             <div className="w-[100%] flex items-center justify-center bg-[#082252] h-[40px]">
               <p className="text-[20px] text-white font-[FahKwang]">
                 {t("cart.orderSummary")}

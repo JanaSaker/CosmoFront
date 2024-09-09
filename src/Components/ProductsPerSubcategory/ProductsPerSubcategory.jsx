@@ -12,10 +12,7 @@ function ProductsPerSubcategory() {
   const [page, setPage] = useState(1);
   const [subcategoryProducts, setSubcategoryProducts] = useState([]);
   const [loading, setIsLoading] = useState(false);
-  // const [moreItems, setMoreItems] = useState(false);
   const [moreItems, setMoreItems] = useState(true); 
-  // const [noMoreItems, setNoMoreItems] = useState(false);
-  // const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
   const [showMoreLoading, setShowMoreLoading]= useState(false)
   const [currencyValue, setCurrencyValue] = useState(1);
   const currencyUsed = localStorage.getItem("currencyUsed");
@@ -77,7 +74,7 @@ function ProductsPerSubcategory() {
       setShowMoreLoading(false)
       if (page > 1 && response.data.data.length === 0) {
         setMoreItems(false);
-        // setNoMoreItems(true);
+       
       }
     }
   };
@@ -85,7 +82,6 @@ function ProductsPerSubcategory() {
   useEffect(() => {
     setTimeout(() => {
       setIsLoading(true);
-      // setInitialLoadingComplete(true);
     }, 3000);
   }, [subcategoryId]);
 
@@ -98,21 +94,8 @@ function ProductsPerSubcategory() {
     setPage(1);
     setMoreItems(true);
   
-    // setNoMoreItems(false);
   }, [subcategoryId]);
 
-  // const handleScroll = () => {
-  //   if (!initialLoadingComplete) {
-  //     return;
-  //   }
-  //   if (
-  //     window.innerHeight + document.documentElement.scrollTop + 1 >=
-  //     document.documentElement.scrollHeight
-  //   ) {
-  //     setMoreItems(true);
-  //     setPage((prevPage) => prevPage + 1);
-  //   }
-  // };
 
   const handleLoadMore = () => {
     setShowMoreLoading(true)
@@ -121,11 +104,6 @@ function ProductsPerSubcategory() {
     }
 
   };
-
-  // useEffect(() => {
-  //   window.addEventListener("scroll", handleScroll);
-  //   return () => window.removeEventListener("scroll", handleScroll);
-  // }, [initialLoadingComplete]);
 
   return (
     <div>
@@ -158,11 +136,11 @@ function ProductsPerSubcategory() {
 
       {loading ? (
         <div className="">
-        <div className="min-h-[100vh] xl:min-h-[80vh]  h-[auto] flex-wrap flex justify-start md:justify-evenly pl-[0.2%] items-start gap-[0.1%] flex-row font-[100] text-white font-[FahKwang]">
+        <div className="min-h-[100vh] xl:min-h-[80vh]  h-[auto] flex-wrap flex justify-evenly p-[7%]  items-start gap-[0.1%] flex-row font-[100] text-white font-[FahKwang]">
           {subcategoryProducts?.map((singleProdSub, index) => (
             <div
               key={index}
-              className="relative bg-[#eeeeee] w-[19.8%] lg:w-[24.7%] md:w-[49.2%] mt-[0.1%] md:mt-[0.5%] "
+              className="relative bg-[#eeeeee] w-[20%]  md:w-[40%] mt-[0.1%] md:mt-[0.5%] "
             >
             
                {singleProdSub.productSale && (
@@ -178,9 +156,9 @@ function ProductsPerSubcategory() {
               <>
              
                 
-              <div className=" flex flex-col justify-between min-h-[20rem] xl:min-h-[5rem] lg:min-h-[10rem] sm:min-h-[16rem] my-[1%]">
+              <div className=" flex flex-col justify-between min-h-[20rem] xl:min-h-[5rem] lg:min-h-[10rem] my-[1%]">
               <Link to={`/single/product/${singleProdSub.id}`}>
-                <div className="min-h-[20rem] xl:min-h-[5rem] lg:min-h-[10rem] sm:min-h-[15rem] mt-[0.1%] md:mt-[0.5%] ">
+                <div className="min-h-[20rem] xl:min-h-[5rem] lg:min-h-[10rem] sm:min-h-[5rem] mt-[0.1%] md:mt-[0.5%] ">
                 <img
                 className=" w-[100%] h-[100%] object-cover "
                 src={`http://localhost:8000/api/storage/${singleProdSub.media1}`}

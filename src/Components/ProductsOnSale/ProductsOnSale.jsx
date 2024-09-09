@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
 import { useQuery } from "react-query";
-import saleFlag from "../../images/Products/sales-flag.png";
+import saleFlag from "../../images/Products/sales-flag-blue.png";
 import { useTranslation } from "react-i18next";
 import fallout from "../../images/Products/C-image-missing.png"
 
@@ -93,24 +93,6 @@ function ProductsOnSale() {
      setMoreItems(true);
   }, [saleId]);
 
-  // const handleScroll = () => {
-  //   if (!initialLoadingComplete) {
-  //     return;
-  //   }
-  //   if (
-  //     window.innerHeight + document.documentElement.scrollTop + 1 >=
-  //     document.documentElement.scrollHeight
-  //   ) {
-  //     setMoreItems(true);
-  //     setPage((prevPage) => prevPage + 1);
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   window.addEventListener("scroll", handleScroll);
-  //   return () => window.removeEventListener("scroll", handleScroll);
-  // }, [initialLoadingComplete]);
-
     const handleLoadMore = () => {
     setShowMoreLoading(true)
     if (moreItems) {
@@ -136,11 +118,11 @@ function ProductsOnSale() {
 
       {loading ? (
         <div>
-          <div className="min-h-[100vh]  h-[auto] flex-wrap flex justify-start md:justify-evenly pl-[0.2%] items-start gap-[0.1%] flex-row font-[100] text-white font-[FahKwang]">
+          <div className="min-h-[100vh]  p-[7%]  h-[auto] flex-wrap flex justify-evenly items-start gap-[0.1%] flex-row font-[100] text-white font-[FahKwang]">
           {saleProducts?.map((singleProdSale, index) => (
             <div
               key={index}
-              className="relative bg-[#eeeeee]  w-[19.8%] lg:w-[24.7%] md:w-[49.2%] mt-[0.1%] md:mt-[0.5%] "
+              className="relative bg-[#eeeeee]   w-[20%]  md:w-[40%] mt-[0.1%] md:mt-[0.5%] "
             >
                 {singleProdSale.productSale && (
                 <div className="flex justify-center items-start absolute top-0 right-0 z-[1]">
@@ -155,9 +137,9 @@ function ProductsOnSale() {
                <>
              
                 
-             <div className=" flex flex-col justify-between min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] sm:min-h-[16rem] my-[1%]">
+             <div className=" flex flex-col justify-between min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem]  my-[1%]">
              <Link to={`/single/product/${singleProdSale.id}`}>
-               <div className="min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] sm:min-h-[15rem] mt-[0.1%] md:mt-[0.5%] ">
+               <div className="min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] sm:min-h-[5rem] mt-[0.1%] md:mt-[0.5%] ">
                <img
                className=" w-[100%] h-[100%] object-cover "
                src={`http://localhost:8000/api/storage/${singleProdSale.media1}`}
