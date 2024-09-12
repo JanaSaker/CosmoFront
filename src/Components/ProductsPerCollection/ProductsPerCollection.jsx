@@ -119,18 +119,18 @@ function ProductsPerCollection() {
               {collectionTitle.collectionName}{" "}
             </p>
           )}
-          <p className={`border-x-[1.5px] sm:text-[12px]  px-[2%] py-[0.5%] hover:cursor-pointer ${isArabic?"border-l-[black]":"border-r-[black]"}`}>
+          <Link to="/products/collection" className={`border-x-[1.5px] sm:text-[12px]  px-[2%] py-[0.5%] hover:cursor-pointer ${isArabic?"border-l-[black]":"border-r-[black]"}`}>
            
             <strong>{t("collectionPage.title")}</strong>{" "}
-          </p>
+          </Link>
         </div>
       </div>
       {loading ? (
         <>
-          <div className="w-[100%] min-h-[100vh] h-[auto]  p-[7%]  flex-wrap flex items-start justify-evenly  gap-[0.15%] flex-row  font-[100] text-white font-[FrutigerLTCom-Roman]">
+          <div className="w-[100%] min-h-[100vh] h-[auto]  px-[7%] py-[3%]  flex-wrap flex items-start justify-evenly  gap-[0.15%] flex-row  font-[100] text-white font-[FrutigerLTCom-Roman]">
             <div className={` px-[0.6%] md:w-[90%] mb-[3%]  gap-[4.2%] flex md:flex-col-reverse h-[550px] xl:h-[380px] lg:h-[250px] md:h-[auto] justify-center ${isArabic?"flex-row-reverse":""}`}>
               <div className=" w-[69%] md:w-[100%]">
-              <img className="object-cover w-[100%]  h-[100%]" src={test}/>
+              <img className="object-cover w-[100%]  h-[100%]" alt="collection-main-image" src={test}/>
 
               </div>
               
@@ -139,7 +139,7 @@ function ProductsPerCollection() {
               {t("collectionPage.p1")}
               </h1>
               <h2 className=" w-[100%] text-[1.2vw] lg:text-[1.5vw] md:text-[2.5vw]">{t("collectionPage.p2")}</h2>
-              <p className={` pt-[5%] md:text-[10px] md:w-[70%] sm:w-[90%] leading-[1] ${isArabic?"xl:text-[12px] text-[18px]":"xl:text-[12px] text-[18px]"}`}>
+              <p className={` pt-[5%] md:text-[10px] md:w-[70%] sm:w-[90%] leading-[1] ${isArabic?"xl:text-[12px] text-[18px]":"xl:text-[12px] text-[15px]"}`}>
               {t("collectionPage.p3")}
               </p>
               <div className={`flex justify-center items-center md:hidden  ${isArabic?" w-[100%]":"w-[100%]"}`}>
@@ -157,7 +157,7 @@ function ProductsPerCollection() {
 {singleColl.productSale && (
                      <div className="flex justify-center items-start absolute top-0 right-0 z-[1]">
                      <div className="flex  justify-center items-center py-[20%] w-[100%] text-center">
-                   <img className=" w-[7vw]  md:w-[15vw]" src={saleFlag}></img>
+                   <img className=" w-[7vw]  md:w-[15vw]" src={saleFlag} alt="sale-tag"></img>
                    <p className="leading-[1] font-[100] font-[FahKwang] text-[0.8vw] xl:text-[1vw]  md:text-[2vw] uppercase absolute  top-[42%] right-[30%]">
                      {singleColl.productSale}%
                    </p>

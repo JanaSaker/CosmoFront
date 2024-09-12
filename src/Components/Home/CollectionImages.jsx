@@ -18,7 +18,7 @@ function CollectionImages() {
     <div className="flex flex-col justify-center items-center" >
         
 
-<Link to="/collection/19" className="relative w-[100%] h-[auto] my-[2%]">
+<Link to="/collection/19" className="relative w-[100%] h-[auto] mt-[5%] md:mt-[15%]">
       
        <div  className="absolute inset-y-0 right-[25%] lg:right-[25%] flex flex-col w-[100%]  justify-center items-center">
            <h1 className="text-[2.5vw] lg:text-[3.5vw] font-[400] font-[FahKwang] w-[300px] text-center leading-[0.9] text-white">{t("homePage.banners.first.title")}</h1>
@@ -34,7 +34,7 @@ function CollectionImages() {
 <div className="w-[100%] bg-[#214fac] flex justify-center items-center"/>
 
 
-<Link to="/collection/19" className="relative w-[100%] h-[auto] ">
+<Link to="/collection/19" className="relative w-[100%] h-[auto] mt-[3%] md:mt-[5%]">
        
        <div  className="absolute  top-[30%] lg:top-[20%] flex flex-col w-[100%] pl-[9%]  justify-center items-center">
            <h1 className="text-[2.5vw] lg:text-[3.5vw] font-[400] font-[FahKwang] text-center leading-[0.9] text-black">{t("homePage.banners.second.title")}</h1>
@@ -51,7 +51,7 @@ function CollectionImages() {
 
 
 <div className="w-[50%] bg-[#214fac] flex justify-center items-center"/>
-<Link to="/collection/19" className="relative w-[100%] flex justify-end items-end h-[auto] mt-[2%]">
+<Link to="/collection/19" className="relative w-[100%] flex justify-end items-end h-[auto] mt-[3%] md:mt-[5%] ">
        
        <div className="absolute top-[40%] lg:top-[55%]  pr-[5%] flex flex-col justify-center items-center">
            <h1 className="text-[2.5vw] lg:text-[3.5vw] font-[400] font-[FahKwang] text-center leading-[0.9] text-white">{t("homePage.banners.third.title")}</h1>

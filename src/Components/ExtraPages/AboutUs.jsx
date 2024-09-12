@@ -64,7 +64,7 @@ function AboutUs() {
             <img
               className="w-[100%] border-[1px] border-t-[0px] border-white h-[100%] object-cover"
               src={image2}
-              alt="about us"
+              alt="about-us"
             />
           </div>
           <div className="w-[40%] h-[100%]">
@@ -72,7 +72,7 @@ function AboutUs() {
               <img
                 src={image1}
                 className="w-[100%] h-[100%] object-cover"
-                alt="about us"
+                alt="about-us"
               />
             </div>
             <div className="xl:h-[auto] h-[35%] border-[1px] border-white">

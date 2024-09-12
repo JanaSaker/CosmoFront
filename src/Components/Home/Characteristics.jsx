@@ -19,16 +19,16 @@ function Characteristics() {
     <div className="h-[auto] w-[100%] p-[5%] px-[15%] lg:px-[10%] ">
         <div className="flex justify-evenly items-start">
             <div className=" w-[35%] h-[100%] flex justify-center items-center flex-col">
-            <img className="w-[200px] lg:w-[20vw]" src={luxury}></img>
+            <img className="w-[200px] lg:w-[20vw]" src={luxury} alt="icon-1"></img>
             <p className={`text-[20px] leading-[1] font-[FrutigerLTCom-Roman] w-[60%] xl:w-[100%] lg:text-[2vw] text-center ${isArabic?"text-[25px]":""}`}> {t("homePage.characteristics.luxury")}</p>
             </div>
            
             <div className=" w-[35%]  h-[100%] flex justify-center items-center flex-col">
-            <img className=" w-[200px] lg:w-[20vw] " src={designed}></img>
+            <img className=" w-[200px] lg:w-[20vw] " src={designed} alt="icon-2"></img>
             <p className={`text-[20px] leading-[1] font-[FrutigerLTCom-Roman] w-[55%]  xl:w-[100%] lg:text-[2vw] text-center ${isArabic?"text-[25px]":""}`}> {t("homePage.characteristics.designed")}</p>
             </div>
             <div className="  w-[35%] flex justify-center items-center flex-col">
-            <img className="w-[200px] lg:w-[20vw]" src={shipping}></img>
+            <img className="w-[200px] lg:w-[20vw]" src={shipping} alt="icon-3"></img>
             <p className={`text-[20px] leading-[1] font-[FrutigerLTCom-Roman] w-[45%] xl:w-[80%]  lg:text-[2vw] text-center ${isArabic?"text-[25px] w-[50%]":""}`}> {t("homePage.characteristics.worldwide")}</p>
 
             </div>

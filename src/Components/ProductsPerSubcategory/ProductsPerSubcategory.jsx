@@ -126,9 +126,9 @@ function ProductsPerSubcategory() {
               {cat.categoryName}
             </Link>
             {cat?.departments.map((dep) => (
-              <p key={dep.id} className="sm:text-[12px] px-[2%] py-[0.5%]">
+              <Link to={`/products/department/${dep.id}`} key={dep.id} className="sm:text-[12px] px-[2%] py-[0.5%]">
                 <strong>{dep.departmentName}</strong>
-              </p>
+              </Link>
             ))}
           </div>
         ))}
@@ -136,7 +136,7 @@ function ProductsPerSubcategory() {
 
       {loading ? (
         <div className="">
-        <div className="min-h-[100vh] xl:min-h-[80vh]  h-[auto] flex-wrap flex justify-evenly p-[7%]  items-start gap-[0.1%] flex-row font-[100] text-white font-[FahKwang]">
+        <div className="min-h-[100vh] xl:min-h-[80vh]  h-[auto] flex-wrap flex justify-evenly px-[7%] py-[3%]  items-start gap-[0.1%] flex-row font-[100] text-white font-[FahKwang]">
           {subcategoryProducts?.map((singleProdSub, index) => (
             <div
               key={index}
@@ -146,7 +146,7 @@ function ProductsPerSubcategory() {
                {singleProdSub.productSale && (
                  <div className="flex justify-center items-start absolute top-0 right-0 z-[1]">
                  <div className="flex  justify-center items-center py-[20%] w-[100%] text-center">
-                   <img className=" w-[7vw]  md:w-[15vw]" src={saleFlag}></img>
+                   <img className=" w-[7vw]  md:w-[15vw]" src={saleFlag} alt="sale-tag"></img>
                    <p className="leading-[1] font-[100] font-[FahKwang] text-[0.8vw] xl:text-[1vw]  md:text-[2vw] uppercase absolute  top-[42%] right-[30%]">
                      {singleProdSub.productSale}%
                    </p>

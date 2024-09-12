@@ -280,6 +280,30 @@ function SingleProduct() {
     }
     
   }, [selectedSize, sizes, productId, quantityForAcc]);
+
+
+
+  const handleMouseMove = (e) => {
+    const image = document.getElementById("productImage");
+    const { left, top, width, height } = image.getBoundingClientRect();
+  
+    // Get mouse position relative to the image
+    const x = (e.clientX - left) / width;
+    const y = (e.clientY - top) / height;
+  
+    // Set the transform origin based on mouse position
+    image.style.transformOrigin = `${x * 100}% ${y * 100}%`;
+  
+    // Use scale for zoom
+    image.style.transform = "scale(1.6)"; // Set scale for zoom, adjust 2 to your desired zoom level
+  };
+  
+  const resetZoom = () => {
+    const image = document.getElementById("productImage");
+    image.style.transform = "scale(1)"; // Reset the zoom
+  };
+  
+  
   
 
   if (isError) return <div>Error fetching data</div>;
@@ -360,7 +384,7 @@ function SingleProduct() {
       productData.productSale !== null && (
                       <div className=" h-[50px]  hidden lg:flex justify-end absolute w-[100%] z-[1]">
                         <div className="flex justify-center items-center w-[120px] text-center">
-                          <img className="" src={saleFlag}></img>
+                          <img className="" src={saleFlag} alt="sale-tag"></img>
                           <p className="leading-[1] font-[100] font-[FahKwang] text-[12px]  uppercase absolute text-white ">
                             {productData.productSale}% off
                           </p>
@@ -373,7 +397,7 @@ function SingleProduct() {
                       onClick={() => setImageChange(prodImages.ImageURL)}
                     >
                       <img
-                        className="cursor-pointer slidersImage"
+                        className="cursor-pointer slidersImage "
                         src={`http://localhost:8000/api/storage/${prodImages.ImageURL}`}
                         alt={`${prodImages.id}`}
                       />
@@ -383,28 +407,37 @@ function SingleProduct() {
               </Swiper>
 
               {productData && (
-                <div className="flex  h-[100%] w-[500px] xl:w-[400px] lg:hidden lg:w-[0] justify-end text-white">
-                  {productData.productSale !== 0 &&
-      productData.productSale !== null && (
-                    <div className="flex justify-center items-start absolute z-[1]">
-                      <div className="flex justify-center items-center py-[20%] w-[100%] text-center">
-                        <img className=" xl:w-[10vw] w-[8vw]" src={saleFlag}></img>
-                        <p className="leading-[1] font-[100] font-[FahKwang] text-[0.8vw] xl:text-[1vw] uppercase absolute ">
-                          {productData.productSale}% OFF
-                        </p>
-                      </div>
-                    </div>
-                  )}
+  <div className="flex h-[100%] w-[500px] xl:w-[400px] lg:hidden lg:w-[0] justify-end text-white relative">
+  {productData.productSale !== 0 && productData.productSale !== null && (
+    <div className="flex justify-center items-start absolute z-[1]">
+      <div className="flex justify-center items-center py-[20%] w-[100%] text-center">
+        <img className="xl:w-[10vw] w-[8vw]" src={saleFlag} alt="sale-tag" />
+        <p className="leading-[1] font-[100] font-[FahKwang] text-[0.8vw] xl:text-[1vw] uppercase absolute">
+          {productData.productSale}% OFF
+        </p>
+      </div>
+    </div>
+  )}
 
-                  <img
-                    className="w-[100%] h-[100%] object-cover"
-                    src={`http://localhost:8000/api/storage/${
-                      imageUrl || productData.images[0]?.ImageURL
-                    }`}
-                    alt={`${productData.id}`}
-                  />
-                </div>
-              )}
+  <div
+    className="w-[100%] h-[100%] relative overflow-hidden"
+    onMouseMove={(e) => handleMouseMove(e)}
+    onMouseLeave={() => resetZoom()}
+  >
+    <img
+      id="productImage"
+      className="w-[100%] h-[100%] object-cover transition-transform duration-500 ease-in-out cursor-zoom-in"
+      src={`http://localhost:8000/api/storage/${
+        imageUrl || productData.images[0]?.ImageURL
+      }`}
+      alt={`${productData.id}`}
+      style={{ transformOrigin: "center", objectFit: "cover" }}  
+    />
+  </div>
+</div>
+
+)}
+
             </div>
           
               <div className="h-[100%]  w-[400px] xl:w-[350px] lg:w-[75%] md:w-[80%] sm:w-[95%] flex justify-between flex-col">

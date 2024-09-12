@@ -65,6 +65,7 @@ function OrderSuccessful() {
                       <img
                         className="w-[100%] h-[100%] object-cover"
                         src={cart}
+                        alt=""
                       ></img>
                     </div>
                   </div>

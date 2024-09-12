@@ -106,10 +106,10 @@ function AllProductsForSearch({ searchQuery }) {
             >
                 <p className={` sm:text-[12px]  px-[2%] py-[0.5%] ${isArabic?"text-[18px]":""}`}>{searchQuery}</p>
            
-               <p className={`border-x-[1.5px] sm:text-[12px] uppercase  px-[2%] py-[0.5%] ${isArabic?"border-l-[black] text-[18px]":"border-r-[black]"}`}>
+               <Link to="/products" className={`border-x-[1.5px] sm:text-[12px] uppercase  px-[2%] py-[0.5%] ${isArabic?"border-l-[black] text-[18px]":"border-r-[black]"}`}>
                
                 <strong>{t("allProducts")}</strong> 
-              </p>
+              </Link>
              
             </div>
          
@@ -126,7 +126,7 @@ function AllProductsForSearch({ searchQuery }) {
                 {prodSearch.productSale && (
                    <div className="flex justify-center items-start absolute top-0 right-0 z-[1]">
                     <div className="flex  justify-center items-center py-[20%] w-[100%] text-center">
-                     <img className=" w-[7vw]  md:w-[15vw]" src={saleFlag}></img>
+                     <img className=" w-[7vw]  md:w-[15vw]" src={saleFlag} alt="sale-tag"></img>
                      <p className="leading-[1] font-[100] font-[FahKwang] text-[0.8vw] xl:text-[1vw]  md:text-[2vw] uppercase absolute  top-[42%] right-[30%]">
                        {prodSearch.productSale}%
                      </p>

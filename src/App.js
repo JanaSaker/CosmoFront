@@ -33,6 +33,10 @@ import PasswordUpdatedSuccessfully from './Components/Popups/PasswordUpdatedSucc
 import DoesntExistPage from './Pages/DoesntExistPage';
 import ManageAddressPage from './Pages/ManageAddressPage';
 import AllProductsForSearchPage from './Pages/AllProductsForSearchPage';
+import ProductsPerDepartmentPage from './Pages/ProductsPerDepartmentPage';
+import AllProductsPerCollectionPage from './Pages/AllProductsPerCollectionPage';
+import AllProductsOnSale from './Components/ProductsOnSale/AllProductsOnSale';
+import AllProductsOnSalePage from './Pages/AllProductsOnSalePage';
 
 
 
@@ -43,6 +47,18 @@ function App() {
       <CartProvider>
         <Routes>
           <Route exact path="/" Component={HomePage} />
+          <Route
+            path="/products/department/:departmentId"
+            Component={ProductsPerDepartmentPage}
+          />
+           <Route
+            path="/products/collection"
+            Component={AllProductsPerCollectionPage}
+          />
+           <Route
+            path="/products/sale"
+            Component={AllProductsOnSalePage}
+          />
           <Route
             path="/collection/:collectionId"
             Component={ProductsPerCollectionPage}

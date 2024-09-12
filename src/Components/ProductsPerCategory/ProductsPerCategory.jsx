@@ -16,7 +16,7 @@ function ProductsPerCategory() {
   // const [moreItems, setMoreItems] = useState(false);
   // const [noMoreItems, setNoMoreItems] = useState(false);
   // const [initialLoadingComplete, setInitialLoadingComplete] = useState(false);
-   const [moreItems, setMoreItems] = useState(true);
+  const [moreItems, setMoreItems] = useState(true);
   const [currencyValue, setCurrencyValue] = useState(1);
   const currencyUsed = localStorage.getItem("currencyUsed");
   const [t, i18n] = useTranslation("global");
@@ -107,6 +107,7 @@ function ProductsPerCategory() {
     }
 
   };
+
   return (
     <div>
       <div className=" w-[100%] uppercase flex items-center">
@@ -120,17 +121,17 @@ function ProductsPerCategory() {
                 {categoryData.categoryName}
               </p>
             )}
-             <p className={`border-x-[1.5px] sm:text-[12px]  px-[2%] py-[0.5%] hover:cursor-pointer ${isArabic?"border-l-[black]":"border-r-[black]"}`}>
+             <Link to={`/products/department/${department.id}`} className={`border-x-[1.5px] sm:text-[12px]  px-[2%] py-[0.5%] ${isArabic?"border-l-[black]":"border-r-[black]"}`}>
              
               <strong>{department.departmentName}</strong>
-            </p>
+            </Link>
           </div>
         ))}
       </div>
 
       {loading ? (
         <div>
-        <div className="min-h-[100vh] p-[7%]  h-[auto] flex-wrap flex justify-evenly items-start gap-[0.1%] flex-row font-[100] text-white font-[FahKwang]">
+        <div className="min-h-[100vh] px-[7%] py-[3%]  h-[auto] flex-wrap flex justify-evenly items-start gap-[0.1%] flex-row font-[100] text-white font-[FahKwang]">
           {categoryProducts?.map((singleColl, index) => (
             <div
               key={index}
@@ -139,7 +140,7 @@ function ProductsPerCategory() {
               {singleColl.productSale && (
                  <div className="flex justify-center items-start absolute top-0 right-0 z-[1]">
                   <div className="flex  justify-center items-center py-[20%] w-[100%] text-center">
-                   <img className=" w-[7vw]  md:w-[15vw]" src={saleFlag}></img>
+                   <img className=" w-[7vw]  md:w-[15vw]" src={saleFlag} alt="sale-tag"></img>
                    <p className="leading-[1] font-[100] font-[FahKwang] text-[0.8vw] xl:text-[1vw]  md:text-[2vw] uppercase absolute  top-[42%] right-[30%]">
                      {singleColl.productSale}%
                    </p>

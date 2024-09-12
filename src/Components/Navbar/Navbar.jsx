@@ -12,6 +12,7 @@ import { PiShoppingCartThin } from "react-icons/pi";
 import { VscAccount } from "react-icons/vsc";
 import { BsCart3 } from "react-icons/bs";
 import { GrSearch } from "react-icons/gr";
+import { IoIosArrowUp, IoIosArrowDown } from "react-icons/io";
 
 function Navbar() {
   const [showCollection, setShowCollection] = useState(false);
@@ -60,7 +61,6 @@ function Navbar() {
 const handleChange = (e) => {
     const searchQuery = e.target.value;
     setQuery(searchQuery);
-    console.log("searchQuery", searchQuery);
     if (searchQuery.trim()) {
         handleSearch(searchQuery);
     } else {
@@ -235,7 +235,7 @@ const highlightMatch = (text, query) => {
                             <li className=" rounded-[2px] hover:bg-[#e3e0e0] py-[0.5%]">
                                 {highlightMatch(product.productName, query, selectedLang)}
                             </li>
-                            {console.log("product.productName", product.productName)}
+                           
                         </Link>
                     ))}
                 </ul>
@@ -255,7 +255,7 @@ const highlightMatch = (text, query) => {
 
     <div className=" sticky top-0 z-50 w-[100%] ">
       <div
-        className={`h-[80px] xl:h-[70px] lg:h-[55px] flex flex-wrap text-[#082252] justify-center items-center  md:hidden ${
+        className={`h-[80px] xl:h-[70px] lg:h-[55px] flex flex-wrap text-[#082252] justify-center items-center  lg:hidden ${
           isArabic ? "flex-row-reverse" : ""
         }`}
       >
@@ -266,7 +266,7 @@ const highlightMatch = (text, query) => {
           <img src={logo} alt="cosmo-logo" className="w-[100px] 2xl:w-[40%]  "></img>
         </Link>
         <div className="w-[12%]   xl:text-[1.1vw] text-center flex justify-center items-center h-[100%] border-[1px] ">
-          <Link
+          <Link to="/products/collection"
             className={`w-full hover:text-[#E79E7F]  h-full flex justify-center items-center ${
               isArabic ? "text-[15px]" : ""
             }`}
@@ -277,7 +277,7 @@ const highlightMatch = (text, query) => {
           </Link>
           {showCollection && (
             <div
-              className={`border-[1px] border-[black] lg:text-[12px] absolute z-[2] w-[12%]  bg-white top-[80px] xl:top-[65px] lg:top-[49px] ${
+              className={` lg:text-[12px] absolute z-[2] w-[12%] border-[1px] border-[black]  bg-white top-[80px] xl:top-[65px] lg:top-[49px] ${
                 isArabic ? "text-[15px]" : ""
               }`}
               onMouseEnter={handleCollectionHover}
@@ -312,7 +312,7 @@ const highlightMatch = (text, query) => {
         </div>
 
         {departments &&
-          departments.map((department) => (
+          departments?.map((department) => (
             <div
               key={department.id}
               onMouseEnter={() => handleDepartmentHover(department.id)}
@@ -321,7 +321,7 @@ const highlightMatch = (text, query) => {
                 isArabic ? "text-[15px]" : ""
               }`}
             >
-              <Link className={`${isArabic ? "text-[15px]" : ""}`}>
+              <Link to={`/products/department/${department.id}`} className={`${isArabic ? "text-[15px]" : ""}`}>
                 {department.departmentName}
               </Link>
               {(hoveredDepartment === department.id || hoveredDropdown === department.id) &&
@@ -398,7 +398,7 @@ const highlightMatch = (text, query) => {
             </div>
           ))}
         <div className="w-[12%]   xl:text-[1.1vw] text-center flex justify-center items-center h-[100%] border-[1px] ">
-          <Link
+          <Link to="/products/sale"
              className={`w-full hover:text-[#E79E7F]  h-full flex justify-center items-center ${
               isArabic ? "text-[15px]" : ""
             }`}
@@ -409,7 +409,7 @@ const highlightMatch = (text, query) => {
           </Link>
           {showSales && (
             <div
-              className={`border-[1px] border-[black] bg-white z-[2] absolute top-[80px] xl:top-[65px] lg:top-[49px] w-[12%]  ${
+              className={` bg-white z-[2] border-[1px] border-[black] absolute top-[80px] xl:top-[65px] lg:top-[49px] w-[12%]  ${
                 isArabic ? "text-[15px]" : ""
               }`}
               onMouseEnter={handleSaleHover}
@@ -454,7 +454,7 @@ const highlightMatch = (text, query) => {
                 <button onClick={() => changeLanguage("en")}>English</button>
               )}
             </div>
-            <Currency/>
+            {/* <Currency/> */}
           </div>
           <div className={`w-[55%] flex  items-center justify-center gap-[5%] lg:justify-center lg:w-[100%] ${isArabic?" flex-row-reverse":""}`}>
            
@@ -500,11 +500,11 @@ const highlightMatch = (text, query) => {
 
       {/* Responsive section */}
 
-      <div className="h-[80px]  md:flex flex-wrap p-[2%] text-white justify-between items-center bg-[#082252] hidden">
-      <div className=" w-[35%]">
+      <div className="h-[80px]   lg:flex flex-wrap p-[2%] text-white justify-between items-center bg-[#082252] hidden">
+      <div className=" w-[35%] ">
 
       
-      <div className="flex items-center justify-evenly gap-[2%]">
+      <div className="flex items-center justify-evenly gap-[2%] ">
           {menuOpen ? (
             <AiOutlineClose onClick={toggleMenu}  className=" w-[18px] h-[18px] z-[500] text-white " />
           ) : (
@@ -531,12 +531,12 @@ const highlightMatch = (text, query) => {
       
         <Link
           to="/"
-          className="w-[25%] h-[100%] flex justify-center items-center "
+          className="md:w-[20%] sm:w-[25%] lg:w-[15%]  h-[100%] flex justify-center items-center "
         >
           <img src={logo} alt="cosmo-logo" className="  "></img>
         </Link>
 
-        <div className="flex  justify-evenly w-[35%] ">
+        <div className="flex  justify-evenly md:w-[35%] lg:w-[25%]  ">
         <div>
            <GrSearch className="w-[18px] h-[18px] cursor-pointer" onClick={() => handleSearchClick()} />
            </div>
@@ -576,19 +576,35 @@ const highlightMatch = (text, query) => {
      <div
         className={`fixed inset-0 transform ${menuOpen ? '-translate-x-[32%] ' : '-translate-x-[100%]'} transition-transform duration-300 ease-in-out z-50`}
       >
-        <div className=" bg-[#082252] hidden md:flex pt-[30%]  flex-col pl-[35%] h-full">
+        <div className=" bg-[#082252] hidden lg:flex pt-[30%]   flex-col pl-[35%] h-full">
           <> 
-         
-          <Link
-            className={`w-[100%]  text-white text-[18px] pt-[2%]  z-[2] ${
+         <div className={` text-white flex justify-between items-center px-[1%] ${isArabic?"flex-row-reverse":""}`}>
+
+        
+          <Link to="/products/collection"
+            className={`w-[fit-content]  text-white text-[18px] pt-[2%]  z-[2] ${
               isArabic
                 ? "text-right px-[2%] flex justify-end items-end"
                 : "justify-start items-start text-start"
             }`}
-            onMouseEnter={handleResCollectionClick}
+           
           >
             {t("navbar.ourCollection")}
           </Link>
+          {showResCollection ? (
+  <IoIosArrowUp 
+    onClick={() => setShowResCollection(false)} 
+    className="w-[20px] h-[20px]" 
+  />
+) : (
+  <IoIosArrowDown 
+    onClick={handleResCollectionClick} 
+    className="w-[20px] h-[20px]" 
+  />
+)}
+
+         
+          </div>
           <hr className="w-[100%]"></hr>
           {showResCollection && (
             <div className=" w-[100%]">
@@ -625,11 +641,26 @@ const highlightMatch = (text, query) => {
             departments.map((department) => (
               <div
                 key={department.id}
-                onMouseEnter={() => handleDepartmentHover(department.id)}
-                onMouseLeave={handleHoverLeave}
+                
+               
                 className={`z-[4] text-white text-[18px] pt-[2%] ${isArabic?"text-right px-[2%]":""}`}
               >
-                <Link>{department.departmentName}</Link>
+                <div className={`flex justify-between items-center px-[1%] ${isArabic?"flex-row-reverse":""}`}>
+                <Link to={`/products/department/${department.id}`} className="">{department.departmentName}</Link>
+                {(hoveredDepartment === department.id ||
+                  hoveredDropdown === department.id) ? (
+  <IoIosArrowUp 
+  onClick={handleHoverLeave} 
+    className="w-[20px] h-[20px]" 
+  />
+) : (
+  <IoIosArrowDown 
+  onClick={() => handleDepartmentHover(department.id)}
+    className="w-[20px] h-[20px]" 
+  />
+)}
+                </div>
+                
                 <hr className="w-[100%] pb-[2%]"></hr>
                 {(hoveredDepartment === department.id ||
                   hoveredDropdown === department.id) &&
@@ -645,12 +676,12 @@ const highlightMatch = (text, query) => {
                           <div
                             key={category.id}
                             className="flex justify-start items-start flex-col w-[100%] px-[2%]"
-                            onClick={() =>
-                              handleCategoryHover(category.id, department.id)
-                            }
+                           
                           >
-                            <Link
-                              className={`h-[fit-content] text-[white] w-[100%] border-b-[1px] border-b-[white] font-[FahKwang] text-[15px]  py-2 ${
+                            <div className={`w-[100%] flex justify-between items-center px-[1%] ${isArabic?"flex-row-reverse":""}`}>
+
+                            <Link to={`/category/products/${category.id}`}
+                              className={` w-[70%] text-[white]  border-b-[1px] border-b-[white] font-[FahKwang] text-[15px]  py-2 ${
                                 hoveredCategory === category.id
                                   ? "font-bold border-b-[#131e32]"
                                   : ""
@@ -662,6 +693,24 @@ const highlightMatch = (text, query) => {
                             >
                               {category.categoryName}
                             </Link>
+
+
+                            {hoveredCategory === category.id &&
+                              category.subcategories ? (
+  <IoIosArrowUp 
+    onClick={() => setHoveredCategory(false)} 
+    className="w-[20px] h-[20px]" 
+  />
+) : (
+  <IoIosArrowDown 
+  onClick={() =>
+    handleCategoryHover(category.id, department.id)
+  } 
+    className="w-[20px] h-[20px]" 
+  />
+)}
+                            </div>
+                           
                             {hoveredCategory === category.id &&
                               category.subcategories && (
                                 <div
@@ -708,16 +757,34 @@ const highlightMatch = (text, query) => {
                   )}
               </div>
             ))}
- <Link
-            className={`w-[100%] text-white text-[18px]  flex ${
+
+
+            <div className={` text-white px-[1%] flex justify-between items-center ${isArabic?"flex-row-reverse":""}`}>
+
+           <Link to='/products/sale'
+            className={` w-[fit-content] text-white text-[18px]  flex ${
               isArabic
                 ? "text-right px-[2%] flex justify-end items-end "
                 : " text-start  justify-start items-start"
             }`}
-            onMouseEnter={handleResSaleClick}
           >
             {t("navbar.sales")}
           </Link>
+
+          {showResSales ? (
+  <IoIosArrowUp 
+  onClick={()=> setShowResSales(false)} 
+    className="w-[20px] h-[20px]" 
+  />
+) : (
+  <IoIosArrowDown 
+  onClick={handleResSaleClick}
+    className="w-[20px] h-[20px]" 
+  />
+)}
+
+
+          </div>
           <hr className="w-[100%]"></hr>
 
           {showResSales && (

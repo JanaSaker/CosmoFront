@@ -59,7 +59,7 @@ function DashboardMenu() {
       <div className='bg-white '>
         <div className={`border-[1px] h-[50px] flex justify-center px-[10%] flex-col ${isArabic?"items-end":""}`}>
         
-          <img className='w-[40px]' src={wave}></img>
+          <img className='w-[40px]' src={wave} alt='wave-icon'></img>
           <p className={`${isArabic?"w-[100%] text-right":""}`}><strong>{name}</strong></p>
         </div>
         <div className='lg:flex'>
