@@ -15,7 +15,7 @@ import saleFlag from "../../images/Products/sales-flag-blue.png";
 import { useTranslation } from "react-i18next";
 
 function SingleProduct() {
-  const { productId } = useParams();
+  const { productSKU } = useParams();
   const [imageUrl, setImageUrl] = useState("");
   const [sizes, setSizes] = useState([]);
   const [selectedSize, setSelectedSize] = useState('');
@@ -104,10 +104,10 @@ function SingleProduct() {
     isLoading,
     isError,
     
-  } = useQuery(["product", productId], async () => {
+  } = useQuery(["product", productSKU], async () => {
    
     const res = await axios.get(
-      `http://localhost:8000/api/getAllproductInfo/${productId}`, {
+      `http://localhost:8000/api/getAllproductInfo/${productSKU}`, {
         params: { locale: selectedLang},
     }
     );
@@ -125,7 +125,7 @@ function SingleProduct() {
    
     const quantity = 1;
     const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
-
+    const productId= productData.id
     let sizeInfo;
     let existingItemIndex
 
@@ -134,14 +134,14 @@ function SingleProduct() {
       // Use the declared existingItemIndex variable
       existingItemIndex = existingCart.findIndex(
         (item) =>
-          item.productId === productId && item.selectedSize === selectedSize
+          item.productId === productSKU && item.selectedSize === selectedSize
       );
     } else {
       sizeInfo = productData.sizes[0]; // Default to the first size for accessories
       // Use the declared existingItemIndex variable
       existingItemIndex = existingCart.findIndex(
         (item) =>
-          item.productId === productId // No size for accessories
+          item.productId === productSKU // No size for accessories
       );
     }
   
@@ -149,7 +149,7 @@ function SingleProduct() {
     const maxQuantity = sizeInfo ? parseInt(sizeInfo.quantity, 10) : 0;
    
     const productDetails = await axios.get(
-      `http://localhost:8000/api/getAllproductInfo/${productId}`,
+      `http://localhost:8000/api/getAllproductInfo/${productSKU}`,
       { params: { locale: selectedLang } }
     );
     setPopUpInfo(productDetails.data.product);
@@ -171,9 +171,9 @@ function SingleProduct() {
       let newCartItem
       if (quantity <= maxQuantity) {
         if (quantityForAcc == null) {
-          newCartItem = { productId, selectedSize, quantity };
+          newCartItem = { productId, productSKU, selectedSize, quantity };
         } else{
-          newCartItem = { productId, selectedSize: productData.sizes[0].id, quantity };
+          newCartItem = { productId, productSKU, selectedSize: productData.sizes[0].id, quantity };
         }
 
        
@@ -265,7 +265,7 @@ function SingleProduct() {
       const maxQuantity = sizeInfo ? parseInt(sizeInfo.quantity, 10) : 0;
       
       const existingItem = existingCart.find(
-        item => item.productId === productId && item.selectedSize === selectedSize
+        item => item.productSKU === productSKU && item.selectedSize === selectedSize
       );
   
       checkQuantity(existingItem, maxQuantity);
@@ -273,13 +273,13 @@ function SingleProduct() {
       const maxQuantity = sizes[0]?.quantity || 0;
   
       const existingItem = existingCart.find(
-        item => item.productId === productId
+        item => item.productSKU === productSKU
       );
   
       checkQuantity(existingItem, maxQuantity);
     }
     
-  }, [selectedSize, sizes, productId, quantityForAcc]);
+  }, [selectedSize, sizes, productSKU, quantityForAcc]);
 
 
 
@@ -295,7 +295,7 @@ function SingleProduct() {
     image.style.transformOrigin = `${x * 100}% ${y * 100}%`;
   
     // Use scale for zoom
-    image.style.transform = "scale(1.6)"; // Set scale for zoom, adjust 2 to your desired zoom level
+    image.style.transform = "scale(1.9)"; // Set scale for zoom, adjust 2 to your desired zoom level
   };
   
   const resetZoom = () => {

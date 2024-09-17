@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import fallout from "../../images/Products/C-image-missing.png"
 
 function ProductsPerSubcategory() {
-  const { subcategoryId } = useParams();
+  const { subcategoryLink } = useParams();
   const [page, setPage] = useState(1);
   const [subcategoryProducts, setSubcategoryProducts] = useState([]);
   const [loading, setIsLoading] = useState(false);
@@ -37,7 +37,7 @@ function ProductsPerSubcategory() {
   }, []);
   const getProductBySubcategory = async () => {
     const subcategoryRes = await axios.get(
-      `http://localhost:8000/api/SubcategoryCorrespondingDepandCat/${subcategoryId}`, {
+      `http://localhost:8000/api/SubcategoryCorrespondingDepandCat/${subcategoryLink}`, {
         params: { locale: selectedLang},
     }
     );
@@ -47,7 +47,7 @@ function ProductsPerSubcategory() {
   };
 
   const { data: subcategoryData } = useQuery(
-    ["products", subcategoryId],
+    ["products", subcategoryLink],
     getProductBySubcategory
   );
 
@@ -55,7 +55,7 @@ function ProductsPerSubcategory() {
     let response;
     try {
       response = await axios.get(
-        `http://localhost:8000/api/product/${subcategoryId}/${page}?productVisible=1`, {
+        `http://localhost:8000/api/product/${subcategoryLink}/${page}?productVisible=1`, {
           params: { locale: selectedLang},
       }
       );
@@ -83,18 +83,18 @@ function ProductsPerSubcategory() {
     setTimeout(() => {
       setIsLoading(true);
     }, 3000);
-  }, [subcategoryId]);
+  }, [subcategoryLink]);
 
   useEffect(() => {
     getProductsPerSubcategory();
-  }, [subcategoryId, page]);
+  }, [subcategoryLink, page]);
 
   useEffect(() => {
     setSubcategoryProducts([]);
     setPage(1);
     setMoreItems(true);
   
-  }, [subcategoryId]);
+  }, [subcategoryLink]);
 
 
   const handleLoadMore = () => {
@@ -119,15 +119,16 @@ function ProductsPerSubcategory() {
               </p>
             )}
             <Link
-              to={`/category/products/${cat.id}`}
+              to={`/category/products/${cat.categoryLink}`}
               className="border-x-[1.5px] sm:text-[12px] border-x-[black] px-[2%] py-[0.5%] hover:cursor-pointer"
             >
               
               {cat.categoryName}
             </Link>
             {cat?.departments.map((dep) => (
-              <Link to={`/products/department/${dep.id}`} key={dep.id} className="sm:text-[12px] px-[2%] py-[0.5%]">
+              <Link to={`/products/department/${dep.departmentLink}`} key={dep.id} className="sm:text-[12px] px-[2%] py-[0.5%] cursor-pointer">
                 <strong>{dep.departmentName}</strong>
+              
               </Link>
             ))}
           </div>
@@ -157,7 +158,7 @@ function ProductsPerSubcategory() {
              
                 
               <div className=" flex flex-col justify-between min-h-[20rem] xl:min-h-[5rem] lg:min-h-[10rem] my-[1%]">
-              <Link to={`/single/product/${singleProdSub.id}`}>
+              <Link to={`/single/product/${singleProdSub.productLink}/${singleProdSub.productSKU}`}>
                 <div className="min-h-[20rem] xl:min-h-[5rem] lg:min-h-[10rem] sm:min-h-[5rem] mt-[0.1%] md:mt-[0.5%] ">
                 <img
                 className=" w-[100%] h-[100%] object-cover "

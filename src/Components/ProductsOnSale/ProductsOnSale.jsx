@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import fallout from "../../images/Products/C-image-missing.png"
 
 function ProductsOnSale() {
-  const { saleId } = useParams();
+  const { saleLink } = useParams();
   const [page, setPage] = useState(1);
   const [saleProducts, setSaleProducts] = useState([]);
   const [loading, setIsLoading] = useState(false);
@@ -37,20 +37,20 @@ function ProductsOnSale() {
   }, []);
 
   const getSaleName = async () => {
-    const saleRes = await axios.get(`http://localhost:8000/api/sale/${saleId}`, {
+    const saleRes = await axios.get(`http://localhost:8000/api/sale/${saleLink}`, {
       params: { locale: selectedLang},
   });
     const saleNameResult = saleRes.data.message.sale;
     return saleNameResult;
   };
 
-  const { data: saleNameResult } = useQuery(["sale", saleId], getSaleName);
+  const { data: saleNameResult } = useQuery(["sale", saleLink], getSaleName);
 
   const getProductsPerSaleId = async () => {
     let response;
     try {
       response = await axios.get(
-        `http://localhost:8000/api/sales/${saleId}/products/${page}?productVisible=1`, {
+        `http://localhost:8000/api/sales/${saleLink}/products/${page}?productVisible=1`, {
           params: { locale: selectedLang},
       }
       );
@@ -78,17 +78,17 @@ function ProductsOnSale() {
       setIsLoading(true);
       // setInitialLoadingComplete(true);
     }, 3000);
-  }, [saleId]);
+  }, [saleLink]);
 
   useEffect(() => {
     getProductsPerSaleId();
-  }, [saleId, page]);
+  }, [saleLink, page]);
 
   useEffect(() => {
     setSaleProducts([]);
     setPage(1);
      setMoreItems(true);
-  }, [saleId]);
+  }, [saleLink]);
 
     const handleLoadMore = () => {
     setShowMoreLoading(true)
@@ -135,7 +135,7 @@ function ProductsOnSale() {
              
                 
              <div className=" flex flex-col justify-between min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem]  my-[1%]">
-             <Link to={`/single/product/${singleProdSale.id}`}>
+             <Link to={`/single/product/${singleProdSale.productLink}/${singleProdSale.productSKU}`}>
                <div className="min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] sm:min-h-[5rem] mt-[0.1%] md:mt-[0.5%] ">
                <img
                className=" w-[100%] h-[100%] object-cover "

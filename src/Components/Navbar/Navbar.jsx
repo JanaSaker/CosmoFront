@@ -292,7 +292,7 @@ const highlightMatch = (text, query) => {
                     {collections.products_count &&
                     collections.products_count > 0 ? (
                       <Link
-                        to={`/collection/${collections.id}`}
+                        to={`/collection/${collections.collectionLink}`}
                         className={` w-[90%] xl:w-[100%] hover:font-[600] lg:text-[1vw] text-center p-[2%] h-[100%] flex justify-center items-center font-[FahKwang] ${
                           index !== collection.length - 1
                             ? "border-b-[1px] border-b-[black]"
@@ -321,7 +321,7 @@ const highlightMatch = (text, query) => {
                 isArabic ? "text-[15px]" : ""
               }`}
             >
-              <Link to={`/products/department/${department.id}`} className={`${isArabic ? "text-[15px]" : ""}`}>
+              <Link to={`/products/department/${department.departmentLink}`} className={`${isArabic ? "text-[15px]" : ""}`}>
                 {department.departmentName}
               </Link>
               {(hoveredDepartment === department.id || hoveredDropdown === department.id) &&
@@ -342,7 +342,7 @@ const highlightMatch = (text, query) => {
             >
               {category.products_count && category.products_count > 0 ? (
                 <Link
-                  to={`/category/products/${category.id}`}
+                  to={`/category/products/${category.categoryLink}`}
                   className={`w-[90%] xl:w-[100%] border-b-[1px] flex justify-center items-center font-[FahKwang] hover:font-[900] bg-white h-[40px] lg:h-[auto] border-b-${
                     index !== department.categories.length - 1 ? "[black]" : "none"
                   } px-4 py-2 text-black ${
@@ -371,7 +371,7 @@ const highlightMatch = (text, query) => {
                     .map(subcategory =>
                       subcategory.products_count && subcategory.products_count > 0 ? (
                         <Link
-                          to={`/subcategory/products/${subcategory.id}`}
+                          to={`/subcategory/products/${subcategory.subcategoryLink}`}
                           key={subcategory.id}
                           className="px-4 py-[0] text-[#a6a6a6] font-[100] font-[FahKwang] hover:font-[900]"
                         >
@@ -423,7 +423,7 @@ const highlightMatch = (text, query) => {
                   >
                     {sale.products_count && sale.products_count > 0 ? (
                       <Link
-                        to={`/sale/products/${sale.id}`}
+                        to={`/sale/products/${sale.saleLink}`}
                         className={`w-[90%] xl:w-[100%] h-[100%] flex justify-center items-center hover:font-[600]  text-center p-[2%] font-[FahKwang] ${
                           index !== sales.length - 1
                             ? "border-b-[1px] border-b-[black]"
@@ -454,7 +454,7 @@ const highlightMatch = (text, query) => {
                 <button onClick={() => changeLanguage("en")}>English</button>
               )}
             </div>
-            {/* <Currency/> */}
+            <Currency/>
           </div>
           <div className={`w-[55%] flex  items-center justify-center gap-[5%] lg:justify-center lg:w-[100%] ${isArabic?" flex-row-reverse":""}`}>
            
@@ -618,7 +618,7 @@ const highlightMatch = (text, query) => {
                     collections.products_count > 0 ? (
                       <Link
                         onClick={toggleMenu}
-                        to={`/collection/${collections.id}`}
+                        to={`/collection/${collections.collectionLink}`}
                         className={` text-[15px] text-white p-[2%] ${
                           isArabic ? "w-[100%] text-[10px] px-[3%] text-right " : "w-[90%] xl:w-[100%]"
                         } font-[FahKwang] ${
@@ -646,7 +646,7 @@ const highlightMatch = (text, query) => {
                 className={`z-[4] text-white text-[18px] pt-[2%] ${isArabic?"text-right px-[2%]":""}`}
               >
                 <div className={`flex justify-between items-center px-[1%] ${isArabic?"flex-row-reverse":""}`}>
-                <Link to={`/products/department/${department.id}`} className="">{department.departmentName}</Link>
+                <Link to={`/products/department/${department.departmentLink}`} className="">{department.departmentName}</Link>
                 {(hoveredDepartment === department.id ||
                   hoveredDropdown === department.id) ? (
   <IoIosArrowUp 
@@ -680,7 +680,7 @@ const highlightMatch = (text, query) => {
                           >
                             <div className={`w-[100%] flex justify-between items-center px-[1%] ${isArabic?"flex-row-reverse":""}`}>
 
-                            <Link to={`/category/products/${category.id}`}
+                            <Link to={`/category/products/${category.categoryLink}`}
                               className={` w-[70%] text-[white]  border-b-[1px] border-b-[white] font-[FahKwang] text-[15px]  py-2 ${
                                 hoveredCategory === category.id
                                   ? "font-bold border-b-[#131e32]"
@@ -726,7 +726,7 @@ const highlightMatch = (text, query) => {
                                     subcategory.products_count &&
                                     subcategory.products_count > 0 ? (
                                       <Link
-                                        to={`/subcategory/products/${subcategory.id}`}
+                                        to={`/subcategory/products/${subcategory.subcategoryLink}`}
                                         onClick={toggleMenu}
                                         key={subcategory.id}
 
@@ -796,7 +796,7 @@ const highlightMatch = (text, query) => {
                     className="flex text-white justify-start items-start flex-col"
                   >
                    
-                      <Link   onClick={toggleMenu}  to={`/sale/products/${sale.id}`}
+                      <Link   onClick={toggleMenu}  to={`/sale/products/${sale.saleLink}`}
                         className={` text-[15px] p-[2%] font-[FahKwang] ${
                           isArabic ? "w-[100%] px-[3%] text-[10px]" : "w-[90%] xl:w-[100%]"
                         }`}

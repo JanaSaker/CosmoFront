@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import fallout from "../../images/Products/C-image-missing.png"
 
 function ProductsPerCategory() {
-  const { categoryId } = useParams();
+  const { categoryLink } = useParams();
   const [page, setPage] = useState(1);
   const [categoryProducts, setCategoryProducts] = useState([]);
   const [loading, setIsLoading] = useState(false);
@@ -41,7 +41,7 @@ function ProductsPerCategory() {
 
   const getCategoryName = async () => {
     const res = await axios.get(
-      `http://localhost:8000/api/CategoryCorrespondingDepand/${categoryId}`, {
+      `http://localhost:8000/api/CategoryCorrespondingDepand/${categoryLink}`, {
         params: { locale: selectedLang},
     }
     );
@@ -52,7 +52,7 @@ function ProductsPerCategory() {
   };
 
   const { data: categoryData } = useQuery(
-    ["products", categoryId],
+    ["products", categoryLink],
     getCategoryName
   );
 
@@ -60,7 +60,7 @@ function ProductsPerCategory() {
     let response;
     try {
       response = await axios.get(
-        `http://localhost:8000/api/categories/${categoryId}/products/${page}?productVisible=1`, {
+        `http://localhost:8000/api/categories/${categoryLink}/products/${page}?productVisible=1`, {
           params: { locale: selectedLang},
       }
       );
@@ -88,17 +88,17 @@ function ProductsPerCategory() {
       setIsLoading(true);
  
     }, 3000);
-  }, [categoryId]);
+  }, [categoryLink]);
 
   useEffect(() => {
     getProductsPerCategory();
-  }, [categoryId, page]);
+  }, [categoryLink, page]);
 
   useEffect(() => {
     setCategoryProducts([]);
     setPage(1);
     setMoreItems(true);
-  }, [categoryId]);
+  }, [categoryLink]);
 
  const handleLoadMore = () => {
     setShowMoreLoading(true)
@@ -121,7 +121,7 @@ function ProductsPerCategory() {
                 {categoryData.categoryName}
               </p>
             )}
-             <Link to={`/products/department/${department.id}`} className={`border-x-[1.5px] sm:text-[12px]  px-[2%] py-[0.5%] ${isArabic?"border-l-[black]":"border-r-[black]"}`}>
+             <Link to={`/products/department/${department.departmentLink}`} className={`border-x-[1.5px] sm:text-[12px]  px-[2%] py-[0.5%] ${isArabic?"border-l-[black]":"border-r-[black]"}`}>
              
               <strong>{department.departmentName}</strong>
             </Link>
@@ -151,7 +151,7 @@ function ProductsPerCategory() {
              
                 
              <div className=" flex flex-col justify-between min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem]  my-[1%]">
-             <Link to={`/single/product/${singleColl.id}`}>
+             <Link to={`/single/product/${singleColl.productLink}/${singleColl.productSKU}`}>
                <div className="min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] sm:min-h-[5rem] mt-[0.1%] md:mt-[0.5%] ">
                <img
                className=" w-[100%] h-[100%] object-cover "

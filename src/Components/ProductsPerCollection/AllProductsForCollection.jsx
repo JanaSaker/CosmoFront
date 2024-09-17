@@ -146,7 +146,7 @@ function AllProductsForCollection() {
              
                 
               <div className=" flex flex-col justify-between min-h-[20rem] xl:min-h-[5rem] lg:min-h-[10rem] my-[1%]">
-              <Link to={`/single/product/${AllProdColl.id}`}>
+              <Link to={`/single/product/${AllProdColl.productLink}/${AllProdColl.productSKU}`}>
                 <div className="min-h-[20rem] xl:min-h-[5rem] lg:min-h-[10rem] sm:min-h-[5rem] mt-[0.1%] md:mt-[0.5%] ">
                 <img
                 className=" w-[100%] h-[100%] object-cover "

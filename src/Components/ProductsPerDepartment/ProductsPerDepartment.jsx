@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import fallout from "../../images/Products/C-image-missing.png"
 
 function ProductsPerDepartment() {
-  const { departmentId } = useParams();
+  const { departmentLink } = useParams();
   const [page, setPage] = useState(1);
   const [departmentProducts, setDepartmentProducts] = useState([]);
   const [loading, setIsLoading] = useState(false);
@@ -37,7 +37,7 @@ function ProductsPerDepartment() {
   }, []);
   const getProductByDepartment = async () => {
     const departmentRes = await axios.get(
-      `http://localhost:8000/api/getdepartment/${departmentId}`, {
+      `http://localhost:8000/api/getdepartment/${departmentLink}`, {
         params: { locale: selectedLang},
     }
     );
@@ -47,7 +47,7 @@ function ProductsPerDepartment() {
   };
 
   const { data: departmentData } = useQuery(
-    ["products", departmentId],
+    ["products", departmentLink],
     getProductByDepartment
   );
 
@@ -55,7 +55,7 @@ function ProductsPerDepartment() {
     let response;
     try {
       response = await axios.get(
-        `http://localhost:8000/api/all-products-department/${departmentId}/${page}?productVisible=1`, {
+        `http://localhost:8000/api/all-products-department/${departmentLink}/${page}?productVisible=1`, {
           params: { locale: selectedLang},
       }
       );
@@ -82,18 +82,18 @@ function ProductsPerDepartment() {
     setTimeout(() => {
       setIsLoading(true);
     }, 3000);
-  }, [departmentId]);
+  }, [departmentLink]);
 
   useEffect(() => {
     getProductsPerDepartment();
-  }, [departmentId, page]);
+  }, [departmentLink, page]);
 
   useEffect(() => {
     setDepartmentProducts([]);
     setPage(1);
     setMoreItems(true);
   
-  }, [departmentId]);
+  }, [departmentLink]);
 
 
   const handleLoadMore = () => {
@@ -146,7 +146,7 @@ function ProductsPerDepartment() {
              
                 
               <div className=" flex flex-col justify-between min-h-[20rem] xl:min-h-[5rem] lg:min-h-[10rem] my-[1%]">
-              <Link to={`/single/product/${singleProdPerDep.id}`}>
+              <Link to={`/single/product/${singleProdPerDep.productLink}/${singleProdPerDep.productSKU}`}>
                 <div className="min-h-[20rem] xl:min-h-[5rem] lg:min-h-[10rem] sm:min-h-[5rem] mt-[0.1%] md:mt-[0.5%] ">
                 <img
                 className=" w-[100%] h-[100%] object-cover "

@@ -10,7 +10,7 @@ import fallout from "../../images/Products/C-image-missing.png"
 import test from "../../images/Home/Banner3.jpg"
 
 function ProductsPerCollection() {
-  const { collectionId } = useParams();
+  const { collectionLink } = useParams();
   const [page, setPage] = useState(1);
   const [collectionProducts, setCollectionProducts] = useState([]);
   const [loading, setIsLoading] = useState(false);
@@ -44,7 +44,7 @@ function ProductsPerCollection() {
     let response;
     try {
       response = await axios.get(
-        `http://localhost:8000/api/collection/${collectionId}/products/${page}?productVisible=1`, {
+        `http://localhost:8000/api/collection/${collectionLink}/products/${page}?productVisible=1`, {
           params: { locale: selectedLang},
       }
       );
@@ -70,7 +70,7 @@ function ProductsPerCollection() {
 
   const getCollectionName = async () => {
     const subcategoryRes = await axios.get(
-      `http://localhost:8000/api/collection/name/${collectionId}`, {
+      `http://localhost:8000/api/collection/name/${collectionLink}`, {
         params: { locale: selectedLang},
     }
     );
@@ -79,7 +79,7 @@ function ProductsPerCollection() {
   };
 
   const { data: collectionTitle } = useQuery(
-    ["products", collectionId],
+    ["products", collectionLink],
     getCollectionName
   );
 
@@ -88,17 +88,17 @@ function ProductsPerCollection() {
       setIsLoading(true);
       // setInitialLoadingComplete(true);
     }, 3000);
-  }, [collectionId]);
+  }, [collectionLink]);
 
   useEffect(() => {
     getProductsPerCollection();
-  }, [collectionId, page]);
+  }, [collectionLink, page]);
 
   useEffect(() => {
     setCollectionProducts([]);
     setPage(1);
      setMoreItems(true);
-  }, [collectionId]);
+  }, [collectionLink]);
 
 
 
@@ -168,7 +168,7 @@ function ProductsPerCollection() {
              
                 
              <div className=" flex flex-col justify-between min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] sm:min-h-[5rem] my-[1%]">
-             <Link to={`/single/product/${singleColl.id}`}>
+             <Link to={`/single/product/${singleColl.productLink}/${singleColl.productSKU}`}>
                <div className="min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] sm:min-h-[5rem] mt-[0.1%] md:mt-[0.5%] ">
                <img
                className=" w-[100%] h-[100%] object-cover "

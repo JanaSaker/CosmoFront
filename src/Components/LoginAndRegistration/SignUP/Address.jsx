@@ -22,6 +22,7 @@ function Address() {
   const [apartment, setApartment] = useState("");
   const [t, i18n] = useTranslation("global");
   const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
+  const selectedLang = localStorage.getItem("lang");
 
   useEffect(() => {
     const selectedLang = localStorage.getItem("lang");
@@ -36,7 +37,7 @@ function Address() {
 
 
   const getCountriesReg = async () => {
-    const res = await axios.get("http://localhost:8000/api/shipping-countries");
+    const res = await axios.get("http://localhost:8000/api/shipping-countries", { params: { locale: selectedLang}});
     setCountriesReg(res.data.message);
   };
 

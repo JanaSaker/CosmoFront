@@ -50,7 +50,7 @@ function ManageAddress() {
   const userId = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
 
   const fetchCountriesReg = async () => {
-    const res = await axios.get("http://localhost:8000/api/shipping-countries");
+    const res = await axios.get("http://localhost:8000/api/shipping-countries",{ params: { locale: selectedLang}});
     return res.data.message;
   };
 
@@ -199,7 +199,7 @@ function ManageAddress() {
                       required
                     >
                       {countriesReg &&
-                        countriesReg.map((country) => (
+                        countriesReg?.map((country) => (
                           <option key={country.id} value={country.country_name}>
                             {country.country_name}
                           </option>

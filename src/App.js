@@ -48,7 +48,7 @@ function App() {
         <Routes>
           <Route exact path="/" Component={HomePage} />
           <Route
-            path="/products/department/:departmentId"
+            path="/products/department/:departmentLink"
             Component={ProductsPerDepartmentPage}
           />
            <Route
@@ -60,11 +60,11 @@ function App() {
             Component={AllProductsOnSalePage}
           />
           <Route
-            path="/collection/:collectionId"
+            path="/collection/:collectionLink"
             Component={ProductsPerCollectionPage}
           />
           <Route
-            path="/subcategory/products/:subcategoryId"
+            path="/subcategory/products/:subcategoryLink"
             Component={ProductsPerSubcategoryPage}
           />
             <Route
@@ -72,12 +72,12 @@ function App() {
             Component={AllProductsForSearchPage}
           />
           <Route
-            path="/category/products/:categoryId"
+            path="/category/products/:categoryLink"
             Component={ProductsPerCategoryPage}
           />
-          <Route path="/sale/products/:saleId" Component={ProductsOnSalePage} />
+          <Route path="/sale/products/:saleLink" Component={ProductsOnSalePage} />
           <Route
-            path="/single/product/:productId"
+            path="/single/product/:productLink/:productSKU"
             Component={SingleProductPage}
           />
           <Route path="/cart" Component={CartPage} />
