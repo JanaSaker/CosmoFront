@@ -93,8 +93,8 @@ function Address() {
         <RegisterSuccessful />
       ) : (
         <div className="">
-          <div className={`w-[100%] h-[90vh] lg:h-[auto] flex-wrap font-[FrutigerLTCom-Roman] flex items-start justify-start bg-[#F1F5FF] ${isArabic?"flex-row-reverse text-right":""}`}>
-            <div className="w-[50%] lg:w-[100%] h-[100%] lg:h-[auto] flex justify-center xl:pt-[2%] pt-[5%] lg:py-[5%] items-center">
+          <div className={`w-[100%] h-[90vh] lg:h-[auto] flex-wrap font-[FrutigerLTCom-Roman] flex items-start justify-start lg:justify-center bg-[#F1F5FF] ${isArabic?"flex-row-reverse text-right":""}`}>
+            <div className="w-[50%] lg:w-[80%] sm:w-[90%] h-[100%] lg:h-[auto] flex justify-center xl:pt-[2%] pt-[5%] lg:py-[5%] items-center">
               <div className="h-[100%] w-[55%] lg:px-[3%] 2xl:w-[80%] lg:w-[100%] flex flex-col">
                 <div className={`lg:w-[95%]  xl:pb-[2%]  ${isArabic?"":""}`}>
                   <div className={`h-[30px] flex w-[100%] ${isArabic?"justify-end":"justify-start"}`}>
@@ -106,10 +106,10 @@ function Address() {
                     </Link>
                   </div>
                   <div className={`lg:w-[95%] xl:pb-[5%] ${isArabic?"text-right ":""}`}>
-                    <h1 className="font-[FahKwang] text-[40px] md:text-[8vw] lg:w-[100%]">
+                    <h1 className="font-[FahKwang] text-[40px] xl:text-[30px]  lg:w-[100%]   md:text-[6.5vw]">
                     {t("Authentication.signUp.addressTitle")}
                     </h1>
-                    <p className={`text-[15px] lg:w-[100%] ${isArabic?" w-[100%] ":" w-[350px] "}`}>
+                    <p className={`text-[15px] sm:text-[12px] lg:w-[100%] ${isArabic?" w-[100%] ":" w-[350px] "}`}>
                     {t("Authentication.signUp.addressDesc")}
                     </p>
                   </div>
@@ -233,7 +233,7 @@ function Address() {
                 </form>
               </div>
             </div>
-            <div className="w-[50%] lg:w-[100%] h-[100%]">
+            <div className="w-[50%] lg:w-[75%]  h-[100%] md:hidden">
               <img
                 src={loginImage}
                 alt="login"

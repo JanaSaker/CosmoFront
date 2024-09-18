@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import loginImage from "../../../images/Authentication/login-bag.png";
-import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
+import { IoEyeOffOutline } from "react-icons/io5";
+import { AiOutlineEye } from "react-icons/ai";
 import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
 import axios from "axios";
@@ -76,12 +77,12 @@ function Registration() {
 
     return (
         <>
-            <div className={`w-[100%] h-[90vh] lg:h-[auto] flex-wrap font-[FrutigerLTCom-Roman] flex items-start justify-start bg-[#F1F5FF] ${isArabic?"flex-row-reverse":""}`}>
-                <div className="w-[50%] lg:w-[100%] h-[100%] lg:h-[auto] flex justify-center xl:pt-[2%] pt-[5%] lg:py-[5%] items-center">
+            <div className={`w-[100%] h-[90vh] lg:h-[auto] flex-wrap font-[FrutigerLTCom-Roman] flex items-start justify-start lg:justify-center bg-[#F1F5FF] ${isArabic?"flex-row-reverse":""}`}>
+                <div className="w-[50%] lg:w-[80%] sm:w-[90%] h-[100%] lg:h-[auto] flex justify-center xl:pt-[2%] pt-[5%] lg:py-[5%] items-center">
                     <div className="h-[100%] w-[55%] lg:px-[3%] 2xl:w-[80%] lg:w-[100%] flex flex-col">
                         <div className={`lg:w-[95%] xl:pb-[5%]  ${isArabic?" text-right":""}`}>
-                            <h1 className="font-[FahKwang] text-[40px] md:text-[8vw] lg:w-[100%]">{t("Authentication.signUp.title")}</h1>
-                            <p className={`text-[15px] lg:w-[100%] ${isArabic?"":" w-[350px]"}`}>{t("Authentication.signUp.desc")}</p>
+                            <h1 className="font-[FahKwang] text-[40px] xl:text-[30px]  lg:w-[100%]   md:text-[6.5vw]">{t("Authentication.signUp.title")}</h1>
+                            <p className={`text-[15px] sm:text-[12px] lg:w-[100%] ${isArabic?"":" w-[350px]"}`}>{t("Authentication.signUp.desc")}</p>
                         </div>
                         <form className="w-[100%] xl:justify-start xl:gap-[5%] h-[80%] flex justify-evenly flex-col">
                             <div className="h-[fit-content] flex flex-col justify-evenly">
@@ -157,7 +158,7 @@ function Registration() {
                       onClick={() => setShowPassword(!showPassword)}
                     />
                   ) : (
-                    <IoEyeOutline
+                    <AiOutlineEye
                     className={`absolute hover:text-[#E79E7F] cursor-pointer ${isArabic?"top-[62%] left-[10px]":"right-[10px] top-[72%] transform translate-y-[-50%]"}`}
                       onClick={() => setShowPassword(!showPassword)}
                     />
@@ -175,7 +176,7 @@ function Registration() {
                         </form>
                     </div>
                 </div>
-                <div className="w-[50%] lg:w-[100%] h-[100%]">
+                <div className="w-[50%] lg:w-[75%] h-[100%] md:hidden">
                     <img src={loginImage} alt="login" className="w-[100%] h-[100%] object-cover" />
                 </div>
             </div>

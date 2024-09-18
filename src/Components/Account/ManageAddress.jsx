@@ -156,12 +156,12 @@ function ManageAddress() {
           </div>
         </div>
       )}
-      <div className={` p-[2%] h-[100vh] font-[FrutigerLTCom-Roman] ${isArabic?"text-right":""}`}>
+      <div className={` p-[2%] h-[100vh] sm:h-[auto] font-[FrutigerLTCom-Roman] ${isArabic?"text-right":""}`}>
         <h1 className="text-[40px] font-[FahKwang] md:text-[25px] md:py-[5%] pb-[2%]">
           {t("dashboard.personalInfo.title")}
         </h1>
         <div
-          className={`flex gap-[2%] items-start lg:flex-col ${
+          className={`flex gap-[2%] sm:flex-col items-start lg:flex-col ${
             isArabic ? "flex-row-reverse" : ""
           }`}
         >
@@ -177,11 +177,11 @@ function ManageAddress() {
                   <strong>{t("dashboard.editAddress")}</strong>
                 </p>
                 <div
-                  className={`flex gap-[2%] w-[100%] ${
+                  className={`flex gap-[2%] sm:flex-col w-[100%] ${
                     isArabic ? " justify-end" : ""
                   }`}
                 >
-                  <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
+                  <div className="flex justify-start flex-col w-[40%] mt-[3%] sm:w-[100%] xl:w-[50%]">
                     <label
                       className={`h-[30px] flex items-center ${
                         isArabic ? " flex-row-reverse" : ""
@@ -192,7 +192,7 @@ function ManageAddress() {
                     </label>
                     <select
                       ref={countryRef}
-                      className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${
+                      className={`h-[40px]  p-[2%] border-[1px] border-[black] rounded-[2px] ${
                         isArabic ? "text-right" : ""
                       }`}
                       defaultValue={userAddress?.countryName || ""}
@@ -206,7 +206,7 @@ function ManageAddress() {
                         ))}
                     </select>
                   </div>
-                  <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
+                  <div className="flex justify-start flex-col w-[40%] mt-[3%] sm:w-[100%] xl:w-[50%]">
                     <label
                       className={`h-[30px] flex items-center ${
                         isArabic ? " flex-row-reverse" : ""
@@ -218,7 +218,7 @@ function ManageAddress() {
                     <input
                       ref={zipCodeRef}
                       type="text"
-                      className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${
+                      className={`h-[40px]  p-[2%] border-[1px] border-[black] rounded-[2px] ${
                         isArabic ? "text-right" : ""
                       }`}
                       defaultValue={userAddress?.zip_code || ""}
@@ -227,11 +227,11 @@ function ManageAddress() {
                   </div>
                 </div>
                 <div
-                  className={`flex gap-[2%] w-[100%] ${
+                  className={`flex gap-[2%] sm:flex-col w-[100%] ${
                     isArabic ? " justify-end" : ""
                   }`}
                 >
-                  <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
+                  <div className="flex justify-start flex-col w-[40%] mt-[3%] sm:w-[100%] xl:w-[50%]">
                     <label
                       className={`h-[30px] flex items-center ${
                         isArabic ? " flex-row-reverse" : ""
@@ -243,14 +243,14 @@ function ManageAddress() {
                     <input
                       ref={regionRef}
                       type="text"
-                      className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${
+                      className={`h-[40px]  p-[2%] border-[1px] border-[black] rounded-[2px] ${
                         isArabic ? "text-right" : ""
                       }`}
                       defaultValue={userAddress?.region || ""}
                       required
                     />
                   </div>
-                  <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
+                  <div className="flex justify-start flex-col w-[40%] mt-[3%] sm:w-[100%] xl:w-[50%]">
                     <label
                       className={`h-[30px] flex items-center ${
                         isArabic ? " flex-row-reverse" : ""
@@ -262,7 +262,7 @@ function ManageAddress() {
                     <input
                       ref={cityRef}
                       type="text"
-                      className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${
+                      className={`h-[40px]  p-[2%] border-[1px] border-[black] rounded-[2px] ${
                         isArabic ? "text-right" : ""
                       }`}
                       defaultValue={userAddress?.city || ""}
@@ -271,11 +271,11 @@ function ManageAddress() {
                   </div>
                 </div>
                 <div
-                  className={`flex gap-[2%] w-[100%] ${
+                  className={`flex gap-[2%] sm:flex-col w-[100%] ${
                     isArabic ? " justify-end" : ""
                   }`}
                 >
-                  <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
+                  <div className="flex justify-start flex-col w-[40%] mt-[3%] sm:w-[100%] xl:w-[50%]">
                     <label
                       className={`h-[30px] flex items-center ${
                         isArabic ? " flex-row-reverse" : ""
@@ -287,14 +287,14 @@ function ManageAddress() {
                     <input
                       ref={addressRef}
                       type="text"
-                      className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${
+                      className={`h-[40px]  p-[2%] border-[1px] border-[black] rounded-[2px] ${
                         isArabic ? "text-right" : ""
                       }`}
                       defaultValue={userAddress?.address || ""}
                       required
                     />
                   </div>
-                  <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
+                  <div className="flex justify-start flex-col w-[40%] mt-[3%] sm:w-[100%] xl:w-[50%]">
                     <label
                       className={`h-[30px] flex items-center ${
                         isArabic ? " flex-row-reverse" : ""
@@ -306,7 +306,7 @@ function ManageAddress() {
                     <input
                       ref={apartmentRef}
                       type="text"
-                      className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${
+                      className={`h-[40px]  p-[2%] border-[1px] border-[black] rounded-[2px] ${
                         isArabic ? "text-right" : ""
                       }`}
                       defaultValue={userAddress?.apartment || ""}

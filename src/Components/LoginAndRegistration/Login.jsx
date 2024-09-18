@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import loginImage from "../../images/Authentication/login-bag.png";
 import axios from "axios";
-import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
+import {  IoEyeOffOutline } from "react-icons/io5";
+import { AiOutlineEye } from "react-icons/ai";
 import { AiOutlineClose } from "react-icons/ai";
 import { useTranslation } from "react-i18next";
 
@@ -226,13 +227,13 @@ function Login() {
       )}
 
       <div className={`w-[100%] lg:h-[auto]  h-[90vh] flex-wrap font-[FrutigerLTCom-Roman] flex items-center justify-center bg-[#F1F5FF] ${isArabic?"flex-row-reverse text-right":""}`}>
-        <div className="w-[50%] lg:w-[100%] h-[100%] p-[5%] xl:px-[0%] flex justify-center items-center flex-col">
+        <div className="w-[50%] lg:w-[80%] sm:w-[90%] h-[100%] lg:h-[auto] p-[5%] xl:px-[0%] flex justify-center items-center flex-col">
           <div className="w-[80%]  xl:w-[100%] h-[100%] flex justify-start items-center flex-col">
             <div className="w-[80%] lg:w-[95%]">
-              <h1 className="font-[FahKwang] text-[40px] md:text-[8vw] lg:w-[100%]">
+              <h1 className="font-[FahKwang] text-[40px] xl:text-[30px]  lg:w-[100%]   md:text-[6.5vw]">
                 {t("Authentication.login.title")}
               </h1>
-              <p className="text-[15px]">{t("Authentication.login.desc")}</p>
+              <p className="text-[15px] sm:text-[12px]">{t("Authentication.login.desc")}</p>
             </div>
             <form
               className="w-[80%] lg:w-[95%] h-[380px] lg:h-[300px] flex justify-evenly flex-col"
@@ -269,7 +270,7 @@ function Login() {
                       onClick={() => setShowPassword(!showPassword)}
                     />
                   ) : (
-                    <IoEyeOutline
+                    <AiOutlineEye 
                     className={`absolute hover:text-[#E79E7F] cursor-pointer ${isArabic?"top-[50%] left-[10px]":"right-[10px] top-[55%] transform translate-y-[-50%]"}`}
                       onClick={() => setShowPassword(!showPassword)}
                     />
@@ -307,7 +308,7 @@ function Login() {
             </form>
           </div>
         </div>
-        <div className="w-[50%] lg:w-[100%] h-[100%]">
+        <div className="w-[50%] lg:w-[75%] h-[100%] md:hidden ">
           <img
             src={loginImage}
             alt="login"

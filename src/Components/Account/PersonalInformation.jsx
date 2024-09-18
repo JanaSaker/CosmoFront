@@ -154,13 +154,13 @@ function PersonalInformation() {
           </div>
         </div>
       )}
-      <div className="p-[2%] h-[100vh] font-[FrutigerLTCom-Roman]">
+      <div className="p-[2%] h-[100vh] sm:h-[auto] font-[FrutigerLTCom-Roman]">
         <h1 className={`text-[40px] font-[FahKwang] md:text-[25px] md:py-[5%] pb-[2%] ${isArabic?"text-right":""}`}>
         {t("dashboard.personalInfo.title")}
         </h1>
-        <div className={`flex gap-[2%] items-start lg:flex-col ${isArabic?" flex-row-reverse":""}`}>
+        <div className={`flex gap-[2%]  items-start lg:flex-col ${isArabic?" flex-row-reverse":""}`}>
           <DashboardMenu />
-          <div className="bg-white lg:w-[100%] px-[2%] w-[70%] pb-[2%]">
+          <div className="bg-white lg:w-[100%] px-[2%] w-[70%] pb-[2%] ">
             {isLoading ? (
               <div className="h-[400px] flex justify-center items-center">
                 <svg className="circular-loader" viewBox="25 25 50 50">
@@ -168,12 +168,12 @@ function PersonalInformation() {
                 </svg>
               </div>
             ) : (
-              <form onSubmit={updateAccount} className="flex gap-[1%] flex-col">
+              <form onSubmit={updateAccount} className="flex gap-[1%] flex-col ">
                 <p className={`h-[40px] flex items-end  ${isArabic?"text-right justify-end text-[15px]":""}`}>
                   <strong>{t("dashboard.personalInfo.myProfile")}</strong>
                 </p>
-                <div className="flex gap-[2%] w-[100%]">
-                  <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
+                <div className="flex gap-[2%]  w-[100%] sm:flex-col ">
+                  <div className="flex justify-start flex-col  sm:mt-[3%] sm:w-[100%] w-[40%] xl:w-[50%]">
                     <label className={`h-[30px] flex items-center ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                     {t("Authentication.signUp.firstName")}
                       <span className="text-[#E79E7F]  mt-[-1%]">*</span>
@@ -181,11 +181,11 @@ function PersonalInformation() {
                     <input
                       ref={firstNameRef}
                       type="text"
-                      className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${isArabic?"text-right":""}`}
+                      className={`h-[40px]  p-[2%] sm:w-[100%] border-[1px] border-[black] rounded-[2px] ${isArabic?"text-right":""}`}
                       required
                     />
                   </div>
-                  <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
+                  <div className="flex justify-start flex-col  sm:mt-[3%] sm:w-[100%] w-[40%] xl:w-[50%]">
                     <label className={`h-[30px] flex items-center ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                     {t("Authentication.signUp.lastName")}
                       <span className="text-[#E79E7F]  mt-[-1%]">*</span>
@@ -193,24 +193,24 @@ function PersonalInformation() {
                     <input
                       ref={lastNameRef}
                       type="text"
-                      className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${isArabic?"text-right":""}`}
+                      className={`h-[40px]  p-[2%] sm:w-[100%] border-[1px] border-[black] rounded-[2px] ${isArabic?"text-right":""}`}
                       required
                     />
                   </div>
                 </div>
-                <div className="flex gap-[2%] w-[100%]">
-                  <div className="flex justify-start flex-col w-[40%] xl:w-[50%]">
+                <div className="flex gap-[2%]  w-[100%] sm:flex-col ">
+                  <div className="flex justify-start flex-col  sm:mt-[3%] sm:w-[100%] w-[40%] xl:w-[50%]">
                     <label className={`h-[30px] flex items-center ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                     {t("Authentication.login.email")} <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                     </label>
                     <input
                       ref={emailRef}
                       type="email"
-                      className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${isArabic?"text-right":""}`}
+                      className={`h-[40px]  p-[2%] sm:w-[100%] border-[1px] border-[black] rounded-[2px] ${isArabic?"text-right":""}`}
                       required
                     />
                   </div>
-                  <div className="w-[40%] xl:w-[50%]">
+                  <div className="w-[40%] sm:w-[100%] xl:w-[50%]">
                     <label className={`h-[30px] flex items-center ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                     {t("Authentication.signUp.phone")}
                       <span className="text-[#E79E7F]  mt-[-1%]">*</span>

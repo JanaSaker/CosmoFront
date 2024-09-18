@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import loginImage from "../../images/Authentication/login-bag.png";
 import axios from "axios";
-
-import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
+import { AiOutlineEye } from "react-icons/ai";
+import { IoEyeOffOutline } from "react-icons/io5";
 import PasswordUpdatedSuccessfully from "../Popups/PasswordUpdatedSuccessfully";
 
 function ResetPassword() {
@@ -91,7 +91,7 @@ function ResetPassword() {
                           onClick={() => setShowNewPassword(!showNewPassword)}
                         />
                       ) : (
-                        <IoEyeOutline
+                        <AiOutlineEye
                           className="absolute hover:text-[#E79E7F] right-[10px] top-[70%] transform translate-y-[-50%] cursor-pointer"
                           onClick={() => setShowNewPassword(!showNewPassword)}
                         />
