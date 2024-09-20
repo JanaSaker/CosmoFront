@@ -349,9 +349,9 @@ function Checkout() {
           </p>
         </div>
       ) : (
-        <div className="px-[6%] py-[2%] w-[100%] lg:h-[auto]">
-          <div className="flex flex-col justify-evenly sm:justify-start sm:gap-[2%] h-[100%] w-[100%]">
-            <div className={`pl-[3%]  ${isArabic?"text-right pr-[3%]":""}`}>
+        <div className="px-[6%] xl:px-[1%] py-[2%] w-[100%] lg:h-[auto]">
+          <div className="flex flex-col  sm:justify-start sm:gap-[2%] h-[100%] w-[100%]">
+            <div className={`pl-[3%]   ${isArabic?"text-right pr-[3%]":""}`}>
               <div className={`h-[30px] flex w-[100%] ${isArabic?"justify-end":"justify-start"}`}>
                 <Link to="/cart">
                   <div className="border-[0.5px] border-[black] rounded-full w-[100%] h-[100%] hover:border-[#E79E7F] cursor-pointer">
@@ -372,13 +372,13 @@ function Checkout() {
                 <></>
               )}
             </div>
-            <div className="flex justify-evenly lg:flex-col">
-              <div className="w-[100%] h-[100%] ">
+
+             
                 <form
                   className={`flex justify-evenly lg:flex-col${isArabic?" flex-row-reverse text-right":""}`}
                   onSubmit={handleSubmit}
                 >
-                  <div className="bg-[white] px-[5%] py-[2%] relative rounded-[2px] h-[auto] w-[55%] lg:w-[100%]">
+                  <div className="bg-[white] px-[5%] xl:px-[2%] py-[2%] relative rounded-[2px] h-[auto] w-[55%] lg:w-[100%]">
                     <div className="pb-[1%] w-[100%]">
                       <p className="font-[FahKwang] text-[20px]">
                       {t("checkout.shippingAddress")}
@@ -395,8 +395,8 @@ function Checkout() {
                       )}
                     </div>
 
-                    <div className="flex justify-between w-[100%]">
-                      <div className="flex justify-start flex-col w-[49%]">
+                    <div className="flex sm:flex-col justify-between w-[100%]">
+                      <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
                         <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                         {t("Authentication.signUp.firstName")}
                           <span className="text-[#E79E7F]  mt-[-1%]">*</span>
@@ -409,7 +409,7 @@ function Checkout() {
                           required
                         />
                       </div>
-                      <div className="flex justify-start flex-col w-[49%]">
+                      <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
                         <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                         {t("Authentication.signUp.lastName")}
                           <span className="text-[#E79E7F]  mt-[-1%]">*</span>
@@ -418,13 +418,13 @@ function Checkout() {
                           value={lastName}
                           onChange={(e) => setLastName(e.target.value)}
                           type="text"
-                           className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
+                           className={`h-[4.5vh]  p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                           required
                         />
                       </div>
                     </div>
-                    <div className="flex justify-between w-[100%]">
-                      <div className="flex justify-start flex-col w-[49%]">
+                    <div className="flex sm:flex-col justify-between w-[100%]">
+                      <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
                         <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                         {t("Authentication.login.email")}
                           <span className="text-[#E79E7F]  mt-[-1%]">
@@ -440,7 +440,7 @@ function Checkout() {
                           required
                         />
                       </div>
-                      <div className="w-[49%]">
+                      <div className="w-[49%] sm:w-[100%]">
                         <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                         {t("Authentication.signUp.phone")}
                           <span className="text-[#E79E7F] mt-[-1%]">*</span>
@@ -460,7 +460,8 @@ function Checkout() {
                         </div>
                       </div>
                     </div>
-                    <div className="flex justify-start flex-col w-[100%]">
+                    <div className=" flex sm:flex-col  justify-between">
+                    <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
                       <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                       {t("Authentication.signUp.address")}
                         <span className="text-[#E79E7F]  mt-[-1%]">*</span>
@@ -473,7 +474,7 @@ function Checkout() {
                         required
                       />
                     </div>
-                    <div className="flex justify-start flex-col w-[100%]">
+                    <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
                       <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                       {t("Authentication.signUp.apartment")}
                         <span className="text-[#E79E7F]  mt-[-1%]">*</span>
@@ -486,7 +487,9 @@ function Checkout() {
                         required
                       />
                     </div>
-                    <div className="flex justify-start flex-col w-[100%]">
+                    </div>
+                    <div className=" flex sm:flex-col justify-between">
+                    <div className="flex  justify-start flex-col w-[49%] sm:w-[100%]">
                       <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                       {t("Authentication.signUp.city")} <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                       </label>
@@ -498,7 +501,7 @@ function Checkout() {
                         required
                       />
                     </div>
-                    <div className="flex justify-start flex-col w-[100%]">
+                    <div className="flex  justify-start flex-col w-[49%] sm:w-[100%]">
                       <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                       {t("Authentication.signUp.region")}
                         <span className="text-[#E79E7F]  mt-[-1%]">*</span>{" "}
@@ -511,17 +514,18 @@ function Checkout() {
                         required
                       />
                     </div>
-                    <div className="flex justify-between w-[100%]">
-                      <div className="flex justify-start flex-col w-[65%]">
+                    </div>
+                    <div className="flex sm:flex-col justify-between w-[100%]">
+                      <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
                         <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                         {t("Authentication.signUp.country")}
                           <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                         </label>
-                        <div className="h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] bg-[#E8F0FE]">
+                        <div className="h-[40px]  p-[2%] border-[1px] border-[black] rounded-[2px] bg-[#E8F0FE]">
                           {getCountry.name}
                         </div>
                       </div>
-                      <div className="flex justify-start flex-col w-[33%]">
+                      <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
                         <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                         {t("Authentication.signUp.zipCode")}
                           <span className="text-[#E79E7F]  mt-[-1%]">*</span>
@@ -535,7 +539,7 @@ function Checkout() {
                         />
                       </div>
                     </div>
-                    <div className="flex justify-start flex-col w-[100%]">
+                    <div className="flex  justify-start flex-col w-[100%]">
                       <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                       {t("checkout.notes")}
                       </label>
@@ -557,13 +561,13 @@ function Checkout() {
                       </div>
                     )}
 
-                    <div className="bg-[white] px-[5%] py-[3%] rounded-[2px] h-[100%] w-[100%]">
+                    <div className=" bg-white px-[5%] xl:px-[2%] py-[3%] flex flex-col justify-between rounded-[2px] h-[100%]  w-[100%]">
                       <div className="w-[100%]">
                         <p className="font-[FahKwang] pb-[3%] text-[20px]">
                         {t("checkout.cartItems")}
                         </p>
                       </div>
-                      <div className="overflow-auto h-[350px] scrollbar-hidden">
+                      <div className="overflow-auto h-[250px] ">
                         {cartItems.product?.map((prodInfo) => (
                           <div
                             key={prodInfo.pivot.size_id}
@@ -605,7 +609,7 @@ function Checkout() {
                           </div>
                         ))}
                       </div>
-                      <div className="w-[100%] h-[150px] lg:h-[auto]">
+                      <div className="w-[100%]  ">
                         <div className={`flex justify-between items-center h-[50px]  ${isArabic? "flex-row-reverse":""}`}>
                           <p className="text-[15px]">{t("cart.subtotal")}</p>
                           <p className="font-[600]">
@@ -620,7 +624,7 @@ function Checkout() {
                             {currencyUsed}
                           </p>
                         </div>
-                        <div className={`border-t-[1px] border-[#bbbbbb] flex justify-between items-center h-[50px]  ${isArabic?"flex-row-reverse":""}`}>
+                        <div className={`border-t-[1px] border-[#bbbbbb] flex justify-between items-center h-[auto] py-[3%]  ${isArabic?"flex-row-reverse":""}`}>
                           <div className={`flex justify-between items-center w-[150px] ${isArabic? "flex-row-reverse":""} `}>
                             <p className="text-[15px]">{t("cart.total")}</p>
                             <div className="w-[90px]">
@@ -636,10 +640,11 @@ function Checkout() {
                           </p>
                         </div> 
                        
-                         <div className="w-[100%] h-[80px] flex justify-between items-end">
+                      </div>
+                      <div className="w-[100%] h-[50px]  flex justify-between items-end">
                          {cartItems.shipping_country_id===109?(
                             <button
-                            className="w-[100%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
+                            className="w-[100%] h-[100%]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
                             type="submit"
                             value="COD"
                             disabled={orderloading || onlineLoading}
@@ -649,7 +654,7 @@ function Checkout() {
                          
                         ):(
                           <button
-                          className="w-[100%] h-[50px]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
+                          className="w-[100%] h-[100%]  hover:bg-[#2f4672] bg-[#676f98] font-[FahKwang] hover:text-[#E79E7F] text-white text-[1vw] xl:text-[15px]"
                           type="submit"
                           value="online"
                           disabled={orderloading || onlineLoading}
@@ -659,14 +664,11 @@ function Checkout() {
                         
                         )}
                         </div>
-
-                        
-                      </div>
                     </div>
                   </div>
                 </form>
-              </div>
-            </div>
+             
+           
           </div>
         </div>
       )}
