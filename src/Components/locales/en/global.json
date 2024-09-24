@@ -459,6 +459,7 @@
  
 },
 "checkout":{
+  "billing":"Billing address same as shipping",
   "redirectTitle":" Please do not close this tab, we are processing your order.",
   "thankYou":"Thank you for your patience.",
   "sameAddress":"Same As Address",
@@ -466,7 +467,17 @@
   "notes":"Notes",
   "cartItems":"CART ITEMS",
   "cod":"CASH ON DELIVERY",
-  "onlinePayment":"ONLINE PAYMENT"
+  "onlinePayment":"ONLINE PAYMENT",
+  "billingFirstName":"First Name (billing)",
+  "billingLastName":"Last Name (billing)",
+  "billingEmail":"Email (billing)",
+  "billingPhone":"Phone Number (billing)",
+    "billingAddress":"Address (billing)",
+    "billingCountry":"Country (billing)",
+    "billingRegion":"Region (billing)",
+    "billingCity":"City (billing)",
+    "billingZipCode":"Zip Code (billing)",
+    "billingApartment":"Apartment (billing)"
 },
 
 "popUps":{

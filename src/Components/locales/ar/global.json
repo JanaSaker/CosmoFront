@@ -83,7 +83,7 @@
     "shippingTo": "الشحن إلى",
     "shippingFee": "رسوم الشحن",
     "tax": "الضريبة",
-    "checkout": "إتمام الشراء",
+    "checkout": " التوجه نحو الدفع",
     "shopNow": "تسوق الآن",
     "remove": "يرجى إزالة العناصر التي نفدت من المخزون للمتابعة",
     "desc": " إذا لم تكن راضيًا تمامًا عن عملية الشراء لأي سبب من الأسباب، يمكنك طلب استبدال خلال 15 يومًا ",
@@ -435,14 +435,25 @@
     }
   },
   "checkout": {
+    "billing":"عنوان الفوترة هو نفسه عنوان الشحن",
     "redirectTitle": ".يرجى عدم إغلاق هذه النافذة، نحن نقوم بمعالجة طلبك",
     "thankYou": ".شكرًا لصبرك",
     "sameAddress": "نفس العنوان",
-    "shippingAddress": " عنوان الشحن",
+    "shippingAddress": " تفاصيل الشحن",
     "notes": "أضف ملاحظة إلى طلبك ( اختياري )",
     "cartItems": "عناصر السلة",
     "cod": "الدفع عند الاستلام",
-    "onlinePayment": "الدفع الإلكتروني"
+    "onlinePayment": "الدفع الإلكتروني",
+    "billingFirstName":" (الفوترة) الاسم",
+    "billingLastName":"(الفوترة) الشهرة",
+    "billingEmail":" (الفوترة) البريد الإلكتروني",
+    "billingPhone":"(الفوترة) رقم الهاتف",
+    "billingAddress":"(الفوترة) العنوان",
+    "billingCountry":" (الفوترة) البلد",
+    "billingRegion":"(الفوترة) المنطقة",
+    "billingCity":"(الفوترة) المدينة",
+    "billingZipCode":"(الفوترة) الرمز البريدي",
+    "billingApartment":" (الفوترة) الشقة"
   },
   "popUps": {
     "signupSuccess": {

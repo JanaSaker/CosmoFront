@@ -14,12 +14,11 @@ function Checkout() {
   const [subtotal, setSubtotal] = useState("");
   const [shippingFee, setShippingFee] = useState("");
   const [currencyValue, setCurrencyValue] = useState(1);
-  const [currencyUsed, setcurrencyUsed] = useState(
-    localStorage.getItem("currencyUsed") || ""
-  );
-  const [getCountry, setGetCountry] = useState(
-    JSON.parse(localStorage.getItem("country")) || {}
-  );
+  const currencyUsed= localStorage.getItem("currencyUsed") || ""
+  
+  const getCountry= JSON.parse(localStorage.getItem("country")) || {}
+  
+  const [Country, setCountry] = useState([]);
   const [configureId, setConfigureId] = useState("");
   const [orderloading, setOrderLoading] = useState(false);
   const [userAddress, setUserAddress] = useState({});
@@ -31,6 +30,16 @@ function Checkout() {
   const [city, setCity] = useState("");
   const [region, setRegion] = useState("");
   const [zipCode, setZipCode] = useState("");
+  const [billingFirstName, setBillingFirstName] = useState("");
+  const [billingCountry, setBillingCountry] = useState("");
+  const [billingLastName, setBillingLastName] = useState("");
+  const [billingEmail, setBillingEmail] = useState("");
+  const [billingAddress, setBillingAddress] = useState("");
+  const [billingApartment, setBillingApartment] = useState("");
+  const [billingCity, setBillingCity] = useState("");
+  const [billingRegion, setBillingRegion] = useState("");
+  const [billingZipCode, setBillingZipCode] = useState("");
+  const [billingPhoneNumber, setBillingPhoneNumber] = useState("");
   const [notes, setNotes] = useState("");
   const [loadingUserInfo, setLoadingUserInfo] = useState(false);
   const [onlineLoading, setOnlineLoading] = useState(false);
@@ -41,6 +50,10 @@ function Checkout() {
   const [t, i18n] = useTranslation("global");
   const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
   const selectedLang = localStorage.getItem("lang");
+  const [isChecked, setIsChecked] = useState(true);
+
+
+  
   
   useEffect(() => {
     const selectedLang = localStorage.getItem("lang");
@@ -128,6 +141,16 @@ function Checkout() {
       zipCode,
       note: notes,
       shippingFee,
+      billing_firstName:billingFirstName,
+      billing_country:billingCountry,
+      billing_lastName:billingLastName,
+      billing_email:billingEmail,
+      billing_address:billingAddress,
+      billing_apartment:billingApartment,
+      billing_city:billingCity,
+      billing_region:billingRegion,
+      billing_zipCode:billingZipCode,
+      billing_phoneNumber:billingPhoneNumber,
       status: "Order Placed",
       totalAmount: total,
       currency: currencyUsed,
@@ -178,6 +201,16 @@ function Checkout() {
       shippingFee,
       total,
       note: notes,
+      billing_firstName:billingFirstName,
+      billing_lastName:billingLastName,
+      billing_email:billingEmail,
+      billing_country:billingCountry,
+      billing_address:billingAddress,
+      billing_apartment:billingApartment,
+      billing_city:billingCity,
+      billing_region:billingRegion,
+      billing_zipCode:billingZipCode,
+      billing_phoneNumber:billingPhoneNumber,
       address,
       firstName,
       lastName,
@@ -196,7 +229,7 @@ function Checkout() {
         media1: item.media1,
       })),
     };
-
+console.log("emailInfo", emailInfo)
     try {
       await axios.post(
         "http://localhost:8000/api/orderConfirmation",
@@ -206,6 +239,62 @@ function Checkout() {
       console.error("Error sending confirmation email:", error);
     }
   };
+
+  const handleCheckboxChange = () => {
+    setIsChecked(!isChecked);
+    
+    if (!isChecked) {
+      setBillingFirstName(firstName);
+      setBillingLastName(lastName);
+      setBillingEmail(email);
+      setBillingPhoneNumber(phoneNumber);
+      setBillingAddress(address);
+      setBillingApartment(apartment);
+      setBillingCity(city);
+      setBillingRegion(region);
+      setBillingCountry(getCountry.name);
+      setBillingZipCode(zipCode);
+    } 
+  };
+  useEffect(() => {
+    if (isChecked) {
+      setBillingFirstName(firstName);
+      setBillingCountry(getCountry.name);
+      setBillingLastName(lastName);
+      setBillingEmail(email);
+      setBillingPhoneNumber(phoneNumber);
+      setBillingAddress(address);
+      setBillingApartment(apartment);
+      setBillingCity(city);
+      setBillingRegion(region);
+      setBillingZipCode(zipCode);
+    }
+  }, [isChecked, firstName, lastName, email, phoneNumber, address, apartment, city, region, zipCode]);
+  
+
+console.log("getCountry.name", getCountry.name)
+
+  const getCountries = async () => {
+    const res = await axios.get("http://localhost:8000/api/shipping-countries",  {params: { locale: selectedLang}});
+    setCountry(res.data.message);
+  };
+
+  useEffect(() => {
+    getCountries();
+  }, []);
+
+
+
+  const handleCountryChange = async (e) => {
+    const selectedValue = e.target.value;
+    setBillingCountry(selectedValue);
+    
+  };
+
+
+
+
+
 
   // Function to fetch user address when logged in
   const fetchUserAddress = async () => {
@@ -261,7 +350,6 @@ function Checkout() {
       countryName: getCountry.name,
       zipCode,
       apartment,
-      shippingFee,
       status: "processing",
       totalAmount: total,
       currency: currencyUsed,
@@ -349,7 +437,7 @@ function Checkout() {
           </p>
         </div>
       ) : (
-        <div className="px-[6%] xl:px-[1%] py-[2%] w-[100%] lg:h-[auto]">
+        <div className="px-[6%] xl:px-[1%] py-[2%] w-[100%] h-[auto] ">
           <div className="flex flex-col  sm:justify-start sm:gap-[2%] h-[100%] w-[100%]">
             <div className={`pl-[3%]   ${isArabic?"text-right pr-[3%]":""}`}>
               <div className={`h-[30px] flex w-[100%] ${isArabic?"justify-end":"justify-start"}`}>
@@ -378,7 +466,7 @@ function Checkout() {
                   className={`flex justify-evenly lg:flex-col${isArabic?" flex-row-reverse text-right":""}`}
                   onSubmit={handleSubmit}
                 >
-                  <div className="bg-[white] px-[5%] xl:px-[2%] py-[2%] relative rounded-[2px] h-[auto] w-[55%] lg:w-[100%]">
+                  <div className="bg-[white] px-[5%] xl:px-[2%] py-[1%] relative rounded-[2px] h-[auto] w-[55%] lg:w-[100%]">
                     <div className="pb-[1%] w-[100%]">
                       <p className="font-[FahKwang] text-[20px]">
                       {t("checkout.shippingAddress")}
@@ -521,7 +609,7 @@ function Checkout() {
                         {t("Authentication.signUp.country")}
                           <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                         </label>
-                        <div className="h-[40px]  p-[2%] border-[1px] border-[black] rounded-[2px] bg-[#E8F0FE]">
+                        <div className="h-[4.5vh]  p-[2%] border-[1px] border-[black] rounded-[2px] bg-[#E8F0FE]">
                           {getCountry.name}
                         </div>
                       </div>
@@ -550,9 +638,192 @@ function Checkout() {
                         className={`h-[5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                       />
                     </div>
+
+                    <div className={`py-[2%] w-[100%] ${isArabic?"flex":""}`}>
+                       <input 
+                       type="checkbox" 
+                       name="billingAddress" 
+                       value=" " 
+                       defaultChecked 
+                       id="customCheckbox" 
+                       checked={isChecked}
+                       onChange={handleCheckboxChange} 
+                       className="hidden"
+                     />
+                      <label htmlFor="customCheckbox" className="custom-checkbox-label font-[FahKwang] text-[20px] px-[1%]">
+                      {t("checkout.billing")}
+                      </label>
+
+                    </div>
+                    {!isChecked && (
+                      <>
+                    
+
+                    <div className="flex sm:flex-col justify-between w-[100%]">
+                      <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
+                        <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                        {t("checkout.billingFirstName")}
+                          <span className="text-[#E79E7F]  mt-[-1%]">*</span>
+                        </label>
+                        <input
+                          value={billingFirstName}
+                          onChange={(e) => setBillingFirstName(e.target.value)}
+                          type="text"
+                           className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
+                          required
+                        />
+                      </div>
+                      <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
+                        <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                        {t("checkout.billingLastName")}
+                          <span className="text-[#E79E7F]  mt-[-1%]">*</span>
+                        </label>
+                        <input
+                          value={billingLastName}
+                          onChange={(e) => setBillingLastName(e.target.value)}
+                          type="text"
+                           className={`h-[4.5vh]  p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div className="flex sm:flex-col justify-between w-[100%]">
+                      <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
+                        <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                        {t("checkout.billingEmail")}
+                          <span className="text-[#E79E7F]  mt-[-1%]">
+                            {" "}
+                            *
+                          </span>{" "}
+                        </label>
+                        <input
+                          value={billingEmail}
+                          onChange={(e) => setBillingEmail(e.target.value)}
+                          type="email"
+                           className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
+                          required
+                        />
+                      </div>
+                      <div className="w-[49%] sm:w-[100%]">
+                        <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                        {t("checkout.billingPhone")}
+                          <span className="text-[#E79E7F] mt-[-1%]">*</span>
+                        </label>
+                        <div className="">
+                          <div className="">
+                            <PhoneInput
+                              className="bg-transparent border-[0.5px] border-[black] px-[2%] rounded-[2px] w-[100%] countryCode"
+                              international
+                              required
+                              countryCallingCodeEditable={false}
+                              defaultCountry="LB"
+                              value={billingPhoneNumber}
+                              onChange={setBillingPhoneNumber}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className=" flex sm:flex-col  justify-between">
+                    <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
+                      <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                      {t("checkout.billingAddress")}
+                        <span className="text-[#E79E7F]  mt-[-1%]">*</span>
+                      </label>
+                      <input
+                        value={billingAddress}
+                        onChange={(e) => setBillingAddress(e.target.value)}
+                        type="text"
+                         className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
+                        required
+                      />
+                    </div>
+                    <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
+                      <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                      {t("checkout.billingApartment")}
+                        <span className="text-[#E79E7F]  mt-[-1%]">*</span>
+                      </label>
+                      <input
+                        value={billingApartment}
+                        onChange={(e) => setBillingApartment(e.target.value)}
+                        type="text"
+                         className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
+                        required
+                      />
+                    </div>
+                    </div>
+                    <div className=" flex sm:flex-col justify-between">
+                    <div className="flex  justify-start flex-col w-[49%] sm:w-[100%]">
+                      <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                      {t("checkout.billingCity")} <span className="text-[#E79E7F]  mt-[-1%]">*</span>
+                      </label>
+                      <input
+                        value={billingCity}
+                        onChange={(e) => setBillingCity(e.target.value)}
+                        type="text"
+                         className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
+                        required
+                      />
+                    </div>
+                    <div className="flex  justify-start flex-col w-[49%] sm:w-[100%]">
+                      <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                      {t("checkout.billingRegion")}
+                        <span className="text-[#E79E7F]  mt-[-1%]">*</span>{" "}
+                      </label>
+                      <input
+                        value={billingRegion}
+                        onChange={(e) => setBillingRegion(e.target.value)}
+                        type="text"
+                         className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
+                        required
+                      />
+                    </div>
+                    </div>
+                    <div className="flex sm:flex-col justify-between w-[100%]">
+                    
+                      <div className="flex  justify-start flex-col w-[49%] sm:w-[100%]">
+                      <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                      {t("checkout.billingCountry")} <span className="text-[#E79E7F]  mt-[-1%]">*</span>
+                      </label>
+                      <select
+                    className={`custom-select cursor-pointer h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?"text-right":""}`}
+                    value={billingCountry}
+                    onChange={handleCountryChange}
+                  >
+                    {console.log("billingCountry", billingCountry)}
+                    {Country.map((count) => (
+                      <option key={count.id} value={count.country_name}>
+                        {count.country_name}
+                      </option>
+                    ))}
+                  </select>
+                      </div>
+
+                
+                
+                      <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
+                        <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
+                        {t("checkout.billingZipCode")}
+                          <span className="text-[#E79E7F]  mt-[-1%]">*</span>
+                        </label>
+                        <input
+                          value={billingZipCode}
+                          onChange={(e) => setBillingZipCode(e.target.value)}
+                          type="text"
+                           className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
+                          required
+                        />
+                      </div>
+                    </div>
+                  
+                      </>
+                      )}
+
+
+                    
                   </div>
 
-                  <div className="lg:w-[100%] lg:h-[auto] w-[35%] relative">
+                  <div className="lg:w-[100%] h-[fit-content] w-[35%] relative">
                     {loadCartItems && (
                       <div className="w-[100%] px-[1%] flex justify-center items-center h-[90%] bg-[#a5a5a554] top-[10%] absolute">
                         <svg className="circular-loader" viewBox="25 25 50 50">

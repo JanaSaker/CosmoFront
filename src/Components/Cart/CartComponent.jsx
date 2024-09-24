@@ -445,7 +445,7 @@ function CartComponent() {
         </div>
       ) : (
         <div
-          className={`  lg:h-[auto] h-[90vh] text-[#1e335a] py-[5%] w-[100%] lg:items-center flex justify-evenly lg:justify-start gap-[2%] lg:flex-col font-[FrutigerLTCom-Roman] ${
+          className={`  h-[auto] text-[#1e335a] py-[5%] w-[100%] lg:items-center flex justify-evenly lg:justify-start gap-[2%] lg:flex-col font-[FrutigerLTCom-Roman] ${
             isArabic ? "flex-row-reverse text-right" : ""
           }`}
         >
@@ -705,7 +705,7 @@ function CartComponent() {
                 <p className="text-[18px] md:text-[15px]">{t("cart.tax")}</p>
                 <p className="text-[15px]">0 {currencyUsed}</p>
               </div>
-              <div className={`w-[100%] px-[1%] flex justify-between flex-row items-center  h-[50px]${isArabic?"flex-row-reverse":""}`}>
+              <div className={`w-[100%] px-[1%] flex justify-between flex-row items-center  h-[50px] ${isArabic?"flex-row-reverse":""}`}>
                 <p className="text-[18px] md:text-[15px]">{t("cart.total")}</p>
                 <p className="text-[15px]">
                   {(total * currencyValue).toFixed(2)} {currencyUsed}

@@ -8,7 +8,6 @@ const fetchCurrencies = async () => {
   return response.data;
 };
 
-// Fetch user location based on IP address
 const getUserLocation = async () => {
   try {
     const ipResponse = await axios.get('https://api.ipify.org?format=json');
@@ -22,7 +21,8 @@ const getUserLocation = async () => {
   }
 };
 
-// Allowed currencies
+
+
 const allowedCurrencies = ["USD", "AED", "EGP", "BHD", "IQD", "SAR", "QAR", "KWD", "JOD"];
 
 const useInitialCurrency = () => {

@@ -175,6 +175,50 @@ input[type="radio"]:checked {
 } */
 
 
+/* Checkbox for the billing address */
+.custom-checkbox-label {
+  position: relative;
+  padding-left: 25px;
+  cursor: pointer;
+}
+
+.custom-checkbox-label::before {
+  content: "";
+  position: absolute;
+  left: -0.9px;
+  top: 5px;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #082252;
+  background-color: transparent;
+  border-radius: 3px;
+}
+
+input[type="checkbox"]:checked + .custom-checkbox-label::before {
+  background-color: #082252;
+  border-color: #082252;
+}
+
+.custom-checkbox-label::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  width: 6px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  opacity: 0;
+  transform: rotate(45deg);
+}
+
+input[type="checkbox"]:checked + .custom-checkbox-label::after {
+  opacity: 1;
+}
+
+/* Checkbox forthe billing address */
+
+
 @media (max-width: 950px) {
   .swiperTrial{
     width: 100% !important;
