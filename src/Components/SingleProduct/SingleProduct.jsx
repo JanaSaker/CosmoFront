@@ -359,7 +359,7 @@ function SingleProduct() {
         </div>
       ) : (
         <div className=" h-[750px] xl:h-[650px] font-[FrutigerLTCom-Roman] lg:h-[auto] mb-[5%]  ">
-          <div className="flex px-[3%]  h-[94%]  mt-[2%] xl:gap-[2%] pl-[10%] xl:p-[0] gap-[2%] justify-center items-start lg:items-center flex-row lg:flex-col lg:h-[auto] w-[100%]">
+          <div className="flex px-[3%]  h-[94%]  mt-[2%] gap-[2%] justify-center items-start lg:items-center flex-row lg:flex-col lg:h-[auto] w-[100%]">
             <div
               className={`flex h-[100%] gap-[0.2%] justify-center items-start flex-row lg:flex-col  lg:w-[100%] lg:mb-4 ${
                 swiperDirection === "horizontal" ? "w-full" : ""

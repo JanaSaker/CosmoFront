@@ -8,7 +8,6 @@ import { AiOutlineClose } from "react-icons/ai";
 import { CartContext } from "../Cart/CartContext";
 import Currency from "../Currency/Currency";
 import { useTranslation } from "react-i18next";
-import { PiShoppingCartThin } from "react-icons/pi";
 import { VscAccount } from "react-icons/vsc";
 import { BsCart3 } from "react-icons/bs";
 import { GrSearch } from "react-icons/gr";

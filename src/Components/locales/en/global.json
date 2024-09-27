@@ -82,6 +82,7 @@
   "cart":{
 "empty":"You have no items in your Shopping Cart",
 "cartTitle":"SHOPPING CART",
+"emptyCart":"Empty Cart",
 "orderSummary":"ORDER SUMMARY",
 "subtotal":"Subtotal",
 "total":"Total",
@@ -450,7 +451,7 @@
     "addressTitle":"ADDRESS",
     "addressDesc":"Please enter your address below to complete your account creation",
     "country":"Country",
-    "region":"Region",
+    "region":"Region/State/Province",
     "city":"City",
     "zipCode":"Zip Code",
     "apartment":"Apartment",

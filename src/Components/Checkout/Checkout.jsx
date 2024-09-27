@@ -294,9 +294,12 @@ console.log("getCountry.name", getCountry.name)
 
 
 
+  // To fetch User Address When Logged In
 
-
-  // Function to fetch user address when logged in
+  useEffect(() => {
+    fetchUserAddress();
+  }, []); 
+  
   const fetchUserAddress = async () => {
     try {
       setLoadingUserInfo(true);
@@ -304,14 +307,18 @@ console.log("getCountry.name", getCountry.name)
         `http://localhost:8000/api/user-address/${user}`
       );
       setUserAddress(res.data.user);
+  
+    
+      fillAddressFields(res.data.user);
     } catch (error) {
       console.error("Error fetching user address:", error);
+    } finally {
+      setLoadingUserInfo(false);
     }
-    setLoadingUserInfo(false);
   };
+  
 
-  // Fill address fields if user address exists
-  const fillAddressFields = () => {
+  const fillAddressFields = (userAddress) => {
     if (userAddress) {
       setFirstName(userAddress.FirstName || "");
       setLastName(userAddress.LastName || "");
@@ -324,11 +331,8 @@ console.log("getCountry.name", getCountry.name)
       setZipCode(userAddress.zip_code || "");
     }
   };
+  
 
-  useEffect(() => {
-    fillAddressFields();
-  }, [userAddress]);
-  // Fill address fields if user address exists
 
   // To fetch User Address When Logged In
 
@@ -449,16 +453,7 @@ console.log("getCountry.name", getCountry.name)
               </div>
               <h1 className="text-[40px] md:w-[100%] font-[FahKwang] xl:text-[35px] md:text-[25px] sm:text-[20px]">
               {t("cart.checkout")}              </h1>
-              {obfuscatedUser ? (
-                <button
-                  onClick={fetchUserAddress}
-                  className="border-none mb-[1%] pl-[0.5%] underline hover:text-[#E79E7F]"
-                >
-                   {t("checkout.sameAddress")}
-                </button>
-              ) : (
-                <></>
-              )}
+         
             </div>
 
              
@@ -548,33 +543,30 @@ console.log("getCountry.name", getCountry.name)
                         </div>
                       </div>
                     </div>
-                    <div className=" flex sm:flex-col  justify-between">
-                    <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
+                    <div className=" flex flex-col  justify-between">
+                    <div className="flex justify-start flex-col w-[100%] ">
                       <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                       {t("Authentication.signUp.address")}
                         <span className="text-[#E79E7F]  mt-[-1%]">*</span>
                       </label>
                       <input
                         value={address}
+                        placeholder={isArabic ? "عنوان الشارع" : "Street Address"}
                         onChange={(e) => setAddress(e.target.value)}
                         type="text"
                          className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                         required
                       />
-                    </div>
-                    <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
-                      <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
-                      {t("Authentication.signUp.apartment")}
-                        <span className="text-[#E79E7F]  mt-[-1%]">*</span>
-                      </label>
                       <input
                         value={apartment}
+                        placeholder={isArabic ? "شقة، جناح، وحدة، مبنى، طابق، إلخ" : "Apt, suite, unit, building, floor, etc."}
                         onChange={(e) => setApartment(e.target.value)}
                         type="text"
-                         className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
+                        className={`h-[4.5vh] mt-[1%] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                         required
                       />
                     </div>
+                   
                     </div>
                     <div className=" flex sm:flex-col justify-between">
                     <div className="flex  justify-start flex-col w-[49%] sm:w-[100%]">
@@ -616,14 +608,14 @@ console.log("getCountry.name", getCountry.name)
                       <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
                         <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                         {t("Authentication.signUp.zipCode")}
-                          <span className="text-[#E79E7F]  mt-[-1%]">*</span>
+                         
                         </label>
                         <input
                           value={zipCode}
                           onChange={(e) => setZipCode(e.target.value)}
                           type="text"
                            className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
-                          required
+                         
                         />
                       </div>
                     </div>
@@ -709,7 +701,7 @@ console.log("getCountry.name", getCountry.name)
                         {t("checkout.billingPhone")}
                           <span className="text-[#E79E7F] mt-[-1%]">*</span>
                         </label>
-                        <div className="">
+                       
                           <div className="">
                             <PhoneInput
                               className="bg-transparent border-[0.5px] border-[black] px-[2%] rounded-[2px] w-[100%] countryCode"
@@ -721,11 +713,11 @@ console.log("getCountry.name", getCountry.name)
                               onChange={setBillingPhoneNumber}
                             />
                           </div>
-                        </div>
+                       
                       </div>
                     </div>
                     <div className=" flex sm:flex-col  justify-between">
-                    <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
+                    <div className="flex justify-start flex-col w-[100%]">
                       <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                       {t("checkout.billingAddress")}
                         <span className="text-[#E79E7F]  mt-[-1%]">*</span>
@@ -733,24 +725,21 @@ console.log("getCountry.name", getCountry.name)
                       <input
                         value={billingAddress}
                         onChange={(e) => setBillingAddress(e.target.value)}
+                        placeholder={isArabic ? "عنوان الشارع" : "Street Address"}
                         type="text"
                          className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                         required
                       />
-                    </div>
-                    <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
-                      <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
-                      {t("checkout.billingApartment")}
-                        <span className="text-[#E79E7F]  mt-[-1%]">*</span>
-                      </label>
-                      <input
+                       <input
                         value={billingApartment}
                         onChange={(e) => setBillingApartment(e.target.value)}
+                        placeholder={isArabic ? "شقة، جناح، وحدة، مبنى، طابق، إلخ" : "Apt, suite, unit, building, floor, etc."}
                         type="text"
-                         className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
+                         className={`h-[4.5vh] p-[2%] mt-[1%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
                         required
                       />
                     </div>
+                   
                     </div>
                     <div className=" flex sm:flex-col justify-between">
                     <div className="flex  justify-start flex-col w-[49%] sm:w-[100%]">
@@ -804,14 +793,14 @@ console.log("getCountry.name", getCountry.name)
                       <div className="flex justify-start flex-col w-[49%] sm:w-[100%]">
                         <label className={`h-[30px] flex items-center text-[15px] ${isArabic?"flex-row-reverse text-[16px]":""}`}>
                         {t("checkout.billingZipCode")}
-                          <span className="text-[#E79E7F]  mt-[-1%]">*</span>
+                        
                         </label>
                         <input
                           value={billingZipCode}
                           onChange={(e) => setBillingZipCode(e.target.value)}
                           type="text"
                            className={`h-[4.5vh] p-[2%] bg-[#F1F5FF] border-[0.5px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
-                          required
+                          
                         />
                       </div>
                     </div>

@@ -5,6 +5,7 @@ import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 import Loader from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
 import { useTranslation } from "react-i18next";
+import { BsCart3 } from "react-icons/bs";
 
 function CartComponent() {
   const [cart, setCart] = useState([]);
@@ -237,6 +238,14 @@ function CartComponent() {
     await updateCartInDatabase(updatedCart);
     await getProductsInCart();
   };
+  const handleClearCart = async () => {
+    const updatedCart = []
+    updateCartState(updatedCart);
+    updateProdWeight(updatedCart);
+    await updateCartInDatabase(updatedCart);
+    await getProductsInCart();
+  };
+
 
   useEffect(() => {
     let total = 0;
@@ -436,7 +445,7 @@ function CartComponent() {
   return (
     <>
       {loading ? (
-        <div className="text-[18px] md:text-[15px] gap-[5%] h-[100vh] w-[100%] flex  flex-col justify-center items-center">
+        <div className="text-[18px] xl:text-[15px] gap-[5%] h-[100vh] w-[100%] flex  flex-col justify-center items-center">
           <img
             className="w-[50px] h-[110px]"
             src={Loader}
@@ -445,7 +454,7 @@ function CartComponent() {
         </div>
       ) : (
         <div
-          className={`  h-[auto] text-[#1e335a] py-[5%] w-[100%] lg:items-center flex justify-evenly lg:justify-start gap-[2%] lg:flex-col font-[FrutigerLTCom-Roman] ${
+          className={`   h-[auto] text-[#1e335a] py-[2%] w-[100%] lg:items-center flex justify-center lg:justify-start gap-[2%] lg:flex-col font-[FrutigerLTCom-Roman] ${
             isArabic ? "flex-row-reverse text-right" : ""
           }`}
         >
@@ -456,7 +465,7 @@ function CartComponent() {
               </p>
             </div>
             {loadingItems ? (
-              <div className="h-[100%] flex justify-center items-center">
+              <div className="h-[80%] flex justify-center items-center">
                 <svg className="circular-loader" viewBox="25 25 50 50">
                   <circle r="20" cy="50" cx="50"></circle>
                 </svg>
@@ -473,7 +482,7 @@ function CartComponent() {
                         alt="parrotCart"
                       ></img>
                     </div>
-                    <p className="text-[20px] font-[FrutigerLTCom-Roman] w-[300px] md:text-[16px] md:w-[250px] text-center">
+                    <p className="text-[20px] font-[FrutigerLTCom-Roman] w-[300px] md:text-[16px] xl:text-[12px] md:w-[250px] text-center">
                       {t("cart.empty")}
                     </p>
                     <Link
@@ -484,6 +493,12 @@ function CartComponent() {
                     </Link>
                   </div>
                 ) : (
+                  <>
+                  <div className={`flex  items-center px-[9%] py-[1%] border-b-[1px] border-[#082252] md:py-[3%] ${isArabic?"justify-start px-[5%]":"justify-end "}`}>
+                  
+                    <button onClick={handleClearCart} className={`hover:text-[#E79E7F] text-[#082252] gap-[5px] flex ${isArabic?"flex-row-reverse":""}`}>  {t("cart.emptyCart")} <BsTrash3Fill className="w-[20px] h-[20px] md:w-[15px]"/> </button>
+                   
+                  </div>
                   <div className="flex justify-center items-center flex-col w-[100%]">
                     {products &&
                       products.map((prod) => (
@@ -506,7 +521,7 @@ function CartComponent() {
                               )}
                               <img
                                 src={`http://localhost:8000/api/storage/${prod.product.media1}`}
-                                className="object-cover w-[100%] h-[100%]"
+                                className="object-contain w-[100%] h-[100%]"
                                 alt={prod.product.productName}
                               />
                             </div>
@@ -634,25 +649,28 @@ function CartComponent() {
                         </div>
                       ))}
                   </div>
+                  </>
                 )}
               </>
             )}
           </div>
-          <div className=" w-[30%] xl:w-[35%] h-[700px]  2xl:h-[600px] lg:h-[auto] relative lg:w-[90%] border-[1px] border-[#2f4672] flex flex-col ">
-            <div className="w-[100%] flex items-center justify-center bg-[#082252] h-[50px]">
+          <div className=" w-[30%] xl:w-[35%] h-[fit-content] lg:h-[auto] relative lg:w-[90%] border-[1px] border-[#2f4672] flex flex-col ">
+          <div className="w-[100%] flex items-center justify-center bg-[#082252] h-[50px]">
               <p className="text-[20px] text-white font-[FahKwang]">
                 {t("cart.orderSummary")}
               </p>
             </div>
-<div className=" h-[100%] flex flex-col items-center gap-[10%] xl:gap-[5%]">
+           <div className="p-[2%]">
+          
+             <div className=" h-[100%] flex flex-col items-center gap-[10%] xl:gap-[5%]">
 
-            <div className="px-[2%]  pt-[5%] flex items-center flex-col w-[100%] ">
+             <div className="px-[2%]  pt-[5%] flex items-center flex-col w-[100%] ">
               <div
                 className={`w-[100%] px-[1%] flex justify-between  h-[50px] flex-row items-center ${
                   isArabic ? "flex-row-reverse" : ""
                 }`}
               >
-                <p className="text-[18px] md:text-[15px]">
+                <p className="text-[18px] xl:text-[15px]">
                   {t("cart.subtotal")}
                 </p>
                 <p className="text-[15px]">
@@ -664,7 +682,7 @@ function CartComponent() {
                   isArabic ? "flex-row-reverse" : ""
                 }`}
               >
-                <p className="text-[18px] md:text-[15px]">
+                <p className="text-[18px] xl:text-[15px]">
                   {t("cart.shippingTo")}
                 </p>
                 <div className={` w-[40%] 2xl:w-[60%] ${isArabic?"":"dropdown-container"}`}>
@@ -682,7 +700,7 @@ function CartComponent() {
                 </div>
               </div>
               {loadCountry && (
-                <div className="w-[100%] px-[1%] flex justify-center items-center h-[94%] lg:h-[90%] lg:top-[10%] bg-[#a5a5a554] top-[6%] absolute">
+                <div className="w-[100%] px-[1%] flex justify-center items-center h-[90%] lg:h-[90%] lg:top-[10%] bg-[#a5a5a554] top-[10%] absolute">
                   <svg className="circular-loader" viewBox="25 25 50 50">
                     <circle r="20" cy="50" cx="50"></circle>
                   </svg>
@@ -693,7 +711,7 @@ function CartComponent() {
                   isArabic ? "flex-row-reverse" : ""
                 }`}
               >
-                <p className="text-[18px] md:text-[15px]">
+                <p className="text-[18px] xl:text-[15px]">
                   {t("cart.shippingFee")}
                 </p>
                 <p className="text-[15px]">
@@ -702,19 +720,19 @@ function CartComponent() {
               </div>
 
               <div className={`w-[100%] px-[1%] flex justify-between flex-row items-center  h-[50px] ${isArabic?"flex-row-reverse":""}`}>
-                <p className="text-[18px] md:text-[15px]">{t("cart.tax")}</p>
+                <p className="text-[18px] xl:text-[15px]">{t("cart.tax")}</p>
                 <p className="text-[15px]">0 {currencyUsed}</p>
               </div>
               <div className={`w-[100%] px-[1%] flex justify-between flex-row items-center  h-[50px] ${isArabic?"flex-row-reverse":""}`}>
-                <p className="text-[18px] md:text-[15px]">{t("cart.total")}</p>
+                <p className="text-[18px] xl:text-[15px]">{t("cart.total")}</p>
                 <p className="text-[15px]">
                   {(total * currencyValue).toFixed(2)} {currencyUsed}
                 </p>
               </div>
             </div>
 
-            <div className="flex lg:w-[90%] lg:py-[2%]  items-center justify-center w-[80%] ">
-              <p className="text-center text-[16px] ">
+            <div className="flex py-[2%]  items-center justify-center w-[100%] ">
+              <p className="text-center text-[16px] xl:text-[12px] ">
                 {t("cart.desc")}
                 <a
                   href="/exchange-policy"
@@ -725,6 +743,7 @@ function CartComponent() {
               </p>
             </div>
             </div>
+            </div> 
 
             {cart.length > 0 ? (
               <div className="flex justify-center items-center h-[auto]">
