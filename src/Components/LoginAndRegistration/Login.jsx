@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import loginImage from "../../images/Authentication/login-bag.png";
 import axios from "axios";
-import {  IoEyeOffOutline } from "react-icons/io5";
+import { IoEyeOffOutline } from "react-icons/io5";
 import { AiOutlineEye } from "react-icons/ai";
 import { AiOutlineClose } from "react-icons/ai";
 import { useTranslation } from "react-i18next";
@@ -21,19 +21,18 @@ function Login() {
   const [emailStatus, setEmailStatus] = useState("");
   const [loader, setLoader] = useState(false);
 
-      const [t, i18n] = useTranslation("global");
-      const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
+  const [t, i18n] = useTranslation("global");
+  const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
 
-      useEffect(() => {
-        const selectedLang = localStorage.getItem("lang");
-        if (selectedLang) {
-          i18n.changeLanguage(selectedLang);
-          setLang(selectedLang);
-        }
-      }, [i18n]);
+  useEffect(() => {
+    const selectedLang = localStorage.getItem("lang");
+    if (selectedLang) {
+      i18n.changeLanguage(selectedLang);
+      setLang(selectedLang);
+    }
+  }, [i18n]);
 
-      const isArabic = lang === "ar";
-  
+  const isArabic = lang === "ar";
 
   const handleOpenPassword = () => {
     setOpenForgotPassword(true);
@@ -195,13 +194,19 @@ function Login() {
             onSubmit={handleForgotPassword}
           >
             <div className="flex justify-start flex-col">
-              <label className={`h-[30px] flex items-center  ${isArabic?"flex-row-reverse":""}`}>
+              <label
+                className={`h-[30px] flex items-center  ${
+                  isArabic ? "flex-row-reverse" : ""
+                }`}
+              >
                 {t("Authentication.login.email")}
                 <span className="text-[#E79E7F] mt-[-1%]"> *</span>
               </label>
               <input
                 type="email"
-                className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${isArabic?" text-right":""}`}
+                className={`h-[40px] sm:h-[30px] p-[2%] border-[1px] border-[black] rounded-[2px] ${
+                  isArabic ? " text-right" : ""
+                }`}
                 value={forgotPasswordEmail}
                 onChange={(e) => setForgotPasswordEmail(e.target.value)}
                 required
@@ -226,14 +231,20 @@ function Login() {
         </div>
       )}
 
-      <div className={`w-[100%] lg:h-[auto]  h-[90vh] flex-wrap font-[FrutigerLTCom-Roman] flex items-center justify-center bg-[#F1F5FF] ${isArabic?"flex-row-reverse text-right":""}`}>
+      <div
+        className={`w-[100%] lg:h-[auto]  h-[90vh] flex-wrap font-[FrutigerLTCom-Roman] flex items-center justify-center bg-[#F1F5FF] ${
+          isArabic ? "flex-row-reverse text-right" : ""
+        }`}
+      >
         <div className="w-[50%] lg:w-[80%] sm:w-[90%] h-[100%] lg:h-[auto] p-[5%] xl:px-[0%] flex justify-center items-center flex-col">
           <div className="w-[80%]  xl:w-[100%] h-[100%] flex justify-start items-center flex-col">
             <div className="w-[80%] lg:w-[95%]">
               <h1 className="font-[FahKwang] text-[40px] xl:text-[30px]  lg:w-[100%]   md:text-[6.5vw]">
                 {t("Authentication.login.title")}
               </h1>
-              <p className="text-[15px] sm:text-[12px]">{t("Authentication.login.desc")}</p>
+              <p className="text-[15px] sm:text-[12px]">
+                {t("Authentication.login.desc")}
+              </p>
             </div>
             <form
               className="w-[80%] lg:w-[95%] h-[380px] lg:h-[300px] flex justify-evenly flex-col"
@@ -241,37 +252,57 @@ function Login() {
             >
               <div className="h-[150px] flex flex-col justify-between">
                 <div className="flex justify-start flex-col">
-                  <label className={` h-[30px] flex  items-center ${isArabic?" flex-row-reverse text-[15px]":""}`}>
+                  <label
+                    className={` h-[30px] flex  items-center ${
+                      isArabic ? " flex-row-reverse text-[15px]" : ""
+                    }`}
+                  >
                     {t("Authentication.login.email")}
                     <span className="text-[#E79E7F]  mt-[-1%]"> *</span>
                   </label>
                   <input
                     type="email"
-                    className={`h-[40px] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px] ${isArabic?"text-right":""}`}
+                    className={`h-[40px] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px] ${
+                      isArabic ? "text-right" : ""
+                    }`}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
                 </div>
                 <div className="flex justify-start flex-col pt-[1%] relative">
-                  <label className={` h-[30px] flex  items-center ${isArabic?" flex-row-reverse text-[15px]":""}`}>
+                  <label
+                    className={` h-[30px] flex  items-center ${
+                      isArabic ? " flex-row-reverse text-[15px]" : ""
+                    }`}
+                  >
                     {t("Authentication.login.pass")}
                     <span className="text-[#E79E7F] mt-[-1%]">*</span>
                   </label>
                   <input
                     type={showPassword ? "text" : "password"}
-                    className={`h-[40px] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px]  ${isArabic?" flex text-right":"pr-[30px]"}`}
+                    className={`h-[40px] p-[2%] bg-[#F1F5FF] border-[1px] border-[black] rounded-[2px]  ${
+                      isArabic ? " flex text-right" : "pr-[30px]"
+                    }`}
                     value={password}
                     autoComplete="pass"
                     onChange={(e) => setPassword(e.target.value)}
                   />
                   {showPassword ? (
                     <IoEyeOffOutline
-                      className={`absolute hover:text-[#E79E7F] cursor-pointer ${isArabic?"top-[50%] left-[10px]":"right-[10px] top-[55%] transform translate-y-[-50%]"}`}
+                      className={`absolute hover:text-[#E79E7F] cursor-pointer ${
+                        isArabic
+                          ? "top-[50%] left-[10px]"
+                          : "right-[10px] top-[55%] transform translate-y-[-50%]"
+                      }`}
                       onClick={() => setShowPassword(!showPassword)}
                     />
                   ) : (
-                    <AiOutlineEye 
-                    className={`absolute hover:text-[#E79E7F] cursor-pointer ${isArabic?"top-[50%] left-[10px]":"right-[10px] top-[55%] transform translate-y-[-50%]"}`}
+                    <AiOutlineEye
+                      className={`absolute hover:text-[#E79E7F] cursor-pointer ${
+                        isArabic
+                          ? "top-[50%] left-[10px]"
+                          : "right-[10px] top-[55%] transform translate-y-[-50%]"
+                      }`}
                       onClick={() => setShowPassword(!showPassword)}
                     />
                   )}

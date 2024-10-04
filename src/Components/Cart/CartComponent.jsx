@@ -26,21 +26,20 @@ function CartComponent() {
   const [loadingItems, setLoadingItems] = useState(false);
   const [checkoutLoader, setCheckoutLoader] = useState(false);
   const [loadCountry, setLoadCountry] = useState(false);
-   const selectedLang = localStorage.getItem("lang");
+  const selectedLang = localStorage.getItem("lang");
   const navigate = useNavigate();
-    const [t, i18n] = useTranslation("global");
-    const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
+  const [t, i18n] = useTranslation("global");
+  const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
 
-    useEffect(() => {
-      const selectedLang = localStorage.getItem("lang");
-      if (selectedLang) {
-        i18n.changeLanguage(selectedLang);
-        setLang(selectedLang);
-      }
-    }, [i18n]);
+  useEffect(() => {
+    const selectedLang = localStorage.getItem("lang");
+    if (selectedLang) {
+      i18n.changeLanguage(selectedLang);
+      setLang(selectedLang);
+    }
+  }, [i18n]);
 
   const isArabic = lang === "ar";
-  
 
   useEffect(() => {
     const currencyUsed = localStorage.getItem("currencyUsed");
@@ -109,7 +108,7 @@ function CartComponent() {
         {
           params: {
             sizeIds: sizeIds,
-             locale: selectedLang
+            locale: selectedLang,
           },
         }
       );
@@ -239,13 +238,12 @@ function CartComponent() {
     await getProductsInCart();
   };
   const handleClearCart = async () => {
-    const updatedCart = []
+    const updatedCart = [];
     updateCartState(updatedCart);
     updateProdWeight(updatedCart);
     await updateCartInDatabase(updatedCart);
     await getProductsInCart();
   };
-
 
   useEffect(() => {
     let total = 0;
@@ -331,7 +329,10 @@ function CartComponent() {
   };
 
   const getCountries = async () => {
-    const res = await axios.get("http://localhost:8000/api/shipping-countries",  {params: { locale: selectedLang}});
+    const res = await axios.get(
+      "http://localhost:8000/api/shipping-countries",
+      { params: { locale: selectedLang } }
+    );
     setCountries(res.data.message);
   };
 
@@ -472,7 +473,6 @@ function CartComponent() {
               </div>
             ) : (
               <>
-              
                 {cartItems == 0 || !cartItems ? (
                   <div className="gap-[5%] flex flex-col items-center p-[10%] h-[100%]">
                     <div className="h-[100px] w-[100px] sm:w-[70px] sm:h-[70px]">
@@ -494,256 +494,283 @@ function CartComponent() {
                   </div>
                 ) : (
                   <>
-                  <div className={`flex  items-center px-[9%] py-[1%] border-b-[1px] border-[#082252] md:py-[3%] ${isArabic?"justify-start px-[5%]":"justify-end "}`}>
-                  
-                    <button onClick={handleClearCart} className={`hover:text-[#E79E7F] text-[#082252] gap-[5px] flex ${isArabic?"flex-row-reverse":""}`}>  {t("cart.emptyCart")} <BsTrash3Fill className="w-[20px] h-[20px] md:w-[15px]"/> </button>
-                   
-                  </div>
-                  <div className="flex justify-center items-center flex-col w-[100%]">
-                    {products &&
-                      products.map((prod) => (
-                        <div
-                          className="border-b-[1px] w-[90%] lg:w-[100%] border-[#2f4672] py-[2%] flex justify-evenly items-center"
-                          key={prod.size.id}
-                        >
+                    <div
+                      className={`flex  items-center px-[9%] py-[1%] border-b-[1px] border-[#082252] md:py-[3%] ${
+                        isArabic ? "justify-start px-[5%]" : "justify-end "
+                      }`}
+                    >
+                      <button
+                        onClick={handleClearCart}
+                        className={`hover:text-[#E79E7F] text-[#082252] gap-[5px] flex ${
+                          isArabic ? "flex-row-reverse" : ""
+                        }`}
+                      >
+                        {" "}
+                        {t("cart.emptyCart")}{" "}
+                        <BsTrash3Fill className="w-[20px] h-[20px] md:w-[15px]" />{" "}
+                      </button>
+                    </div>
+                    <div className="flex justify-center items-center flex-col w-[100%]">
+                      {products &&
+                        products.map((prod) => (
                           <div
-                            className={`flex sm: justify-evenly items-center w-[100%] ${
-                              isArabic ? "flex-row-reverse" : ""
-                            }`}
+                            className="border-b-[1px] w-[90%] lg:w-[100%] border-[#2f4672] py-[2%] flex justify-evenly items-center"
+                            key={prod.size.id}
                           >
-                            <div className="h-[150px] flex justify-center items-center sm:w-[60px] sm:h-[60px]  w-[130px] xl:w-[120px]">
-                              {prod.size.quantity == 0 && (
-                                <div className=" h-[150px] sm:w-[50px] sm: h-[50px]w-[130px] xl:w-[120px] flex justify-center items-center text-white absolute">
-                                  <p className="w-[100%] sm:text-[1.5vw] text-center h-[100%] overlay bg-opacity-50 bg-[#431314b8] flex justify-center items-center font-[FahKwang] text-[18px] uppercase">
-                                  {t("soldOut")}
-                                  </p>
-                                </div>
-                              )}
-                              <img
-                                src={`http://localhost:8000/api/storage/${prod.product.media1}`}
-                                className="object-contain w-[100%] h-[100%]"
-                                alt={prod.product.productName}
-                              />
-                            </div>
-
                             <div
-                              className={`flex flex-col  leading-[1] w-[20%] ${
-                                isArabic
-                                  ? "text-right"
-                                  : "justify-start items-start"
+                              className={`flex sm: justify-evenly items-center w-[100%] ${
+                                isArabic ? "flex-row-reverse" : ""
                               }`}
                             >
-                              <p className="text-[18px] xl:text-[15px] sm:text-[10px]">
-                                {prod.product.productName}
-                              </p>
-                              <p className="text-[15px] xl:text-[12px] sm:text-[8px]">
-                                {prod.product.productColor}, {prod.size.size}
-                              </p>
-                              {prod.product.productSale && (
-                                <p className="text-[15px] xl:text-[12px] sm:text-[8px] text-[#E79E7F] pt-[2%]">
-                                  {prod.product.productSale}% OFF
-                                </p>
-                              )}
-                            </div>
-
-                            {prod.size.quantity == 0 ? (
-                              <div className="w-[39%] sm:w-[50%]"></div>
-                            ) : (
-                              <>
-                                {prod.product.productSale ? (
-                                  <p className="text-[15px] xl:text-[12px] sm:text-[8px]">
-                                    {(
-                                      (prod.product.productPrice -
-                                        prod.product.productPrice *
-                                          (prod.product.productSale / 100)) *
-                                      currencyValue
-                                    ).toFixed(2)}
-                                    {currencyUsed}
-                                  </p>
-                                ) : (
-                                  <div className="">
-                                    <p className="text-[15px] xl:text-[12px] sm:text-[8px]">
-                                      {(
-                                        prod.product.productPrice *
-                                        currencyValue
-                                      ).toFixed(2)}{" "}
-                                      {currencyUsed}
+                              <div className="h-[150px] flex justify-center items-center sm:w-[60px] sm:h-[60px]  w-[130px] xl:w-[120px]">
+                                {prod.size.quantity == 0 && (
+                                  <div className=" h-[150px] sm:w-[50px] sm: h-[50px]w-[130px] xl:w-[120px] flex justify-center items-center text-white absolute">
+                                    <p className="w-[100%] sm:text-[1.5vw] text-center h-[100%] overlay bg-opacity-50 bg-[#431314b8] flex justify-center items-center font-[FahKwang] text-[18px] uppercase">
+                                      {t("soldOut")}
                                     </p>
                                   </div>
                                 )}
+                                <img
+                                  src={`http://localhost:8000/api/storage/${prod.product.media1}`}
+                                  className="object-contain w-[100%] h-[100%]"
+                                  alt={prod.product.productName}
+                                />
+                              </div>
 
-                                <div className="h-[25px] border-[1px] border-[#2f4672] rounded-full flex items-center sm:w-[20%] sm:h-[20px] w-[8%] md:w-[15%] justify-evenly">
-                                  <button
-                                    onClick={() =>
-                                      handleDecrease(
-                                        prod.product.id,
-                                        prod.size.id
-                                      )
-                                    }
-                                    className="w-[35%] hover:border-l-[1px] hover:bg-[#E79E7F] hover:border-[#E79E7F] hover:text-white hover:rounded-l-full border-r-[1px] h-[100%] text-[#E79E7F] border-[#2f4672] flex items-center justify-center"
-                                  >
-                                    -
-                                  </button>
-                                  <p className="w-[30%] flex items-center justify-center h-[100%] xl:text-[12px]">
-                                    {findQuantity(
-                                      prod.product.id,
-                                      prod.size.id
-                                    )}
+                              <div
+                                className={`flex flex-col  leading-[1] w-[20%] ${
+                                  isArabic
+                                    ? "text-right"
+                                    : "justify-start items-start"
+                                }`}
+                              >
+                                <p className="text-[18px] xl:text-[15px] sm:text-[10px]">
+                                  {prod.product.productName}
+                                </p>
+                                <p className="text-[15px] xl:text-[12px] sm:text-[8px]">
+                                  {prod.product.productColor}, {prod.size.size}
+                                </p>
+                                {prod.product.productSale && (
+                                  <p className="text-[15px] xl:text-[12px] sm:text-[8px] text-[#E79E7F] pt-[2%]">
+                                    {prod.product.productSale}% OFF
                                   </p>
-                                  <button
-                                    onClick={() =>
-                                      handleIncrease(
-                                        prod.product.id,
-                                        prod.size.id
-                                      )
-                                    }
-                                    className="w-[35%] hover:border-r-[1px] hover:bg-[#E79E7F] hover:border-[#E79E7F] hover:text-white hover:rounded-r-full border-l-[1px] h-[100%] text-[#E79E7F] border-[#2f4672] flex items-center justify-center"
-                                  >
-                                    +
-                                  </button>
-                                </div>
+                                )}
+                              </div>
 
-                                {prod.product.productSale ? (
-                                  <div className="w-[15%] flex items-center justify-center">
-                                    <p className="text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]">
-                                      {" "}
+                              {prod.size.quantity == 0 ? (
+                                <div className="w-[39%] sm:w-[50%]"></div>
+                              ) : (
+                                <>
+                                  {prod.product.productSale ? (
+                                    <p className="text-[15px] xl:text-[12px] sm:text-[8px]">
                                       {(
-                                        prod.product.productPrice *
-                                        currencyValue *
-                                        (1 - prod.product.productSale / 100) *
-                                        findQuantity(
-                                          prod.product.id,
-                                          prod.size.id
-                                        )
+                                        (prod.product.productPrice -
+                                          prod.product.productPrice *
+                                            (prod.product.productSale / 100)) *
+                                        currencyValue
                                       ).toFixed(2)}
                                       {currencyUsed}
                                     </p>
-                                  </div>
-                                ) : (
-                                  <div className="w-[15%] flex items-center justify-center">
-                                    <p className="text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]">
-                                      {(
-                                        prod.product.productPrice *
-                                        currencyValue *
-                                        findQuantity(
+                                  ) : (
+                                    <div className="">
+                                      <p className="text-[15px] xl:text-[12px] sm:text-[8px]">
+                                        {(
+                                          prod.product.productPrice *
+                                          currencyValue
+                                        ).toFixed(2)}{" "}
+                                        {currencyUsed}
+                                      </p>
+                                    </div>
+                                  )}
+
+                                  <div className="h-[25px] border-[1px] border-[#2f4672] rounded-full flex items-center sm:w-[20%] sm:h-[20px] w-[8%] md:w-[15%] justify-evenly">
+                                    <button
+                                      onClick={() =>
+                                        handleDecrease(
                                           prod.product.id,
                                           prod.size.id
                                         )
-                                      ).toFixed(2)}{" "}
-                                      {currencyUsed}
+                                      }
+                                      className="w-[35%] hover:border-l-[1px] hover:bg-[#E79E7F] hover:border-[#E79E7F] hover:text-white hover:rounded-l-full border-r-[1px] h-[100%] text-[#E79E7F] border-[#2f4672] flex items-center justify-center"
+                                    >
+                                      -
+                                    </button>
+                                    <p className="w-[30%] flex items-center justify-center h-[100%] xl:text-[12px]">
+                                      {findQuantity(
+                                        prod.product.id,
+                                        prod.size.id
+                                      )}
                                     </p>
+                                    <button
+                                      onClick={() =>
+                                        handleIncrease(
+                                          prod.product.id,
+                                          prod.size.id
+                                        )
+                                      }
+                                      className="w-[35%] hover:border-r-[1px] hover:bg-[#E79E7F] hover:border-[#E79E7F] hover:text-white hover:rounded-r-full border-l-[1px] h-[100%] text-[#E79E7F] border-[#2f4672] flex items-center justify-center"
+                                    >
+                                      +
+                                    </button>
                                   </div>
-                                )}
-                              </>
-                            )}
 
-                            <div className="w-[20px] sm:w-[15px] h-[20px]">
-                              <BsTrash3Fill
-                                onClick={() =>
-                                  handleRemove(prod.product.id, prod.size.id)
-                                }
-                                className="text-[#E79E7F] cursor-pointer w-[100%] h-[100%] hover:text-[#f5baa1]"
-                              />
+                                  {prod.product.productSale ? (
+                                    <div className="w-[15%] flex items-center justify-center">
+                                      <p className="text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]">
+                                        {" "}
+                                        {(
+                                          prod.product.productPrice *
+                                          currencyValue *
+                                          (1 - prod.product.productSale / 100) *
+                                          findQuantity(
+                                            prod.product.id,
+                                            prod.size.id
+                                          )
+                                        ).toFixed(2)}
+                                        {currencyUsed}
+                                      </p>
+                                    </div>
+                                  ) : (
+                                    <div className="w-[15%] flex items-center justify-center">
+                                      <p className="text-[15px] text-center w-[100%] xl:text-[12px] sm:text-[8px]">
+                                        {(
+                                          prod.product.productPrice *
+                                          currencyValue *
+                                          findQuantity(
+                                            prod.product.id,
+                                            prod.size.id
+                                          )
+                                        ).toFixed(2)}{" "}
+                                        {currencyUsed}
+                                      </p>
+                                    </div>
+                                  )}
+                                </>
+                              )}
+
+                              <div className="w-[20px] sm:w-[15px] h-[20px]">
+                                <BsTrash3Fill
+                                  onClick={() =>
+                                    handleRemove(prod.product.id, prod.size.id)
+                                  }
+                                  className="text-[#E79E7F] cursor-pointer w-[100%] h-[100%] hover:text-[#f5baa1]"
+                                />
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      ))}
-                  </div>
+                        ))}
+                    </div>
                   </>
                 )}
               </>
             )}
           </div>
           <div className=" w-[30%] xl:w-[35%] h-[fit-content] lg:h-[auto] relative lg:w-[90%] border-[1px] border-[#2f4672] flex flex-col ">
-          <div className="w-[100%] flex items-center justify-center bg-[#082252] h-[50px]">
+            <div className="w-[100%] flex items-center justify-center bg-[#082252] h-[50px]">
               <p className="text-[20px] text-white font-[FahKwang]">
                 {t("cart.orderSummary")}
               </p>
             </div>
-           <div className="p-[2%]">
-          
-             <div className=" h-[100%] flex flex-col items-center gap-[10%] xl:gap-[5%]">
-
-             <div className="px-[2%]  pt-[5%] flex items-center flex-col w-[100%] ">
-              <div
-                className={`w-[100%] px-[1%] flex justify-between  h-[50px] flex-row items-center ${
-                  isArabic ? "flex-row-reverse" : ""
-                }`}
-              >
-                <p className="text-[18px] xl:text-[15px]">
-                  {t("cart.subtotal")}
-                </p>
-                <p className="text-[15px]">
-                  {(subtotal * currencyValue).toFixed(2)} {currencyUsed}
-                </p>
-              </div>
-              <div
-                className={`w-[100%] px-[1%] flex justify-between  h-[50px]flex-row items-center  ${
-                  isArabic ? "flex-row-reverse" : ""
-                }`}
-              >
-                <p className="text-[18px] xl:text-[15px]">
-                  {t("cart.shippingTo")}
-                </p>
-                <div className={` w-[40%] 2xl:w-[60%] ${isArabic?"":"dropdown-container"}`}>
-                  <select
-                    className={`custom-select cursor-pointer w-[100%] text-[0.8vw] xl:text-[15px] h-[50px] bg-[#EEEEEE] border-[0.5px] px-[5%] border-black ${isArabic?"text-right":""}`}
-                    value={selectedCountry}
-                    onChange={handleCountryChange}
+            <div className="p-[2%]">
+              <div className=" h-[100%] flex flex-col items-center gap-[10%] xl:gap-[5%]">
+                <div className="px-[2%]  pt-[5%] flex items-center flex-col w-[100%] ">
+                  <div
+                    className={`w-[100%] px-[1%] flex justify-between  h-[50px] flex-row items-center ${
+                      isArabic ? "flex-row-reverse" : ""
+                    }`}
                   >
-                    {countries.map((count) => (
-                      <option key={count.id} value={count.id}>
-                        {count.country_name}
-                      </option>
-                    ))}
-                  </select>
+                    <p className="text-[18px] xl:text-[15px]">
+                      {t("cart.subtotal")}
+                    </p>
+                    <p className="text-[15px]">
+                      {(subtotal * currencyValue).toFixed(2)} {currencyUsed}
+                    </p>
+                  </div>
+                  <div
+                    className={`w-[100%] px-[1%] flex justify-between  h-[50px]flex-row items-center  ${
+                      isArabic ? "flex-row-reverse" : ""
+                    }`}
+                  >
+                    <p className="text-[18px] xl:text-[15px]">
+                      {t("cart.shippingTo")}
+                    </p>
+                    <div
+                      className={` w-[40%] 2xl:w-[60%] ${
+                        isArabic ? "" : "dropdown-container"
+                      }`}
+                    >
+                      <select
+                        className={`custom-select cursor-pointer w-[100%] text-[0.8vw] xl:text-[15px] h-[50px] bg-[#EEEEEE] border-[0.5px] px-[5%] border-black ${
+                          isArabic ? "text-right" : ""
+                        }`}
+                        value={selectedCountry}
+                        onChange={handleCountryChange}
+                      >
+                        {countries.map((count) => (
+                          <option key={count.id} value={count.id}>
+                            {count.country_name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                  {loadCountry && (
+                    <div className="w-[100%] px-[1%] flex justify-center items-center h-[90%] lg:h-[90%] lg:top-[10%] bg-[#a5a5a554] top-[10%] absolute">
+                      <svg className="circular-loader" viewBox="25 25 50 50">
+                        <circle r="20" cy="50" cx="50"></circle>
+                      </svg>
+                    </div>
+                  )}
+                  <div
+                    className={`w-[100%] px-[1%]  h-[50px] flex justify-between flex-row items-center  ${
+                      isArabic ? "flex-row-reverse" : ""
+                    }`}
+                  >
+                    <p className="text-[18px] xl:text-[15px]">
+                      {t("cart.shippingFee")}
+                    </p>
+                    <p className="text-[15px]">
+                      {(countryPrice * currencyValue).toFixed(2)} {currencyUsed}
+                    </p>
+                  </div>
+
+                  <div
+                    className={`w-[100%] px-[1%] flex justify-between flex-row items-center  h-[50px] ${
+                      isArabic ? "flex-row-reverse" : ""
+                    }`}
+                  >
+                    <p className="text-[18px] xl:text-[15px]">
+                      {t("cart.tax")}
+                    </p>
+                    <p className="text-[15px]">0 {currencyUsed}</p>
+                  </div>
+                  <div
+                    className={`w-[100%] px-[1%] flex justify-between flex-row items-center  h-[50px] ${
+                      isArabic ? "flex-row-reverse" : ""
+                    }`}
+                  >
+                    <p className="text-[18px] xl:text-[15px]">
+                      {t("cart.total")}
+                    </p>
+                    <p className="text-[15px]">
+                      {(total * currencyValue).toFixed(2)} {currencyUsed}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex py-[2%]  items-center justify-center w-[100%] ">
+                  <p className="text-center text-[16px] xl:text-[12px] ">
+                    {t("cart.desc")}
+                    <a
+                      href="/exchange-policy"
+                      className="text-[#E79E7F] cursor-pointer"
+                    >
+                      {t("cart.anchor")}
+                    </a>
+                  </p>
                 </div>
               </div>
-              {loadCountry && (
-                <div className="w-[100%] px-[1%] flex justify-center items-center h-[90%] lg:h-[90%] lg:top-[10%] bg-[#a5a5a554] top-[10%] absolute">
-                  <svg className="circular-loader" viewBox="25 25 50 50">
-                    <circle r="20" cy="50" cx="50"></circle>
-                  </svg>
-                </div>
-              )}
-              <div
-                className={`w-[100%] px-[1%]  h-[50px] flex justify-between flex-row items-center  ${
-                  isArabic ? "flex-row-reverse" : ""
-                }`}
-              >
-                <p className="text-[18px] xl:text-[15px]">
-                  {t("cart.shippingFee")}
-                </p>
-                <p className="text-[15px]">
-                  {(countryPrice * currencyValue).toFixed(2)} {currencyUsed}
-                </p>
-              </div>
-
-              <div className={`w-[100%] px-[1%] flex justify-between flex-row items-center  h-[50px] ${isArabic?"flex-row-reverse":""}`}>
-                <p className="text-[18px] xl:text-[15px]">{t("cart.tax")}</p>
-                <p className="text-[15px]">0 {currencyUsed}</p>
-              </div>
-              <div className={`w-[100%] px-[1%] flex justify-between flex-row items-center  h-[50px] ${isArabic?"flex-row-reverse":""}`}>
-                <p className="text-[18px] xl:text-[15px]">{t("cart.total")}</p>
-                <p className="text-[15px]">
-                  {(total * currencyValue).toFixed(2)} {currencyUsed}
-                </p>
-              </div>
             </div>
-
-            <div className="flex py-[2%]  items-center justify-center w-[100%] ">
-              <p className="text-center text-[16px] xl:text-[12px] ">
-                {t("cart.desc")}
-                <a
-                  href="/exchange-policy"
-                  className="text-[#E79E7F] cursor-pointer"
-                >
-                  {t("cart.anchor")}
-                </a>
-              </p>
-            </div>
-            </div>
-            </div> 
 
             {cart.length > 0 ? (
               <div className="flex justify-center items-center h-[auto]">

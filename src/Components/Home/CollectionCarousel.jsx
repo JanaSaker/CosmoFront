@@ -15,11 +15,11 @@ import { useEffect } from "react";
 function CollectionCarousel() {
   const [t, i18n] = useTranslation("global");
   const selectedLang = localStorage.getItem("lang");
-  
+
   const getCollection = async () => {
     const res = await axios.get("http://localhost:8000/api/collection", {
-      params: { locale: selectedLang},
-  });
+      params: { locale: selectedLang },
+    });
     return res.data.message;
   };
 
@@ -28,18 +28,17 @@ function CollectionCarousel() {
     getCollection
   );
 
-
   useEffect(() => {
     const selectedLang = localStorage.getItem("lang");
     if (selectedLang) {
       i18n.changeLanguage(selectedLang);
     }
   }, [i18n]);
-  
+
   return (
     <div className="flex justify-center items-center flex-col">
       <h1 className="text-[3vw] pb-[2%] font-[400] font-[FahKwang] xl:text-[35px] md:text-[8vw]">
-      {t("homePage.ourCollection")}
+        {t("homePage.ourCollection")}
       </h1>
 
       {loaderCollection ? (
@@ -82,7 +81,10 @@ function CollectionCarousel() {
                     src={ex}
                     alt={`Slide ${index + 1}`}
                   />
-                  <Link  to={`/collection/${coll.id}`} className="absolute inset-0 bg-[#1d34569c] hover:bg-[#677eabb5] flex justify-center items-center">
+                  <Link
+                    to={`/collection/${coll.id}`}
+                    className="absolute inset-0 bg-[#1d34569c] hover:bg-[#677eabb5] flex justify-center items-center"
+                  >
                     <div className="text-center">
                       <p className="font-[200] text-[35px] xl:text-[3vw] lg:text-[4vw] md:text-[6vw] sm:text-[7vw] w-[100%] font-[FahKwang]">
                         {coll.collectionName}

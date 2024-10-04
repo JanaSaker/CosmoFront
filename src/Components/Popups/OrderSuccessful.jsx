@@ -9,7 +9,7 @@ function OrderSuccessful() {
   const [t, i18n] = useTranslation("global");
   const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
   const selectedLang = localStorage.getItem("lang");
-  
+
   useEffect(() => {
     const selectedLang = localStorage.getItem("lang");
     if (selectedLang) {
@@ -17,7 +17,6 @@ function OrderSuccessful() {
       setLang(selectedLang);
     }
   }, [i18n]);
-
 
   const isArabic = lang === "ar";
   useEffect(() => {
@@ -36,8 +35,7 @@ function OrderSuccessful() {
           localStorage.removeItem(key);
         }
       } else {
-        if (key !== "currencyUsed" &&
-        key !== "lang") {
+        if (key !== "currencyUsed" && key !== "lang") {
           localStorage.removeItem(key);
         }
       }
@@ -73,10 +71,10 @@ function OrderSuccessful() {
               </div>
 
               <p className=" font-[600]  text-center">
-              {t("popUps.orderPlaced.title")}
+                {t("popUps.orderPlaced.title")}
               </p>
             </div>
-            <p className="text-center">   {t("popUps.orderPlaced.p1")}</p>
+            <p className="text-center"> {t("popUps.orderPlaced.p1")}</p>
             <div className="w-[100%] h-[40px] flex items-center justify-center">
               <Link
                 to="/"
@@ -84,7 +82,7 @@ function OrderSuccessful() {
                     bg-[#676f98] hover:bg-[#2f4672]
                     hover:text-[#E79E7F] flex justify-center items-center"
               >
-                  {t("popUps.orderPlaced.btn")}
+                {t("popUps.orderPlaced.btn")}
               </Link>
             </div>
           </div>

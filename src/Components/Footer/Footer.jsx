@@ -67,36 +67,67 @@ function Footer() {
         </div>
       )}
       <div className="bg-[#082252] border-[white] border-[1px] lg:w-[100%] font-[FahKwang] text-white flex justify-evenly flex-row lg:flex-col">
-        <div className={`w-[65%] lg:w-[100%] xl:w-[100%] flex justify-center xl:justify-evenly gap-[2%] items-start lg:flex-col ${isArabic?" text-[15px] text-right":""}`}>
-          <div className={`w-[20%]  lg:px-[4%] lg:w-[100%] xl:w-[30%] flex justify-evenly items-start lg:flex-col ${isArabic?" flex-row-reverse":""}`}>
-            <div className={` lg:border-b-[1px] p-[5%] sm:h-[50px] lg:px-[0%] lg:w-[100%] border-[white] h-[20vh] xl:h-[25vh] lg:h-[5px] lg:border-r-[0px] ${isArabic?"border-l-[2px] lg:border-l-[0px]":"border-r-[2px]"}`}>
-              <p className="lg:w-[100%] text-[#E79E7F]">  {t("footer.about-title")}</p>
+        <div
+          className={`w-[65%] lg:w-[100%] xl:w-[100%] flex justify-center xl:justify-evenly gap-[2%] items-start lg:flex-col ${
+            isArabic ? " text-[15px] text-right" : ""
+          }`}
+        >
+          <div
+            className={`w-[20%]  lg:px-[4%] lg:w-[100%] xl:w-[30%] flex justify-evenly items-start lg:flex-col ${
+              isArabic ? " flex-row-reverse" : ""
+            }`}
+          >
+            <div
+              className={` lg:border-b-[1px] p-[5%] sm:h-[50px] lg:px-[0%] lg:w-[100%] border-[white] h-[20vh] xl:h-[25vh] lg:h-[5px] lg:border-r-[0px] ${
+                isArabic ? "border-l-[2px] lg:border-l-[0px]" : "border-r-[2px]"
+              }`}
+            >
+              <p className="lg:w-[100%] text-[#E79E7F]">
+                {" "}
+                {t("footer.about-title")}
+              </p>
             </div>
-            <div className={` pt-[5%] lg:p-[2%] lg:w-[100%] sm:py-[5%] lg:px-[0%] flex   flex-col ${isArabic?" w-[50%]":"items-start justify-center pl-[2%]"}`}>
+            <div
+              className={` pt-[5%] lg:p-[2%] lg:w-[100%] sm:py-[5%] lg:px-[0%] flex   flex-col ${
+                isArabic ? " w-[50%]" : "items-start justify-center pl-[2%]"
+              }`}
+            >
               <Link to="/about-us" className="lg:w-[100%]  hover:font-[900]">
-                 {t("footer.aboutUs")}
+                {t("footer.aboutUs")}
               </Link>
               <Link to="/contact-us" className="lg:w-[100%]  hover:font-[900]">
-                 {t("footer.contactUs")}
+                {t("footer.contactUs")}
               </Link>
             </div>
           </div>
-          <div className={`w-[30%]  lg:px-[4%] lg:w-[100%] xl:w-[30%] flex justify-evenly items-start lg:flex-col ${isArabic?" flex-row-reverse":""}`}>
-            <div className={` lg:border-b-[1px] p-[5%] sm:h-[50px] lg:px-[0%] lg:w-[100%] border-[white] h-[20vh] xl:h-[25vh] lg:h-[5px] lg:border-r-[0px] ${isArabic?"border-l-[2px] lg:border-l-[0px]":"border-r-[2px]"}`}>
+          <div
+            className={`w-[30%]  lg:px-[4%] lg:w-[100%] xl:w-[30%] flex justify-evenly items-start lg:flex-col ${
+              isArabic ? " flex-row-reverse" : ""
+            }`}
+          >
+            <div
+              className={` lg:border-b-[1px] p-[5%] sm:h-[50px] lg:px-[0%] lg:w-[100%] border-[white] h-[20vh] xl:h-[25vh] lg:h-[5px] lg:border-r-[0px] ${
+                isArabic ? "border-l-[2px] lg:border-l-[0px]" : "border-r-[2px]"
+              }`}
+            >
               <p className="text-[#E79E7F]"> {t("footer.customer-title")}</p>
             </div>
-            <div className={` pt-[5%] lg:p-[2%] lg:w-[100%] sm:py-[5%] lg:px-[0%] flex   flex-col ${isArabic?" w-[60%]":"items-start justify-center pl-[2%]"}`}>
+            <div
+              className={` pt-[5%] lg:p-[2%] lg:w-[100%] sm:py-[5%] lg:px-[0%] flex   flex-col ${
+                isArabic ? " w-[60%]" : "items-start justify-center pl-[2%]"
+              }`}
+            >
               <Link to="/shipping-policy" className="hover:font-[900]">
-              {t("footer.shipping")}
+                {t("footer.shipping")}
               </Link>
               <Link to="/size-chart" className="hover:font-[900]">
-              {t("footer.size")}
+                {t("footer.size")}
               </Link>
               <Link to="/payment-policy" className="hover:font-[900]">
-              {t("footer.payment")}
+                {t("footer.payment")}
               </Link>
               <Link to="/exchange-policy" className="hover:font-[900]">
-              {t("footer.exchange")}
+                {t("footer.exchange")}
               </Link>
               <Link to="/privacy-policy" className="hover:font-[900]">
                 {t("footer.privacy")}
@@ -112,11 +143,23 @@ function Footer() {
               </Link>
             </div>
           </div>
-          <div className={`w-[20%]  lg:px-[4%] lg:w-[100%] xl:w-[30%] flex justify-evenly items-start lg:flex-col ${isArabic?" flex-row-reverse":""}`}>
-            <div className={` lg:border-b-[1px] p-[5%] sm:h-[50px] lg:px-[0%] lg:w-[100%] border-[white] h-[20vh] xl:h-[25vh] lg:h-[5px] lg:border-r-[0px] ${isArabic?"border-l-[2px] lg:border-l-[0px]":"border-r-[2px]"}`}>
+          <div
+            className={`w-[20%]  lg:px-[4%] lg:w-[100%] xl:w-[30%] flex justify-evenly items-start lg:flex-col ${
+              isArabic ? " flex-row-reverse" : ""
+            }`}
+          >
+            <div
+              className={` lg:border-b-[1px] p-[5%] sm:h-[50px] lg:px-[0%] lg:w-[100%] border-[white] h-[20vh] xl:h-[25vh] lg:h-[5px] lg:border-r-[0px] ${
+                isArabic ? "border-l-[2px] lg:border-l-[0px]" : "border-r-[2px]"
+              }`}
+            >
               <p className="text-[#E79E7F]">{t("footer.follow-title")}</p>
             </div>
-            <div className={` pt-[5%] lg:p-[2%] lg:w-[100%] sm:py-[5%] lg:px-[0%] flex   flex-col ${isArabic?" w-[70%]":"items-start justify-center pl-[2%]"}`}>
+            <div
+              className={` pt-[5%] lg:p-[2%] lg:w-[100%] sm:py-[5%] lg:px-[0%] flex   flex-col ${
+                isArabic ? " w-[70%]" : "items-start justify-center pl-[2%]"
+              }`}
+            >
               <a
                 href="https://www.facebook.com/CosmoLeb/"
                 target="_blank"
@@ -146,16 +189,22 @@ function Footer() {
           </div>
         </div>
         <div className="flex justify-start  gap-[35%] lg:w-[100%] lg:px-[4%] items-start flex-col w-[35%] pl-[3%] xl:p-[1%] pt-[1%]">
-          <div className={`w-[100%] flex flex-col ${isArabic?" text-right text-[15px] px-[2%]":""}`}>
-            <p className="pb-[1%]">
-            {t("footer.subscribe")}
-            </p>
+          <div
+            className={`w-[100%] flex flex-col ${
+              isArabic ? " text-right text-[15px] px-[2%]" : ""
+            }`}
+          >
+            <p className="pb-[1%]">{t("footer.subscribe")}</p>
             <form
-              className={` flex w-[100%] text-[black] gap-[1%] lg:pb-[5%] md:pb-[10%] ${isArabic?" flex-row-reverse":""}`}
+              className={` flex w-[100%] text-[black] gap-[1%] lg:pb-[5%] md:pb-[10%] ${
+                isArabic ? " flex-row-reverse" : ""
+              }`}
               onSubmit={emailSubscription}
             >
               <input
-                className={`w-[15vw] p-[2%] lg:w-[40%] md:w-[50%] xl:w-[20vw] sm:w-[80%] bg-[#dedede] rounded-[15px] h-[25px] flex justify-center items-center ${isArabic?"text-right":""}`}
+                className={`w-[15vw] p-[2%] lg:w-[40%] md:w-[50%] xl:w-[20vw] sm:w-[80%] bg-[#dedede] rounded-[15px] h-[25px] flex justify-center items-center ${
+                  isArabic ? "text-right" : ""
+                }`}
                 value={emailSub}
                 onChange={(e) => setEmailSub(e.target.value)}
                 placeholder={t("homePage.footer.placeholder")}
@@ -170,10 +219,14 @@ function Footer() {
             </form>
           </div>
           <div className="sm:text-[12px] text-[12px] lg:pb-[2%]">
-            <p>  {t("homePage.footer.copyRights")}</p>
+            <p> {t("homePage.footer.copyRights")}</p>
             <div className="flex items-center gap-[5%] h-[20px]">
               <p className="">SITEMANAGER V4.0</p>
-              <a target="_blank" className="h-[10px] w-[85px]" href="http://www.in2info.com/">
+              <a
+                target="_blank"
+                className="h-[10px] w-[85px]"
+                href="http://www.in2info.com/"
+              >
                 <img
                   src={in2info}
                   className="w-[100%] h-[100%]"

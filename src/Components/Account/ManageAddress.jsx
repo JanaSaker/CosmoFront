@@ -22,11 +22,10 @@ function ManageAddress() {
   const PREFIX_LENGTH = 250;
   const SUFFIX_LENGTH = 8;
 
-  
   const [t, i18n] = useTranslation("global");
   const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
   const selectedLang = localStorage.getItem("lang");
-  
+
   useEffect(() => {
     const selectedLang = localStorage.getItem("lang");
     if (selectedLang) {
@@ -34,8 +33,6 @@ function ManageAddress() {
       setLang(selectedLang);
     }
   }, [i18n]);
-  
-
 
   const isArabic = lang === "ar";
 
@@ -50,7 +47,10 @@ function ManageAddress() {
   const userId = obfuscatedUser ? extractUserId(obfuscatedUser) : null;
 
   const fetchCountriesReg = async () => {
-    const res = await axios.get("http://localhost:8000/api/shipping-countries",{ params: { locale: selectedLang}});
+    const res = await axios.get(
+      "http://localhost:8000/api/shipping-countries",
+      { params: { locale: selectedLang } }
+    );
     return res.data.message;
   };
 
@@ -156,7 +156,11 @@ function ManageAddress() {
           </div>
         </div>
       )}
-      <div className={` p-[2%] h-[100vh] sm:h-[auto] font-[FrutigerLTCom-Roman] ${isArabic?"text-right":""}`}>
+      <div
+        className={` p-[2%] h-[100vh] sm:h-[auto] font-[FrutigerLTCom-Roman] ${
+          isArabic ? "text-right" : ""
+        }`}
+      >
         <h1 className="text-[40px] font-[FahKwang] md:text-[25px] md:py-[5%] pb-[2%]">
           {t("dashboard.personalInfo.title")}
         </h1>

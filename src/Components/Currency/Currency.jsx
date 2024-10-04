@@ -4,35 +4,47 @@ import { useQuery, useQueryClient, useMutation } from "react-query";
 
 // Fetch currencies from the API
 const fetchCurrencies = async () => {
-  const response = await axios.get("http://localhost:8000/api/exchange-rates/USD");
+  const response = await axios.get(
+    "http://localhost:8000/api/exchange-rates/USD"
+  );
   return response.data;
 };
 
 const getUserLocation = async () => {
   try {
-    const ipResponse = await axios.get('https://api.ipify.org?format=json');
+    const ipResponse = await axios.get("https://api.ipify.org?format=json");
     const userIP = ipResponse.data.ip;
 
-    const locationResponse = await axios.get(`http://ip-api.com/json/${userIP}?fields=status,message,country,countryCode,region,regionName,city,zip,lat,lon,timezone,currency,isp,org,as,query`);
+    const locationResponse = await axios.get(
+      `http://ip-api.com/json/${userIP}?fields=status,message,country,countryCode,region,regionName,city,zip,lat,lon,timezone,currency,isp,org,as,query`
+    );
     return locationResponse.data;
   } catch (error) {
-    console.error('Error fetching location data:', error);
+    console.error("Error fetching location data:", error);
     return {};
   }
 };
 
-
-
-const allowedCurrencies = ["USD", "AED", "EGP", "BHD", "IQD", "SAR", "QAR", "KWD", "JOD"];
+const allowedCurrencies = [
+  "USD",
+  "AED",
+  "EGP",
+  "BHD",
+  "IQD",
+  "SAR",
+  "QAR",
+  "KWD",
+  "JOD",
+];
 
 const useInitialCurrency = () => {
   return useQuery("initialCurrency", async () => {
     const storedCurrency = localStorage.getItem("currencyUsed");
-    
+
     if (storedCurrency) {
       return storedCurrency;
     }
-    
+
     const locationData = await getUserLocation();
     const userCurrency = locationData.currency || "USD";
 
@@ -49,16 +61,18 @@ const useInitialCurrency = () => {
 const Currency = () => {
   const queryClient = useQueryClient();
   const { data: initialCurrency } = useInitialCurrency();
-  
-  const { data: currencies, error, isLoading } = useQuery("currencies", fetchCurrencies);
 
-  const mutation = useMutation(
-    (currencyUsed) => {
-      localStorage.setItem("currencyUsed", currencyUsed);
-      queryClient.invalidateQueries("currencies");
-      window.location.reload();
-    }
-  );
+  const {
+    data: currencies,
+    error,
+    isLoading,
+  } = useQuery("currencies", fetchCurrencies);
+
+  const mutation = useMutation((currencyUsed) => {
+    localStorage.setItem("currencyUsed", currencyUsed);
+    queryClient.invalidateQueries("currencies");
+    window.location.reload();
+  });
 
   if (isLoading) return <div>{initialCurrency}</div>;
   if (error) return <div>{initialCurrency}</div>;
@@ -72,11 +86,7 @@ const Currency = () => {
           onChange={(e) => mutation.mutate(e.target.value)}
         >
           {currencies.map((currency) => (
-            <option
-              key={currency.currency}
-             
-              value={currency.currency}
-            >
+            <option key={currency.currency} value={currency.currency}>
               {currency.currency}
             </option>
           ))}

@@ -14,7 +14,7 @@ function OrdersHistory() {
   const [t, i18n] = useTranslation("global");
   const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
   const selectedLang = localStorage.getItem("lang");
-  
+
   useEffect(() => {
     const selectedLang = localStorage.getItem("lang");
     if (selectedLang) {
@@ -22,8 +22,6 @@ function OrdersHistory() {
       setLang(selectedLang);
     }
   }, [i18n]);
-  
-
 
   const isArabic = lang === "ar";
 
@@ -46,9 +44,11 @@ function OrdersHistory() {
     isError,
   } = useQuery("orders", async () => {
     const res = await axios.get(
-      `http://localhost:8000/api/user-orders/${userId}`, {
-        params: { locale: selectedLang},
-  });
+      `http://localhost:8000/api/user-orders/${userId}`,
+      {
+        params: { locale: selectedLang },
+      }
+    );
     return res.data.orders;
   });
 
@@ -67,17 +67,33 @@ function OrdersHistory() {
 
   return (
     <div className="p-[2%] h-[auto] font-[FrutigerLTCom-Roman]">
-      <h1 className={`text-[40px] font-[FahKwang] md:text-[25px] md:py-[5%] pb-[2%]  ${isArabic?" text-right text-[15px]":""}`}>
+      <h1
+        className={`text-[40px] font-[FahKwang] md:text-[25px] md:py-[5%] pb-[2%]  ${
+          isArabic ? " text-right text-[15px]" : ""
+        }`}
+      >
         {t("dashboard.personalInfo.title")}
       </h1>
-      <div className={`flex lg:flex-col gap-[2%] items-start ${isArabic?"flex-row-reverse":""} `}>
+      <div
+        className={`flex lg:flex-col gap-[2%] items-start ${
+          isArabic ? "flex-row-reverse" : ""
+        } `}
+      >
         <DashboardMenu />
         <div className="bg-white px-[2%] w-[70%] pb-[2%] lg:w-[100%]">
           <div className="flex gap-[1%] flex-col">
-            <p className={`h-[40px] flex items-end  ${isArabic?" text-right justify-end text-[15px]":""}`}>
+            <p
+              className={`h-[40px] flex items-end  ${
+                isArabic ? " text-right justify-end text-[15px]" : ""
+              }`}
+            >
               <strong>{t("dashboard.personalInfo.orders")}</strong>
             </p>
-            <div className={`border-b-[1px] h-[50px] flex items-center ${isArabic?" flex-row-reverse text-[15px]":""}`}>
+            <div
+              className={`border-b-[1px] h-[50px] flex items-center ${
+                isArabic ? " flex-row-reverse text-[15px]" : ""
+              }`}
+            >
               <Link
                 to="#"
                 className={`w-[150px] text-center h-[100%] hover:text-[#0d0d61] flex justify-center items-center ${
@@ -117,13 +133,20 @@ function OrdersHistory() {
               filteredOrders.length > 0 &&
               filteredOrders.map((order) => (
                 <div key={order.id} className="mt-[2%] p-[2%] border-[1px]">
-                  <div className={`flex justify-between  ${isArabic?" flex-row-reverse text-[15px]":""}`}>
+                  <div
+                    className={`flex justify-between  ${
+                      isArabic ? " flex-row-reverse text-[15px]" : ""
+                    }`}
+                  >
                     <div>
                       <p>
-                        <strong> {t("dashboard.orders.orderId")} {order.id}</strong>
+                        <strong>
+                          {" "}
+                          {t("dashboard.orders.orderId")} {order.id}
+                        </strong>
                       </p>
                       <p className="pb-[1%]">
-                      {t("dashboard.orders.orderDate")}
+                        {t("dashboard.orders.orderDate")}
                         {new Date(order.created_at).toLocaleDateString()}
                       </p>
                     </div>
@@ -142,9 +165,15 @@ function OrdersHistory() {
                   {order.cart.product.map((product) => (
                     <div
                       key={product.sizeDetails.id}
-                      className={`h-[180px] border-b-[1px] w-[100%] flex justify-between items-center mt-[1%] ${isArabic?" flex-row-reverse text-[15px]":""}`}
+                      className={`h-[180px] border-b-[1px] w-[100%] flex justify-between items-center mt-[1%] ${
+                        isArabic ? " flex-row-reverse text-[15px]" : ""
+                      }`}
                     >
-                      <div className={`lg:w-[auto] flex justify-start gap-[2%] items-center w-[30%] ${isArabic?"flex-row-reverse text-[15px]":""}`}>
+                      <div
+                        className={`lg:w-[auto] flex justify-start gap-[2%] items-center w-[30%] ${
+                          isArabic ? "flex-row-reverse text-[15px]" : ""
+                        }`}
+                      >
                         <img
                           src={`http://localhost:8000/api/storage/${product.media1}`}
                           alt={product.productName}
