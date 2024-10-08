@@ -13,6 +13,7 @@ function CartComponent() {
   const [maxQuantity, setMaxQuantity] = useState([]);
   const [cartLength, setCartLength] = useState("");
   const [subtotal, setSubtotal] = useState(0);
+  const [subtotalAfterDiscount, setSubtotalAfterDiscount] = useState(0);
   const [total, setTotal] = useState(0);
   const [countries, setCountries] = useState([]);
   const [selectedCountry, setSelectedCountry] = useState("109");
@@ -268,11 +269,12 @@ function CartComponent() {
       }
     });
     setSubtotal(total);
+    setSubtotalAfterDiscount(total);
   }, [cart, products]);
 
   useEffect(() => {
-    setTotal(subtotal + parseFloat(countryPrice));
-  }, [subtotal, countryPrice]);
+    setTotal(subtotalAfterDiscount + parseFloat(countryPrice));
+  }, [subtotalAfterDiscount, countryPrice]);
 
   const updateCartInDatabase = async (updatedCart) => {
     if (user) {
@@ -280,6 +282,7 @@ function CartComponent() {
       if (cartId) {
         const cartInfo = {
           subtotal: subtotal,
+          subtotalAfterDiscount:subtotalAfterDiscount,
           shippingFee: countryPrice,
           tax: 0,
           total: total,
@@ -387,6 +390,7 @@ function CartComponent() {
     const cartId = carthidden;
     const cartInfo = {
       subtotal: subtotal,
+      subtotalAfterDiscount:subtotalAfterDiscount,
       shippingFee: countryPrice,
       tax: 0,
       total: total,

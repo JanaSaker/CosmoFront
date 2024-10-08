@@ -17,7 +17,7 @@ function Checkout() {
   const currencyUsed = localStorage.getItem("currencyUsed") || "";
   const [promoCode, setPromoCode] = useState('');
   const [message, setMessage] = useState(''); // For success/error messages
-  const [newTotal, setNewTotal] = useState(null); // To store the new total after applying promo
+  
 
   const getCountry = JSON.parse(localStorage.getItem("country")) || {};
 
@@ -433,10 +433,11 @@ function Checkout() {
       const res = await axios.post(`http://localhost:8000/api/cart/${carthidden}/apply-promo`, {
         promo_code: promoCode, // Correct key-value pairing for the promo code
       });
-
+     
+      getProductsInCart()
       // Update the message and total based on response
+      
       setMessage(res.data.message);
-      setNewTotal(res.data.new_total);
     } catch (err) {
       // Handle errors (e.g., invalid promo code, network issues)
       setMessage(err.response?.data?.message || 'Something went wrong');
@@ -484,7 +485,30 @@ function Checkout() {
                 {t("cart.checkout")}{" "}
               </h1>
             </div>
+            <div className="h-[fit-content]  px-[3.5%]">
 
+            
+             {/* <div className="bg-[white]  w-[29%] mb-[1%] p-[1%]">
+                
+              <p className="font-[FahKwang] text-[20px] pb-[1%]">PROMO CODE</p>
+    
+              <form onSubmit={handlePromoCode} className="flex gap-[2%] w-[100%]">
+      
+                    <input 
+                      className="bg-[#f3f3f3] w-[100%] px-[2%]" 
+                      value={promoCode} 
+                      onChange={(e) => setPromoCode(e.target.value)} // Update state as user types
+                      placeholder="Enter promo code"
+                    />
+      
+                    <button type="submit" className="p-[2%] bg-[#676F98] text-white">
+                      APPLY
+                    </button>
+                </form>
+              {message && <p>{message}</p>}
+            
+            </div> */}
+            </div>
             <form
               className={`flex justify-evenly lg:flex-col${
                 isArabic ? " flex-row-reverse text-right" : ""
@@ -957,7 +981,7 @@ function Checkout() {
                   </div>
                 )}
   
-                <div className=" border-[1px] border-[red] bg-white px-[5%] xl:px-[2%] py-[3%] flex flex-col justify-between rounded-[2px] h-[100%]  w-[100%]">
+                <div className=" bg-white px-[5%] xl:px-[2%] py-[3%] flex flex-col justify-between rounded-[2px] h-[100%]  w-[100%]">
                   <div className="w-[100%]">
                     <p className="font-[FahKwang] pb-[3%] text-[20px]">
                       {t("checkout.cartItems")}
@@ -1083,25 +1107,7 @@ function Checkout() {
               </div>
             </form>
 
-            {/* <div className="bg-[white] w-[100%] mb-[3%] px-[5%] py-[2%]">
-                <p className="font-[FahKwang] text-[20px] pb-[1%]">PROMO CODE</p>
-    
-              <form onSubmit={handlePromoCode} className="flex gap-[2%] w-[100%]">
-      
-        <input 
-          className="bg-[#f3f3f3] w-[100%] px-[2%]" 
-          value={promoCode} 
-          onChange={(e) => setPromoCode(e.target.value)} // Update state as user types
-          placeholder="Enter promo code"
-        />
-      
-        <button type="submit" className="p-[2%] bg-[#676F98] text-white">
-          APPLY
-        </button>
-              </form>
-              {message && <p>{message}</p>}
-              {newTotal !== null && <p>New Total: ${newTotal}</p>}
-            </div> */}
+           
           </div>
         </div>
       )}

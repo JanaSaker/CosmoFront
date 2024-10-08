@@ -315,7 +315,7 @@ function SingleProduct() {
     image.style.transformOrigin = `${x * 100}% ${y * 100}%`;
 
     // Use scale for zoom
-    image.style.transform = "scale(1.9)"; // Set scale for zoom, adjust 2 to your desired zoom level
+    image.style.transform = "scale(2.2)"; // Set scale for zoom, adjust 2 to your desired zoom level
   };
 
   const resetZoom = () => {
