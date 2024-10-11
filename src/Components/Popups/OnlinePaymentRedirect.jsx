@@ -24,7 +24,6 @@ function OnlinePaymentRedirect() {
     try {
       const res = await axios.get(`http://localhost:8000/api/order/${orderId}`);
       const orderInfo = res.data.message;
-      console.log("orderInfo", orderInfo);
       if (!orderInfo) {
         throw new Error("Order information is not available.");
       }

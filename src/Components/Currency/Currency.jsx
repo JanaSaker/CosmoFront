@@ -1,6 +1,7 @@
 import React from "react";
 import axios from "axios";
 import { useQuery, useQueryClient, useMutation } from "react-query";
+import { useEffect } from "react";
 
 // Fetch currencies from the API
 const fetchCurrencies = async () => {
@@ -10,20 +11,24 @@ const fetchCurrencies = async () => {
   return response.data;
 };
 
+
 const getUserLocation = async () => {
   try {
     const ipResponse = await axios.get("https://api.ipify.org?format=json");
     const userIP = ipResponse.data.ip;
-
     const locationResponse = await axios.get(
       `http://ip-api.com/json/${userIP}?fields=status,message,country,countryCode,region,regionName,city,zip,lat,lon,timezone,currency,isp,org,as,query`
     );
+    localStorage.setItem("location", JSON.stringify(locationResponse.data) )
     return locationResponse.data;
+
   } catch (error) {
     console.error("Error fetching location data:", error);
     return {};
   }
 };
+
+
 
 const allowedCurrencies = [
   "USD",
@@ -62,6 +67,10 @@ const Currency = () => {
   const queryClient = useQueryClient();
   const { data: initialCurrency } = useInitialCurrency();
 
+  useEffect(()=>{
+    getUserLocation()
+  },[])
+  
   const {
     data: currencies,
     error,

@@ -33,8 +33,9 @@ function SingleProduct() {
   const [sizetoChoose, setSizeToChoose] = useState(false);
   const selectedLang = localStorage.getItem("lang");
   const isArabic = localStorage.getItem("lang") === "ar";
+  const [loadAddToCart, setLoadAddToCart]= useState(false)
   const [loadingSizeType, setLoadingSizeType] = useState(false);
-
+const location= JSON.parse(localStorage.getItem("location"))
   const handleSizeClick = (sizeId) => {
     const size = productData.sizes.find((prodSize) => prodSize.id === sizeId);
     setSelectedSize(sizeId);
@@ -120,6 +121,7 @@ function SingleProduct() {
   };
 
   const handleStoreInLS = async () => {
+    setLoadAddToCart(true)
     const quantity = 1;
     const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
     const productId = productData.id;
@@ -129,23 +131,14 @@ function SingleProduct() {
     // Determine size or default to first size for accessories
     if (quantityForAcc == null) {
       sizeInfo = sizes.find((size) => size.id === parseInt(selectedSize, 10));
-      {
-        console.log("selectedSize", selectedSize);
-      }
-      {
-        console.log("sizeInfo", sizeInfo);
-      }
+     
       existingItemIndex = existingCart.findIndex(
         (item) =>
           item.productId === productId && item.selectedSize === selectedSize
       );
-      {
-        console.log("existingItemIndex", existingItemIndex);
-      }
+    
     } else {
-      {
-        console.log("for bags");
-      }
+     
       sizeInfo = productData.sizes[0]; // Default to the first size for accessories
       existingItemIndex = existingCart.findIndex(
         (item) => item.productId === productId
@@ -202,36 +195,54 @@ function SingleProduct() {
     }
 
     // Store in the user's cart if authenticated
+    const userId = {
+      user_auth_id: user,
+      status: "Added To Cart",
+      cartId:carthidden,
+      ipAddress:location.query,
+      region:location.country,
+      city:location.city,
+      products: [
+        {
+          product_id: productId,
+          quantity: quantity,
+          size_id:
+            quantityForAcc == null ? selectedSize : productData.sizes[0].id,
+          productPrice: productDetails
+            ? productDetails.data.product.productSale &&
+              productDetails.data.product.productSale !== 0
+              ? (
+                  productDetails.data.product.productPrice *
+                  (1 - productDetails.data.product.productSale / 100)
+                ).toFixed(2)
+              : productDetails.data.product.productPrice
+            : 0,
+        },
+      ],
+    };
+   
     if (user) {
-      const userId = {
-        user_auth_id: user,
-        status: "Added To Cart",
-        products: [
-          {
-            product_id: productId,
-            quantity: quantity,
-            size_id:
-              quantityForAcc == null ? selectedSize : productData.sizes[0].id,
-            productPrice: productDetails
-              ? productDetails.data.product.productSale &&
-                productDetails.data.product.productSale !== 0
-                ? (
-                    productDetails.data.product.productPrice *
-                    (1 - productDetails.data.product.productSale / 100)
-                  ).toFixed(2)
-                : productDetails.data.product.productPrice
-              : 0,
-          },
-        ],
-      };
-
-      const res = await axios.post(
+     const res = await axios.post(
         "http://localhost:8000/api/add-user-cart",
         userId
       );
       const obfuscatedCartId = obfuscateCartId(res.data.cart.id);
       localStorage.setItem("cartInfo", obfuscatedCartId);
+      console.log("I am a user")
+    }else{
+      console.log("I am a guest")
+      const res = await axios.post(
+        "http://localhost:8000/api/add-cart-for-guest",
+        userId
+      );
+      
+      if (!carthidden){
+        const obfuscatedCartId = obfuscateCartId(res.data.cart.id);
+        localStorage.setItem("cartInfo", obfuscatedCartId);
+      }
+      
     }
+    setLoadAddToCart(false)
 
     // Update localStorage with the new cart state
     localStorage.setItem("cart", JSON.stringify(existingCart));
@@ -633,16 +644,21 @@ function SingleProduct() {
                   ) : (
                     // Handle case when size is selected or when it's a bag (handled by quantityForAcc !== null)
                     <button
-                      onClick={handleStoreInLS}
-                      disabled={isMaxQuantityReached}
-                      className={`w-[100%] py-[2.5%] text-white text-[12px] ${
-                        isMaxQuantityReached
-                          ? "bg-[#475164] cursor-not-allowed hover:bg-[#475164] text-[#c1c1c1] hover:text-[#c1c1c1]"
-                          : "bg-[#676f98]"
-                      } hover:text-[#ea9e7e] hover:bg-[#2f4672]`}
-                    >
-                      {t("singleProductPage.cart")}
-                    </button>
+                    onClick={handleStoreInLS}
+                    disabled={isMaxQuantityReached || loadAddToCart}  // Disable if max quantity is reached or loading
+                    className={`w-[100%] py-[2.5%] text-white text-[12px] ${
+                      isMaxQuantityReached || loadAddToCart  // Adjust styles based on loading or max quantity reached
+                        ? "bg-[#475164] cursor-not-allowed hover:bg-[#475164] text-[#c1c1c1] hover:text-[#c1c1c1]"
+                        : "bg-[#676f98] hover:text-[#ea9e7e] hover:bg-[#2f4672]"
+                    }`}
+                  >
+                    {loadAddToCart ? (  // Show loader if loading
+                     <p className="text-[#ea9e7e]">Loading...</p>
+                    ) : (
+                      t("singleProductPage.cart")  // Show cart text otherwise
+                    )}
+                  </button>
+                  
                   )}
                 </div>
                 {productData.importantNote == null ? (

@@ -98,7 +98,7 @@ function CartComponent() {
 
   const obfuscatedCart = localStorage.getItem("cartInfo");
   const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
-
+  const cartId=carthidden
   const getProductsInCart = async () => {
     setLoadingItems(true);
     const cart = JSON.parse(localStorage.getItem("cart")) || [];
@@ -226,25 +226,54 @@ function CartComponent() {
     await updateCartInDatabase(updatedCart);
   };
 
-  const handleRemove = async (productId, selectedSize) => {
+  const updateItemStatus = async (products) => {
+    try {
+        await axios.post(`http://localhost:8000/api/update-item-status/${cartId}`, {
+            products: products, // Send the products array
+        });
+    } catch (error) {
+        console.error('Error updating item status:', error);
+        // Optionally, handle errors or show a notification to the user
+    }
+};
+
+const handleRemove = async (productId, selectedSize) => {
     const updatedCart = cart.filter((item) => {
-      return !(
-        String(item.productId) === String(productId) &&
-        String(item.selectedSize) === String(selectedSize)
-      );
+        return !(
+            String(item.productId) === String(productId) &&
+            String(item.selectedSize) === String(selectedSize)
+        );
     });
+
     updateCartState(updatedCart);
     updateProdWeight(updatedCart);
-    await updateCartInDatabase(updatedCart);
+    
+    // Prepare the product to remove
+    const productsToRemove = [
+        {
+            size_id: selectedSize,
+        },
+    ];
+
+    await updateItemStatus(productsToRemove); // Call the new function
     await getProductsInCart();
-  };
-  const handleClearCart = async () => {
-    const updatedCart = [];
-    updateCartState(updatedCart);
-    updateProdWeight(updatedCart);
-    await updateCartInDatabase(updatedCart);
+};
+
+const handleClearCart = async () => {
+    const updatedCart = []; // Clear the cart
+    updateCartState(updatedCart); // Update the state with the empty cart
+    updateProdWeight(updatedCart); // Update the product weight accordingly
+
+    // Prepare the productsToRemove array to send
+    const productsToRemove = cart.map(item => ({
+        size_id: item.selectedSize, // Assuming you want to remove all sizes in the cart
+    }));
+
+    await updateItemStatus(productsToRemove); // Call the new function
     await getProductsInCart();
-  };
+};
+
+
 
   useEffect(() => {
     let total = 0;
@@ -277,7 +306,7 @@ function CartComponent() {
   }, [subtotalAfterDiscount, countryPrice]);
 
   const updateCartInDatabase = async (updatedCart) => {
-    if (user) {
+   
       const cartId = carthidden;
       if (cartId) {
         const cartInfo = {
@@ -315,7 +344,7 @@ function CartComponent() {
         );
         return res.data;
       }
-    }
+   
   };
 
   const updateCartState = (updatedCart) => {
@@ -420,7 +449,7 @@ function CartComponent() {
 
     try {
       setLoading(true);
-      if ((user && cartId && cartInfo.status === "Added To Cart") || cartId) {
+    
         const res = await axios.post(
           `http://localhost:8000/api/edit-cart/${cartId}`,
           { ...cartInfo, _method: "PATCH" }
@@ -428,18 +457,7 @@ function CartComponent() {
 
         navigate("/checkout");
         return res.data;
-      } else if (!cartId) {
-        setCheckoutLoader(true);
-        const res = await axios.post(
-          "http://localhost:8000/api/cart-to-db",
-          cartInfo
-        );
-        const obfuscatedCartId = obfuscateCartId(res.data.cart.id);
-        localStorage.setItem("cartInfo", obfuscatedCartId);
-        navigate("/checkout");
-        setCheckoutLoader(false);
-        return res.data;
-      }
+     
     } catch (error) {
       console.error("Error adding cart to database:", error);
     } finally {

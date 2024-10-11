@@ -90,7 +90,6 @@ function Checkout() {
           params: { locale: selectedLang },
         }
       );
-      console.log("res.data", res.data)
       setCartItems(res.data);
       setTotal(res.data.total);
       setSubtotal(res.data.subtotal);
