@@ -33,9 +33,9 @@ function SingleProduct() {
   const [sizetoChoose, setSizeToChoose] = useState(false);
   const selectedLang = localStorage.getItem("lang");
   const isArabic = localStorage.getItem("lang") === "ar";
-  const [loadAddToCart, setLoadAddToCart]= useState(false)
+  const [loadAddToCart, setLoadAddToCart] = useState(false);
   const [loadingSizeType, setLoadingSizeType] = useState(false);
-const location= JSON.parse(localStorage.getItem("location"))
+  const location = JSON.parse(localStorage.getItem("location"));
   const handleSizeClick = (sizeId) => {
     const size = productData.sizes.find((prodSize) => prodSize.id === sizeId);
     setSelectedSize(sizeId);
@@ -121,7 +121,7 @@ const location= JSON.parse(localStorage.getItem("location"))
   };
 
   const handleStoreInLS = async () => {
-    setLoadAddToCart(true)
+    setLoadAddToCart(true);
     const quantity = 1;
     const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
     const productId = productData.id;
@@ -131,14 +131,12 @@ const location= JSON.parse(localStorage.getItem("location"))
     // Determine size or default to first size for accessories
     if (quantityForAcc == null) {
       sizeInfo = sizes.find((size) => size.id === parseInt(selectedSize, 10));
-     
+
       existingItemIndex = existingCart.findIndex(
         (item) =>
           item.productId === productId && item.selectedSize === selectedSize
       );
-    
     } else {
-     
       sizeInfo = productData.sizes[0]; // Default to the first size for accessories
       existingItemIndex = existingCart.findIndex(
         (item) => item.productId === productId
@@ -198,10 +196,10 @@ const location= JSON.parse(localStorage.getItem("location"))
     const userId = {
       user_auth_id: user,
       status: "Added To Cart",
-      cartId:carthidden,
-      ipAddress:location.query,
-      region:location.country,
-      city:location.city,
+      cartId: carthidden,
+      ipAddress: location.query,
+      region: location.country,
+      city: location.city,
       products: [
         {
           product_id: productId,
@@ -220,29 +218,18 @@ const location= JSON.parse(localStorage.getItem("location"))
         },
       ],
     };
-   
-    if (user) {
-     const res = await axios.post(
-        "http://localhost:8000/api/add-user-cart",
-        userId
-      );
+
+    const res = await axios.post(
+      "http://localhost:8000/api/add-cart-for-all",
+      userId
+    );
+
+    if (!carthidden) {
       const obfuscatedCartId = obfuscateCartId(res.data.cart.id);
       localStorage.setItem("cartInfo", obfuscatedCartId);
-      console.log("I am a user")
-    }else{
-      console.log("I am a guest")
-      const res = await axios.post(
-        "http://localhost:8000/api/add-cart-for-guest",
-        userId
-      );
-      
-      if (!carthidden){
-        const obfuscatedCartId = obfuscateCartId(res.data.cart.id);
-        localStorage.setItem("cartInfo", obfuscatedCartId);
-      }
-      
     }
-    setLoadAddToCart(false)
+
+    setLoadAddToCart(false);
 
     // Update localStorage with the new cart state
     localStorage.setItem("cart", JSON.stringify(existingCart));
@@ -644,21 +631,20 @@ const location= JSON.parse(localStorage.getItem("location"))
                   ) : (
                     // Handle case when size is selected or when it's a bag (handled by quantityForAcc !== null)
                     <button
-                    onClick={handleStoreInLS}
-                    disabled={isMaxQuantityReached || loadAddToCart}  // Disable if max quantity is reached or loading
-                    className={`w-[100%] py-[2.5%] text-white text-[12px] ${
-                      isMaxQuantityReached || loadAddToCart  // Adjust styles based on loading or max quantity reached
-                        ? "bg-[#475164] cursor-not-allowed hover:bg-[#475164] text-[#c1c1c1] hover:text-[#c1c1c1]"
-                        : "bg-[#676f98] hover:text-[#ea9e7e] hover:bg-[#2f4672]"
-                    }`}
-                  >
-                    {loadAddToCart ? (  // Show loader if loading
-                     <p className="text-[#ea9e7e]">Loading...</p>
-                    ) : (
-                      t("singleProductPage.cart")  // Show cart text otherwise
-                    )}
-                  </button>
-                  
+                      onClick={handleStoreInLS}
+                      disabled={isMaxQuantityReached || loadAddToCart} // Disable if max quantity is reached or loading
+                      className={`w-[100%] py-[2.5%] text-white text-[12px] ${
+                        isMaxQuantityReached || loadAddToCart // Adjust styles based on loading or max quantity reached
+                          ? "bg-[#475164] cursor-not-allowed hover:bg-[#475164] text-[#c1c1c1] hover:text-[#c1c1c1]"
+                          : "bg-[#676f98] hover:text-[#ea9e7e] hover:bg-[#2f4672]"
+                      }`}
+                    >
+                      {loadAddToCart ? ( // Show loader if loading
+                        <p className="text-[#ea9e7e]">Loading...</p>
+                      ) : (
+                        t("singleProductPage.cart") // Show cart text otherwise
+                      )}
+                    </button>
                   )}
                 </div>
                 {productData.importantNote == null ? (

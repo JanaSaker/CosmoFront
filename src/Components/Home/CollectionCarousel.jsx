@@ -82,7 +82,7 @@ function CollectionCarousel() {
                     alt={`Slide ${index + 1}`}
                   />
                   <Link
-                    to={`/collection/${coll.id}`}
+                    to={`/collection/${coll.collectionLink}`}
                     className="absolute inset-0 bg-[#1d34569c] hover:bg-[#677eabb5] flex justify-center items-center"
                   >
                     <div className="text-center">
@@ -90,7 +90,7 @@ function CollectionCarousel() {
                         {coll.collectionName}
                       </p>
                       <Link
-                        to={`/collection/${coll.id}`}
+                        to={`/collection/${coll.collectionLink}`}
                         className="font-[FrutigerLTCom-Roman] text-[15px] xl:text-[1vw] lg:text-[1.5vw] md:text-[2vw] sm:text-[2.5vw] border-b-[1px] pt-[5%]"
                       >
                         {t("homePage.shopNow")}
