@@ -151,7 +151,7 @@ function Checkout() {
       billing_region: billingRegion,
       billing_zipCode: billingZipCode,
       billing_phoneNumber: billingPhoneNumber,
-      status: "Order Placed",
+      status: "Open order",
       totalAmount: total,
       currency: currencyUsed,
       currencyRate: currencyValue,
@@ -173,7 +173,7 @@ function Checkout() {
 
         await axios.post("http://localhost:8000/api/payment", {
           paymentMethod: "COD",
-          status: "Processing",
+          status: "Upcoming",
           total,
           order_id: orderId,
         });
@@ -219,6 +219,8 @@ function Checkout() {
       city,
       countryName: getCountry.name,
       zipCode,
+      currencyRate:currencyValue,
+      currency:currencyUsed,
       apartment,
       product: cartItems.product?.map((item) => ({
         productName: item.productName,
@@ -355,7 +357,7 @@ function Checkout() {
       countryName: getCountry.name,
       zipCode,
       apartment,
-      status: "processing",
+      status: "Upcoming",
       totalAmount: total,
       currency: currencyUsed,
       currencyRate: currencyValue,
@@ -520,7 +522,7 @@ function Checkout() {
                     {t("checkout.shippingAddress")}
                   </p>
                   {loadingUserInfo && (
-                    <div className=" absolute w-[82%] lg:w-[90%] lg:h-[95%] h-[90%] bg-[#8080802a] flex justify-center items-center">
+                    <div className=" absolute w-[90%] xl:w-[95%] lg:w-[97%] py-[1%] h-[90%] bg-[#8080802a] flex justify-center items-center">
                       <svg className="circular-loader" viewBox="25 25 50 50">
                         <circle r="20" cy="50" cx="50"></circle>
                       </svg>

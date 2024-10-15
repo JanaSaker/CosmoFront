@@ -7,12 +7,12 @@ import { useState } from "react";
 
 function OnlinePaymentRedirect() {
   const navigate = useNavigate();
-
   const { orderId } = useParams();
   useEffect(() => {
     checkOnlinePaymentStatus();
     updateOrderStatus();
   }, [orderId]);
+ 
 
   const checkOnlinePaymentStatus = async () => {
     await axios.post(`http://localhost:8000/api/decreaseProduct/${orderId}`);
@@ -30,7 +30,7 @@ function OnlinePaymentRedirect() {
 
       await axios.post("http://localhost:8000/api/payment", {
         paymentMethod: "NetCommerce",
-        status: "Complete",
+        status: "Paid",
         total: orderInfo.totalAmount,
         order_id: orderId,
       });
@@ -59,6 +59,8 @@ function OnlinePaymentRedirect() {
         city: orderInfo.city,
         countryName: orderInfo.shipping_country.country_name,
         zipCode: orderInfo.zipCode,
+        currencyRate:orderInfo.currencyRate,
+        currency:orderInfo.currency,
         apartment: orderInfo.apartment,
         product:
           cartItems.product?.map((item) => ({
