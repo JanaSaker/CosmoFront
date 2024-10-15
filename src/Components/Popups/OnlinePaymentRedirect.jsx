@@ -88,10 +88,16 @@ function OnlinePaymentRedirect() {
 
   const updateOrderStatus = async () => {
     const res = await axios.post(
-      `http://localhost:8000/api/order-status-update/${orderId}`
+      `http://localhost:8000/api/order-status-update/${orderId}`,
+      {
+        status: "Invoiced",
+        itemStatus: "Invoiced",
+      }
     );
     return res.data;
   };
+
+  
 
   return (
     <div className="text-[18px] md:text-[15px] gap-[5%] h-[70vh] w-[100%] flex  flex-col justify-center items-center">

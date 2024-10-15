@@ -177,6 +177,13 @@ function Checkout() {
           total,
           order_id: orderId,
         });
+        await axios.post(
+          `http://localhost:8000/api/order-status-update/${orderId}`,
+          {
+            status: 'Open order',
+            itemStatus:'Allocated'
+          }
+        );
 
         await axios.post(
           `http://localhost:8000/api/decreaseProduct/${orderId}`
