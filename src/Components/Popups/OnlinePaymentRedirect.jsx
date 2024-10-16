@@ -10,7 +10,7 @@ function OnlinePaymentRedirect() {
   const { orderId } = useParams();
   useEffect(() => {
     checkOnlinePaymentStatus();
-    updateOrderStatus();
+    // updateOrderStatus();
   }, [orderId]);
  
 
@@ -51,6 +51,16 @@ function OnlinePaymentRedirect() {
         shippingFee: orderInfo.shippingFee,
         total: orderInfo.totalAmount,
         note: orderInfo.note,
+        billing_firstName: orderInfo.billing_firstName,
+        billing_country: orderInfo.billing_country,
+        billing_lastName: orderInfo.billing_lastName,
+        billing_email: orderInfo.billing_email,
+        billing_address: orderInfo.billing_address,
+        billing_apartment: orderInfo.billing_apartment,
+        billing_city: orderInfo.billing_city,
+        billing_region: orderInfo.billing_region,
+        billing_zipCode: orderInfo.billing_zipCode,
+        billing_phoneNumber: orderInfo.billing_phoneNumber,
         address: orderInfo.address,
         firstName: orderInfo.firstName,
         lastName: orderInfo.lastName,
@@ -71,13 +81,16 @@ function OnlinePaymentRedirect() {
             productSKU: item.productSKU,
             media1: item.media1,
           })) || [],
+          
       };
+      console.log("cartItems", cartItems)
 
       await axios.post(
         "http://localhost:8000/api/orderConfirmation",
         emailInfo
       );
-      navigateToThankYou();
+     await updateOrderStatus();
+     navigateToThankYou();
     } catch (error) {
       console.error("Error fetching order data:", error);
     }
