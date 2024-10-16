@@ -35,7 +35,7 @@ function ResetPassword() {
         `http://localhost:8000/api/reset-password-update/${user}`,
         {
           password: newPassword,
-        }
+        } 
       );
       console.log("res.data",res.data)
       setLoadingUpdate(false);
