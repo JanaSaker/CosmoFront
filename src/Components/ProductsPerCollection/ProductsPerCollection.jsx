@@ -75,6 +75,7 @@ function ProductsPerCollection() {
         params: { locale: selectedLang },
       }
     );
+    console.log("subcategoryRes", subcategoryRes)
 
     return subcategoryRes.data;
   };
@@ -118,7 +119,7 @@ function ProductsPerCollection() {
         >
           {collectionTitle && (
             <p className="px-[2%] py-[0.5%] sm:text-[12px] hover:cursor-pointer">
-              {collectionTitle.collectionName}{" "}
+              {collectionTitle.collection.collectionName}
             </p>
           )}
           <Link
@@ -133,6 +134,7 @@ function ProductsPerCollection() {
       </div>
       {loading ? (
         <>
+        {collectionTitle && 
           <div className="w-[100%] min-h-[100vh] h-[auto]  px-[7%] py-[3%]  flex-wrap flex items-start justify-evenly  gap-[0.15%] flex-row  font-[100] text-white font-[FrutigerLTCom-Roman]">
             <div
               className={` px-[0.6%] md:w-[90%] mb-[3%]  gap-[4.2%] flex md:flex-col-reverse h-[550px] xl:h-[380px] lg:h-[250px] md:h-[auto] justify-center ${
@@ -143,7 +145,7 @@ function ProductsPerCollection() {
                 <img
                   className="object-cover w-[100%]  h-[100%]"
                   alt="collection-main-image"
-                  src={test}
+                  src={`http://localhost:8000/api/storage/${collectionTitle.collection.collectionImagePerPage}`}
                 />
               </div>
 
@@ -238,7 +240,7 @@ function ProductsPerCollection() {
                         <p
                           className={`leading-[1] font-[100]  uppercase ${
                             isArabic
-                              ? "text-[18px] md:text-[15px] text-right"
+                              ? "text-[18px] xl:text-[15px] md:text-[12px] text-right"
                               : "xl:text-[12px] sm:text-[10px]"
                           }`}
                         >
@@ -284,7 +286,8 @@ function ProductsPerCollection() {
                 </div>
               ))}
           </div>
-          <div className="p-[2%] flex justify-center items-center">
+        }
+          {/* <div className="p-[2%] flex justify-center items-center">
             {moreItems && (
               <button
                 onClick={handleLoadMore}
@@ -294,7 +297,7 @@ function ProductsPerCollection() {
                 {showMoreLoading ? "Loading..." : "Show More"}
               </button>
             )}
-          </div>
+          </div> */}
         </>
       ) : (
         <>

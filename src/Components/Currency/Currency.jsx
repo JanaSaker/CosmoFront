@@ -17,7 +17,7 @@ const getUserLocation = async () => {
     const ipResponse = await axios.get("https://api.ipify.org?format=json");
     const userIP = ipResponse.data.ip;
     const locationResponse = await axios.get(
-      `http://ip-api.com/json/${userIP}?fields=status,message,country,countryCode,region,regionName,city,zip,lat,lon,timezone,currency,isp,org,as,query`
+      `https://api.getgeoapi.com/v2/ip/check?api_key=67c2abd4453f3ffce46ac3b5954c59781981289d`
     );
     localStorage.setItem("location", JSON.stringify(locationResponse.data) )
     return locationResponse.data;
@@ -52,7 +52,7 @@ const useInitialCurrency = () => {
 
     const locationData = await getUserLocation();
     const userCurrency = locationData.currency || "USD";
-
+   console.log("userCurrency", userCurrency)
     if (allowedCurrencies.includes(userCurrency)) {
       localStorage.setItem("currencyUsed", userCurrency);
       return userCurrency;

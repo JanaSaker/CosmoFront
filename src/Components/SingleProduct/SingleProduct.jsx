@@ -150,11 +150,7 @@ function SingleProduct() {
       `http://localhost:8000/api/getAllproductInfo/${productSKU}`,
       { params: { locale: selectedLang } }
     );
-    setPopUpInfo(productDetails.data.product);
-    setShowPopUp(true);
-    setTimeout(() => {
-      setShowPopUp(false);
-    }, 800000);
+    
 
     // If the product already exists in the cart
     if (existingItemIndex !== -1) {
@@ -197,9 +193,9 @@ function SingleProduct() {
       user_auth_id: user,
       status: "Added To Cart",
       cartId: carthidden,
-      ipAddress: location.query,
-      region: location.country,
-      city: location.city,
+      ipAddress: location.ip,
+      region: location.country.name,
+      city: location.city.name,
       products: [
         {
           product_id: productId,
@@ -218,11 +214,21 @@ function SingleProduct() {
         },
       ],
     };
+    console.log("userId", userId)
+    console.log("location",location)
+    console.log("location.ip",location.ip)
+    console.log("location.ip",location.city.name)
+    console.log("location.ip",location.country.name)
 
     const res = await axios.post(
       "http://localhost:8000/api/add-cart-for-all",
       userId
     );
+    setPopUpInfo(productDetails.data.product);
+    setShowPopUp(true);
+    setTimeout(() => {
+      setShowPopUp(false);
+    }, 800000);
 
     if (!carthidden) {
       const obfuscatedCartId = obfuscateCartId(res.data.cart.id);

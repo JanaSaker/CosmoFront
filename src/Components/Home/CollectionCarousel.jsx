@@ -76,11 +76,15 @@ function CollectionCarousel() {
             collection.map((coll, index) => (
               <SwiperSlide key={coll.id} className="relative">
                 <div className="relative text-[white]">
+                  <div className=" h-[550px] xl:h-[400px]  sm:h-[250px]">
                   <img
                     className="bg-[black]"
-                    src={ex}
+                    src={`http://localhost:8000/api/storage/${coll.collectionImage}`}
                     alt={`Slide ${index + 1}`}
                   />
+
+                  </div>
+                 
                   <Link
                     to={`/collection/${coll.collectionLink}`}
                     className="absolute inset-0 bg-[#1d34569c] hover:bg-[#677eabb5] flex justify-center items-center"

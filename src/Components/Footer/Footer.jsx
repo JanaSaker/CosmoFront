@@ -30,6 +30,12 @@ function Footer() {
         "http://localhost:8000/api/email-subscription",
         { email: emailSub }
       );
+      if (res.status === 200) {
+          await axios.post(
+            "http://localhost:8000/api/mailing-list-email",
+            { email: emailSub }
+          );
+        }
       setPopUpInfoEmail({ message: res.data.message, success: true });
       setEmailSub("");
     } catch (error) {
