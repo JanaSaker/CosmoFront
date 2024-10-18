@@ -75,7 +75,6 @@ function ProductsPerCollection() {
         params: { locale: selectedLang },
       }
     );
-    console.log("subcategoryRes", subcategoryRes)
 
     return subcategoryRes.data;
   };

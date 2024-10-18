@@ -83,7 +83,6 @@ function OnlinePaymentRedirect() {
           })) || [],
           
       };
-      console.log("cartItems", cartItems)
 
       await axios.post(
         "http://localhost:8000/api/orderConfirmation",

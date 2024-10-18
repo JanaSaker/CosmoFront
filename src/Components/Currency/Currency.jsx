@@ -14,8 +14,8 @@ const fetchCurrencies = async () => {
 
 const getUserLocation = async () => {
   try {
-    const ipResponse = await axios.get("https://api.ipify.org?format=json");
-    const userIP = ipResponse.data.ip;
+    // const ipResponse = await axios.get("https://api.ipify.org?format=json");
+    // const userIP = ipResponse.data.ip;
     const locationResponse = await axios.get(
       `https://api.getgeoapi.com/v2/ip/check?api_key=67c2abd4453f3ffce46ac3b5954c59781981289d`
     );
@@ -39,7 +39,7 @@ const allowedCurrencies = [
   "SAR",
   "QAR",
   "KWD",
-  "JOD",
+  "JOD"
 ];
 
 const useInitialCurrency = () => {
@@ -51,8 +51,7 @@ const useInitialCurrency = () => {
     }
 
     const locationData = await getUserLocation();
-    const userCurrency = locationData.currency || "USD";
-   console.log("userCurrency", userCurrency)
+    const userCurrency = locationData.currency.code || "USD";
     if (allowedCurrencies.includes(userCurrency)) {
       localStorage.setItem("currencyUsed", userCurrency);
       return userCurrency;

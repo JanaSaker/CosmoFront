@@ -214,11 +214,6 @@ function SingleProduct() {
         },
       ],
     };
-    console.log("userId", userId)
-    console.log("location",location)
-    console.log("location.ip",location.ip)
-    console.log("location.ip",location.city.name)
-    console.log("location.ip",location.country.name)
 
     const res = await axios.post(
       "http://localhost:8000/api/add-cart-for-all",

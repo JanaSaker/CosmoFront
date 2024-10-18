@@ -20,7 +20,6 @@ function Checkout() {
   
 
   const getCountry = JSON.parse(localStorage.getItem("country")) || {};
-
   const [Country, setCountry] = useState([]);
   const [configureId, setConfigureId] = useState("");
   const [orderloading, setOrderLoading] = useState(false);
@@ -311,7 +310,10 @@ function Checkout() {
   // To fetch User Address When Logged In
 
   useEffect(() => {
-    fetchUserAddress();
+    if(user){
+      fetchUserAddress();
+    }
+    
   }, []);
 
   const fetchUserAddress = async () => {

@@ -37,7 +37,6 @@ function ResetPassword() {
           password: newPassword,
         } 
       );
-      console.log("res.data",res.data)
       setLoadingUpdate(false);
       if (res.status === 200) {
         setUpdateResponse(true);
