@@ -18,7 +18,7 @@ function CollectionImages() {
     <div className="flex flex-col justify-center items-center" >
         
 
-<Link to="/collection/prelude" className="relative w-[100%] h-[auto] mt-[5%] md:mt-[15%]">
+{/* <Link to="/collection/prelude" className="relative w-[100%] h-[auto] mt-[5%] md:mt-[15%]">
       
        <div  className="absolute inset-y-0 right-[25%] lg:right-[25%] flex flex-col w-[100%]  justify-center items-center">
            <h1 className="text-[2.5vw] lg:text-[3.5vw] font-[400] font-[FahKwang] w-[300px] text-center leading-[0.9] text-white">{t("homePage.banners.first.title")}</h1>
@@ -30,11 +30,21 @@ function CollectionImages() {
        </div>
    
    <img src={coll1} alt="Image" className="w-full"/>
-</Link>
-<div className="w-[100%] bg-[#214fac] flex justify-center items-center"/>
+</Link> */}
+<div className=" flex justify-between items-center w-[90%] py-[3%]">
+  <div className="w-[48%]">
+  <img src={coll1} className="w-[100%] h-[100%] objec-contain"/>
+  </div>
+
+  <div className="w-[48%]">
+  <img src={coll1} className="w-[100%] h-[100%] objec-contain"/>
+  </div>
+
+</div>
 
 
-<Link to="/collection/prelude" className="relative w-[100%] h-[auto] mt-[3%] md:mt-[5%]">
+
+<Link to="/collection/prelude" className="relative w-[90%] h-[auto]">
        
        <div  className="absolute  top-[30%] lg:top-[20%] flex flex-col w-[100%] pl-[9%]  justify-center items-center">
            <h1 className="text-[2.5vw] lg:text-[3.5vw] font-[400] font-[FahKwang] text-center leading-[0.9] text-black">{t("homePage.banners.second.title")}</h1>
@@ -50,21 +60,16 @@ function CollectionImages() {
 </Link>
 
 
-<div className="w-[50%] bg-[#214fac] flex justify-center items-center"/>
-<Link to="/collection/prelude" className="relative w-[100%] flex justify-end items-end h-[auto] mt-[3%] md:mt-[5%] ">
-       
-       <div className="absolute top-[40%] lg:top-[55%]  pr-[5%] flex flex-col justify-center items-center">
-           <h1 className="text-[2.5vw] lg:text-[3.5vw] font-[400] font-[FahKwang] text-center leading-[0.9] text-white">{t("homePage.banners.third.title")}</h1>
-           <h2 className="text-[1.8vw] text-[white] lg:text-[2.8vw] font-[400] font-[Playball-Regular]">{t("homePage.banners.third.desc")}</h2>
-           <p className="  text-[1vw] lg:text-[1.5vw] text-center font-[FahKwang] text-white pb-[2%] tracking-[2px]">{t("homePage.banners.third.coll")}</p>
-           <Link  className="hover:text-[white] flex justify-center items-center text-[0.8vw] lg:text-[1.5vw]  hover:border-white border-white border-[1px] text-white px-[15px] py-[5px] lg:px-[2px] lg:py-[1px] rounded-[20px]  font-[600]">
-             {t("homePage.banners.viewCollection")}
-           </Link>
-       </div>
-   
-   <img src={coll4} alt="Image" className="w-full"/>
-</Link>
+<div className=" flex justify-between items-center w-[90%] py-[3%]">
+  <div className="w-[48%]">
+  <img src={coll1} className="w-[100%] h-[100%] objec-contain"/>
+  </div>
 
+  <div className="w-[48%]">
+  <img src={coll1} className="w-[100%] h-[100%] objec-contain"/>
+  </div>
+
+</div>
 
 
     </div>
