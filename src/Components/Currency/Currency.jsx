@@ -11,7 +11,6 @@ const fetchCurrencies = async () => {
   return response.data;
 };
 
-
 const getUserLocation = async () => {
   try {
     // const ipResponse = await axios.get("https://api.ipify.org?format=json");
@@ -19,16 +18,13 @@ const getUserLocation = async () => {
     const locationResponse = await axios.get(
       `https://api.getgeoapi.com/v2/ip/check?api_key=67c2abd4453f3ffce46ac3b5954c59781981289d`
     );
-    localStorage.setItem("location", JSON.stringify(locationResponse.data) )
+    localStorage.setItem("location", JSON.stringify(locationResponse.data));
     return locationResponse.data;
-
   } catch (error) {
     console.error("Error fetching location data:", error);
     return {};
   }
 };
-
-
 
 const allowedCurrencies = [
   "USD",
@@ -39,7 +35,7 @@ const allowedCurrencies = [
   "SAR",
   "QAR",
   "KWD",
-  "JOD"
+  "JOD",
 ];
 
 const useInitialCurrency = () => {
@@ -66,10 +62,10 @@ const Currency = () => {
   const queryClient = useQueryClient();
   const { data: initialCurrency } = useInitialCurrency();
 
-  useEffect(()=>{
-    getUserLocation()
-  },[])
-  
+  useEffect(() => {
+    getUserLocation();
+  }, []);
+
   const {
     data: currencies,
     error,
@@ -93,7 +89,7 @@ const Currency = () => {
           value={initialCurrency}
           onChange={(e) => mutation.mutate(e.target.value)}
         >
-          {currencies.map((currency) => (
+          {currencies?.map((currency) => (
             <option key={currency.currency} value={currency.currency}>
               {currency.currency}
             </option>

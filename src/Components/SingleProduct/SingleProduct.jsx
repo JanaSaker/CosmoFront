@@ -150,7 +150,6 @@ function SingleProduct() {
       `http://localhost:8000/api/getAllproductInfo/${productSKU}`,
       { params: { locale: selectedLang } }
     );
-    
 
     // If the product already exists in the cart
     if (existingItemIndex !== -1) {

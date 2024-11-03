@@ -31,11 +31,10 @@ function Footer() {
         { email: emailSub }
       );
       if (res.status === 200) {
-          await axios.post(
-            "http://localhost:8000/api/mailing-list-email",
-            { email: emailSub }
-          );
-        }
+        await axios.post("http://localhost:8000/api/mailing-list-email", {
+          email: emailSub,
+        });
+      }
       setPopUpInfoEmail({ message: res.data.message, success: true });
       setEmailSub("");
     } catch (error) {

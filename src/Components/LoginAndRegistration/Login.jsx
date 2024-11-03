@@ -90,9 +90,9 @@ function Login() {
           email: email,
           Password: password,
         })
-       
+
         .then((response) => {
-          console.log("userLoginn", response.data)
+          console.log("userLoginn", response.data);
           if (response.status === 200 && response.data && response.data.user) {
             const obfuscatedUserId = obfuscateUserId(response.data.user.id);
             localStorage.setItem("clientInfo", obfuscatedUserId);

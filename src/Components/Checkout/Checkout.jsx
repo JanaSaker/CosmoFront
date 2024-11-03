@@ -15,9 +15,8 @@ function Checkout() {
   const [shippingFee, setShippingFee] = useState("");
   const [currencyValue, setCurrencyValue] = useState(1);
   const currencyUsed = localStorage.getItem("currencyUsed") || "";
-  const [promoCode, setPromoCode] = useState('');
-  const [message, setMessage] = useState(''); // For success/error messages
-  
+  const [promoCode, setPromoCode] = useState("");
+  const [message, setMessage] = useState(""); // For success/error messages
 
   const getCountry = JSON.parse(localStorage.getItem("country")) || {};
   const [Country, setCountry] = useState([]);
@@ -179,8 +178,8 @@ function Checkout() {
         await axios.post(
           `http://localhost:8000/api/order-status-update/${orderId}`,
           {
-            status: 'Open order',
-            itemStatus:'Allocated'
+            status: "Open order",
+            itemStatus: "Allocated",
           }
         );
 
@@ -225,8 +224,8 @@ function Checkout() {
       city,
       countryName: getCountry.name,
       zipCode,
-      currencyRate:currencyValue,
-      currency:currencyUsed,
+      currencyRate: currencyValue,
+      currency: currencyUsed,
       apartment,
       product: cartItems.product?.map((item) => ({
         productName: item.productName,
@@ -289,7 +288,6 @@ function Checkout() {
     zipCode,
   ]);
 
-
   const getCountries = async () => {
     const res = await axios.get(
       "http://localhost:8000/api/shipping-countries",
@@ -310,10 +308,9 @@ function Checkout() {
   // To fetch User Address When Logged In
 
   useEffect(() => {
-    if(user){
+    if (user) {
       fetchUserAddress();
     }
-    
   }, []);
 
   const fetchUserAddress = async () => {
@@ -448,19 +445,22 @@ function Checkout() {
 
   const handlePromoCode = async (e) => {
     e.preventDefault(); // Prevent page from refreshing on form submission
-    
+
     try {
-      const res = await axios.post(`http://localhost:8000/api/cart/${carthidden}/apply-promo`, {
-        promo_code: promoCode, // Correct key-value pairing for the promo code
-      });
-     
-      getProductsInCart()
+      const res = await axios.post(
+        `http://localhost:8000/api/cart/${carthidden}/apply-promo`,
+        {
+          promo_code: promoCode, // Correct key-value pairing for the promo code
+        }
+      );
+
+      getProductsInCart();
       // Update the message and total based on response
-      
+
       setMessage(res.data.message);
     } catch (err) {
       // Handle errors (e.g., invalid promo code, network issues)
-      setMessage(err.response?.data?.message || 'Something went wrong');
+      setMessage(err.response?.data?.message || "Something went wrong");
     }
   };
 
@@ -506,9 +506,7 @@ function Checkout() {
               </h1>
             </div>
             <div className="h-[fit-content]  px-[3.5%]">
-
-            
-             {/* <div className="bg-[white]  w-[29%] mb-[1%] p-[1%]">
+              {/* <div className="bg-[white]  w-[29%] mb-[1%] p-[1%]">
                 
               <p className="font-[FahKwang] text-[20px] pb-[1%]">PROMO CODE</p>
     
@@ -1000,7 +998,7 @@ function Checkout() {
                     </svg>
                   </div>
                 )}
-  
+
                 <div className=" bg-white px-[5%] xl:px-[2%] py-[3%] flex flex-col justify-between rounded-[2px] h-[100%]  w-[100%]">
                   <div className="w-[100%]">
                     <p className="font-[FahKwang] pb-[3%] text-[20px]">
@@ -1126,8 +1124,6 @@ function Checkout() {
                 </div>
               </div>
             </form>
-
-           
           </div>
         </div>
       )}

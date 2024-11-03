@@ -75,9 +75,9 @@ function Address() {
 
       if (res.data.message === "User Registered Successfully") {
         setRegisterResponse(true);
-        await axios.post(`http://localhost:8000/api/email-after-singup`,
-        {email:res.data.user.Email}
-        )
+        await axios.post(`http://localhost:8000/api/email-after-singup`, {
+          email: res.data.user.Email,
+        });
         localStorage.removeItem("clientReg");
         return res.data.user;
       } else {

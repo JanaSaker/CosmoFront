@@ -12,7 +12,6 @@ function OnlinePaymentRedirect() {
     checkOnlinePaymentStatus();
     // updateOrderStatus();
   }, [orderId]);
- 
 
   const checkOnlinePaymentStatus = async () => {
     await axios.post(`http://localhost:8000/api/decreaseProduct/${orderId}`);
@@ -69,8 +68,8 @@ function OnlinePaymentRedirect() {
         city: orderInfo.city,
         countryName: orderInfo.shipping_country.country_name,
         zipCode: orderInfo.zipCode,
-        currencyRate:orderInfo.currencyRate,
-        currency:orderInfo.currency,
+        currencyRate: orderInfo.currencyRate,
+        currency: orderInfo.currency,
         apartment: orderInfo.apartment,
         product:
           cartItems.product?.map((item) => ({
@@ -81,15 +80,14 @@ function OnlinePaymentRedirect() {
             productSKU: item.productSKU,
             media1: item.media1,
           })) || [],
-          
       };
 
       await axios.post(
         "http://localhost:8000/api/orderConfirmation",
         emailInfo
       );
-     await updateOrderStatus();
-     navigateToThankYou();
+      await updateOrderStatus();
+      navigateToThankYou();
     } catch (error) {
       console.error("Error fetching order data:", error);
     }
@@ -108,8 +106,6 @@ function OnlinePaymentRedirect() {
     );
     return res.data;
   };
-
-  
 
   return (
     <div className="text-[18px] md:text-[15px] gap-[5%] h-[70vh] w-[100%] flex  flex-col justify-center items-center">

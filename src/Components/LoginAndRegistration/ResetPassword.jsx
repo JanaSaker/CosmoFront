@@ -35,14 +35,17 @@ function ResetPassword() {
         `http://localhost:8000/api/reset-password-update/${user}`,
         {
           password: newPassword,
-        } 
+        }
       );
       setLoadingUpdate(false);
       if (res.status === 200) {
         setUpdateResponse(true);
-       await axios.post(`http://localhost:8000/api/email-after-reseting-password`,{
-        email:res.data.email
-       }) 
+        await axios.post(
+          `http://localhost:8000/api/email-after-reseting-password`,
+          {
+            email: res.data.email,
+          }
+        );
       } else {
         setError("Invalid user ID. Please try again.");
       }

@@ -98,7 +98,7 @@ function CartComponent() {
 
   const obfuscatedCart = localStorage.getItem("cartInfo");
   const carthidden = obfuscatedCart ? extractCartId(obfuscatedCart) : null;
-  const cartId=carthidden
+  const cartId = carthidden;
   const getProductsInCart = async () => {
     setLoadingItems(true);
     const cart = JSON.parse(localStorage.getItem("cart")) || [];
@@ -228,52 +228,53 @@ function CartComponent() {
 
   const updateItemStatus = async (products) => {
     try {
-        await axios.post(`http://localhost:8000/api/update-item-status/${cartId}`, {
-            products: products, // Send the products array
-        });
+      await axios.post(
+        `http://localhost:8000/api/update-item-status/${cartId}`,
+        {
+          products: products, // Send the products array
+        }
+      );
     } catch (error) {
-        console.error('Error updating item status:', error);
-        // Optionally, handle errors or show a notification to the user
+      console.error("Error updating item status:", error);
+      // Optionally, handle errors or show a notification to the user
     }
-};
+  };
 
-const handleRemove = async (productId, selectedSize) => {
+  const handleRemove = async (productId, selectedSize) => {
     const updatedCart = cart.filter((item) => {
-        return !(
-            String(item.productId) === String(productId) &&
-            String(item.selectedSize) === String(selectedSize)
-        );
+      return !(
+        String(item.productId) === String(productId) &&
+        String(item.selectedSize) === String(selectedSize)
+      );
     });
 
     updateCartState(updatedCart);
     updateProdWeight(updatedCart);
-    
+
     // Prepare the product to remove
     const productsToRemove = [
-        {
-            size_id: selectedSize,
-        },
+      {
+        size_id: selectedSize,
+      },
     ];
 
     await updateItemStatus(productsToRemove); // Call the new function
     await getProductsInCart();
-};
+  };
 
-const handleClearCart = async () => {
+  const handleClearCart = async () => {
     const updatedCart = []; // Clear the cart
     updateCartState(updatedCart); // Update the state with the empty cart
     updateProdWeight(updatedCart); // Update the product weight accordingly
 
     // Prepare the productsToRemove array to send
-    const productsToRemove = cart.map(item => ({
-        size_id: item.selectedSize, // Assuming you want to remove all sizes in the cart
+    const productsToRemove = cart.map((item) => ({
+      size_id: item.selectedSize, // Assuming you want to remove all sizes in the cart
     }));
 
     await updateItemStatus(productsToRemove); // Call the new function
     await getProductsInCart();
-};
-
-
+  };
 
   useEffect(() => {
     let total = 0;
@@ -306,45 +307,42 @@ const handleClearCart = async () => {
   }, [subtotalAfterDiscount, countryPrice]);
 
   const updateCartInDatabase = async (updatedCart) => {
-   
-      const cartId = carthidden;
-      if (cartId) {
-        const cartInfo = {
-          subtotal: subtotal,
-          subtotalAfterDiscount:subtotalAfterDiscount,
-          shippingFee: countryPrice,
-          tax: 0,
-          total: total,
-          status: "Added To Cart",
-          shipping_country_id: selectedCountry,
-          products: updatedCart.map((item) => {
-            const product = products.find(
-              (p) => String(p.size.id) === String(item.selectedSize)
-            );
-            return {
-              product_id: item.productId,
-              quantity: item.quantity,
-              size_id: item.selectedSize,
-              productPrice: product
-                ? product.product.productSale &&
-                  product.product.productSale !== 0
-                  ? (
-                      product.product.productPrice *
-                      (1 - product.product.productSale / 100)
-                    ).toFixed(2)
-                  : product.product.productPrice
-                : 0,
-              totalWeight: product ? product.productWeight * item.quantity : 0,
-            };
-          }),
-        };
-        const res = await axios.post(
-          `http://localhost:8000/api/edit-cart/${cartId}`,
-          { ...cartInfo, _method: "PATCH" }
-        );
-        return res.data;
-      }
-   
+    const cartId = carthidden;
+    if (cartId) {
+      const cartInfo = {
+        subtotal: subtotal,
+        subtotalAfterDiscount: subtotalAfterDiscount,
+        shippingFee: countryPrice,
+        tax: 0,
+        total: total,
+        status: "Added To Cart",
+        shipping_country_id: selectedCountry,
+        products: updatedCart.map((item) => {
+          const product = products.find(
+            (p) => String(p.size.id) === String(item.selectedSize)
+          );
+          return {
+            product_id: item.productId,
+            quantity: item.quantity,
+            size_id: item.selectedSize,
+            productPrice: product
+              ? product.product.productSale && product.product.productSale !== 0
+                ? (
+                    product.product.productPrice *
+                    (1 - product.product.productSale / 100)
+                  ).toFixed(2)
+                : product.product.productPrice
+              : 0,
+            totalWeight: product ? product.productWeight * item.quantity : 0,
+          };
+        }),
+      };
+      const res = await axios.post(
+        `http://localhost:8000/api/edit-cart/${cartId}`,
+        { ...cartInfo, _method: "PATCH" }
+      );
+      return res.data;
+    }
   };
 
   const updateCartState = (updatedCart) => {
@@ -419,7 +417,7 @@ const handleClearCart = async () => {
     const cartId = carthidden;
     const cartInfo = {
       subtotal: subtotal,
-      subtotalAfterDiscount:subtotalAfterDiscount,
+      subtotalAfterDiscount: subtotalAfterDiscount,
       shippingFee: countryPrice,
       tax: 0,
       total: total,
@@ -449,15 +447,14 @@ const handleClearCart = async () => {
 
     try {
       setLoading(true);
-    
-        const res = await axios.post(
-          `http://localhost:8000/api/edit-cart/${cartId}`,
-          { ...cartInfo, _method: "PATCH" }
-        );
 
-        navigate("/checkout");
-        return res.data;
-     
+      const res = await axios.post(
+        `http://localhost:8000/api/edit-cart/${cartId}`,
+        { ...cartInfo, _method: "PATCH" }
+      );
+
+      navigate("/checkout");
+      return res.data;
     } catch (error) {
       console.error("Error adding cart to database:", error);
     } finally {
