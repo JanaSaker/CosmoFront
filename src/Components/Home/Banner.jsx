@@ -1,8 +1,7 @@
 import { useEffect } from "react";
-import cosmovid from "../../images/Home/cosmo.mp4"
 import parrot from "../../images/Home/parrot peach.png"
 import { useTranslation } from "react-i18next";
-import banner from "../../images/Home/newBanner.png"
+import banner from "../../images/Home/JK-Catena-Blk-banner.jpg"
 
 function Banner() {
   const [t, i18n] = useTranslation("global");

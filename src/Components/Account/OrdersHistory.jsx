@@ -156,7 +156,7 @@ function OrdersHistory() {
                         <p>
                           <strong>{t("dashboard.orders.orderId")}</strong>
                         </p>
-                        <p> {order.id}</p>
+                        <p>OR{order.cart_id}-{order.id}</p>
                       </div>
                       <div
                         className={`text-[12px] gap-[3px] flex w-[fit-content] ${

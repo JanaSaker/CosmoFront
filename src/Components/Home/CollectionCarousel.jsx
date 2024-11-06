@@ -7,7 +7,6 @@ import axios from "axios";
 import { useQuery } from "react-query";
 import { Link } from "react-router-dom";
 import "swiper/swiper-bundle.css";
-import ex from "../../images/Home/collectionNew.jpg";
 import loaderParrot from "../../images/Loader/cosmo_website_loader_transparent_Fast.gif";
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";

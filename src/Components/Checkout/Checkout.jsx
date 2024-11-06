@@ -168,6 +168,7 @@ function Checkout() {
 
         const res = await axios.post("http://localhost:8000/api/order", data);
         const orderId = res.data.order.id;
+        const cartId= res.data.order.cart_id
 
         await axios.post("http://localhost:8000/api/payment", {
           paymentMethod: "COD",
@@ -187,7 +188,7 @@ function Checkout() {
           `http://localhost:8000/api/decreaseProduct/${orderId}`
         );
 
-        await sendConfirmationEmail(orderId);
+        await sendConfirmationEmail(orderId, cartId);
         navigate(`/order-successful/${orderId}`);
         setOrderLoading(false);
       } catch (error) {
@@ -198,9 +199,10 @@ function Checkout() {
   };
 
   // Function to send confirmation email
-  const sendConfirmationEmail = async (orderId) => {
+  const sendConfirmationEmail = async (orderId, cartId) => {
     const emailInfo = {
       orderId,
+      cartId,
       email,
       subtotal,
       shippingFee,

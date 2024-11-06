@@ -268,7 +268,7 @@ function Navbar() {
 
       <div className=" sticky top-0 z-50 w-[100%] ">
         <div
-          className={`h-[80px] xl:h-[70px] lg:h-[55px] flex flex-wrap text-[#082252] justify-center items-center  lg:hidden ${
+          className={`h-[80px]  xl:h-[70px] lg:h-[55px] flex flex-wrap text-[#082252] justify-center items-center  lg:hidden ${
             isArabic ? "flex-row-reverse" : ""
           }`}
         >
@@ -542,8 +542,8 @@ function Navbar() {
 
         {/* Responsive section */}
 
-        <div className="h-[80px]   lg:flex flex-wrap p-[2%] text-white justify-between items-center bg-[#082252] hidden">
-          <div className=" w-[35%] ">
+        <div className="h-[80px] lg:flex flex-wrap p-[2%] text-white justify-between items-center bg-[#082252] hidden">
+          <div className=" w-[25%] md:w-[35%] ">
             <div className="flex items-center justify-evenly gap-[2%] ">
               {menuOpen ? (
                 <AiOutlineClose
@@ -581,12 +581,12 @@ function Navbar() {
 
           <Link
             to="/"
-            className="md:w-[20%] sm:w-[25%] lg:w-[15%]  h-[100%] flex justify-center items-center "
+            className="md:w-[20%] sm:w-[25%] lg:w-[15%] h-[100%] flex justify-center items-center "
           >
             <img src={logo} alt="cosmo-logo" className="  "></img>
           </Link>
 
-          <div className="flex  justify-evenly md:w-[35%] lg:w-[25%]  ">
+          <div className="flex justify-evenly md:w-[35%] lg:w-[25%]  ">
             <div>
               <GrSearch
                 className="w-[18px] h-[18px] cursor-pointer"

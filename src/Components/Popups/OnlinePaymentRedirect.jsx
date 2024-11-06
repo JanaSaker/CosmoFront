@@ -42,9 +42,9 @@ function OnlinePaymentRedirect() {
       if (!cartItems) {
         throw new Error("Cart items information is not available.");
       }
-
       const emailInfo = {
         orderId,
+        cartId:orderInfo.cart_id,
         email: orderInfo.email,
         subtotal: orderInfo.totalAmount - orderInfo.shippingFee,
         shippingFee: orderInfo.shippingFee,

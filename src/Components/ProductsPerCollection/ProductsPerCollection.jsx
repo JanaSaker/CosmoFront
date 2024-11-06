@@ -7,7 +7,6 @@ import saleFlag from "../../images/Products/sales-flag-blue.png";
 import { useQuery } from "react-query";
 import { useTranslation } from "react-i18next";
 import fallout from "../../images/Products/C-image-missing.png";
-import test from "../../images/Home/Banner3.jpg";
 
 function ProductsPerCollection() {
   const { collectionLink } = useParams();
