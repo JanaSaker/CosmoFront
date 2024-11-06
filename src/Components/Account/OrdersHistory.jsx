@@ -153,7 +153,7 @@ function OrdersHistory() {
                           isArabic ? " flex-row-reverse" : ""
                         }`}
                       >
-                        <p>
+                        <p> 
                           <strong>{t("dashboard.orders.orderId")}</strong>
                         </p>
                         <p>OR{order.cart_id}-{order.id}</p>
