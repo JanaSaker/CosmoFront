@@ -228,7 +228,7 @@ function SingleProduct() {
       const obfuscatedCartId = obfuscateCartId(res.data.cart.id);
       localStorage.setItem("cartInfo", obfuscatedCartId);
     }
-
+      localStorage.setItem("cartNumber", res.data.cart.uniqueCartId);
     setLoadAddToCart(false);
 
     // Update localStorage with the new cart state

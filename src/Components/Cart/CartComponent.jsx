@@ -415,52 +415,82 @@ function CartComponent() {
 
   const addCartToDbForGuest = async () => {
     const cartId = carthidden;
-    const cartInfo = {
-      subtotal: subtotal,
-      subtotalAfterDiscount: subtotalAfterDiscount,
-      shippingFee: countryPrice,
-      tax: 0,
-      total: total,
-      status: "Reached Checkout",
-      shipping_country_id: selectedCountry,
-      products: cart.map((item) => {
-        const product = products.find(
-          (p) => String(p.size.id) === String(item.selectedSize)
-        );
-        return {
-          product_id: item.productId,
-          quantity: item.quantity,
-          size_id: item.selectedSize,
-          productPrice: product
-            ? product.product.productSale && product.product.productSale !== 0
-              ? (
-                  product.product.productPrice *
-                  (1 - product.product.productSale / 100)
-                ).toFixed(2)
-              : product.product.productPrice
-            : 0,
-
-          totalWeight: product ? product.productWeight * item.quantity : 0,
-        };
-      }),
-    };
-
-    try {
-      setLoading(true);
-
-      const res = await axios.post(
-        `http://localhost:8000/api/edit-cart/${cartId}`,
-        { ...cartInfo, _method: "PATCH" }
+    const cartRefNumber = localStorage.getItem("cartNumber");
+  const cartInfo = {
+    subtotal: subtotal,
+    subtotalAfterDiscount: subtotalAfterDiscount,
+    shippingFee: countryPrice,
+    tax: 0,
+    total: total,
+    status: "Reached Checkout",
+    shipping_country_id: selectedCountry,
+    products: cart.map((item) => {
+      const product = products.find(
+        (p) => String(p.size.id) === String(item.selectedSize)
       );
+      return {
+        product_id: item.productId,
+        quantity: item.quantity,
+        size_id: item.selectedSize,
+        productPrice: product
+          ? product.product.productSale && product.product.productSale !== 0
+            ? (
+                product.product.productPrice *
+                (1 - product.product.productSale / 100)
+              ).toFixed(2)
+            : product.product.productPrice
+          : 0,
 
-      navigate("/checkout");
-      return res.data;
-    } catch (error) {
-      console.error("Error adding cart to database:", error);
-    } finally {
-      setLoading(false);
+        totalWeight: product ? product.productWeight * item.quantity : 0,
+      };
+    }),
+  };
+    if (cartId) {
+      const response = await axios.get(
+        `http://localhost:8000/api/single-cart/${cartId}`
+      );
+      const cartReferenceNumber = response.data.message.uniqueCartId;
+    
+      if (cartRefNumber === cartReferenceNumber) {
+        try {
+          setLoading(true);
+
+          const res = await axios.post(
+            `http://localhost:8000/api/edit-cart/${cartId}`,
+            { ...cartInfo, _method: "PATCH" }
+          );
+
+          navigate("/checkout");
+          return res.data;
+        } catch (error) {
+          console.error("Error adding cart to database:", error);
+        } finally {
+          setLoading(false);
+        }
+      } else {
+       createCartForAll(cartInfo)
+      }
+    } else {
+     createCartForAll(cartInfo);
     }
   };
+
+  const createCartForAll = async (cartInfo) => {
+    console.log("cartINfoooo", cartInfo)
+     const res = await axios.post(
+        "http://localhost:8000/api/add-cart-for-all",
+        cartInfo
+      );
+
+      const obfuscatedCartId = obfuscateCartId(res.data.cart.id);
+      localStorage.setItem("cartInfo", obfuscatedCartId);
+
+      localStorage.setItem("cartNumber", res.data.cart.uniqueCartId);
+
+      navigate("/checkout");
+      window.dispatchEvent(new Event("storage"));
+    
+  }
 
   return (
     <>

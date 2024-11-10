@@ -168,7 +168,8 @@ function Checkout() {
 
         const res = await axios.post("http://localhost:8000/api/order", data);
         const orderId = res.data.order.id;
-        const cartId= res.data.order.cart_id
+        const cartId = res.data.order.cart_id
+        const cartRefNumber= res.data.order.cart.uniqueCartId
 
         await axios.post("http://localhost:8000/api/payment", {
           paymentMethod: "COD",
@@ -189,7 +190,7 @@ function Checkout() {
         );
 
         await sendConfirmationEmail(orderId, cartId);
-        navigate(`/order-successful/${orderId}`);
+        navigate(`/order-successful/${cartRefNumber}`);
         setOrderLoading(false);
       } catch (error) {
         console.error("Error submitting COD order:", error);

@@ -51,14 +51,11 @@ function App() {
             path="/products/department/:departmentLink"
             Component={ProductsPerDepartmentPage}
           />
-           <Route
+          <Route
             path="/products/collection"
             Component={AllProductsPerCollectionPage}
           />
-           <Route
-            path="/products/sale"
-            Component={AllProductsOnSalePage}
-          />
+          <Route path="/products/sale" Component={AllProductsOnSalePage} />
           <Route
             path="/collection/:collectionLink"
             Component={ProductsPerCollectionPage}
@@ -67,15 +64,15 @@ function App() {
             path="/subcategory/products/:subcategoryLink"
             Component={ProductsPerSubcategoryPage}
           />
-            <Route
-            path="/products"
-            Component={AllProductsForSearchPage}
-          />
+          <Route path="/products" Component={AllProductsForSearchPage} />
           <Route
             path="/category/products/:categoryLink"
             Component={ProductsPerCategoryPage}
           />
-          <Route path="/sale/products/:saleLink" Component={ProductsOnSalePage} />
+          <Route
+            path="/sale/products/:saleLink"
+            Component={ProductsOnSalePage}
+          />
           <Route
             path="/single/product/:productLink/:productSKU"
             Component={SingleProductPage}
@@ -91,7 +88,7 @@ function App() {
           <Route path="/exchange-policy" Component={ExchangePolicyPage} />
           <Route path="/size-chart" Component={SizeChartPage} />
           <Route
-            path="/order-successful/:orderId"
+            path="/order-successful/:cartRefNumber"
             Component={OrderSuccessfulPage}
           />
           <Route path="/shipping-policy" Component={ShippingPolicyPage} />
@@ -109,14 +106,8 @@ function App() {
             path="/order-canceled/:orderId"
             Component={OrderCanceledPage}
           />
-          <Route
-            path="/error-404"
-            Component={DoesntExistPage}
-          />
-           <Route
-            path="/manage-address"
-            Component={ManageAddressPage}
-          />
+          <Route path="/error-404" Component={DoesntExistPage} />
+          <Route path="/manage-address" Component={ManageAddressPage} />
         </Routes>
       </CartProvider>
     </div>

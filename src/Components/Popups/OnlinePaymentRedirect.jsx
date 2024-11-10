@@ -23,6 +23,7 @@ function OnlinePaymentRedirect() {
     try {
       const res = await axios.get(`http://localhost:8000/api/order/${orderId}`);
       const orderInfo = res.data.message;
+       const cartRefNumber = res.data.message.cart.uniqueCartId;
       if (!orderInfo) {
         throw new Error("Order information is not available.");
       }
@@ -87,13 +88,13 @@ function OnlinePaymentRedirect() {
         emailInfo
       );
       await updateOrderStatus();
-      navigateToThankYou();
+      navigateToThankYou(cartRefNumber);
     } catch (error) {
       console.error("Error fetching order data:", error);
     }
   };
-  const navigateToThankYou = () => {
-    navigate(`/order-successful/${orderId}`);
+  const navigateToThankYou = (cartRefNumber) => {
+    navigate(`/order-successful/${cartRefNumber}`);
   };
 
   const updateOrderStatus = async () => {

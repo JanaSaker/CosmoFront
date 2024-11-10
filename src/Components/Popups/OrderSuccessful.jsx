@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 function OrderSuccessful() {
   const { orderId } = useParams();
+  const {cartRefNumber}=useParams()
   const [t, i18n] = useTranslation("global");
   const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
   const selectedLang = localStorage.getItem("lang");
@@ -43,12 +44,21 @@ function OrderSuccessful() {
     window.dispatchEvent(new Event("storage"));
   }, []);
 
-  const updateCartStatus = async () => {
+const updateCartStatus = async () => {
+  try {
     const res = await axios.get(
-      `http://localhost:8000/api/cart-status-update/${orderId}`
+      `http://localhost:8000/api/cart-status-update/${cartRefNumber}`
     );
     return res.data;
-  };
+  } catch (error) {
+    if (error.response && error.response.status === 404) {
+      console.error("The Cart Doesn't Exist");
+    } else {
+      // Handle other errors if needed
+      console.error("An error occurred", error);
+    }
+  }
+};
 
   return (
     <div className="w-[100%] h-[90vh]">
