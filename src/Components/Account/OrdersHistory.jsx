@@ -48,6 +48,8 @@ function OrdersHistory() {
         params: { locale: selectedLang },
       }
     );
+    if (res.data.orders.oldOrder === 1) {
+    }
     return res.data.orders;
   });
 
@@ -147,31 +149,48 @@ function OrdersHistory() {
                         : "md:text-[12px]"
                     }`}
                   >
-                    <div className={` ${isArabic ? "text-right" : ""}`}>
-                      <div
-                        className={`text-[12px] gap-[3px] flex ${
-                          isArabic ? " flex-row-reverse" : ""
-                        }`}
-                      >
-                        <p> 
-                          <strong>{t("dashboard.orders.orderId")}</strong>
-                        </p>
-                        <p>OR{order.cart_id}-{order.id}</p>
-                      </div>
-                      <div
-                        className={`text-[12px] gap-[3px] flex w-[fit-content] ${
-                          isArabic ? " flex-row-reverse" : ""
-                        }`}
-                      >
-                        <p className="pb-[1%]">
-                          {t("dashboard.orders.orderDate")}
-                        </p>
-                        <p>
-                          {" "}
-                          {new Date(order.created_at).toLocaleDateString()}
-                        </p>
-                      </div>
+                    <div className={`${isArabic ? "text-right" : ""}`}>
+                      {order.oldOrder === 0 ? (
+                        <>
+                          <div
+                            className={`text-[12px] gap-[3px] flex ${
+                              isArabic ? "flex-row-reverse" : ""
+                            }`}
+                          >
+                            <p>
+                              <strong>{t("dashboard.orders.orderId")}</strong>
+                            </p>
+                            <p>
+                              OR{order.cart_id}-{order.id}
+                            </p>
+                          </div>
+                          <div
+                            className={`text-[12px] gap-[3px] flex w-[fit-content] ${
+                              isArabic ? "flex-row-reverse" : ""
+                            }`}
+                          >
+                            <p className="pb-[1%]">
+                              {t("dashboard.orders.orderDate")}
+                            </p>
+                            <p>
+                              {new Date(order.created_at).toLocaleDateString()}
+                            </p>
+                          </div>
+                        </>
+                      ) : (
+                        <div
+                          className={`text-[12px] gap-[3px] flex ${
+                            isArabic ? "flex-row-reverse" : ""
+                          }`}
+                        >
+                          <p>
+                            <strong>{t("dashboard.orders.orderId")}</strong>
+                          </p>
+                          <p>{order.oldOrderId}</p>
+                        </div>
+                      )}
                     </div>
+
                     {/* <div>
                       {order.status === "Delivered" ? (
                         <p className="h-[30px] w-[100px] flex justify-center items-center bg-[#95c09592] text-[#49b349]">
@@ -184,6 +203,7 @@ function OrdersHistory() {
                       )}
                     </div> */}
                   </div>
+                  {console.log("order.cart", order.cart.product)}
                   {order.cart.product.map((product) => (
                     <div
                       key={product.sizeDetails.id}
@@ -193,6 +213,9 @@ function OrdersHistory() {
                           : "md:text-[12px]"
                       }`}
                     >
+                      {console.log("product", product.pivot.productName)}
+                      {console.log("product", product.pivot.productSize)}
+                      {console.log("product", product.pivot.ProductSKU)}
                       <div
                         className={`lg:w-[auto] flex justify-start gap-[2%] items-center w-[30%] ${
                           isArabic
@@ -205,80 +228,165 @@ function OrdersHistory() {
                           alt={product.productName}
                           className="h-[100px] w-[70px] object-contain "
                         />
-                        <div
-                          className={`w-[fit-content]  ${
-                            isArabic ? "text-right" : ""
-                          }`}
-                        >
-                          <p className=" w-[fit-content]">
-                            {product.productName}
-                          </p>
-                          <p>{product.sizeDetails.size}</p>
-                          <p className="text-[#E79E7F]">
-                            {product.productSale ? (
-                              `${product.productSale}% off`
-                            ) : (
-                              <></>
-                            )}
-                          </p>
-                        </div>
+                        {!product.pivot.productName ? (
+                          <div
+                            className={`w-[fit-content]  ${
+                              isArabic ? "text-right" : ""
+                            }`}
+                          >
+                            <p className=" w-[fit-content]">
+                              {product.productName}
+                            </p>
+                            <p>{product.sizeDetails.size}</p>
+                            <p className="text-[#E79E7F]">
+                              {product.productSale ? (
+                                `${product.productSale}% off`
+                              ) : (
+                                <></>
+                              )}
+                            </p>
+                          </div>
+                        ) : (
+                          <div
+                            className={`w-[fit-content]  ${
+                              isArabic ? "text-right" : ""
+                            }`}
+                          >
+                            <p className=" w-[fit-content]">
+                              {product.pivot.productName},{" "}
+                              {product.pivot.ProductSKU}
+                            </p>
+                            <p>{product.pivot.productSize}</p>
+                            <p className="text-[#E79E7F]">
+                              {product.productSale ? (
+                                `${product.productSale}% off`
+                              ) : (
+                                <></>
+                              )}
+                            </p>
+                          </div>
+                        )}
                       </div>
-                      <p>
-                        {(
-                          product.pivot.productPrice * order.currencyRate
-                        ).toFixed(2)}{" "}
-                        {order.currency}
-                      </p>
-                      <p>x {product.pivot.quantity}</p>
-                      <p>
-                        {(
-                          product.pivot.productPrice *
-                          order.currencyRate *
-                          product.pivot.quantity
-                        ).toFixed(2)}{" "}
-                        {order.currency}
-                      </p>
+                      <>
+                        {order.oldOrder === 0 ? (
+                          <>
+                            {" "}
+                            <p>
+                              {(
+                                product.pivot.productPrice * order.currencyRate
+                              ).toFixed(2)}{" "}
+                              {order.currency}
+                            </p>
+                            <p>x {product.pivot.quantity}</p>
+                            <p>
+                              {(
+                                product.pivot.productPrice *
+                                order.currencyRate *
+                                product.pivot.quantity
+                              ).toFixed(2)}{" "}
+                              {order.currency}
+                            </p>
+                          </>
+                        ) : (
+                          <>
+                            <p>
+                              {product.pivot.productPrice}
+                              {order.currency}
+                            </p>
+                            <p>x {product.pivot.quantity}</p>
+                            <p>
+                              {product.pivot.productPrice *
+                                product.pivot.quantity}
+                              {order.currency}
+                            </p>
+                          </>
+                        )}
+                      </>
                     </div>
                   ))}
-                  <div
-                    className={`gap-[5px] flex flex-col py-[2%] ${
-                      isArabic ? "" : "items-end"
-                    }`}
-                  >
+                  {order.oldOrder === 0 ? (
                     <div
-                      className={`text-[12px] md:text-[10px] gap-[3px] flex w-[fit-content] ${
-                        isArabic ? " flex-row-reverse" : ""
+                      className={`gap-[5px] flex flex-col py-[2%] ${
+                        isArabic ? "" : "items-end"
                       }`}
                     >
-                      <p>{t("cart.subtotal")} </p>
-                      <p>
-                        {(order.cart.subtotal * order.currencyRate).toFixed(2)}{" "}
-                        {order.currency}
-                      </p>
+                      <div
+                        className={`text-[12px] md:text-[10px] gap-[3px] flex w-[fit-content] ${
+                          isArabic ? " flex-row-reverse" : ""
+                        }`}
+                      >
+                        <p>{t("cart.subtotal")} </p>
+                        <p>
+                          {(order.cart.subtotal * order.currencyRate).toFixed(
+                            2
+                          )}{" "}
+                          {order.currency}
+                        </p>
+                      </div>
+                      <div
+                        className={`text-[12px] md:text-[10px] gap-[3px] flex w-[fit-content] ${
+                          isArabic ? " flex-row-reverse" : ""
+                        }`}
+                      >
+                        <p>{t("cart.shippingFee")} </p>
+                        <p>
+                          {(order.shippingFee * order.currencyRate).toFixed(2)}{" "}
+                          {order.currency}
+                        </p>
+                      </div>
+                      <div
+                        className={`text-[12px] md:text-[10px] gap-[3px] flex w-[fit-content] ${
+                          isArabic ? " flex-row-reverse" : ""
+                        }`}
+                      >
+                        <p>{t("cart.total")} </p>
+                        <p>
+                          {(order.totalAmount * order.currencyRate).toFixed(2)}{" "}
+                          {order.currency}
+                        </p>
+                      </div>
                     </div>
+                  ) : (
                     <div
-                      className={`text-[12px] md:text-[10px] gap-[3px] flex w-[fit-content] ${
-                        isArabic ? " flex-row-reverse" : ""
+                      className={`gap-[5px] flex flex-col py-[2%] ${
+                        isArabic ? "" : "items-end"
                       }`}
                     >
-                      <p>{t("cart.shippingFee")} </p>
-                      <p>
-                        {(order.shippingFee * order.currencyRate).toFixed(2)}{" "}
-                        {order.currency}
-                      </p>
+                      <div
+                        className={`text-[12px] md:text-[10px] gap-[3px] flex w-[fit-content] ${
+                          isArabic ? " flex-row-reverse" : ""
+                        }`}
+                      >
+                        <p>{t("cart.subtotal")} </p>
+                        <p>
+                          {order.cart.subtotal}
+                          {order.currency}
+                        </p>
+                      </div>
+                      <div
+                        className={`text-[12px] md:text-[10px] gap-[3px] flex w-[fit-content] ${
+                          isArabic ? " flex-row-reverse" : ""
+                        }`}
+                      >
+                        <p>{t("cart.shippingFee")} </p>
+                        <p>
+                          {order.shippingFee}
+                          {order.currency}
+                        </p>
+                      </div>
+                      <div
+                        className={`text-[12px] md:text-[10px] gap-[3px] flex w-[fit-content] ${
+                          isArabic ? " flex-row-reverse" : ""
+                        }`}
+                      >
+                        <p>{t("cart.total")} </p>
+                        <p>
+                          {order.totalAmount}
+                          {order.currency}
+                        </p>
+                      </div>
                     </div>
-                    <div
-                      className={`text-[12px] md:text-[10px] gap-[3px] flex w-[fit-content] ${
-                        isArabic ? " flex-row-reverse" : ""
-                      }`}
-                    >
-                      <p>{t("cart.total")} </p>
-                      <p>
-                        {(order.totalAmount * order.currencyRate).toFixed(2)}{" "}
-                        {order.currency}
-                      </p>
-                    </div>
-                  </div>
+                  )}
                 </div>
               ))}
           </div>
