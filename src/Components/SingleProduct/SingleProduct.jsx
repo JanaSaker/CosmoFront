@@ -124,6 +124,7 @@ function SingleProduct() {
     setLoadAddToCart(true);
     const quantity = 1;
     const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartNumber= localStorage.getItem("cartNumber") || []
     const productId = productData.id;
     let sizeInfo;
     let existingItemIndex;
@@ -188,10 +189,11 @@ function SingleProduct() {
     }
 
     // Store in the user's cart if authenticated
+
     const userId = {
       user_auth_id: user,
       status: "Added To Cart",
-      cartId: carthidden,
+      cartId: cartNumber,
       ipAddress: location.ip,
       region: location.country.name,
       city: location.city.name,
@@ -213,7 +215,7 @@ function SingleProduct() {
         },
       ],
     };
-
+console.log("userID", userId);
     const res = await axios.post(
       "http://localhost:8000/api/add-cart-for-all",
       userId

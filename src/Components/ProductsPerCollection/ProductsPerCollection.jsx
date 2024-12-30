@@ -159,11 +159,13 @@ function ProductsPerCollection() {
                         : " w-[80%] text-[2vw] 2xl:w-[100%] "
                     }`}
                   >
-                    {t("collectionPage.p1")}
+                    {isArabic
+                      ? collectionTitle.collection.collectionSubtitle_ar
+                      : collectionTitle.collection.collectionSubtitle}
                   </h1>
-                  <h2 className=" w-[100%] text-[1.2vw] lg:text-[1.5vw] md:text-[2.5vw]">
+                  {/* <h2 className=" w-[100%] text-[1.2vw] lg:text-[1.5vw] md:text-[2.5vw]">
                     {t("collectionPage.p2")}
-                  </h2>
+                  </h2> */}
                   <p
                     className={` pt-[5%] md:text-[10px] md:w-[70%] sm:w-[90%] leading-[1] ${
                       isArabic
@@ -171,7 +173,9 @@ function ProductsPerCollection() {
                         : "xl:text-[12px] text-[15px]"
                     }`}
                   >
-                    {t("collectionPage.p3")}
+                    {isArabic
+                      ? collectionTitle.collection.collectionDescription_ar
+                      : collectionTitle.collection.collectionDescription}
                   </p>
                   <div
                     className={`flex justify-center items-center md:hidden  ${

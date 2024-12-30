@@ -131,6 +131,10 @@ function Login() {
                     cartResponse.data.cart.id.toString()
                   );
                   localStorage.setItem("cartInfo", obfuscatedCartId);
+                    localStorage.setItem(
+                      "cartNumber",
+                      cartResponse.data.cart.uniqueCartId
+                    );
 
                   navigate("/");
                 } else {

@@ -161,7 +161,7 @@ function OrdersHistory() {
                               <strong>{t("dashboard.orders.orderId")}</strong>
                             </p>
                             <p>
-                              OR{order.cart_id}-{order.id}
+                              OR{order.cart.id}-{order.id}
                             </p>
                           </div>
                           <div
@@ -203,7 +203,7 @@ function OrdersHistory() {
                       )}
                     </div> */}
                   </div>
-                  {console.log("order.cart", order.cart.product)}
+                  {console.log("order", order.cart.id)}
                   {order.cart.product.map((product) => (
                     <div
                       key={product.sizeDetails.id}
@@ -213,9 +213,7 @@ function OrdersHistory() {
                           : "md:text-[12px]"
                       }`}
                     >
-                      {console.log("product", product.pivot.productName)}
-                      {console.log("product", product.pivot.productSize)}
-                      {console.log("product", product.pivot.ProductSKU)}
+                     
                       <div
                         className={`lg:w-[auto] flex justify-start gap-[2%] items-center w-[30%] ${
                           isArabic
@@ -238,13 +236,7 @@ function OrdersHistory() {
                               {product.productName}
                             </p>
                             <p>{product.sizeDetails.size}</p>
-                            <p className="text-[#E79E7F]">
-                              {product.productSale ? (
-                                `${product.productSale}% off`
-                              ) : (
-                                <></>
-                              )}
-                            </p>
+                          
                           </div>
                         ) : (
                           <div
@@ -257,13 +249,7 @@ function OrdersHistory() {
                               {product.pivot.ProductSKU}
                             </p>
                             <p>{product.pivot.productSize}</p>
-                            <p className="text-[#E79E7F]">
-                              {product.productSale ? (
-                                `${product.productSale}% off`
-                              ) : (
-                                <></>
-                              )}
-                            </p>
+                          
                           </div>
                         )}
                       </div>

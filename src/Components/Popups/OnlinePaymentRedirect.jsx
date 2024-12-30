@@ -45,7 +45,7 @@ function OnlinePaymentRedirect() {
       }
       const emailInfo = {
         orderId,
-        cartId:orderInfo.cart_id,
+        cartId: orderInfo.cart.id,
         email: orderInfo.email,
         subtotal: orderInfo.totalAmount - orderInfo.shippingFee,
         shippingFee: orderInfo.shippingFee,

@@ -53,6 +53,7 @@ function Checkout() {
   const selectedLang = localStorage.getItem("lang");
   const [isChecked, setIsChecked] = useState(true);
 
+  const cartRefNumber = localStorage.getItem("cartNumber");
   useEffect(() => {
     const selectedLang = localStorage.getItem("lang");
     if (selectedLang) {
@@ -83,11 +84,12 @@ function Checkout() {
     setLoadCartItems(true);
     try {
       const res = await axios.get(
-        `http://localhost:8000/api/cartItems-checkout/${carthidden}`,
+        `http://localhost:8000/api/cartItems-checkout/${cartRefNumber}`,
         {
           params: { locale: selectedLang },
         }
       );
+      console.log("res.data", res.data)
       setCartItems(res.data);
       setTotal(res.data.total);
       setSubtotal(res.data.subtotal);
@@ -153,7 +155,7 @@ function Checkout() {
       totalAmount: total,
       currency: currencyUsed,
       currencyRate: currencyValue,
-      cart_id: carthidden,
+      cart_id: cartRefNumber,
       shipping_country_id: getCountry.id,
       user_auth_id: user,
     };
@@ -168,8 +170,8 @@ function Checkout() {
 
         const res = await axios.post("http://localhost:8000/api/order", data);
         const orderId = res.data.order.id;
-        const cartId = res.data.order.cart_id
-        const cartRefNumber= res.data.order.cart.uniqueCartId
+        const cartId = res.data.order.cart.id;
+        const cartRefNumber = res.data.order.cart.uniqueCartId;
 
         await axios.post("http://localhost:8000/api/payment", {
           paymentMethod: "COD",
@@ -380,7 +382,7 @@ function Checkout() {
       totalAmount: total,
       currency: currencyUsed,
       currencyRate: currencyValue,
-      cart_id: carthidden,
+      cart_id: cartRefNumber,
       shipping_country_id: getCountry.id,
       user_auth_id: user,
     };
@@ -1008,7 +1010,8 @@ function Checkout() {
                       {t("checkout.cartItems")}
                     </p>
                   </div>
-                  <div className="overflow-auto h-[250px] ">
+                    <div className="overflow-auto h-[250px] ">
+                      {console.log("cartITems", cartItems)}
                     {cartItems.product?.map((prodInfo) => (
                       <div
                         key={prodInfo.pivot.size_id}

@@ -31,6 +31,7 @@ function CartComponent() {
   const navigate = useNavigate();
   const [t, i18n] = useTranslation("global");
   const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
+  const cartRefNumber = localStorage.getItem("cartNumber");
 
   useEffect(() => {
     const selectedLang = localStorage.getItem("lang");
@@ -208,7 +209,7 @@ function CartComponent() {
   };
 
   const handleDecrease = async (productId, selectedSize) => {
-    const updatedCart = cart.map((item) => {
+    const updatedCart = cart?.map((item) => {
       if (
         String(item.productId) === String(productId) &&
         String(item.selectedSize) === String(selectedSize)
@@ -229,7 +230,7 @@ function CartComponent() {
   const updateItemStatus = async (products) => {
     try {
       await axios.post(
-        `http://localhost:8000/api/update-item-status/${cartId}`,
+        `http://localhost:8000/api/update-item-status/${cartRefNumber}`,
         {
           products: products, // Send the products array
         }
@@ -307,8 +308,8 @@ function CartComponent() {
   }, [subtotalAfterDiscount, countryPrice]);
 
   const updateCartInDatabase = async (updatedCart) => {
-    const cartId = carthidden;
-    if (cartId) {
+
+    if (cartRefNumber) {
       const cartInfo = {
         subtotal: subtotal,
         subtotalAfterDiscount: subtotalAfterDiscount,
@@ -317,7 +318,7 @@ function CartComponent() {
         total: total,
         status: "Added To Cart",
         shipping_country_id: selectedCountry,
-        products: updatedCart.map((item) => {
+        products: updatedCart?.map((item) => {
           const product = products.find(
             (p) => String(p.size.id) === String(item.selectedSize)
           );
@@ -338,7 +339,7 @@ function CartComponent() {
         }),
       };
       const res = await axios.post(
-        `http://localhost:8000/api/edit-cart/${cartId}`,
+        `http://localhost:8000/api/edit-cart/${cartRefNumber}`,
         { ...cartInfo, _method: "PATCH" }
       );
       return res.data;
@@ -445,18 +446,19 @@ function CartComponent() {
       };
     }),
   };
-    if (cartId) {
+    console.log("cartInfo", cartInfo);
+    if (cartRefNumber) {
       const response = await axios.get(
-        `http://localhost:8000/api/single-cart/${cartId}`
+        `http://localhost:8000/api/single-cart/${cartRefNumber}`
       );
       const cartReferenceNumber = response.data.message.uniqueCartId;
-    
+
       if (cartRefNumber === cartReferenceNumber) {
         try {
           setLoading(true);
 
           const res = await axios.post(
-            `http://localhost:8000/api/edit-cart/${cartId}`,
+            `http://localhost:8000/api/edit-cart/${cartRefNumber}`,
             { ...cartInfo, _method: "PATCH" }
           );
 
@@ -468,10 +470,10 @@ function CartComponent() {
           setLoading(false);
         }
       } else {
-       createCartForAll(cartInfo)
+        createCartForAll(cartInfo);
       }
     } else {
-     createCartForAll(cartInfo);
+      createCartForAll(cartInfo);
     }
   };
 

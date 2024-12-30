@@ -16,7 +16,7 @@ const getUserLocation = async () => {
     // const ipResponse = await axios.get("https://api.ipify.org?format=json");
     // const userIP = ipResponse.data.ip;
     const locationResponse = await axios.get(
-      `https://api.getgeoapi.com/v2/ip/check?api_key=67c2abd4453f3ffce46ac3b5954c59781981289d`
+      `https://api.getgeoapi.com/v2/ip/check?api_key=06d321c862bb04cf759e29b5f5adc30d2c857aba`
     );
     localStorage.setItem("location", JSON.stringify(locationResponse.data));
     return locationResponse.data;
