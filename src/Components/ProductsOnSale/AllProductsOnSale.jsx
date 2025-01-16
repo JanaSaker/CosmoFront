@@ -121,7 +121,7 @@ function AllProductsOnSale() {
                 key={index}
                 className="relative bg-[#eeeeee]   w-[20%]  md:w-[40%] mt-[0.1%] md:mt-[0.5%] "
               >
-                {singleProdSale.productSale && (
+                {singleProdSale?.productSale && (
                   <div className="flex justify-center items-start absolute top-0 right-0 z-[1]">
                     <div className="flex  justify-center items-center py-[20%] w-[100%] text-center">
                       <img

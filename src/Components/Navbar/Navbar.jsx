@@ -138,7 +138,7 @@ function Navbar() {
           params: { locale: selectedLang },
         }
       );
-
+console.log("response.data for saless", res.data.message)
       return res.data.message;
     } catch (error) {
       throw new Error(error.response.data.message);
@@ -303,12 +303,13 @@ function Navbar() {
               >
                 {collection &&
                   collection.map((collections, index) => (
-                    <div
+                   <>
+                      {collections.products_count &&
+                      collections.products_count > 0 ? <> 
+                      <div
                       key={collections.id}
                       className="flex justify-center items-center flex-col h-[40px] text-black "
                     >
-                      {collections.products_count &&
-                      collections.products_count > 0 ? (
                         <Link
                           to={`/collection/${collections.collectionLink}`}
                           className={` w-[90%] xl:w-[100%] hover:font-[600] lg:text-[1vw] text-center p-[2%] h-[100%] flex justify-center items-center font-[FahKwang] ${
@@ -319,11 +320,10 @@ function Navbar() {
                         >
                           {collections.collectionName}
                         </Link>
-                      ) : (
-                        // <p> {collections.collectionName}</p>
-                        <></>
-                      )}
-                    </div>
+                        </div>
+                        </>:<></>
+                     }
+                   </>
                   ))}
               </div>
             )}
@@ -451,11 +451,13 @@ function Navbar() {
               >
                 {sales &&
                   sales.map((sale, index) => (
-                    <div
+                 <>
+                  {sale.product_count && sale.product_count > 0 ? (  
+                     <div
                       key={sale.id}
                       className="flex justify-center items-center flex-col h-[40px] lg:h-[auto] text-black "
                     >
-                      {sale.products_count && sale.products_count > 0 ? (
+                     
                         <Link
                           to={`/sale/products/${sale.saleLink}`}
                           className={`w-[90%] xl:w-[100%] h-[100%] flex justify-center items-center hover:font-[600]  text-center p-[2%] font-[FahKwang] ${
@@ -466,11 +468,13 @@ function Navbar() {
                         >
                           {sale.sale}
                         </Link>
+                        </div>
                       ) : (
-                        // <p>{sale.sale}</p>
                         <></>
+                        
                       )}
-                    </div>
+                     </>
+                   
                   ))}
               </div>
             )}
@@ -869,6 +873,8 @@ function Navbar() {
                 <div className=" w-[100%]">
                   {sales &&
                     sales.map((sale, index) => (
+<>
+                      {sale.product_count && sale.product_count > 0 ? 
                       <div
                         key={sale.id}
                         className="flex text-white justify-start items-start flex-col"
@@ -884,7 +890,8 @@ function Navbar() {
                         >
                           {sale.sale}
                         </Link>
-                      </div>
+                      </div>:<></>}
+                      </>
                     ))}
                 </div>
               )}

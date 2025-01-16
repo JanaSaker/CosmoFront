@@ -53,7 +53,8 @@ function ProductsOnSale() {
     let response;
     try {
       response = await axios.get(
-        `http://localhost:8000/api/sales/${saleLink}/products/${page}?productVisible=1`,
+        // `http://localhost:8000/api/sales/${saleLink}/products/${page}?productVisible=1`,
+        `http://localhost:8000/api/products-in-collection-for-sale/${saleLink}/${page}`,
         {
           params: { locale: selectedLang },
         }

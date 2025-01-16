@@ -133,41 +133,44 @@ function ProductsPerCollection() {
       {loading ? (
         <>
           {collectionTitle && (
-            <div className="w-[100%] min-h-[100vh] h-[auto]  px-[7%] py-[3%]  flex-wrap flex items-start justify-evenly  gap-[0.15%] flex-row  font-[100] text-white font-[FrutigerLTCom-Roman]">
+            <div className="w-[100%]  min-h-[100vh] h-[auto]  px-[7%] py-[3%]  flex-wrap flex items-start justify-evenly  gap-[0.15%] flex-row  font-[100] text-white font-[FrutigerLTCom-Roman]">
               <div
-                className={` px-[0.6%] md:w-[90%] mb-[3%]  gap-[4.2%] flex md:flex-col-reverse h-[550px] xl:h-[380px] lg:h-[250px] md:h-[auto] justify-center ${
-                  isArabic ? "flex-row-reverse" : ""
+                className={` px-[0.6%] lg:w-[93%] md:w-[88%] mb-[3%]  gap-[4.2%] flex lg:flex-col-reverse lg:h-[auto] justify-center ${
+                  isArabic ? "flex-row-reverse items-end" : ""
                 }`}
               >
-                <div className=" w-[69%] md:w-[100%]">
+               
+                <div className=" w-[69%] lg:w-[100%]">
                   <img
                     className="object-cover w-[100%]  h-[100%]"
                     alt="collection-main-image"
-                    src={`http://localhost:8000/api/storage/${collectionTitle.collection.collectionImagePerPage}`}
+                    src={`http://localhost:8000/api/storage/${collectionTitle.collection.collectionImage}`}
                   />
                 </div>
 
                 <div
-                  className={` md:pt-[0%]  relative w-[20%] md:w-[100%] pt-[8%] md:py-[0%] xl:pt-[5%] min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] md:min-h-[7rem] sm:min-h-[6rem]  py-[3%]  mt-[0.4%] text-black flex justify-center md:justify-start flex-col ${
-                    isArabic ? "text-right" : "items-start "
+                  className={` md:pt-[0%] relative w-[20%] lg:w-[80%] md:w-[100%]  pt-[5%] md:py-[0%] min-h-[20rem] xl:min-h-[15rem] lg:min-h-[10rem] md:min-h-[7rem] sm:min-h-[6rem]  py-[3%]  mt-[0.4%] text-black flex justify-center md:justify-start flex-col ${
+                    isArabic ? "text-right " : "items-start "
                   }`}
                 >
                   <h1
-                    className={` font-[FahKwang] leading-[1] md:text-[4.5vw] ${
+                    className={` font-[FahKwang] leading-[1] lg:text-[4.5vw] ${
                       isArabic
                         ? "text-[3vw]"
-                        : " w-[80%] text-[2vw] 2xl:w-[100%] "
+                        : " w-[80%] md:w-[100%] text-[2vw] 2xl:w-[100%] "
                     }`}
                   >
                     {isArabic
+                      ? collectionTitle.collection.collectionTitle_ar
+                      : collectionTitle.collection.collectionTitle}
+                  </h1>
+                  <h2 className=" w-[100%] text-[1.2vw] lg:text-[2.5vw]">
+                  {isArabic
                       ? collectionTitle.collection.collectionSubtitle_ar
                       : collectionTitle.collection.collectionSubtitle}
-                  </h1>
-                  {/* <h2 className=" w-[100%] text-[1.2vw] lg:text-[1.5vw] md:text-[2.5vw]">
-                    {t("collectionPage.p2")}
-                  </h2> */}
+                  </h2>
                   <p
-                    className={` pt-[5%] md:text-[10px] md:w-[70%] sm:w-[90%] leading-[1] ${
+                    className={` pt-[5%] md:py-2 md:text-[10px] lg:w-[100%] leading-[1] ${
                       isArabic
                         ? "xl:text-[12px] text-[18px]"
                         : "xl:text-[12px] text-[15px]"
@@ -178,9 +181,7 @@ function ProductsPerCollection() {
                       : collectionTitle.collection.collectionDescription}
                   </p>
                   <div
-                    className={`flex justify-center items-center md:hidden  ${
-                      isArabic ? " w-[100%]" : "w-[100%]"
-                    }`}
+                    className={`flex justify-center items-center lg:hidden w-[100%]`}
                   >
                     <img
                       src={Clogo}
