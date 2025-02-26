@@ -28,6 +28,8 @@ function CartComponent() {
   const [checkoutLoader, setCheckoutLoader] = useState(false);
   const [loadCountry, setLoadCountry] = useState(false);
   const selectedLang = localStorage.getItem("lang");
+  const [isDeleted, setIsDeleted]= useState(false)
+  const [isHidden, setIsHidden]= useState(false)
   const navigate = useNavigate();
   const [t, i18n] = useTranslation("global");
   const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
@@ -115,9 +117,15 @@ function CartComponent() {
         }
       );
       const getQuantityMax = res.data;
+      console.log("products main info", res.data)
       const maxQuan = getQuantityMax.map((item) => item.size);
       const soldout = getQuantityMax.map((item) => item.size.quantity);
-
+      const isDeletedCase = getQuantityMax.map((item) => item.product.isDeleted);
+      const deletedCase=isDeletedCase.includes(1)
+      const isHiddenCase = getQuantityMax.map((item) => item.product.productVisible);
+      const hiddenCase=isHiddenCase.includes(0)
+      setIsDeleted(deletedCase)
+      setIsHidden(hiddenCase)
       setProducts(getQuantityMax);
       setCart(cart);
       setMaxQuantity(maxQuan);
@@ -240,7 +248,8 @@ function CartComponent() {
       // Optionally, handle errors or show a notification to the user
     }
   };
-
+console.log("hidden", isHidden)
+console.log("isDeleted", isDeleted)
   const handleRemove = async (productId, selectedSize) => {
     const updatedCart = cart.filter((item) => {
       return !(
@@ -446,7 +455,6 @@ function CartComponent() {
       };
     }),
   };
-    console.log("cartInfo", cartInfo);
     if (cartRefNumber) {
       const response = await axios.get(
         `http://localhost:8000/api/single-cart/${cartRefNumber}`
@@ -478,7 +486,6 @@ function CartComponent() {
   };
 
   const createCartForAll = async (cartInfo) => {
-    console.log("cartINfoooo", cartInfo)
      const res = await axios.post(
         "http://localhost:8000/api/add-cart-for-all",
         cartInfo
@@ -564,18 +571,20 @@ function CartComponent() {
                     <div className="flex justify-center items-center flex-col w-[100%]">
                       {products &&
                         products.map((prod) => (
+                         
                           <div
                             className="border-b-[1px] w-[90%] lg:w-[100%] border-[#2f4672] py-[2%] flex justify-evenly items-center"
                             key={prod.size.id}
                           >
+                           
                             <div
                               className={`flex sm: justify-evenly items-center w-[100%] ${
                                 isArabic ? "flex-row-reverse" : ""
                               }`}
                             >
-                              <div className="h-[150px] flex justify-center items-center sm:w-[60px] sm:h-[60px]  w-[130px] xl:w-[120px]">
-                                {prod.size.quantity == 0 && (
-                                  <div className=" h-[150px] sm:w-[50px] sm: h-[50px]w-[130px] xl:w-[120px] flex justify-center items-center text-white absolute">
+                              <div className="h-[150px] flex justify-center items-center sm:w-[60px] sm:h-[60px] relative  w-[130px] xl:w-[120px]">
+                                {(prod.size.quantity == 0 || prod.product.isDeleted == 1 || prod.product.productVisible == 0) && (
+                                  <div className=" w-[100%] h-[100%] flex justify-center items-center text-white absolute">
                                     <p className="w-[100%] sm:text-[1.5vw] text-center h-[100%] overlay bg-opacity-50 bg-[#431314b8] flex justify-center items-center font-[FahKwang] text-[18px] uppercase">
                                       {t("soldOut")}
                                     </p>
@@ -583,7 +592,7 @@ function CartComponent() {
                                 )}
                                 <img
                                   src={`http://localhost:8000/api/storage/${prod.product.media1}`}
-                                  className="object-contain w-[100%] h-[100%]"
+                                  className="object-contain w-[100%] h-[100%] "
                                   alt={prod.product.productName}
                                 />
                               </div>
@@ -608,7 +617,7 @@ function CartComponent() {
                                 )}
                               </div>
 
-                              {prod.size.quantity == 0 ? (
+                              {(prod.size.quantity == 0 || prod.product.isDeleted == 1 || prod.product.productVisible == 0) ? (
                                 <div className="w-[39%] sm:w-[50%]"></div>
                               ) : (
                                 <>
@@ -825,11 +834,13 @@ function CartComponent() {
 
             {cart.length > 0 ? (
               <div className="flex justify-center items-center h-[auto]">
-                {soldOut ? (
+                
+                {soldOut || isDeleted || isHidden ? (
                   <div className="flex justify-between flex-col w-[100%] items-center">
                     <p className="text-center text-[12px] w-[80%] text-[#ea9e7e]">
                       {t("cart.remove")}
                     </p>
+                   
 
                     <button className="text-white w-[100%] h-[70px] bg-[#676f98] font-[FahKwang] cursor-not-allowed text-center text-[20px]">
                       {t("cart.checkout")}
